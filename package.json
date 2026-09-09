@@ -1,29 +1,55 @@
 {
-  "name": "my-ui-workspace",
+  "name": "kinetic-ui-workspace",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build core",
+    "build:schematics": "tsc -p projects/core/schematics/tsconfig.schematics.json",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "serve:ssr:docs": "node dist/docs/server/server.mjs",
+    "lint": "eslint .",
+    "size": "size-limit",
+    "tokens:build": "sass projects/core/tokens/src/theme.scss projects/core/tokens/src/theme.css --no-source-map",
+    "docs": "ng serve docs"
   },
   "private": true,
   "packageManager": "npm@10.9.0",
   "dependencies": {
+    "@angular/aria": "~21.2.0",
+    "@angular/cdk": "~21.2.0",
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
     "@angular/core": "^21.2.0",
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
+    "@angular/ssr": "^21.2.22",
+    "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@analogjs/vite-plugin-angular": "^2.7.1",
+    "@angular-devkit/core": "^21.2.22",
+    "@angular-devkit/schematics": "^21.2.22",
+    "@angular/build": "^21.2.22",
     "@angular/cli": "^21.2.9",
     "@angular/compiler-cli": "^21.2.0",
-    "prettier": "^3.8.1",
-    "typescript": "~5.9.2"
+    "@angular/platform-browser-dynamic": "^21.2.22",
+    "@size-limit/preset-small-lib": "^13.0.3",
+    "@types/jsdom": "^30.0.0",
+    "angular-eslint": "^22.2.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "jsdom": "^28.1.0",
+    "ng-packagr": "^21.2.0",
+    "prettier": "^3.9.6",
+    "sass": "^1.103.1",
+    "size-limit": "^13.0.3",
+    "typescript": "~5.9.2",
+    "vitest": "^4.1.11"
   }
 }

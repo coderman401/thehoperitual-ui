@@ -1,0 +1,9 @@
+@use '../index' as ui;
+
+:root {
+  @include ui.define-light-theme(#e11d48, #7c3aed);
+}
+
+[data-theme="dark"] {
+  @include ui.define-dark-theme(#fb7185, #a78bfa);
+}

@@ -1,0 +1,6 @@
+@if (loading()) {
+  <span class="btn-spinner" aria-hidden="true"></span>
+}
+<ng-content select="[btn-icon-left]" />
+<span class="btn-label"><ng-content /></span>
+<ng-content select="[btn-icon-right]" />

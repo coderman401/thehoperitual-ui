@@ -1,0 +1,29 @@
+<div class="api-table-container">
+  <h4 class="api-table-title">{{ label() }}</h4>
+  <div class="api-table-wrapper">
+    <table class="api-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Default</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (prop of properties(); track prop.name) {
+          <tr>
+            <td>
+              <code >{{ prop.name }}</code>
+            </td>
+            <td>
+              <code >{{ prop.type }}</code>
+            </td>
+            <td>{{ prop.default ?? '—' }}</td>
+            <td>{{ prop.description }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

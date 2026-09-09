@@ -1,0 +1,147 @@
+@use 'theming' as *;
+
+// ==========================================================================
+// 3. GENERATE LIGHT THEME
+// ==========================================================================
+@mixin define-light-theme(
+  $primary,
+  $secondary,
+  $tertiary: #f43f5e,
+  $success:  #10b981,
+  $error:    #ef4444,
+  $warning:  #f59e0b,
+  $info:     #3b82f6
+) {
+  // Loop the palettes through our factory!
+  @include generate-palette('primary', $primary, false);
+  @include generate-palette('secondary', $secondary, false);
+  @include generate-palette('tertiary', $tertiary, false);
+  @include generate-palette('success', $success, false);
+  @include generate-palette('error', $error, false);
+  @include generate-palette('warning', $warning, false);
+  @include generate-palette('info', $info, false);
+
+  // Surface & Background (Light)
+  --kin-color-background: #f8fafc;
+  --kin-color-on-background: #020617;
+
+  --kin-color-surface: #ffffff;
+  --kin-color-on-surface: #0f172a;
+  --kin-color-surface-hover: #f1f5f9;
+  --kin-color-surface-active: #e2e8f0;
+  --kin-color-surface-subtle: #f8fafc;
+  --kin-color-surface-contrast: #334155;
+  --kin-color-surface-container: #ffffff;
+  --kin-color-on-surface-container: #1e293b;
+  --kin-color-surface-overlay: rgba(255, 255, 255, 0.85);
+  --kin-color-surface-muted: #f1f5f9;
+
+  // Outline
+  --kin-color-outline: #94a3b8;
+  --kin-color-outline-variant: #e2e8f0;
+
+  // Text Variants
+  --kin-color-on-surface-variant: #64748b;
+
+  // Shadows
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+// ==========================================================================
+// 4. GENERATE DARK THEME
+// ==========================================================================
+@mixin define-dark-theme(
+  $primary,
+  $secondary,
+  $tertiary: #fb7185,
+  $success:  #34d399,
+  $error:    #f87171,
+  $warning:  #fbbf24,
+  $info:     #60a5fa
+) {
+  // Loop the palettes through our factory, flag as Dark Mode!
+  @include generate-palette('primary', $primary, true);
+  @include generate-palette('secondary', $secondary, true);
+  @include generate-palette('tertiary', $tertiary, true);
+  @include generate-palette('success', $success, true);
+  @include generate-palette('error', $error, true);
+  @include generate-palette('warning', $warning, true);
+  @include generate-palette('info', $info, true);
+
+  // Surface & Background (Dark)
+  --kin-color-background: #030712;
+  --kin-color-on-background: #f8fafc;
+
+  --kin-color-surface: #0f172a;
+  --kin-color-on-surface: #f1f5f9;
+  --kin-color-surface-hover: #1e293b;
+  --kin-color-surface-active: #334155;
+  --kin-color-surface-subtle: #020617;
+  --kin-color-surface-contrast: #e2e8f0;
+  --kin-color-surface-container: #1e293b;
+  --kin-color-on-surface-container: #f8fafc;
+  --kin-color-surface-overlay: rgba(15, 23, 42, 0.85);
+  --kin-color-surface-muted: #1e293b;
+
+  // Outline
+  --kin-color-outline: #475569;
+  --kin-color-outline-variant: #1e293b;
+
+  // Text Variants
+  --kin-color-on-surface-variant: #94a3b8;
+
+  // Shadows (Darker for visibility on dark backgrounds)
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.6), 0 1px 2px -1px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6), 0 2px 4px -2px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -4px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.6);
+}
+
+
+// ==========================================================================
+// Base reset — minimal, non-opinionated
+// ==========================================================================
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-md);
+  color: var(--kin-color-on-background);
+  background: var(--kin-color-background);
+  transition: var(--transition);
+  font-family:
+    var(--font-family-primary),
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol';
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+}
+
+div {
+  box-sizing: border-box;
+}
+
+.kin-link {
+    text-decoration: underline;
+    word-break: break-all;
+    text-underline-offset: 2px;
+    opacity: 0.9;
+}

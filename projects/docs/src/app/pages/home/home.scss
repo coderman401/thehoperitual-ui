@@ -1,0 +1,180 @@
+.home-container {
+  max-width: 860px;
+  padding: var(--kin-space-8, 32px) var(--kin-space-6, 24px);
+}
+
+.home-hero {
+  padding: var(--kin-space-10, 40px) 0;
+}
+
+.home-hero-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kin-color-primary, #6366f1) 10%, transparent);
+  color: var(--kin-color-primary, #6366f1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--kin-space-4, 16px);
+}
+
+.home-hero-title {
+  margin: 0 0 var(--kin-space-4, 16px) 0;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(
+    135deg,
+    var(--kin-color-primary, #6366f1),
+    var(--kin-color-secondary, #06b6d4)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-hero-subtitle {
+  margin: 0 0 var(--kin-space-6, 24px) 0;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--kin-color-on-surface-variant, #64748b);
+  max-width: 600px;
+
+  code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--kin-color-on-surface) 6%, transparent);
+    font-size: 0.875em;
+  }
+}
+
+.home-hero-actions {
+  display: flex;
+  gap: var(--kin-space-3, 12px);
+}
+
+.home-cta-primary,
+.home-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 24px;
+  border-radius: var(--kin-radius-md, 8px);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 200ms ease;
+}
+
+.home-cta-primary {
+  background: var(--kin-color-primary, #6366f1);
+  color: var(--kin-color-on-primary, #fff);
+
+  &:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+}
+
+.home-cta-secondary {
+  background: color-mix(in srgb, var(--kin-color-on-surface) 6%, transparent);
+  color: var(--kin-color-on-surface, #0f172a);
+
+  &:hover {
+    background: color-mix(in srgb, var(--kin-color-on-surface) 10%, transparent);
+  }
+}
+
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--kin-space-4, 16px);
+  margin: var(--kin-space-10, 40px) 0;
+}
+
+.home-feature-card {
+  padding: var(--kin-space-6, 24px);
+  border-radius: var(--kin-radius-lg, 12px);
+  border: 1px solid var(--kin-color-outline-variant, #e2e8f0);
+  transition: border-color 200ms ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--kin-color-primary) 30%, transparent);
+  }
+
+  h3 {
+    margin: var(--kin-space-3, 12px) 0 var(--kin-space-2, 8px) 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--kin-color-on-surface, #0f172a);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--kin-color-on-surface-variant, #64748b);
+
+    code {
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: color-mix(in srgb, var(--kin-color-on-surface) 6%, transparent);
+      font-size: 0.8em;
+    }
+  }
+}
+
+.home-feature-icon {
+  font-size: 28px;
+  color: var(--kin-color-primary, #6366f1);
+}
+
+.home-components-grid {
+  margin: var(--kin-space-10, 40px) 0;
+
+  h2 {
+    margin: 0 0 var(--kin-space-4, 16px) 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--kin-color-on-surface, #0f172a);
+  }
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--kin-space-3, 12px);
+}
+
+.home-grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kin-space-2, 8px);
+  padding: var(--kin-space-5, 20px) var(--kin-space-4, 16px);
+  border-radius: var(--kin-radius-lg, 12px);
+  border: 1px solid var(--kin-color-outline-variant, #e2e8f0);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--kin-color-on-surface-variant, #64748b);
+  text-decoration: none;
+  transition: all 200ms ease;
+
+  .material-symbols-rounded {
+    font-size: 24px;
+    color: var(--kin-color-primary, #6366f1);
+  }
+
+  &:hover {
+    border-color: var(--kin-color-primary, #6366f1);
+    color: var(--kin-color-primary, #6366f1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--kin-color-primary) 10%, transparent);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-features {
+    grid-template-columns: 1fr;
+  }
+}

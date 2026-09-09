@@ -1,0 +1,59 @@
+.doc-api-table {
+  display: block;
+  margin: var(--kin-space-2) 0;
+}
+
+.api-table-title {
+  margin: 0 0 var(--kin-space-3, 12px) 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--kin-color-on-surface, #1e293b);
+}
+
+.api-table-wrapper {
+  border-radius: var(--kin-radius-md, 8px);
+  border: 1px solid var(--kin-color-outline-variant, #e2e8f0);
+  overflow-x: auto;
+}
+
+.api-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+
+  th,
+  td {
+    padding: var(--kin-space-3, 12px) var(--kin-space-4, 16px);
+    text-align: left;
+    border-bottom: 1px solid var(--kin-color-outline-variant, #e2e8f0);
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--kin-color-on-surface-variant, #64748b);
+    background: color-mix(in srgb, var(--kin-color-surface-hover, #f1f5f9) 60%, transparent);
+    white-space: nowrap;
+  }
+
+  td {
+    color: var(--kin-color-on-surface, #1e293b);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: color-mix(in srgb, var(--kin-color-on-surface) 2%, transparent);
+  }
+
+  code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--kin-color-primary, #6366f1) 8%, transparent);
+    color: var(--kin-color-primary, #6366f1);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.75rem;
+    white-space: pre-wrap;
+  }
+}

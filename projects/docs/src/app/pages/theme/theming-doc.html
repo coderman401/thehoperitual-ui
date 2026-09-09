@@ -1,0 +1,61 @@
+<doc-page
+  title="Theming & Customization"
+  description="Kinetic UI is built from the ground up for massive customization. Use pre-built themes, generate your own via our Sass factory, or override individual CSS variables."
+>
+  <section class="doc-section">
+    <h2 class="doc-section-title">Option 1: Pre-built Themes</h2>
+    <p>
+      The fastest way to get started is by using one of our 3 pre-built themes.
+      Available themes are <code >indigo-cyan</code>, <code >rose-violet</code>, and <code >amber-blue</code>.
+    </p>
+    <p>You can import them directly into your <code >angular.json</code> styles array:</p>
+    <doc-code-block [code]="themeAngularJson" language="json"></doc-code-block>
+
+    <p>Or alternatively, import them into your global <code >styles.scss</code>:</p>
+    <doc-code-block [code]="themeScssImport" language="scss"></doc-code-block>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Option 2: Custom Theme Factory</h2>
+    <p>
+      If you want complete control over the color palette, you can use our Sass math factory to generate an entire suite of colors instantly from just 2 seed colors!
+    </p>
+    <p>
+      In your global <code >styles.scss</code>, import the tokens library and call the mixins.
+    </p>
+    <doc-code-block [code]="customFactoryCode" language="scss"></doc-code-block>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Light / Dark Mode</h2>
+    <p>
+      Both pre-built themes and custom factory themes output fully configured dark modes by default!
+      Toggle between them by setting the <code >data-theme</code> attribute on the root
+      <code >&lt;html&gt;</code> element.
+    </p>
+    <doc-code-block [code]="darkTheme" language="html"></doc-code-block>
+    <p>Programmatic toggle in an Angular component:</p>
+    <doc-code-block [code]="toggleCode" language="typescript"></doc-code-block>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Overriding Tokens</h2>
+    <p>
+      Because Kinetic UI runs on standard CSS Custom Properties (CSS variables), you can easily override global tokens in your own stylesheets without recompiling Sass.
+    </p>
+    <doc-code-block [code]="overrideTokens" language="css"></doc-code-block>
+
+    <p>Override tokens specifically for dark mode:</p>
+    <doc-code-block [code]="darkOverride" language="css"></doc-code-block>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Token Reference</h2>
+
+    <h3>Color Ecosystem</h3>
+    <doc-code-block [code]="colorTokens" language="css"></doc-code-block>
+
+    <h3>Spacing</h3>
+    <doc-code-block [code]="spacingTokens" language="css"></doc-code-block>
+  </section>
+</doc-page>

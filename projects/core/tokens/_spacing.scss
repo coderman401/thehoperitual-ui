@@ -1,0 +1,185 @@
+@use 'sass:meta';
+
+.content-divider {
+  margin-top: var(--space-4) !important;
+  margin-bottom: var(--space-4) !important;
+}
+// 1. Setup directions
+$sides: (
+  '': '',
+  'x': (
+    '-left',
+    '-right',
+  ),
+  'y': (
+    '-top',
+    '-bottom',
+  ),
+  't': '-top',
+  'b': '-bottom',
+  'l': '-left',
+  'r': '-right',
+);
+
+@each $prefix, $property in $sides {
+  // Margin Utility
+  .m#{$prefix}-auto {
+    @if meta.type-of($property) == 'list' {
+      @each $prop in $property {
+        margin#{$prop}: auto !important;
+      }
+    } @else {
+      margin#{$property}: auto !important;
+    }
+  }
+}
+
+// 2. Loop through sides and then values
+@each $prefix, $property in $sides {
+  @for $i from 0 through 10 {
+    // Margin Utility
+    .m#{$prefix}-#{$i} {
+      @if $i == 0 {
+        @if meta.type-of($property) == 'list' {
+          @each $prop in $property {
+            margin#{$prop}: 0 !important;
+          }
+        } @else {
+          margin#{$property}: 0 !important;
+        }
+      } @else {
+        @if meta.type-of($property) == 'list' {
+          @each $prop in $property {
+            margin#{$prop}: var(--space-#{$i}) !important;
+          }
+        } @else {
+          margin#{$property}: var(--space-#{$i}) !important;
+        }
+      }
+    }
+
+    // Padding Utility
+    .p#{$prefix}-#{$i} {
+      @if $i == 0 {
+        @if meta.type-of($property) == 'list' {
+          @each $prop in $property {
+            padding#{$prop}: 0 !important;
+          }
+        } @else {
+          padding#{$property}: 0 !important;
+        }
+      } @else {
+        @if meta.type-of($property) == 'list' {
+          @each $prop in $property {
+            padding#{$prop}: var(--space-#{$i}) !important;
+          }
+        } @else {
+          padding#{$property}: var(--space-#{$i}) !important;
+        }
+      }
+    }
+  }
+}
+
+/*--------------------------------------
+    kin-common-use
+--------------------------------------*/
+.kin-full-width {
+  width: 100%;
+}
+.kin--half-width {
+  width: calc(50% - 0.5rem) !important;
+}
+.kin-full-height {
+  height: 100vh !important;
+}
+
+.kin-no-padding {
+  padding: 0 !important;
+}
+
+.kin-no-margin {
+  margin: 0 !important;
+}
+
+.kin-padding {
+  padding: var(--space-4);
+}
+
+.kin-margin {
+  margin: var(--space-4);
+}
+
+.kin-center {
+  margin: auto;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.relative {
+  position: relative;
+}
+
+/*--------------------------------------
+  extra styles
+--------------------------------------*/
+
+.line-height-1 {
+  line-height: 1;
+}
+
+/*--------------------------------------
+    positions
+--------------------------------------*/
+.p-sticky {
+  position: sticky;
+  z-index: 9;
+  &.top-0 {
+    top: 0;
+  }
+  &.top-1 {
+    top: var(--space-4);
+  }
+  &.top-2 {
+    top: var(--space-6);
+  }
+  &.top-3 {
+    top: var(--space-7);
+  }
+  &.top-4 {
+    top: var(--space-8);
+  }
+  &.top-5 {
+    top: var(--space-9);
+  }
+  &.top-6 {
+    top: var(--space-10);
+  }
+}
+
+.line-clamp-2 {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  box-orient: vertical;
+  display: -webkit-box;
+  overflow: hidden;
+}
+.line-clamp-1 {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  box-orient: vertical;
+  display: -webkit-box;
+  overflow: hidden;
+}
+.line-clamp-3 {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  box-orient: vertical;
+  display: -webkit-box;
+  overflow: hidden;
+}

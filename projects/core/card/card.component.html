@@ -1,0 +1,19 @@
+<!-- Named content slots — use any combination -->
+<!-- <app-card>
+       <div card-media>...</div>
+       <div card-header>...</div>
+       <div card-content>...</div>
+       <div card-footer>...</div>
+     </app-card> -->
+
+<ng-content select="[card-media]" />
+
+<ng-content select="[card-header]" />
+<div class="kin-card--content">
+  <ng-content select="[card-content]" />
+
+  <!-- Default slot catches any un-slotted content -->
+  <ng-content />
+</div>
+
+<ng-content select="[card-footer]" />

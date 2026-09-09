@@ -1,0 +1,59 @@
+<aside class="sidebar-container">
+  <div class="sidebar-brand">
+    <span class="sidebar-logo">K</span>
+    <div class="sidebar-brand-text">
+      <span class="sidebar-brand-name">Kinetic UI</span>
+      <span class="sidebar-brand-version">v1.0.0</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav" aria-label="Documentation navigation">
+    @for (group of navGroups; track group.label) {
+      <div class="sidebar-group">
+        <span class="sidebar-group-label">{{ group.label }}</span>
+        <ul class="sidebar-group-list">
+          @for (item of group.items; track item.route) {
+            <li>
+              <a
+                class="sidebar-link"
+                [routerLink]="item.route"
+                routerLinkActive="sidebar-link-active"
+                [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+              >
+                @if (item.icon) {
+                  <span class="material-symbols-rounded sidebar-link-icon">{{ item.icon }}</span>
+                }
+                {{ item.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-theme-selector">
+      <select 
+        class="theme-select" 
+        [value]="activeTheme()" 
+        (change)="changeTheme($event)"
+        aria-label="Select color theme"
+      >
+        @for (theme of availableThemes; track theme.value) {
+          <option [value]="theme.value">{{ theme.label }}</option>
+        }
+      </select>
+    </div>
+
+    <button
+      type="button"
+      class="sidebar-theme-toggle"
+      (click)="toggleTheme()"
+      [attr.aria-label]="'Switch to ' + (isDark() ? 'light' : 'dark') + ' theme'"
+    >
+      <span class="material-symbols-rounded">{{ isDark() ? 'light_mode' : 'dark_mode' }}</span>
+      {{ isDark() ? 'Light Mode' : 'Dark Mode' }}
+    </button>
+  </div>
+</aside>

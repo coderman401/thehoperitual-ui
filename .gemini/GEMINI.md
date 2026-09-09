@@ -53,3 +53,19 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Use the `providedIn: 'root'` option for singleton services
 - Use the `inject()` function instead of constructor injection
+
+
+# Creating New Component Under core
+
+- path: core/src/lib/
+- create `component-name` folder inside the above path
+- create following items inside that `component-name` folder: `src` folder, `public-api.ts`, `README.md`, `ng-package.json`
+- now create components files like ts, html, scss, spec, additionally create a constant(for static values), service, directive or pipe if required.
+- content for `ng-package.json` file as below
+```{
+  "$schema": "../../../node_modules/ng-packagr/ng-package.schema.json",
+  "lib": {
+    "entryFile": "public-api.ts"
+  }
+}
+```

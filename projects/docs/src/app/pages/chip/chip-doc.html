@@ -1,0 +1,65 @@
+<doc-page
+  title="Chip"
+  description="Compact elements for tags, filters, choices, and status indicators."
+  importPath="@kinetic-ui/core/chip"
+  importComponent="ChipComponent"
+>
+  <section class="doc-section">
+    <h2 class="doc-section-title">API Reference</h2>
+    <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
+    <doc-api-table label="Outputs" [properties]="outputs"></doc-api-table>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Colors</h2>
+    <p>By default, chips render with a subtle border (outlined). When <code>selected</code> is true, they fill with a solid background.</p>
+    <div class="doc-example">
+      <div class="doc-example-row" style="flex-wrap: wrap;">
+        <kin-chip color="neutral">Neutral</kin-chip>
+        <kin-chip color="primary">Primary</kin-chip>
+        <kin-chip color="secondary">Secondary</kin-chip>
+        <kin-chip color="success">Success</kin-chip>
+        <kin-chip color="warning">Warning</kin-chip>
+        <kin-chip color="danger">Danger</kin-chip>
+      </div>
+    </div>
+    <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Sizes & Shapes</h2>
+    <p>Chips can be rendered in different sizes (<code>sm</code> or <code>md</code>) and you can toggle the pill shape using <code>[rounded]="false"</code>.</p>
+    <div class="doc-example">
+      <div class="doc-example-row" style="flex-wrap: wrap; align-items: center;">
+        <kin-chip size="sm">Small Tag</kin-chip>
+        <kin-chip size="md">Medium Tag</kin-chip>
+        <kin-chip [rounded]="false">Sharp Corners</kin-chip>
+      </div>
+    </div>
+    <doc-code-block [code]="appearanceCode" language="html"></doc-code-block>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Interactivity</h2>
+    <p>
+      Chips can be made <code>selectable</code> (acting like a checkbox) or <code>removable</code> (displaying a delete icon).
+      Selectable chips automatically toggle their solid background when active and display a checkmark.
+    </p>
+    <div class="doc-example">
+      <div class="doc-example-row">
+        <!-- Removable -->
+        <kin-chip [removable]="true" color="neutral">Removable Tag</kin-chip>
+        
+        <!-- Selectable Default -->
+        <kin-chip [selectable]="true" color="primary">Click to Select</kin-chip>
+        
+        <!-- Selectable Pre-selected -->
+        <kin-chip [selectable]="true" [selected]="true" color="secondary">Selected Filter</kin-chip>
+
+        <!-- Custom Icons -->
+        <kin-chip [selectable]="true" [selected]="true" checkIcon="done_all" color="success">Custom Check</kin-chip>
+      </div>
+    </div>
+    <doc-code-block [code]="interactiveCode" language="html"></doc-code-block>
+  </section>
+</doc-page>

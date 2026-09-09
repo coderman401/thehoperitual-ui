@@ -1,0 +1,68 @@
+.doc-code-block {
+  display: block;
+  margin: var(--space-4, 16px) 0;
+}
+
+.code-block-container {
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--kin-color-surface-hover, #e2e8f0);
+  overflow: hidden;
+  background: var(--kin-color-surface-subtle, #f8fafc);
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2, 8px) var(--space-4, 16px);
+  border-bottom: 1px solid var(--kin-color-surface-hover, #e2e8f0);
+  background: color-mix(in srgb, var(--kin-color-surface-subtle, #f1f5f9) 60%, transparent);
+}
+
+.code-block-lang {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--kin-color-on-surface-container, #64748b);
+}
+
+.code-block-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm, 4px);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--kin-color-on-surface-container, #64748b);
+  cursor: pointer;
+  transition: all 150ms ease;
+
+  .material-symbols-rounded {
+    font-size: 16px;
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--kin-color-on-surface) 6%, transparent);
+    color: var(--kin-color-on-surface, #1e293b);
+  }
+}
+
+.code-block-pre {
+  margin: 0;
+  padding: var(--space-4, 16px);
+  overflow-x: auto;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--kin-color-on-surface, #1e293b);
+  tab-size: 2;
+
+  code {
+    white-space: pre;
+  }
+}

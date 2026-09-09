@@ -1,0 +1,15 @@
+<div class="code-block-container">
+  @if (language()) {
+    <div class="code-block-header">
+      <span class="code-block-lang">{{ language() }}</span>
+      <button type="button" class="code-block-copy" (click)="copyToClipboard()">
+        @if (copied) {
+          <span class="material-symbols-rounded">check</span> Copied
+        } @else {
+          <span class="material-symbols-rounded">content_copy</span> Copy
+        }
+      </button>
+    </div>
+  }
+  <pre class="code-block-pre"><code>{{ code() }}</code></pre>
+</div>

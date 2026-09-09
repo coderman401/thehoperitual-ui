@@ -1,0 +1,91 @@
+.doc-page {
+  display: block;
+  max-width: 860px;
+  padding: var(--space-8, 32px) var(--space-6, 24px);
+}
+
+.doc-page-header {
+  margin-bottom: var(--space-4, 16px);
+  padding-bottom: var(--space-2, 8px);
+  border-bottom: 1px solid var(--kin-color-outline-variant, #e2e8f0);
+}
+
+.doc-page-title {
+  margin: 0 0 var(--space-2, 8px) 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--kin-color-on-surface, #0f172a);
+  letter-spacing: -0.02em;
+}
+
+.doc-page-description {
+  margin: 0 0 var(--space-4, 16px) 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--kin-color-on-surface-variant, #64748b);
+}
+
+.doc-page-import {
+  code {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.8125rem;
+    color: var(--kin-color-primary, #6366f1);
+  }
+}
+
+.doc-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8, 32px);
+}
+
+// Sections within doc pages
+.doc-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+
+.doc-section-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--kin-color-on-surface, #0f172a);
+}
+
+.doc-example {
+  padding: var(--space-6, 24px);
+  border-radius: var(--radius-lg, 12px);
+  border: 1px solid var(--kin-color-outline-variant, #e2e8f0);
+  background: var(--kin-color-surface, #ffffff);
+}
+
+.doc-example-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3, 12px);
+  align-items: center;
+  margin-bottom: var(--space-4, 16px);
+}
+
+.doc-example-label {
+  min-width: 120px;
+}
+
+.doc-example-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3, 12px);
+}
+
+.example-card {
+  max-width: 340px;
+}
+.doc-section {
+  :not(.code-block-pre) > code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--kin-color-on-surface) 6%, transparent);
+    font-size: 0.875em;
+  }
+}

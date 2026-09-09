@@ -1,0 +1,21 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  { path: '', loadComponent: () => import('./pages/home/home').then((m) => m.HomePageComponent) },
+  {
+    path: 'theming',
+    loadComponent: () => import('./pages/theme/theming-doc').then((m) => m.ThemingDocComponent),
+  },
+  {
+    path: 'components/button',
+    loadComponent: () => import('./pages/button/button-doc').then((m) => m.ButtonDocComponent),
+  },
+  {
+    path: 'components/card',
+    loadComponent: () => import('./pages/card/card-doc').then((m) => m.CardDocComponent),
+  },
+  {
+    path: 'components/chip',
+    loadComponent: () => import('./pages/chip/chip-doc').then((m) => m.ChipDocComponent),
+  },
+];

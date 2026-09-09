@@ -1,0 +1,20 @@
+<article class="doc-page-article">
+  <header class="doc-page-header">
+    <h1 class="doc-page-title">{{ title() }}</h1>
+    @if (description()) {
+      <p class="doc-page-description">{{ description() }}</p>
+    }
+  </header>
+  <div class="doc-page-content">
+    <section class="doc-import-section">
+      <h2 class="doc-section-title">Import</h2>
+      @if (importPath()) {
+        <div class="doc-page-import">
+          @let code = 'import { ' + importComponent() + ' } from ' + importPath();
+          <doc-code-block [code]="code" ></doc-code-block>
+        </div>
+      }
+    </section>
+    <ng-content></ng-content>
+  </div>
+</article>

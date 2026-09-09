@@ -1,0 +1,76 @@
+/* projects/core/src/styles/_theming.scss */
+
+@use 'sass:color';
+@use 'sass:math';
+
+// ==========================================================================
+// 1. HELPER: CONTRAST CALCULATOR
+// Calculates if text should be black or white based on background luminance
+// ==========================================================================
+@function get-contrast-color($color) {
+  $r: color.red($color);
+  $g: color.green($color);
+  $b: color.blue($color);
+
+  // W3C Luminance formula
+  $yiq: math.div(($r * 299) + ($g * 587) + ($b * 114), 1000);
+
+  @if ($yiq >= 160) {
+    @return #0f172a; // Dark Slate instead of harsh pure black
+  } @else {
+    @return #ffffff; // Pure white
+  }
+}
+
+// ==========================================================================
+// 2. THE PALETTE FACTORY
+// Generates the full 8-color suite for any given seed color
+// ==========================================================================
+@mixin generate-palette($name, $base-color, $is-dark: false) {
+  // 1 & 2: Base and Contrast
+
+  --kin-color-#{$name}: #{$base-color};
+  --kin-color-on-#{$name}: #{get-contrast-color($base-color)};
+  @if not $is-dark {
+    // --- LIGHT THEME MATH ---
+    // Hover/Active get progressively darker
+    --kin-color-#{$name}-hover: #{color.mix(#000000, $base-color, 12%)};
+    --kin-color-#{$name}-active: #{color.mix(#000000, $base-color, 24%)};
+
+    // Subtle is mixed heavily with white for soft badge backgrounds
+    --kin-color-#{$name}-subtle: #{color.mix(#ffffff, $base-color, 90%)};
+    // Contrast is mixed heavily with black for text reading ON subtle backgrounds
+    --kin-color-#{$name}-contrast: #{color.mix(#000000, $base-color, 55%)};
+
+    // Containers are slightly deeper than subtle, used for cards/panels
+    --kin-color-#{$name}-container: #{color.mix(#ffffff, $base-color, 80%)};
+    // On-Container is dark text for reading on containers
+    --kin-color-on-#{$name}-container: #{color.mix(#000000, $base-color, 65%)};
+  } @else {
+    // --kin-color-#{$name}: #{color.mix(#ffffff, $base-color, 57%)};
+    // --kin-color-on-#{$name}: #{color.mix(#000000, $base-color, 90%)};
+    // --- DARK THEME MATH ---
+    // In dark mode, hover/active get progressively LIGHTER
+    --kin-color-#{$name}-hover: #{color.mix(#ffffff, $base-color, 15%)};
+    --kin-color-#{$name}-active: #{color.mix(#ffffff, $base-color, 30%)};
+
+    // Subtle is mixed heavily with black for deep tinted backgrounds
+    --kin-color-#{$name}-subtle: #{color.mix(#000000, $base-color, 85%)};
+    // Contrast is heavily mixed with white for bright glowing text
+    --kin-color-#{$name}-contrast: #{color.mix(#ffffff, $base-color, 80%)};
+
+    // Containers are slightly brighter than subtle
+    --kin-color-#{$name}-container: #{color.mix(#000000, $base-color, 70%)};
+    --kin-color-on-#{$name}-container: #{color.mix(#ffffff, $base-color, 85%)};
+  }
+
+  // Shadows & Gradients (Independent of light/dark)
+  --shadow-#{$name}-light: 0 4px 12px #{rgba($base-color, 0.25)};
+  --shadow-#{$name}: 0 8px 24px #{rgba($base-color, 0.35)};
+  --gradient-#{$name}: linear-gradient(
+    135deg,
+    #{color.mix(#ffffff, $base-color, 45%)},
+    #{$base-color}
+  );
+  --kin-color-on-gradient: #fff;
+}

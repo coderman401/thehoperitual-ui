@@ -3,7 +3,18 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "paths": {
+      "@kinetic-ui/core": [
+        "./projects/core/src/public-api"
+      ],
+      "@kinetic-ui/core/*": [
+        "./projects/core/*/src/public-api",
+        "./projects/core/*/public-api",
+        "./projects/core/*"
+      ]
+    },
     "strict": true,
+    "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
@@ -13,6 +24,7 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
+    "moduleResolution": "bundler",
     "module": "preserve"
   },
   "angularCompilerOptions": {
@@ -21,5 +33,19 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/core/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/core/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/docs/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/docs/tsconfig.spec.json"
+    }
+  ]
 }
