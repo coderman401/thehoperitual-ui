@@ -23,7 +23,10 @@
                 @if (item.icon) {
                   <span class="material-symbols-rounded sidebar-link-icon">{{ item.icon }}</span>
                 }
-                {{ item.label }}
+                <span class="siderbar-link-text">{{ item.label }}</span>
+                @if (item.isNew) {
+                  <kin-badge style="margin-left: 0.5rem;" text="New" size="sm" color="primary" [rounded]="false"></kin-badge>
+                }
               </a>
             </li>
           }
@@ -34,9 +37,9 @@
 
   <div class="sidebar-footer">
     <div class="sidebar-theme-selector">
-      <select 
-        class="theme-select" 
-        [value]="activeTheme()" 
+      <select
+        class="theme-select"
+        [value]="activeTheme()"
         (change)="changeTheme($event)"
         aria-label="Select color theme"
       >

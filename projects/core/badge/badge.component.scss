@@ -1,0 +1,122 @@
+$colors: (
+  'primary': 'primary',
+  'secondary': 'secondary',
+  'success': 'success',
+  'danger': 'error',
+  'warning': 'warning',
+);
+
+.kin-badge {
+  all: unset;
+  font-family:
+    var(--font-family-primary),
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol';
+  .badge-label {
+    box-sizing: border-box;
+    display: inline-block;
+    text-align: center;
+    border-radius: var(--radius-xxs);
+    padding: 0 var(--space-2);
+  }
+  &--rounded {
+    .badge-label {
+      border-radius: var(--radius-full);
+    }
+  }
+
+  &--sm {
+    font-size: var(--font-size-xs);
+    height: var(--space-4);
+    .badge-label {
+      min-width: var(--space-4);
+      line-height: var(--space-4);
+      padding: 0 var(--space-1);
+    }
+  }
+  &--md {
+    font-size: var(--font-size-sm);
+    height: var(--space-6);
+    .badge-label {
+      min-width: var(--space-6);
+      line-height: var(--space-6);
+    }
+  }
+  &--lg {
+    font-size: var(--font-size-md);
+    height: var(--space-7);
+    .badge-label {
+      min-width: var(--space-7);
+      line-height: var(--space-7);
+    }
+  }
+  &--xl {
+    font-size: var(--font-size-lg);
+    .badge-label {
+      min-width: var(--space-8);
+      height: var(--space-8);
+      line-height: var(--space-8);
+    }
+  }
+
+  // Default / Neutral
+  &.kin-badge--neutral {
+    .badge-label {
+      background: var(--kin-color-surface-active, #e2e8f0);
+      color: var(--kin-color-on-surface);
+    }
+  }
+
+  // Semantic Colors (including secondary)
+  @each $variant, $css-var in $colors {
+    &.kin-badge--#{$variant} {
+      .badge-label {
+        background: var(--kin-color-#{$css-var});
+        color: var(--kin-color-on-#{$css-var});
+      }
+    }
+  }
+}
+
+// ── BadgeDirective host ──────────────────────────────────────────────────────
+// Applied by BadgeDirective to any element that uses [kinBadge].
+.kin-badge-host {
+  position: relative;
+  display: inline-flex;
+}
+
+// ── Positioned badge (created by BadgeDirective) ─────────────────────────────
+// Uses CSS transform so the badge always straddles the corner regardless of its size.
+.kin-badge.kin-badge--positioned {
+  position: absolute;
+  line-height: 1;
+
+  &.kin-badge--pos-top-right {
+    top: 0;
+    right: 0;
+    transform: translate(40%, -40%);
+  }
+  &.kin-badge--pos-top-left {
+    top: 0;
+    left: 0;
+    transform: translate(-40%, -40%);
+  }
+  &.kin-badge--pos-bottom-right {
+    bottom: 0;
+    right: 0;
+    transform: translate(40%, 40%);
+  }
+  &.kin-badge--pos-bottom-left {
+    bottom: 0;
+    left: 0;
+    transform: translate(-40%, 40%);
+  }
+}

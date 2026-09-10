@@ -2,6 +2,7 @@ import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { inject } from '@angular/core';
+import { BadgeComponent } from "@kinetic-ui/core/badge";
 
 interface NavGroup {
   label: string;
@@ -12,13 +13,14 @@ interface NavItem {
   label: string;
   route: string;
   icon?: string;
+  isNew?:boolean;
 }
 
 @Component({
   selector: 'doc-sidebar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, BadgeComponent],
   host: { class: 'doc-sidebar' },
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
@@ -45,6 +47,7 @@ export class SidebarComponent {
       label: 'Foundation',
       items: [
         { label: 'Button', route: '/components/button', icon: 'smart_button' },
+        { label: 'Badge', route: '/components/badge', icon: 'label', isNew: true },
         { label: 'Card', route: '/components/card', icon: 'dashboard' },
         { label: 'Chip', route: '/components/chip', icon: 'label' },
       ],
@@ -89,7 +92,7 @@ export class SidebarComponent {
   changeTheme(event: Event): void {
     const select = event.target as HTMLSelectElement;
     this.activeTheme.set(select.value);
-    
+
     if (select.value === 'indigo-cyan') {
       this.document.documentElement.removeAttribute('data-color-theme');
     } else {

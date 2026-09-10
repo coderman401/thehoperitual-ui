@@ -1,0 +1,130 @@
+<doc-page
+  title="Badge"
+  description="Small non-interactive labels for status, counts, and categories. Includes a directive for auto-positioned notification badges."
+  importPath="@kinetic-ui/core/badge"
+  importComponent="BadgeComponent, BadgeDirective"
+>
+  <!-- ── Component API ──────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Component API</h2>
+    <doc-api-table label="BadgeComponent Inputs" [properties]="componentInputs"></doc-api-table>
+  </section>
+
+  <!-- ── Colors & Shapes ───────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Colors & Shapes</h2>
+    <p>
+      Six semantic colors with two shape modes:
+      <strong>rectangular</strong> (<code>[rounded]="false"</code>) and
+      <strong>pill</strong> (default).
+    </p>
+    <div class="doc-example">
+      <div class="doc-example-row" style="flex-wrap: wrap; align-items: center;">
+        <span style="font-size: var(--font-size-sm); color: var(--kin-color-on-surface-variant); min-width: 110px;">Rectangular</span>
+        <kin-badge [rounded]="false" color="neutral"   text="Neutral"></kin-badge>
+        <kin-badge [rounded]="false" color="primary"   text="Primary"></kin-badge>
+        <kin-badge [rounded]="false" color="secondary" text="Secondary"></kin-badge>
+        <kin-badge [rounded]="false" color="success"   text="Success"></kin-badge>
+        <kin-badge [rounded]="false" color="warning"   text="Warning"></kin-badge>
+        <kin-badge [rounded]="false" color="danger"    text="Danger"></kin-badge>
+      </div>
+      <div class="doc-example-row" style="flex-wrap: wrap; align-items: center; margin-top: 12px;">
+        <span style="font-size: var(--font-size-sm); color: var(--kin-color-on-surface-variant); min-width: 110px;">Pill</span>
+        <kin-badge color="neutral"   text="Neutral"></kin-badge>
+        <kin-badge color="primary"   text="Primary"></kin-badge>
+        <kin-badge color="secondary" text="Secondary"></kin-badge>
+        <kin-badge color="success"   text="Success"></kin-badge>
+        <kin-badge color="warning"   text="Warning"></kin-badge>
+        <kin-badge color="danger"    text="Danger"></kin-badge>
+      </div>
+    </div>
+    <doc-code-block [code]="colorsCode" language="html"></doc-code-block>
+  </section>
+
+  <!-- ── Sizes ─────────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Sizes</h2>
+    <p>
+      Four sizes: <code>sm</code>, <code>md</code> (default), <code>lg</code>, <code>xl</code>.
+      Use <code>sm</code> for compact notification counts and larger sizes for status labels.
+    </p>
+    <div class="doc-example">
+      <div class="doc-example-row" style="align-items: center; flex-wrap: wrap;">
+        <kin-badge color="danger"    size="sm" text="2"></kin-badge>
+        <kin-badge color="primary"   size="md" text="4"></kin-badge>
+        <kin-badge color="success"   size="lg" text="10"></kin-badge>
+        <kin-badge color="secondary" size="xl" text="99+"></kin-badge>
+      </div>
+    </div>
+    <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+  </section>
+
+  <!-- ── Directive ─────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">BadgeDirective</h2>
+    <p>
+      Instead of manually wiring up <code>position: relative / absolute</code>, use
+      <code>kinBadge</code> on any element. The directive automatically:
+    </p>
+    <ul>
+      <li>Sets <code>position: relative</code> and <code>display: inline-flex</code> on the host.</li>
+      <li>Dynamically creates a <code>BadgeComponent</code> and appends it inside the host.</li>
+      <li>Positions it at the chosen corner using a CSS <code>transform</code> — so it always
+          straddles the edge cleanly regardless of badge size.</li>
+      <li>Reacts to all input changes via Angular signals.</li>
+    </ul>
+
+    <doc-api-table label="BadgeDirective Inputs" [properties]="directiveInputs"></doc-api-table>
+
+    <div class="doc-example" style="margin-top: 24px;">
+      <div class="doc-example-row" style="align-items: center; gap: 40px; flex-wrap: wrap;">
+
+        <!-- Notification icon top-right -->
+        <span
+          class="material-symbols-rounded"
+          kinBadge
+          text="3"
+          color="danger"
+          size="sm"
+          style="font-size: 28px; color: var(--kin-color-on-surface);"
+        >notifications</span>
+
+        <!-- Mail icon top-left -->
+        <span
+          class="material-symbols-rounded"
+          kinBadge
+          text="7"
+          color="primary"
+          size="sm"
+          position="top-left"
+          style="font-size: 28px; color: var(--kin-color-on-surface);"
+        >mail</span>
+
+        <!-- Cart with bottom-right -->
+        <span
+          class="material-symbols-rounded"
+          kinBadge
+          text="1"
+          color="success"
+          size="sm"
+          position="bottom-right"
+          style="font-size: 28px; color: var(--kin-color-on-surface);"
+        >shopping_cart</span>
+
+        <!-- Avatar with bottom-left -->
+        <span
+          class="material-symbols-rounded"
+          kinBadge
+          text="15"
+          color="success"
+          size="sm"
+          position="bottom-right"
+          style="font-size: 40px; color: var(--kin-color-on-surface-variant);"
+        >account_circle</span>
+
+      </div>
+    </div>
+    <doc-code-block [code]="directiveCode" language="html"></doc-code-block>
+  </section>
+
+</doc-page>
