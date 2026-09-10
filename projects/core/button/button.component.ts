@@ -1,8 +1,8 @@
 import { Component, computed, ElementRef, input } from '@angular/core';
 
 export type ButtonVariant =
-  'raised' | 'filled' | 'outlined' | 'text' | 'gradient' | 'link' | 'surface' | 'icon';
-export type ButtonColor = 'primary' | 'secondary' | 'danger' | 'success' | 'warning' | 'none';
+  'raised' | 'filled' | 'outlined' | 'text' | 'gradient' | 'link' | 'icon';
+export type ButtonColor = 'primary' | 'secondary' | 'danger' | 'success' | 'warning' | 'neutral';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 @Component({

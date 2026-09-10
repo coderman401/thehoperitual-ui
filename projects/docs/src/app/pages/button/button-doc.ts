@@ -14,13 +14,13 @@ export class ButtonDocComponent {
   inputs: ApiProperty[] = [
     {
       name: 'variant',
-      type: "'raised' | 'filled' | 'outlined' | 'text' | 'gradient' | 'link' | 'surface' | 'icon'",
+      type: "'raised' | 'filled' | 'outlined' | 'text' | 'gradient' | 'link' | 'icon'",
       default: "'raised'",
       description: 'The visual style variant.',
     },
     {
       name: 'color',
-      type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'none'",
+      type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'neutral'",
       default: "'primary'",
       description: 'The semantic color palette.',
     },

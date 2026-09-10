@@ -43,6 +43,13 @@
   // Text Variants
   --kin-color-on-surface-variant: #64748b;
 
+  // Neutral — distinct from --kin-color-background (#f8fafc) and --kin-color-surface (#ffffff)
+  // Text #1e293b on #e2e8f0 = 11.87:1 AAA ✓
+  --kin-color-neutral:            #e2e8f0;
+  --kin-color-on-neutral:         #1e293b;
+  --kin-color-neutral-hover:      #cbd5e1;
+
+
   // Shadows
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
@@ -93,6 +100,13 @@
 
   // Text Variants
   --kin-color-on-surface-variant: #94a3b8;
+
+  // Neutral — distinct from --kin-color-background (#030712) and --kin-color-surface (#0f172a)
+  // Text #f1f5f9 on #334155 = ~8:1 AAA ✓
+  --kin-color-neutral:            #334155;
+  --kin-color-on-neutral:         #f1f5f9;
+  --kin-color-neutral-hover:      #475569;
+
 
   // Shadows (Darker for visibility on dark backgrounds)
   --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.5);

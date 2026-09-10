@@ -12,10 +12,11 @@
 ) {
   outline: none;
 
-  &:focus-visible {
+  &:focus-visible{
     border-radius: $radius;
-    outline: $width solid $color;
-    outline-offset: $offset;
+    outline: none;
+    outline: 0;
+    box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, $color 40%, transparent);
   }
 }
 
