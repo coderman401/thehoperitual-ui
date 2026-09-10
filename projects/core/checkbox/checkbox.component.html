@@ -1,0 +1,53 @@
+<label
+  class="kin-checkbox__label-wrap"
+  [for]="inputId"
+  [class.kin-checkbox__label-wrap--start]="labelPosition() === 'start'"
+>
+
+  <!-- Visually hidden native input — handles keyboard, screen readers, form submission -->
+  <input
+    class="kin-checkbox__native"
+    type="checkbox"
+    [id]="inputId"
+    [name]="name()"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    [required]="required()"
+    [attr.aria-checked]="indeterminate() ? 'mixed' : checked()"
+    (change)="toggle()"
+    (blur)="_onTouched()"
+  />
+
+  <!-- Visual box + animated SVG mark -->
+  <span class="kin-checkbox__box" aria-hidden="true">
+    <svg
+      class="kin-checkbox__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <!-- Checkmark path — animated via stroke-dashoffset -->
+      <path
+        class="kin-checkbox__mark"
+        d="M1.73,12.91 8.1,19.28 22.79,4.59"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Indeterminate dash — separate path, same animation -->
+      <path
+        class="kin-checkbox__dash"
+        d="M4,12 20,12"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      />
+    </svg>
+  </span>
+
+
+    <span class="kin-checkbox__label-text">
+      <ng-content>{{ label() }}</ng-content>
+    </span>
+</label>

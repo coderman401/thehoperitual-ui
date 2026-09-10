@@ -22,4 +22,8 @@ export const routes: Routes = [
     path: 'components/chip',
     loadComponent: () => import('./pages/chip/chip-doc').then((m) => m.ChipDocComponent),
   },
+  {
+    path: 'components/checkbox',
+    loadComponent: () => import('./pages/checkbox/checkbox-doc').then((m) => m.CheckboxDocComponent),
+  },
 ];

@@ -1,0 +1,179 @@
+@use 'sass:map';
+@use '../tokens/mixins' as m;
+
+$colors: (
+  'primary':   'primary',
+  'secondary': 'secondary',
+  'success':   'success',
+  'danger':    'error',
+  'warning':   'warning',
+);
+
+// ── Sizes ──────────────────────────────────────────────────────────────────────
+$sizes: (
+  'sm': (box: 14px, icon: 10px, radius: 3px, label: var(--font-size-xs)),
+  'md': (box: 18px, icon: 13px, radius: 4px, label: var(--font-size-sm)),
+  'lg': (box: 22px, icon: 16px, radius: 5px, label: var(--font-size-md)),
+);
+
+// ── Root ───────────────────────────────────────────────────────────────────────
+.kin-checkbox {
+  display: inline-flex;
+  align-items: center;
+
+  // ── Label wrapper ────────────────────────────────────────────────────────────
+  &__label-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  // ── Visually hidden native input ─────────────────────────────────────────────
+  &__native {
+    @include m.sr-only;
+  }
+
+  // ── Visual box ───────────────────────────────────────────────────────────────
+  &__box {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--kin-color-outline);
+    border-radius: 4px;                  // overridden per size below
+    background: transparent;
+    @include m.transition(background, border-color, box-shadow);
+  }
+
+  // ── SVG icon ─────────────────────────────────────────────────────────────────
+  &__icon {
+    display: block;
+    overflow: visible;
+  }
+
+  // ── Checkmark path (default — hidden via dashoffset) ─────────────────────────
+  &__mark {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;              // fully hidden
+    // No transition here so it snaps hidden instantly on uncheck
+  }
+
+  // ── Indeterminate dash (hidden by default) ────────────────────────────────────
+  &__dash {
+    stroke-dasharray: 16;
+    stroke-dashoffset: 16;
+    opacity: 0;
+    // No transition here so it snaps hidden instantly on uncheck
+  }
+
+  // ── Label text ───────────────────────────────────────────────────────────────
+  &__label-text {
+    color: var(--kin-color-on-surface);
+    line-height: 1.4;
+    @include m.transition(color);
+  }
+
+  // ── Focus — proxy through the native input's focus-visible ───────────────────
+  &__native:focus-visible ~ &__box,
+  &__native:focus-visible + * + &__box {
+    box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--kin-color-primary) 40%, transparent);
+  }
+
+  // ── Sizes ────────────────────────────────────────────────────────────────────
+  @each $size, $map in $sizes {
+    &--#{$size} {
+      .kin-checkbox__box {
+        width: map.get($map, box);
+        height: map.get($map, box);
+        border-radius: map.get($map, radius);
+      }
+      .kin-checkbox__icon {
+        width: map.get($map, icon);
+        height: map.get($map, icon);
+      }
+      .kin-checkbox__label-text {
+        font-size: map.get($map, label);
+      }
+    }
+  }
+
+  // ── Circular modifier ────────────────────────────────────────────────────────
+  &--circular .kin-checkbox__box {
+    border-radius: var(--radius-full);
+  }
+
+  // ── Checked state ────────────────────────────────────────────────────────────
+  &--checked {
+    .kin-checkbox__box {
+      border-color: transparent;
+      // Color applied per-color below
+    }
+    .kin-checkbox__mark {
+      stroke-dashoffset: 0;             // draw the checkmark
+      transition: stroke-dashoffset 90ms linear 90ms; // delay 90ms — box fills first
+    }
+  }
+
+  // ── Indeterminate state ───────────────────────────────────────────────────────
+  &--indeterminate {
+    .kin-checkbox__box {
+      border-color: transparent;
+    }
+    .kin-checkbox__mark {
+      opacity: 0;                       // hide the checkmark
+      stroke-dashoffset: 30;
+    }
+    .kin-checkbox__dash {
+      opacity: 1;
+      stroke-dashoffset: 0;            // draw the dash
+      transition: stroke-dashoffset 90ms linear 90ms; // delay 90ms
+    }
+  }
+
+  // ── Colors ───────────────────────────────────────────────────────────────────
+  // Focus ring adapts to the color
+  @each $variant, $css-var in $colors {
+    &--#{$variant} {
+      .kin-checkbox__native:focus-visible ~ .kin-checkbox__box {
+        box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--kin-color-#{$css-var}) 40%, transparent);
+      }
+
+      &.kin-checkbox--checked,
+      &.kin-checkbox--indeterminate {
+        .kin-checkbox__box {
+          background: var(--kin-color-#{$css-var});
+          color: var(--kin-color-on-#{$css-var});
+        }
+      }
+
+      // Hover — subtle tint on the box
+      &:not(.kin-checkbox--disabled) .kin-checkbox__label-wrap:hover {
+        .kin-checkbox__box {
+          border-color: var(--kin-color-#{$css-var});
+          // background: color-mix(in srgb, var(--kin-color-#{$css-var}) 8%, transparent);
+        }
+
+        &.kin-checkbox--checked .kin-checkbox__box,
+        &.kin-checkbox--indeterminate .kin-checkbox__box {
+          filter: brightness(1.08);
+        }
+      }
+    }
+  }
+
+  // ── Disabled state ────────────────────────────────────────────────────────────
+  &--disabled {
+    @include m.disabled;
+
+    .kin-checkbox__label-text {
+      color: var(--kin-color-on-surface-variant);
+    }
+  }
+
+  // ── Label position — start ────────────────────────────────────────────────────
+  &--label-start .kin-checkbox__label-wrap {
+    flex-direction: row-reverse;
+  }
+}

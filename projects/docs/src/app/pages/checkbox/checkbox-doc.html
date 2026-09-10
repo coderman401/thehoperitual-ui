@@ -1,0 +1,154 @@
+<doc-page
+  title="Checkbox"
+  description="Accessible animated checkbox with full ControlValueAccessor support for template-driven and reactive forms."
+  importPath="@kinetic-ui/core/checkbox"
+  importComponent="CheckboxComponent"
+>
+  <!-- ── API ─────────────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">API Reference</h2>
+    <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
+  </section>
+
+  <!-- ── Colors ──────────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Colors</h2>
+    <p>The box and checkmark adopt the semantic color when checked or indeterminate.</p>
+    <div class="doc-example">
+      <div class="doc-example-row" style="flex-wrap: wrap; gap: 20px;">
+        <kin-checkbox color="primary"   [checked]="true" label="Primary"></kin-checkbox>
+        <kin-checkbox color="secondary" [checked]="true" label="Secondary"></kin-checkbox>
+        <kin-checkbox color="success"   [checked]="true" label="Success"></kin-checkbox>
+        <kin-checkbox color="warning"   [checked]="true" label="Warning"></kin-checkbox>
+        <kin-checkbox color="danger"    [checked]="true" label="Danger"></kin-checkbox>
+      </div>
+    </div>
+    <doc-code-block [code]="colorsCode" language="html"></doc-code-block>
+  </section>
+
+  <!-- ── Sizes ───────────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Sizes</h2>
+    <div class="doc-example">
+      <div class="doc-example-row" style="align-items: center; gap: 24px;">
+        <kin-checkbox size="sm" [checked]="true" label="Small (14px)"></kin-checkbox>
+        <kin-checkbox size="md" [checked]="true" label="Medium (18px)"></kin-checkbox>
+        <kin-checkbox size="lg" [checked]="true" label="Large (22px)"></kin-checkbox>
+      </div>
+    </div>
+    <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+  </section>
+
+  <!-- ── Shapes ────────────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Shapes</h2>
+    <p>Use the <code>circular</code> input to apply fully rounded corners.</p>
+    <div class="doc-example">
+      <div class="doc-example-row" style="align-items: center; gap: 24px;">
+        <kin-checkbox [checked]="true" label="Square (default)"></kin-checkbox>
+        <kin-checkbox [circular]="true" [checked]="true" label="Circular"></kin-checkbox>
+      </div>
+    </div>
+    <doc-code-block [code]="circularCode" language="html"></doc-code-block>
+  </section>
+
+  <!-- ── States ──────────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">States</h2>
+    <p>
+      The <code>indeterminate</code> state shows a dash and is typically used to
+      represent a "select all" header where only some children are checked.
+    </p>
+    <div class="doc-example">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 24px;">
+        <!-- Basic States -->
+        <div style="display: flex; gap: 24px;">
+          <kin-checkbox [checked]="true" label="Check me!"></kin-checkbox>
+          <kin-checkbox [disabled]="true" label="Disabled"></kin-checkbox>
+        </div>
+
+        <!-- Indeterminate Example (Parent/Child) -->
+        <div>
+          <kin-checkbox
+            [checked]="task().completed"
+            (checkedChange)="update($event)"
+            [indeterminate]="partiallyComplete()"
+            [label]="task().name">
+          </kin-checkbox>
+          
+          <div style="display: flex; flex-direction: column; gap: 16px; margin-left: 32px; margin-top: 16px;">
+            @for (subtask of task().subtasks; track subtask.name; let i = $index) {
+              <kin-checkbox
+                [checked]="subtask.completed"
+                (checkedChange)="update($event, i)"
+                [label]="subtask.name">
+              </kin-checkbox>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <doc-code-block [code]="statesCode" language="html"></doc-code-block>
+  </section>
+
+  <!-- ── Label Position ──────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Label Position</h2>
+    <div class="doc-example">
+      <div class="doc-example-row" style="gap: 32px;">
+        <kin-checkbox labelPosition="end"   label="Label after (default)"></kin-checkbox>
+        <kin-checkbox labelPosition="start" label="Label before"></kin-checkbox>
+      </div>
+    </div>
+    <doc-code-block [code]="labelPosCode" language="html"></doc-code-block>
+  </section>
+
+  <!-- ── Forms Integration ───────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Forms Integration</h2>
+    <p>
+      The checkbox implements <code>ControlValueAccessor</code> so it works natively with
+      template-driven (<code>ngModel</code>) and reactive forms (<code>FormControl</code>).
+      It also supports modern Signal-driven forms like <code>@angular/forms/signals</code>.
+    </p>
+
+    <h3 style="margin-bottom: 8px; font-size: var(--font-size-sm);">Signal-driven (@angular/forms/signals)</h3>
+    <div class="doc-example">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Select your toppings:</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-left: 16px;">
+          <kin-checkbox [checked]="toppingsFormModel().pepperoni" (checkedChange)="updateTopping('pepperoni', $event)" label="Pepperoni"></kin-checkbox>
+          <kin-checkbox [checked]="toppingsFormModel().extracheese" (checkedChange)="updateTopping('extracheese', $event)" label="Extra Cheese"></kin-checkbox>
+          <kin-checkbox [checked]="toppingsFormModel().mushroom" (checkedChange)="updateTopping('mushroom', $event)" label="Mushroom"></kin-checkbox>
+        </div>
+
+        <h3 style="margin-top: 16px; margin-bottom: 0; font-size: 16px; font-weight: 600;">You chose:</h3>
+        <p style="margin: 0; font-family: monospace;">{{ toppingsFormModel() | json }}</p>
+      </div>
+    </div>
+    <doc-code-block [code]="signalCode" language="typescript"></doc-code-block>
+
+    <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm);">Template-driven (ngModel)</h3>
+    <div class="doc-example">
+      <div class="doc-example-row" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+        <kin-checkbox [(ngModel)]="checked" label="I accept the terms and conditions"></kin-checkbox>
+        <p style="margin: 0; font-size: var(--font-size-sm); color: var(--kin-color-on-surface-variant);">
+          Value: <strong>{{ checked() }}</strong>
+        </p>
+      </div>
+    </div>
+    <doc-code-block [code]="ngModelCode" language="html"></doc-code-block>
+
+    <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm);">Reactive (FormControl)</h3>
+    <div class="doc-example">
+      <div class="doc-example-row" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+        <kin-checkbox [formControl]="formCtrl" label="I agree to the privacy policy"></kin-checkbox>
+        <p style="margin: 0; font-size: var(--font-size-sm); color: var(--kin-color-on-surface-variant);">
+          Value: <strong>{{ formCtrl.value }}</strong>
+        </p>
+      </div>
+    </div>
+    <doc-code-block [code]="reactiveCode" language="typescript"></doc-code-block>
+  </section>
+</doc-page>
