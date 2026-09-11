@@ -4,14 +4,12 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build core",
+    "build": "npm run build:schematics && ng build core",
     "build:schematics": "tsc -p projects/core/schematics/tsconfig.schematics.json",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "serve:ssr:docs": "node dist/docs/server/server.mjs",
+    "test": "vitest",
     "lint": "eslint .",
     "size": "size-limit",
-    "tokens:build": "sass projects/core/tokens/src/theme.scss projects/core/tokens/src/theme.css --no-source-map",
     "docs": "ng serve docs"
   },
   "private": true,
@@ -25,8 +23,6 @@
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
-    "@angular/ssr": "^21.2.22",
-    "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -41,6 +37,7 @@
     "@size-limit/preset-small-lib": "^13.0.3",
     "@types/jsdom": "^30.0.0",
     "angular-eslint": "^22.2.0",
+    "axe-core": "^4.13.0",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.6",
@@ -50,6 +47,10 @@
     "sass": "^1.103.1",
     "size-limit": "^13.0.3",
     "typescript": "~5.9.2",
-    "vitest": "^4.1.11"
+    "typescript-eslint": "^8.68.0",
+    "vite-tsconfig-paths": "^6.1.1",
+    "vitest": "^4.1.11",
+    "vitest-axe": "^0.1.0",
+    "vitest-dom": "^0.1.1"
   }
 }
