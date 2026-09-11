@@ -34,4 +34,8 @@ export const routes: Routes = [
     path: 'components/switch',
     loadComponent: () => import('./pages/switch/switch-doc').then((m) => m.SwitchDocComponent),
   },
+  {
+    path: 'components/avatar',
+    loadComponent: () => import('./pages/avatar/avatar-doc').then((m) => m.AvatarDocComponent),
+  },
 ];

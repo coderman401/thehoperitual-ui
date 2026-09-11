@@ -13,7 +13,7 @@ interface NavItem {
   label: string;
   route: string;
   icon?: string;
-  isNew?:boolean;
+  isNew?: boolean;
 }
 
 @Component({
@@ -50,6 +50,7 @@ export class SidebarComponent {
         { label: 'Badge', route: '/components/badge', icon: 'label', isNew: true },
         { label: 'Card', route: '/components/card', icon: 'dashboard' },
         { label: 'Chip', route: '/components/chip', icon: 'label' },
+        { label: 'Avatar', route: '/components/avatar', icon: 'face', isNew: true },
       ],
     },
     {
