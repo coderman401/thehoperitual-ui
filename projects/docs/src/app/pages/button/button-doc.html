@@ -134,12 +134,13 @@
     <doc-code-block [code]="cssTokens" language="css"></doc-code-block>
   </section> -->
 
+  <!-- ── Accessibility ─────────────────────────────────────────────────── -->
   <section class="doc-section">
     <h2 class="doc-section-title">Accessibility</h2>
     <ul>
-      <li>Uses native <code>&lt;button&gt;</code> elements — keyboard focusable by default.</li>
+      <li>The <code>kinButton</code> selector binds directly to native <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> elements. So keyboard focusable by default.</li>
       <li>Loading state sets <code>aria-busy="true"</code> and disables interaction.</li>
-      <li>Disabled state applies native <code>disabled</code> attribute.</li>
+      <li>Disabled state applies native <code>disabled</code> attribute and automatically sets <code>aria-disabled="true"</code>.</li>
     </ul>
   </section>
 </doc-page>

@@ -13,7 +13,7 @@
     [checked]="checked()"
     [disabled]="disabled()"
     [required]="required()"
-    [attr.aria-checked]="indeterminate() ? 'mixed' : checked()"
+    [attr.aria-checked]="indeterminate() ? 'mixed' : null"
     (change)="toggle()"
     (blur)="_onTouched()"
   />

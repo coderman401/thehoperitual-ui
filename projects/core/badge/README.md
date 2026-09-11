@@ -108,3 +108,8 @@ Apply `kinBadge` to any element to attach a corner-positioned badge without writ
 3. A signal `effect()` in the constructor keeps all inputs in sync reactively — no `ngOnChanges` boilerplate needed.
 4. The badge is positioned using `position: absolute` and a `translate(±40%, ±40%)` transform so it always straddles the corner cleanly regardless of badge size.
 5. On `ngOnDestroy` the view is detached and the component destroyed — no memory leaks.
+
+
+## Accessibility
+- Applies `role="status"` to the badge host.
+- Acts as an `aria-live="polite"` region, ensuring that screen readers gently announce changes in badge text.

@@ -75,7 +75,7 @@
             [indeterminate]="partiallyComplete()"
             [label]="task().name">
           </kin-checkbox>
-          
+
           <div style="display: flex; flex-direction: column; gap: 16px; margin-left: 32px; margin-top: 16px;">
             @for (subtask of task().subtasks; track subtask.name; let i = $index) {
               <kin-checkbox
@@ -116,7 +116,7 @@
     <div class="doc-example">
       <div style="display: flex; flex-direction: column; gap: 16px;">
         <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Select your toppings:</h3>
-        
+
         <div style="display: flex; flex-direction: column; gap: 16px; margin-left: 16px;">
           <kin-checkbox [checked]="toppingsFormModel().pepperoni" (checkedChange)="updateTopping('pepperoni', $event)" label="Pepperoni"></kin-checkbox>
           <kin-checkbox [checked]="toppingsFormModel().extracheese" (checkedChange)="updateTopping('extracheese', $event)" label="Extra Cheese"></kin-checkbox>
@@ -150,5 +150,14 @@
       </div>
     </div>
     <doc-code-block [code]="reactiveCode" language="typescript"></doc-code-block>
+  </section>
+  <!-- ── Accessibility ─────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Accessibility</h2>
+    <ul>
+      <li>Uses a visually hidden native <code>&lt;input type="checkbox"&gt;</code> so it is keyboard focusable by default.</li>
+      <li>Indeterminate state sets <code>aria-checked="mixed"</code>.</li>
+      <li>Uses an explicit <code>box-shadow</code> and <code>border-color</code> to provide high-contrast visibility on keyboard focus.</li>
+    </ul>
   </section>
 </doc-page>

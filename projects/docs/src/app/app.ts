@@ -6,24 +6,7 @@ import { SidebarComponent } from './layout/sidebar';
   selector: 'app-root',
   imports: [RouterOutlet, SidebarComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <doc-sidebar></doc-sidebar>
-    <main class="doc-main">
-      <router-outlet></router-outlet>
-    </main>
-  `,
-  styles: `
-    :host {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    .doc-main {
-      flex: 1;
-      margin-left: 260px;
-      min-height: 100vh;
-      background: var(--kin-color-surface, #ffffff);
-    }
-  `,
+  templateUrl: './app.html',
+  styleUrls: ['./app.scss'],
 })
 export class App {}

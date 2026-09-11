@@ -49,3 +49,8 @@ The card provides semantic slots for structuring content consistently:
 | `radius` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | The border radius of the card corners. |
 | `interactive` | `boolean` | `false` | Enables hover and active (pressed) states with transitions. |
 | `fullHeight` | `boolean` | `false` | Sets the card height to `100%`. |
+
+
+## Accessibility
+- Uses semantic DOM structure and groups related visual information into a single element.
+- Provides a logical tab order for interactive child elements.

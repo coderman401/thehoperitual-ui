@@ -62,4 +62,14 @@
     </div>
     <doc-code-block [code]="interactiveCode" language="html"></doc-code-block>
   </section>
+  <!-- ── Accessibility ─────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">Accessibility</h2>
+    <ul>
+      <li>Selectable chips apply <code>role="checkbox"</code>, set <code>tabindex="0"</code>, and expose state via <code>aria-checked</code>.</li>
+      <li>Selectable chips respond to both <code>Enter</code> and <code>Space</code> keys.</li>
+      <li>Removable chips use a native <code>&lt;button&gt;</code> for the remove icon.</li>
+      <li>Non-interactive chips act as a visual indicator and use <code>role="status"</code>.</li>
+    </ul>
+  </section>
 </doc-page>

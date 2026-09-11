@@ -78,6 +78,7 @@ $sizes: (
   // ── Focus — proxy through the native input's focus-visible ───────────────────
   &__native:focus-visible ~ &__box,
   &__native:focus-visible + * + &__box {
+    border-color: var(--kin-color-primary);
     box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--kin-color-primary) 40%, transparent);
   }
 
@@ -137,6 +138,7 @@ $sizes: (
   @each $variant, $css-var in $colors {
     &--#{$variant} {
       .kin-checkbox__native:focus-visible ~ .kin-checkbox__box {
+        border-color: var(--kin-color-#{$css-var});
         box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--kin-color-#{$css-var}) 40%, transparent);
       }
 

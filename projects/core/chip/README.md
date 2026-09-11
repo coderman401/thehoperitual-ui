@@ -108,3 +108,10 @@ You can override the Material Symbols used for the check and remove icons:
 |------|------|-------------|
 | `removed` | `EventEmitter<void>` | Emitted when the remove button is clicked. |
 | `chipSelection` | `EventEmitter<boolean>` | Emitted when a selectable chip is toggled. |
+
+
+## Accessibility
+- Selectable chips apply `role="checkbox"`, set `tabindex="0"`, and expose state via `aria-checked`.
+- Selectable chips respond to both `Enter` and `Space` keys.
+- Removable chips use a native `<button>` for the remove icon.
+- Non-interactive chips act as a visual indicator and use `role="status"`.

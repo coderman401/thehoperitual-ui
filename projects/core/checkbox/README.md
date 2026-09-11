@@ -149,3 +149,9 @@ You can place the label before or after the checkbox using `labelPosition`.
 ### Architecture
 
 This component extends `KinFormControl<boolean>` from `@kinetic-ui/core/core` to provide a consistent control interface across all form elements in the library.
+
+
+## Accessibility
+- Uses a visually hidden native `<input type="checkbox">` so it is keyboard focusable by default.
+- Indeterminate state sets `aria-checked="mixed"`.
+- Uses an explicit `box-shadow` and `border-color` to provide high-contrast visibility on keyboard focus.

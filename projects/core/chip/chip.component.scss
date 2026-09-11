@@ -49,6 +49,9 @@ $colors: (
       background: color-mix(in srgb, var(--kin-color-surface-active) 40%, transparent);
       color: var(--kin-color-on-surface);
     }
+    &.kin-chip--selectable:focus-visible {
+      box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--kin-color-surface-active) 40%, transparent);
+    }
     &.kin-chip--selected {
       background: var(--kin-color-surface-active, #e2e8f0);
     }
@@ -64,6 +67,9 @@ $colors: (
       &.kin-chip--selectable:focus-visible {
         background: var(--kin-color-#{$css-var}-container);
         color: var(--kin-color-#{$css-var});
+      }
+      &.kin-chip--selectable:focus-visible {
+        box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--kin-color-#{$css-var}) 40%, transparent);
       }
       &.kin-chip--selected {
         background: var(--kin-color-#{$css-var});
