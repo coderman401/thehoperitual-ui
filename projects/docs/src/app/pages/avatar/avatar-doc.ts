@@ -57,6 +57,15 @@ export class AvatarDocComponent {
     },
   ];
 
+  outputs: ApiProperty[] = [
+    {
+      name: 'imageError',
+      type: 'EventEmitter<Event>',
+      default: 'undefined',
+      description: 'Fired when the image fails to load',
+    },
+  ];
+
   basicCode = `<!-- Basic Label -->
 <kin-avatar label="KH" color="primary"></kin-avatar>
 

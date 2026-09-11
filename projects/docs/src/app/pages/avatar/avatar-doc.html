@@ -1,6 +1,11 @@
 <doc-page title="Avatar" description="Displays initials, fallback icons, or images for user profiles."
   importPath="@kinetic-ui/core/avatar" importComponent="AvatarComponent">
-
+  <!-- ── API Reference ─────────────────────────────────────────────────── -->
+  <section class="doc-section">
+    <h2 class="doc-section-title">API Reference</h2>
+    <doc-api-table [properties]="inputs"></doc-api-table>
+    <doc-api-table [properties]="outputs"></doc-api-table>
+  </section>
   <!-- ── Basic Usage ───────────────────────────────────────────────────── -->
   <section class="doc-section">
     <h2 class="doc-section-title">Basic Usage</h2>
@@ -18,8 +23,10 @@
   <!-- ── Sizes ───────────────────────────────────────────────────────── -->
   <section class="doc-section">
     <h2 class="doc-section-title">Colors & Sizes</h2>
-    <p>Avatar colors range from <code>primary</code> to <code>danger</code>. Sizes range from <code>sm</code>
-      (small) to <code>2xl</code> (extra extra large).</p>
+    <p>
+      Avatar colors range from <code>primary</code> to <code>danger</code>. Sizes range from
+      <code>sm</code> (small) to <code>2xl</code> (extra extra large).
+    </p>
     <div class="doc-example">
       <div class="doc-example-row">
         <kin-avatar size="sm" label="SM"></kin-avatar>
@@ -57,12 +64,6 @@
       </div>
     </div>
     <doc-code-block [code]="shapesCode" language="html"></doc-code-block>
-  </section>
-
-  <!-- ── API Reference ─────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">API Reference</h2>
-    <doc-api-table [properties]="inputs"></doc-api-table>
   </section>
 
   <!-- ── Accessibility ─────────────────────────────────────────────────── -->
