@@ -115,14 +115,16 @@
     <div class="doc-example">
       <h3 style="margin-bottom: 16px;">Select your crust:</h3>
       <!-- Simulated form binding via events for demo purposes -->
-      <kin-radio-group [value]="pizzaFormModel().crust" (valueChange)="updateCrust($event)">
+      <kin-radio-group [formField]="pizzaForm.crust">
         <kin-radio value="thin" label="Thin Crust"></kin-radio>
         <kin-radio value="stuffed" label="Stuffed Crust"></kin-radio>
         <kin-radio value="deep" label="Deep Dish"></kin-radio>
       </kin-radio-group>
 
-      <h4 style="margin-top: 24px;">Output JSON:</h4>
-      <pre style="background: var(--kin-color-surface-active); padding: 12px; border-radius: 8px;">{{ pizzaFormModel() | json }}</pre>
+       <h3 style="margin-top: 16px; margin-bottom: 0; font-size: 16px; font-weight: 600">
+          Output:
+        </h3>
+        <p style="margin: 0; font-family: monospace">{{ pizzaForm().value() | json }}</p>
     </div>
     <doc-code-block [code]="signalCode" language="html"></doc-code-block>
   </section>

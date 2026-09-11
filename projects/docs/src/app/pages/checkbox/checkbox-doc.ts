@@ -5,6 +5,7 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { JsonPipe } from '@angular/common';
+import { form, FormField } from '@angular/forms/signals';
 
 export interface Task {
   name: string;
@@ -22,7 +23,8 @@ export interface Task {
     CheckboxComponent,
     FormsModule,
     ReactiveFormsModule,
-    JsonPipe
+    JsonPipe,
+    FormField,
   ],
   templateUrl: './checkbox-doc.html',
 })
@@ -69,8 +71,10 @@ export class CheckboxDocComponent {
     mushroom: false,
   });
 
+  readonly toppingsForm = form(this.toppingsFormModel);
+
   updateTopping(key: 'pepperoni' | 'extracheese' | 'mushroom', val: boolean) {
-    this.toppingsFormModel.update(m => ({ ...m, [key]: val }));
+    this.toppingsFormModel.update((m) => ({ ...m, [key]: val }));
   }
 
   inputs: ApiProperty[] = [
@@ -218,5 +222,5 @@ readonly toppingsForm = form(this.toppingsFormModel);
 <kin-checkbox [formField]="toppingsForm.mushroom" label="Mushroom"></kin-checkbox>
 
 <h3>You chose:</h3>
-<p>{{ toppingsFormModel() | json }}</p>`;
+<p>{{toppingsForm().value() | json}}</p>`;
 }

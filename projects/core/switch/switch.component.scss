@@ -1,0 +1,171 @@
+@use 'sass:map';
+@use '../tokens/mixins' as m;
+
+$sizes: (
+  'sm': (
+    track-w: 28px,
+    track-h: 18px,
+    thumb: 10px,
+    gap: var(--space-1),
+    label: var(--font-size-sm),
+    icon: 8px,
+  ),
+  'md': (
+    track-w: 36px,
+    track-h: 22px,
+    thumb: 14px,
+    gap: var(--space-1),
+    label: var(--font-size-md),
+    icon: 12px,
+  ),
+  'lg': (
+    track-w: 44px,
+    track-h: 26px,
+    thumb: 18px,
+    gap: var(--space-1),
+    label: var(--font-size-lg),
+    icon: 16px,
+  ),
+);
+
+$colors: (
+  'primary': 'primary',
+  'secondary': 'secondary',
+  'success': 'success',
+  'danger': 'error',
+  'warning': 'warning',
+);
+
+.kin-switch {
+  display: inline-flex;
+
+  &__label-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    user-select: none;
+    color: var(--kin-color-on-surface);
+    &--disabled {
+      @include m.disabled;
+      color: var(--kin-color-on-surface-variant);
+    }
+    &--before {
+      flex-direction: row-reverse;
+    }
+  }
+
+  &__native {
+    @include m.sr-only;
+
+    &:focus-visible ~ .kin-switch__track {
+      outline: 2px solid var(--kin-color-primary);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 calc(var(--space-1) + 2px)
+        color-mix(in srgb, var(--kin-color-primary) 40%, transparent);
+    }
+  }
+
+  &__track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--kin-color-neutral-hover);
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+    @include m.transition(background-color, outline, box-shadow);
+  }
+
+  &__thumb {
+    @include m.flex-center;
+    background: #ffffff; // Usually white
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+    @include m.transition(transform, background-color);
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--kin-color-surface-variant);
+    @include m.transition(color);
+  }
+
+  &__label-text {
+    line-height: 1.4;
+    @include m.transition(color);
+  }
+
+  // Rectangular variants
+  &--rectangular {
+    .kin-switch__track {
+      border-radius: var(--radius-xs);
+    }
+    .kin-switch__thumb {
+      border-radius: var(--radius-xxs);
+    }
+  }
+
+  // Sizes
+  @each $size, $map in $sizes {
+    &--#{$size} {
+      .kin-switch__track {
+        width: map.get($map, track-w);
+        height: map.get($map, track-h);
+      }
+      .kin-switch__thumb {
+        width: map.get($map, thumb);
+        height: map.get($map, thumb);
+        transform: translateX(map.get($map, gap));
+      }
+      .kin-switch__icon {
+        font-size: map.get($map, icon);
+        width: map.get($map, icon);
+        height: map.get($map, icon);
+      }
+      .kin-switch__label-text {
+        font-size: map.get($map, label);
+      }
+
+      &.kin-switch--checked .kin-switch__thumb {
+        transform: translateX(
+          calc(map.get($map, track-w) - calc(map.get($map, thumb) + map.get($map, gap)))
+        );
+      }
+    }
+  }
+
+  // Hover state
+  &:not(.kin-switch--disabled) {
+    .kin-switch__label-wrap:hover .kin-switch__track {
+      filter: brightness(0.96);
+    }
+  }
+
+  // Color variants and Checked state
+  @each $variant, $css-var in $colors {
+    &--#{$variant} {
+      .kin-switch__native:focus-visible ~ .kin-switch__track {
+        outline-color: var(--kin-color-#{$css-var});
+        box-shadow: 0
+          0
+          0
+          calc(var(--space-1) + 2px)
+          color-mix(in srgb, var(--kin-color-#{$css-var}) 40%, transparent);
+      }
+
+      &.kin-switch--checked {
+        .kin-switch__track {
+          background: var(--kin-color-#{$css-var});
+        }
+        .kin-switch__icon {
+          color: var(--kin-color-#{$css-var});
+        }
+        &:not(.kin-switch--disabled) .kin-switch__label-wrap:hover .kin-switch__track {
+          filter: brightness(1.08); // lighter when colored
+        }
+      }
+    }
+  }
+}

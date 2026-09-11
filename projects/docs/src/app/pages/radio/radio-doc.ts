@@ -5,6 +5,7 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { JsonPipe } from '@angular/common';
+import { form, FormField } from '@angular/forms/signals';
 
 @Component({
   selector: 'doc-radio',
@@ -17,7 +18,8 @@ import { JsonPipe } from '@angular/common';
     RadioButtonComponent,
     FormsModule,
     ReactiveFormsModule,
-    JsonPipe
+    JsonPipe,
+    FormField
   ],
   templateUrl: './radio-doc.html',
 })
@@ -31,6 +33,7 @@ export class RadioDocComponent {
   readonly pizzaFormModel = signal({
     crust: 'thin',
   });
+  readonly pizzaForm = form(this.pizzaFormModel);
 
   updateCrust(val: string) {
     this.pizzaFormModel.update(m => ({ ...m, crust: val }));
@@ -174,5 +177,8 @@ readonly pizzaForm = form(this.pizzaFormModel);
   <kin-radio value="thin" label="Thin Crust"></kin-radio>
   <kin-radio value="stuffed" label="Stuffed Crust"></kin-radio>
   <kin-radio value="deep" label="Deep Dish"></kin-radio>
-</kin-radio-group>`;
+</kin-radio-group>
+
+<h3>You chose:</h3>
+<p>{{pizzaForm().value() | json}}</p>`;
 }

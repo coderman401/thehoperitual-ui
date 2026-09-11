@@ -30,4 +30,8 @@ export const routes: Routes = [
     path: 'components/radio',
     loadComponent: () => import('./pages/radio/radio-doc').then((m) => m.RadioDocComponent),
   },
+  {
+    path: 'components/switch',
+    loadComponent: () => import('./pages/switch/switch-doc').then((m) => m.SwitchDocComponent),
+  },
 ];

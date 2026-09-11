@@ -8,7 +8,6 @@
         "./projects/core/src/public-api"
       ],
       "@kinetic-ui/core/*": [
-        "./projects/core/*/src/public-api",
         "./projects/core/*/public-api",
         "./projects/core/*"
       ]
