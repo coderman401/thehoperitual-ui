@@ -1,0 +1,135 @@
+@use 'sass:map';
+@use '../tokens/mixins' as m;
+
+$sizes: (
+  'sm': (
+    box: 16px,
+    label: var(--font-size-sm),
+  ),
+  'md': (
+    box: 20px,
+    label: var(--font-size-base),
+  ),
+  'lg': (
+    box: 24px,
+    label: var(--font-size-lg),
+  ),
+);
+
+$colors: (
+  'primary': 'primary',
+  'secondary': 'secondary',
+  'success': 'success',
+  'danger': 'error',
+  'warning': 'warning',
+);
+
+.kin-radio {
+  display: inline-flex;
+
+  &__label-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    user-select: none;
+    &--disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    &--before {
+      flex-direction: row-reverse;
+    }
+  }
+
+  &__native {
+    @include m.sr-only;
+
+    &:focus-visible ~ .kin-radio__box {
+      border-color: var(--kin-color-primary);
+      box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--kin-color-primary) 40%, transparent);
+    }
+  }
+
+  &__box {
+    @include m.flex-center;
+    flex-shrink: 0;
+    border: 2px solid var(--kin-color-outline);
+    border-radius: 50%;
+    background: transparent;
+    @include m.transition(border-color, background-color, box-shadow);
+  }
+
+  &__inner {
+    border-radius: 50%;
+    width: calc(50% + 2px);
+    height: calc(50% + 2px);
+    transform: scale3d(0, 0, 0);
+    transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--kin-color-primary);
+  }
+
+  &__label-text {
+    color: var(--kin-color-on-surface);
+    line-height: 1.4;
+    @include m.transition(color);
+  }
+
+  // Sizes
+  @each $size, $map in $sizes {
+    &--#{$size} {
+      .kin-radio__box {
+        width: map.get($map, box);
+        height: map.get($map, box);
+      }
+      .kin-radio__label-text {
+        font-size: map.get($map, label);
+      }
+    }
+  }
+
+  // Hover state for box
+  &:not(.kin-radio--disabled) {
+    .kin-radio__label-wrap:hover .kin-radio__box {
+      border-color: var(--kin-color-primary);
+    }
+  }
+
+  // Checked states
+  &--checked {
+    .kin-radio__box {
+      border-color: var(--kin-color-primary);
+    }
+    .kin-radio__inner {
+      transform: scale3d(1, 1, 1);
+    }
+  }
+
+  // Color variants
+  @each $variant, $css-var in $colors {
+    &--#{$variant} {
+      .kin-radio__native:focus-visible ~ .kin-radio__box {
+        border-color: var(--kin-color-#{$css-var});
+        box-shadow: 0
+          0
+          0
+          var(--space-1)
+          color-mix(in srgb, var(--kin-color-#{$css-var}) 40%, transparent);
+      }
+
+      &:not(.kin-radio--disabled) .kin-radio__label-wrap:hover .kin-radio__box {
+        border-color: var(--kin-color-#{$css-var});
+      }
+
+      .kin-radio__inner {
+        background: var(--kin-color-#{$css-var});
+      }
+
+      &.kin-radio--checked {
+        .kin-radio__box {
+          border-color: var(--kin-color-#{$css-var});
+        }
+      }
+    }
+  }
+}

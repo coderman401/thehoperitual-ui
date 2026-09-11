@@ -26,4 +26,8 @@ export const routes: Routes = [
     path: 'components/checkbox',
     loadComponent: () => import('./pages/checkbox/checkbox-doc').then((m) => m.CheckboxDocComponent),
   },
+  {
+    path: 'components/radio',
+    loadComponent: () => import('./pages/radio/radio-doc').then((m) => m.RadioDocComponent),
+  },
 ];

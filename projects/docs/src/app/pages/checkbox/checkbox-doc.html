@@ -76,7 +76,7 @@
             [label]="task().name">
           </kin-checkbox>
 
-          <div style="display: flex; flex-direction: column; gap: 16px; margin-left: 32px; margin-top: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 16px; margin-inline-start: 32px; margin-top: 16px;">
             @for (subtask of task().subtasks; track subtask.name; let i = $index) {
               <kin-checkbox
                 [checked]="subtask.completed"
@@ -117,7 +117,7 @@
       <div style="display: flex; flex-direction: column; gap: 16px;">
         <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Select your toppings:</h3>
 
-        <div style="display: flex; flex-direction: column; gap: 16px; margin-left: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 16px; margin-inline-start: 16px;">
           <kin-checkbox [checked]="toppingsFormModel().pepperoni" (checkedChange)="updateTopping('pepperoni', $event)" label="Pepperoni"></kin-checkbox>
           <kin-checkbox [checked]="toppingsFormModel().extracheese" (checkedChange)="updateTopping('extracheese', $event)" label="Extra Cheese"></kin-checkbox>
           <kin-checkbox [checked]="toppingsFormModel().mushroom" (checkedChange)="updateTopping('mushroom', $event)" label="Mushroom"></kin-checkbox>

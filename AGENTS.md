@@ -53,3 +53,16 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Use the `providedIn: 'root'` option for singleton services
 - Use the `inject()` function instead of constructor injection
+
+## Forms Architecture Requirements
+- ALL input/value-related form components MUST implement a custom ControlValueAccessor interface (like extending `KinFormControl<T>`).
+- ALL form components MUST universally support four binding methods natively:
+  1. Template-driven forms (`[(ngModel)]`)
+  2. Reactive forms (`[formControl]`, `formControlName`)
+  3. Signal forms (`@angular/forms/signals` using `[formField]`)
+  4. Signal model two-way binding (using Angular's native `model()` input like `[(value)]="sig"`)
+
+## Strict Accessibility (A11y) & ARIA Rules
+- **Native over ARIA:** When building interactive controls (checkboxes, radios, etc.), ALWAYS use a visually hidden native `<input>` element (`@include sr-only;`) rather than relying on generic `<div>` elements with `role="..."`. This guarantees perfect native screen-reader parsing, native keyboard tabbing/arrow-keys, and native form submission behavior.
+- **WAI-ARIA Polish:** Only use ARIA attributes to supplement native inputs when necessary (e.g. `aria-checked="mixed"` for indeterminate states). When a state is strictly native (true/false), avoid redundant ARIA attributes that cause screen-readers to double-speak (e.g., if it's a native checkbox, don't output `aria-checked="true|false"`; output `null` instead).
+- **Focus Rings & Contrast:** Always provide high-contrast keyboard focus indicators (`:focus-visible`). Do NOT rely solely on background-color shifts or low-opacity box-shadows. Ensure a strict 3:1 WCAG contrast ratio by shifting the `border-color` to a highly visible semantic color *alongside* any glowing `box-shadow` effects.

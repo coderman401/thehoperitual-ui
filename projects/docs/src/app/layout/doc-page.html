@@ -10,8 +10,8 @@
       <h2 class="doc-section-title">Import</h2>
       @if (importPath()) {
         <div class="doc-page-import">
-          @let code = 'import { ' + importComponent() + ' } from ' + importPath();
-          <doc-code-block [code]="code" ></doc-code-block>
+          @let code = 'import { ' + importComponent() + " } from '" + importPath() + "';";
+          <doc-code-block [code]="code"></doc-code-block>
         </div>
       }
     </section>

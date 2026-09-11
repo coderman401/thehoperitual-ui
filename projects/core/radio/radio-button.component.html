@@ -1,0 +1,28 @@
+<label
+  class="kin-radio__label-wrap"
+  [for]="inputId()"
+  [class.kin-radio__label-wrap--disabled]="isDisabled()"
+  [class.kin-radio__label-wrap--before]="computedLabelPosition() === 'before'"
+>
+  <input
+    class="kin-radio__native"
+    type="radio"
+    [id]="inputId()"
+    [name]="name()"
+    [value]="value()"
+    [checked]="isChecked()"
+    [disabled]="isDisabled()"
+    (change)="onChange()"
+    (blur)="onTouched()"
+  />
+
+  <span class="kin-radio__box" aria-hidden="true">
+    <div class="kin-radio__inner" part="mark"></div>
+  </span>
+
+  @if (label()) {
+    <span class="kin-radio__label-text">{{ label() }}</span>
+  } @else {
+    <span class="kin-radio__label-text"><ng-content></ng-content></span>
+  }
+</label>

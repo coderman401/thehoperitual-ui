@@ -170,7 +170,7 @@ export class CheckboxDocComponent {
   [label]="task().name">
 </kin-checkbox>
 
-<div style="display: flex; flex-direction: column; gap: 16px; margin-left: 32px; margin-top: 16px;">
+<div style="display: flex; flex-direction: column; gap: 16px; margin-inline-start: 32px; margin-top: 16px;">
   @for (subtask of task().subtasks; track subtask.name; let i = $index) {
     <kin-checkbox
       [checked]="subtask.completed"
