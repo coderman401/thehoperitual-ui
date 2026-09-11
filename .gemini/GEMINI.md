@@ -1,4 +1,3 @@
-
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
 ## TypeScript Best Practices
@@ -54,18 +53,71 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use the `providedIn: 'root'` option for singleton services
 - Use the `inject()` function instead of constructor injection
 
+## Hard constraints — do not violate without asking first
 
-# Creating New Component Under core
+- **Angular 21+ only.** No backwards-compat shims for older versions.
+- **Standalone + signals only.** No NgModules. Use `input()`, `output()`,
+  `model()` — never the `@Input()`/`@Output()` decorators.
+- **Zoneless-first.** Assume no Zone.js is present. Never depend on implicit
+  change detection; use signals and `ChangeDetectionStrategy.OnPush`.
+- **No `@angular/animations`.** It's deprecated. All motion is native CSS
+  (`animate.enter` / `animate.leave` + transitions/keyframes) driven by the
+  motion tokens in `tokens/`. Never import the animations package.
+- **No incidental runtime dependencies.** Before adding any npm package to a
+  published entry point, ask first. No lodash/moment/heavy utility belts.
+- **One entry point per component.** Each public component (`button`,
+  `input`, `modal`, …) is its own ng-packagr secondary entry point. Never
+  add a barrel `index.ts` that re-exports the whole library — that breaks
+  the "import only what you use" guarantee this library exists for.
+- **Accessibility is not optional.** Every interactive component must be
+  fully keyboard-operable and pass an axe-core check before it's "done."
+  Build on Angular CDK (overlay, portal, a11y) and Angular Aria (listbox,
+  menu, tabs, combobox, accordion patterns) instead of hand-rolling
+  keyboard handling or focus management.
 
-- path: core/src/lib/
-- create `component-name` folder inside the above path
-- create following items inside that `component-name` folder: `src` folder, `public-api.ts`, `README.md`, `ng-package.json`
-- now create components files like ts, html, scss, spec, additionally create a constant(for static values), service, directive or pipe if required.
-- content for `ng-package.json` file as below
-```{
-  "$schema": "../../../node_modules/ng-packagr/ng-package.schema.json",
-  "lib": {
-    "entryFile": "public-api.ts"
-  }
-}
-```
+## Stack
+
+- Angular 21+, TypeScript strict mode
+- ng-packagr, multi-entry-point single library (not Nx, unless told
+  otherwise)
+- Vitest for unit tests, axe-core for accessibility checks
+- CSS custom properties for theming. SCSS `@use` is fine for authoring
+  tokens, but the compiled output must expose plain CSS custom properties
+  so consumers can theme without needing Sass.
+- No Bootstrap/Tailwind/CSS framework inside shipped component styles.
+  Tailwind is fine inside the `demo/` app only, never in the library itself.
+
+## Architecture layers
+
+1. `tokens/` — CSS custom properties only (color, spacing, radius,
+   elevation, motion). Check here before hardcoding any visual value.
+2. `primitives/` — internal only, never published as a standalone entry
+   point. Thin wrappers around Angular CDK Overlay/Portal/a11y and Angular
+   Aria patterns that the public components build on.
+3. `components/<name>/` — one folder per public component: the component,
+   its demo page, `.spec.ts`, and a short README (props, slots, a11y notes).
+
+## Conventions
+
+- Every component: `ChangeDetectionStrategy.OnPush`, host bindings via the
+  `host: {}` object in `@Component`, not `@HostBinding`/`@HostListener`.
+- Public API kept intentionally small — expose signal inputs/outputs, not
+  internal state.
+- Every change to a component should update its `.spec.ts` and, if it
+  completes a roadmap task, the matching checkbox in `ROADMAP.md`.
+- **Linting:** All new files and existing file updates MUST follow the repository's linting rules. `npm run lint` before finishing any task to ensure no errors are introduced.
+
+## Forms Architecture Requirements
+
+- ALL input/value-related form components MUST implement a custom ControlValueAccessor interface (like extending `KinFormControl<T>`).
+- ALL form components MUST universally support four binding methods natively:
+  1. Template-driven forms (`[(ngModel)]`)
+  2. Reactive forms (`[formControl]`, `formControlName`)
+  3. Signal forms (`@angular/forms/signals` using `[formField]`)
+  4. Signal model two-way binding (using Angular's native `model()` input like `[(value)]="sig"`)
+
+## Strict Accessibility (A11y) & ARIA Rules
+
+- **Native over ARIA:** When building interactive controls (checkboxes, radios, etc.), ALWAYS use a visually hidden native `<input>` element (`@include sr-only;`) rather than relying on generic `<div>` elements with `role="..."`. This guarantees perfect native screen-reader parsing, native keyboard tabbing/arrow-keys, and native form submission behavior.
+- **WAI-ARIA Polish:** Only use ARIA attributes to supplement native inputs when necessary (e.g. `aria-checked="mixed"` for indeterminate states). When a state is strictly native (true/false), avoid redundant ARIA attributes that cause screen-readers to double-speak (e.g., if it's a native checkbox, don't output `aria-checked="true|false"`; output `null` instead).
+- **Focus Rings & Contrast:** Always provide high-contrast keyboard focus indicators (`:focus-visible`). Do NOT rely solely on background-color shifts or low-opacity box-shadows. Ensure a strict 3:1 WCAG contrast ratio by shifting the `border-color` to a highly visible semantic color _alongside_ any glowing `box-shadow` effects.
