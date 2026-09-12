@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, input } from '@angular/core';
+import { Component, computed, ElementRef, input, ViewEncapsulation } from '@angular/core';
 
 export type ButtonVariant =
   'raised' | 'filled' | 'outlined' | 'text' | 'gradient' | 'link' | 'icon';
@@ -11,6 +11,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
   standalone: true,
   styleUrl: './button.component.scss',
   templateUrl: './button.component.html',
+  encapsulation: ViewEncapsulation.None,
   host: {
     '[class]': 'hostClasses()',
     '[attr.disabled]': 'isButton() ? (isDisabled() || null) : null',
@@ -19,7 +20,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
   },
 })
 export class ButtonComponent {
-  constructor(private hostRef: ElementRef<HTMLElement>) {}
+  constructor(private hostRef: ElementRef<HTMLElement>) { }
 
   isButton() {
     return this.hostRef.nativeElement.tagName?.toLowerCase() === 'button';

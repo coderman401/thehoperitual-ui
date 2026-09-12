@@ -1,0 +1,16 @@
+<input
+  #nativeInput
+  class="kin-input__native"
+  [id]="'kin-input-' + label()"
+  [type]="type()"
+  [placeholder]="placeholder() || label()"
+  [disabled]="isDisabled()"
+  [readOnly]="readonly()"
+  [value]="value()"
+  (input)="onInput($event)"
+  (focus)="onFocus($event)"
+  (blur)="onBlur($event)"
+  [attr.aria-label]="label()"
+  [attr.aria-describedby]="ariaDescribedBy()"
+  [attr.aria-invalid]="isInvalid() ? true : null"
+/>

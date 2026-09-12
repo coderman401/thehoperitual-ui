@@ -1,0 +1,125 @@
+@use '../tokens/mixins' as m;
+
+.kin-textarea {
+  display: flex;
+  flex-direction: column;
+
+  // ── Native textarea ───────────────────────────────────────────────────────
+  &__native {
+
+    min-height: 5rem;
+    border: 1.5px solid var(--kin-color-outline);
+    border-radius: var(--radius-xs);
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+    color: var(--kin-color-on-surface);
+    caret-color: var(--kin-color-primary);
+    padding: var(--space-3) var(--space-4);
+    line-height: var(--line-height-normal);
+    @include m.transition(border-color, box-shadow, background);
+
+    &::placeholder {
+      color: var(--kin-color-outline);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      background: var(--kin-color-outline-variant);
+      border-color: var(--kin-color-outline-variant);
+      color: var(--kin-color-on-surface-variant);
+    }
+
+    &:focus-visible {
+      border-color: var(--kin-color-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-primary) 14%, transparent);
+    }
+  }
+
+  // ── Footer (hint/error + counter) ─────────────────────────────────────────
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+
+
+  // ── Character counter ───────────────────────────────────────────────────────
+  &__counter {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-xs);
+    color: var(--kin-color-on-surface-variant);
+    flex-shrink: 0;
+  }
+
+  // ── Error state ─────────────────────────────────────────────────────────────
+  &--error &__native,
+  &.ng-invalid.ng-touched &__native,
+  &.ng-invalid.ng-dirty &__native {
+    border-color: var(--kin-color-error);
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-error) 14%, transparent);
+    }
+  }
+
+  // ── Disabled host ───────────────────────────────────────────────────────────
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  // ── Resize modes ────────────────────────────────────────────────────────────
+  &--resize-none &__native {
+    resize: none;
+  }
+
+  &--resize-vertical &__native {
+    resize: vertical;
+  }
+
+  &--resize-horizontal &__native {
+    resize: horizontal;
+  }
+
+  &--resize-both &__native {
+    resize: both;
+  }
+
+  &--resize-auto &__native {
+    resize: none;
+    overflow-y: hidden;
+  }
+
+  // ── Size: sm ────────────────────────────────────────────────────────────────
+  &--sm &__native {
+    font-size: var(--font-size-xs);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  // ── Size: md (default) ──────────────────────────────────────────────────────
+  &--md &__native {
+    font-size: var(--font-size-sm);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  // ── Size: lg ────────────────────────────────────────────────────────────────
+  &--lg &__native {
+    font-size: var(--font-size-md);
+    padding: var(--space-3) var(--space-6);
+  }
+}
+
+// ── Inside input-group: strip own border (group provides the container) ──────
+.kin-form-field .kin-textarea__native {
+  border: none;
+  border-radius: 0;
+  box-shadow: none !important;
+
+  &:focus-visible {
+    box-shadow: none !important;
+  }
+}

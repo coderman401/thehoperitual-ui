@@ -38,4 +38,8 @@ export const routes: Routes = [
     path: 'components/avatar',
     loadComponent: () => import('./pages/avatar/avatar-doc').then((m) => m.AvatarDocComponent),
   },
+  {
+    path: 'components/input',
+    loadComponent: () => import('./pages/input/input-doc').then((m) => m.InputDocComponent),
+  },
 ];
