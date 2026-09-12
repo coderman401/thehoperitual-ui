@@ -18,6 +18,7 @@ export class BadgeComponent {
   readonly color = input<BadgeColor>('neutral');
   readonly size = input<BadgeSize>('md');
   readonly rounded = input<boolean>(true);
+  readonly notification = input<boolean>(false);
   readonly text = input<string>('');
 
   readonly hostClasses = computed(() =>
@@ -26,6 +27,7 @@ export class BadgeComponent {
       `kin-badge--${this.color()}`,
       `kin-badge--${this.size()}`,
       this.rounded() ? 'kin-badge--rounded' : '',
+      this.notification() ? 'kin-badge--notification' : '',
     ]
       .filter(Boolean)
       .join(' '),

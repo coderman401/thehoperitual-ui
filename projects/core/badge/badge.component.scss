@@ -1,9 +1,38 @@
+@use 'sass:map';
+
 $colors: (
   'primary': 'primary',
   'secondary': 'secondary',
   'success': 'success',
   'danger': 'error',
   'warning': 'warning',
+);
+
+$sizes: (
+  'sm': (
+    font-size: var(--font-size-xxs),
+    size: var(--space-4),
+    padding-inline: calc(var(--space-3) / 2),
+    padding-notification: 0 var(--space-1),
+  ),
+  'md': (
+    font-size: var(--font-size-sm),
+    size: var(--space-6),
+    padding-inline: var(--space-2),
+    padding-notification: 0 var(--space-2),
+  ),
+  'lg': (
+    font-size: var(--font-size-md),
+    size: var(--space-7),
+    padding-inline: var(--space-2),
+    padding-notification: 0 var(--space-2),
+  ),
+  'xl': (
+    font-size: var(--font-size-lg),
+    size: var(--space-8),
+    padding-inline: var(--space-2),
+    padding-notification: 0 var(--space-2),
+  ),
 );
 
 .kin-badge {
@@ -25,7 +54,6 @@ $colors: (
     display: inline-block;
     text-align: center;
     border-radius: var(--radius-xxs);
-    padding: 0 var(--space-2);
   }
   &--rounded {
     .badge-label {
@@ -33,37 +61,21 @@ $colors: (
     }
   }
 
-  &--sm {
-    font-size: var(--font-size-xs);
-    height: var(--space-4);
-    .badge-label {
-      min-width: var(--space-4);
-      line-height: var(--space-4);
-      padding: 0 var(--space-1);
-    }
-  }
-  &--md {
-    font-size: var(--font-size-sm);
-    height: var(--space-6);
-    .badge-label {
-      min-width: var(--space-6);
-      line-height: var(--space-6);
-    }
-  }
-  &--lg {
-    font-size: var(--font-size-md);
-    height: var(--space-7);
-    .badge-label {
-      min-width: var(--space-7);
-      line-height: var(--space-7);
-    }
-  }
-  &--xl {
-    font-size: var(--font-size-lg);
-    .badge-label {
-      min-width: var(--space-8);
-      height: var(--space-8);
-      line-height: var(--space-8);
+  @each $size, $map in $sizes {
+    &--#{$size} {
+      font-size: map.get($map, font-size);
+      .badge-label {
+        padding-inline: map.get($map, padding-inline);
+        padding-block: calc(var(--space-1) / 2);
+      }
+      &.kin-badge--notification {
+        height: map.get($map, size);
+        .badge-label {
+          min-width: map.get($map, size);
+          line-height: map.get($map, size);
+          padding: map.get($map, padding-notification);
+        }
+      }
     }
   }
 

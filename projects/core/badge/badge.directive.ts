@@ -82,7 +82,7 @@ export class BadgeDirective implements OnInit, OnDestroy {
 
     // Apply the absolute-positioning class.
     const badgeEl = this.badgeRef.location.nativeElement as HTMLElement;
-    badgeEl.classList.add('kin-badge--positioned', `kin-badge--pos-${this.position()}`);
+    badgeEl.classList.add('kin-badge--positioned', 'kin-badge--notification', `kin-badge--pos-${this.position()}`);
 
     this.badgeRef.changeDetectorRef.detectChanges();
 

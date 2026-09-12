@@ -8,7 +8,13 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
 @Component({
   selector: 'doc-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, BadgeComponent, BadgeDirective],
+  imports: [
+    DocPageComponent,
+    CodeBlockComponent,
+    ApiTableComponent,
+    BadgeComponent,
+    BadgeDirective,
+  ],
   templateUrl: './badge-doc.html',
 })
 export class BadgeDocComponent {
@@ -36,6 +42,12 @@ export class BadgeDocComponent {
       type: 'boolean',
       default: 'true',
       description: 'When true, gives the badge fully rounded (pill) corners.',
+    },
+    {
+      name: 'notification',
+      type: 'boolean',
+      default: 'false',
+      description: 'When true, gives the badge fixed width and height for notification dots.',
     },
   ];
 
@@ -107,7 +119,7 @@ import { BadgeDirective } from '@kinetic-ui/core/badge';
 </span>
 
 <!-- Bottom-right -->
-<button kinButton variant="icon" color="primary" kinBadge text="1" color="success" position="bottom-right">
+<button kinButton variant="icon" color="primary" kinBadge [rounded]="false" text="1" color="success" position="bottom-right">
   <span class="material-symbols-rounded">shopping_cart</span>
 </button>`;
 
