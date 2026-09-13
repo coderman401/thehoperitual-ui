@@ -1,18 +1,13 @@
 .doc-page {
   display: block;
   max-width: 860px;
-  padding: var(--space-8, 32px) var(--space-6, 24px);
+  padding: var(--space-8) var(--space-7);
 }
 
-.doc-page-header {
-  margin-bottom: var(--space-4, 16px);
-  padding-bottom: var(--space-2, 8px);
-  border-bottom: 1px solid var(--kin-color-outline-variant, #e2e8f0);
-}
 
 .doc-page-title {
   margin: 0 0 var(--space-2, 8px) 0;
-  font-size: 2rem;
+  font-size: var(--font-size-2xl);
   font-weight: 700;
   color: var(--kin-color-on-surface, #0f172a);
   letter-spacing: -0.02em;
@@ -20,7 +15,7 @@
 
 .doc-page-description {
   margin: 0 0 var(--space-4, 16px) 0;
-  font-size: 1.0625rem;
+  font-size: var(--font-size-md);
   line-height: 1.6;
   color: var(--kin-color-on-surface-variant, #64748b);
 }

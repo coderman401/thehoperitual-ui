@@ -1,5 +1,7 @@
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { ChipComponent } from '@kinetic-ui/core/chip';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
@@ -7,10 +9,11 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
 @Component({
   selector: 'doc-chip',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, ChipComponent],
+  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, ChipComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
   templateUrl: './chip-doc.html',
 })
 export class ChipDocComponent {
+  activeTab = signal('overview');
   inputs: ApiProperty[] = [
     {
       name: 'color',

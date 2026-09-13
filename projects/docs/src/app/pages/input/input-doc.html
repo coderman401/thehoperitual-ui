@@ -1,159 +1,215 @@
-<doc-page title="Input"
-  description="Text input controls for forms — supports standalone usage and form fields with structural directives."
-  importPath="@kinetic-ui/core/input"
-  importComponent="InputComponent, FormFieldComponent, KinPrefix, KinSuffix, KinInputError, KinInputHint">
-  <!-- ── API ─────────────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">API Reference</h2>
+<doc-page
+  title="Input"
+  description="Text input field with form field wrapping, floating labels, hints, and errors."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
 
-    <h3 style="margin-top: 16px; margin-bottom: 8px; font-size: var(--font-size-md)">kin-input</h3>
-    <doc-api-table label="Input Properties" [properties]="inputApi"></doc-api-table>
-
-    <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-md)">kin-form-field</h3>
-    <doc-api-table label="Form Field Properties" [properties]="formFieldApi"></doc-api-table>
-
-    <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-md)">Form Field Directives</h3>
-    <p
-      style="font-size: var(--font-size-sm); color: var(--kin-color-on-surface-variant); margin-bottom: 12px; line-height: 1.5;">
-      These structural directives are used exclusively inside <code>kin-form-field</code> to project rich content
-      directly into the form field architecture.
-      Because they are projected into specific slots, they automatically integrate with ARIA descriptions, focus states,
-      and error styling.
-    </p>
-    <doc-api-table label="Directives" [properties]="directiveApi"></doc-api-table>
-  </section>
-
-  <!-- ── Form Field with Directives ──────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Form Field</h2>
-    <p class="doc-section-description">
-      Wrap <code>kin-input</code> inside <code>kin-form-field</code> and use
-      <code>kinPrefix</code>, <code>kinSuffix</code>, <code>kinInputError</code>, and <code>kinInputHint</code>
-      directives to project content.
-    </p>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-form-field label="Search">
-          <span kinPrefix class="material-symbols-rounded">search</span>
-          <kin-input placeholder="Search..." [(value)]="signalValue" />
-          <button kin-button variant="icon" color="neutral" (click)="clearValue()" kinSuffix><span
-              class="material-symbols-rounded">close</span></button>
-          <span kinInputHint>Find your items</span>
-        </kin-form-field>
-      </div>
-    </div>
-    <doc-code-block [code]="formFieldCode" language="html"></doc-code-block>
-  </section>
-
-  <!-- ── Forms Integration ───────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Forms Integration</h2>
-    <p>
-      The <code>kin-input</code> component implements <code>ControlValueAccessor</code> so it works natively with
-      template-driven (<code>ngModel</code>) and reactive forms (<code>FormControl</code>).
-    </p>
-    <div class="kin-doc-alert kin-doc-alert--warning"
-      style="margin-top: 16px; padding: 16px; background: var(--kin-color-warning-container); color: var(--kin-color-on-warning-container); border-radius: 8px;">
-      <strong>Note:</strong> <code>kin-form-field</code> is strictly a visual wrapper and <strong>does not</strong>
-      implement a value accessor.
-      You must place all form bindings (<code>formControlName</code>, <code>[(ngModel)]</code>,
-      <code>[formField]</code>, or <code>[(value)]</code>) directly on the inner <code>&lt;kin-input&gt;</code> or
-      <code>&lt;kin-textarea&gt;</code> element.
-    </div>
-
-    <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm)">
-      Reactive Forms (FormControl)
-    </h3>
-    <div class="doc-example">
-      <div style="display: flex; flex-direction: column; gap: 16px; width: 100%">
-        <form [formGroup]="reactiveForm" style="display: flex; flex-direction: column; gap: 16px; max-width: 400px;">
-          <kin-form-field label="Email">
-            <span kinPrefix class="material-symbols-rounded">mail</span>
-            <kin-input placeholder="you@example.com" type="email" formControlName="email" />
-            @if (emailControl?.invalid && emailControl?.touched) {
-            <span kinInputError>Please enter a valid email</span>
-            }
-          </kin-form-field>
-
-          <kin-form-field label="Password">
-            <span kinPrefix class="material-symbols-rounded">lock</span>
-            <kin-input placeholder="Enter password" [type]="showPassword ? 'text' : 'password'"
-              formControlName="password" />
-            @if (passwordControl?.invalid && passwordControl?.touched) {
-            <span kinInputError>Password must be at least 8 characters</span>
-            }
-            <button kin-button variant="icon" color="neutral" (click)="togglePassword()" kinSuffix>
-              <span class="material-symbols-rounded">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
-            </button>
-          </kin-form-field>
-          <button kin-button variant="icon" color="neutral" (click)="togglePassword()">
-            <span class="material-symbols-rounded">{{ showPassword ? 'visibility_off' : 'visibility' }}</span>
-          </button>
-        </form>
-        <p style="margin: 0; font-family: monospace">
-          Form Value: {{ reactiveForm.value | json }}<br>
-          Form Valid: {{ reactiveForm.valid }}
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Form Field</h2>
+        <p class="doc-section-description">
+          Wrap <code>kin-input</code> inside <code>kin-form-field</code> and use
+          <code>kinPrefix</code>, <code>kinSuffix</code>, <code>kinInputError</code>, and
+          <code>kinInputHint</code>
+          directives to project content.
         </p>
-      </div>
-    </div>
-    <doc-code-block [code]="reactiveCode" language="typescript"></doc-code-block>
-
-    <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm)">
-      Template-driven Forms (ngModel)
-    </h3>
-    <div class="doc-example">
-      <div class="doc-example-row" style="flex-direction: column; align-items: flex-start; gap: 8px; width: 100%">
-        <div style="max-width: 400px; width: 100%">
-          <kin-form-field label="Template Driven Input">
-            <kin-input [(ngModel)]="templateDrivenValue" placeholder="Type here..." />
-            <span kinInputHint>Bound with ngModel</span>
-          </kin-form-field>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-form-field label="Search">
+              <span kinPrefix class="material-symbols-rounded">search</span>
+              <kin-input placeholder="Search..." [(value)]="signalValue" />
+              <button kin-button variant="icon" color="neutral" (click)="clearValue()" kinSuffix>
+                <span class="material-symbols-rounded">close</span>
+              </button>
+              <span kinInputHint>Find your items</span>
+            </kin-form-field>
+          </div>
         </div>
-        <p style="margin: 0; font-family: monospace">
-          Value: <strong>{{ templateDrivenValue }}</strong>
-        </p>
-      </div>
-    </div>
-    <doc-code-block [code]="templateDrivenCode" language="html"></doc-code-block>
+        <doc-code-block [code]="formFieldCode" language="html"></doc-code-block>
+      </section>
 
-    <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm)">
-      Signal-driven (@angular/forms/signals model binding)
-    </h3>
-    <div class="doc-example">
-      <div style="display: flex; flex-direction: column; gap: 16px; width: 100%">
-        <div style="max-width: 400px; width: 100%">
-          <kin-form-field label="Signal Bound Input">
-            <kin-input [formField]="signalForm.username" placeholder="Type here..." />
-          </kin-form-field>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Forms Integration</h2>
+        <p>
+          The <code>kin-input</code> component implements <code>ControlValueAccessor</code> so it
+          works natively with template-driven (<code>ngModel</code>) and reactive forms
+          (<code>FormControl</code>).
+        </p>
+        <div
+          class="kin-doc-alert kin-doc-alert--warning"
+          style="
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--kin-color-warning-container);
+            color: var(--kin-color-on-warning-container);
+            border-radius: 8px;
+          "
+        >
+          <strong>Note:</strong> <code>kin-form-field</code> is strictly a visual wrapper and
+          <strong>does not</strong> implement a value accessor. You must place all form bindings
+          (<code>formControlName</code>, <code>[(ngModel)]</code>, <code>[formField]</code>, or
+          <code>[(value)]</code>) directly on the inner <code>&lt;kin-input&gt;</code> or
+          <code>&lt;kin-textarea&gt;</code> element.
         </div>
-        <p style="margin: 0; font-family: monospace">
-          Value: <strong>{{ signalForm().value() | json }}</strong>
-        </p>
-      </div>
-    </div>
-    <doc-code-block [code]="signalCode" language="html"></doc-code-block>
-  </section>
 
-  <!-- ── Accessibility ─────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Accessibility</h2>
-    <ul>
-      <li>
-        Uses standard native <code>&lt;input&gt;</code> elements under the hood for full screen-reader and keyboard
-        support.
-      </li>
-      <li>
-        Automatically links the label, hint, and error directives to the inner input using auto-generated
-        <code>id</code>s and the <code>aria-describedby</code> / <code>for</code> attributes via an internal Dependency
-        Injection token.
-      </li>
-      <li>
-        Applies <code>aria-invalid="true"</code> dynamically onto the native input when a <code>kinInputError</code>
-        directive is present in the parent form field.
-      </li>
-      <li>
-        High contrast focus rings using native <code>:focus-visible</code> to improve keyboard navigation visibility.
-      </li>
-    </ul>
-  </section>
+        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm)">
+          Reactive Forms (FormControl)
+        </h3>
+        <div class="doc-example">
+          <div style="display: flex; flex-direction: column; gap: 16px; width: 100%">
+            <form
+              [formGroup]="reactiveForm"
+              style="display: flex; flex-direction: column; gap: 16px; max-width: 400px"
+            >
+              <kin-form-field label="Email">
+                <span kinPrefix class="material-symbols-rounded">mail</span>
+                <kin-input placeholder="you@example.com" type="email" formControlName="email" />
+                @if (emailControl?.invalid && emailControl?.touched) {
+                  <span kinInputError>Please enter a valid email</span>
+                }
+              </kin-form-field>
+
+              <kin-form-field label="Password">
+                <span kinPrefix class="material-symbols-rounded">lock</span>
+                <kin-input
+                  placeholder="Enter password"
+                  [type]="showPassword ? 'text' : 'password'"
+                  formControlName="password"
+                />
+                @if (passwordControl?.invalid && passwordControl?.touched) {
+                  <span kinInputError>Password must be at least 8 characters</span>
+                }
+                <button
+                  kin-button
+                  variant="icon"
+                  color="neutral"
+                  (click)="togglePassword()"
+                  kinSuffix
+                >
+                  <span class="material-symbols-rounded">{{
+                    showPassword ? 'visibility_off' : 'visibility'
+                  }}</span>
+                </button>
+              </kin-form-field>
+              <button kin-button variant="icon" color="neutral" (click)="togglePassword()">
+                <span class="material-symbols-rounded">{{
+                  showPassword ? 'visibility_off' : 'visibility'
+                }}</span>
+              </button>
+            </form>
+            <p style="margin: 0; font-family: monospace">
+              Form Value: {{ reactiveForm.value | json }}<br />
+              Form Valid: {{ reactiveForm.valid }}
+            </p>
+          </div>
+        </div>
+        <doc-code-block [code]="reactiveCode" language="typescript"></doc-code-block>
+
+        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm)">
+          Template-driven Forms (ngModel)
+        </h3>
+        <div class="doc-example">
+          <div
+            class="doc-example-row"
+            style="flex-direction: column; align-items: flex-start; gap: 8px; width: 100%"
+          >
+            <div style="max-width: 400px; width: 100%">
+              <kin-form-field label="Template Driven Input">
+                <kin-input [(ngModel)]="templateDrivenValue" placeholder="Type here..." />
+                <span kinInputHint>Bound with ngModel</span>
+              </kin-form-field>
+            </div>
+            <p style="margin: 0; font-family: monospace">
+              Value: <strong>{{ templateDrivenValue }}</strong>
+            </p>
+          </div>
+        </div>
+        <doc-code-block [code]="templateDrivenCode" language="html"></doc-code-block>
+
+        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm)">
+          Signal-driven (@angular/forms/signals model binding)
+        </h3>
+        <div class="doc-example">
+          <div style="display: flex; flex-direction: column; gap: 16px; width: 100%">
+            <div style="max-width: 400px; width: 100%">
+              <kin-form-field label="Signal Bound Input">
+                <kin-input [formField]="signalForm.username" placeholder="Type here..." />
+              </kin-form-field>
+            </div>
+            <p style="margin: 0; font-family: monospace">
+              Value: <strong>{{ signalForm().value() | json }}</strong>
+            </p>
+          </div>
+        </div>
+        <doc-code-block [code]="signalCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Uses standard native <code>&lt;input&gt;</code> elements under the hood for full
+            screen-reader and keyboard support.
+          </li>
+          <li>
+            Automatically links the label, hint, and error directives to the inner input using
+            auto-generated
+            <code>id</code>s and the <code>aria-describedby</code> / <code>for</code> attributes via
+            an internal Dependency Injection token.
+          </li>
+          <li>
+            Applies <code>aria-invalid="true"</code> dynamically onto the native input when a
+            <code>kinInputError</code>
+            directive is present in the parent form field.
+          </li>
+          <li>
+            High contrast focus rings using native <code>:focus-visible</code> to improve keyboard
+            navigation visibility.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/input"
+        importComponent="InputComponent, FormFieldComponent"
+      ></doc-import-block>
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+
+        <h3 style="margin-top: 16px; margin-bottom: 8px; font-size: var(--font-size-md)">
+          kin-input
+        </h3>
+        <doc-api-table label="Input Properties" [properties]="inputApi"></doc-api-table>
+
+        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-md)">
+          kin-form-field
+        </h3>
+        <doc-api-table label="Form Field Properties" [properties]="formFieldApi"></doc-api-table>
+
+        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-md)">
+          Form Field Directives
+        </h3>
+        <p
+          style="
+            font-size: var(--font-size-sm);
+            color: var(--kin-color-on-surface-variant);
+            margin-bottom: 12px;
+            line-height: 1.5;
+          "
+        >
+          These structural directives are used exclusively inside <code>kin-form-field</code> to
+          project rich content directly into the form field architecture. Because they are projected
+          into specific slots, they automatically integrate with ARIA descriptions, focus states,
+          and error styling.
+        </p>
+        <doc-api-table label="Directives" [properties]="directiveApi"></doc-api-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
 </doc-page>

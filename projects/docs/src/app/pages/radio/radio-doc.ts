@@ -1,4 +1,6 @@
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { RadioGroupComponent, RadioButtonComponent } from '@kinetic-ui/core/radio';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
@@ -19,11 +21,13 @@ import { form, FormField } from '@angular/forms/signals';
     FormsModule,
     ReactiveFormsModule,
     JsonPipe,
-    FormField
-  ],
+    FormField,
+    KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent
+  , ImportBlockComponent],
   templateUrl: './radio-doc.html',
 })
 export class RadioDocComponent {
+  activeTab = signal('overview');
   // Live demos
   readonly selectedColor = signal('primary');
   readonly selectedDirection = signal('horizontal');

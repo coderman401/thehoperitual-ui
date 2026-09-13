@@ -1,5 +1,7 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { AvatarComponent } from '@kinetic-ui/core/avatar';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
@@ -7,10 +9,11 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
 @Component({
   selector: 'doc-avatar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, AvatarComponent],
+  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, AvatarComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
   templateUrl: './avatar-doc.html',
 })
 export class AvatarDocComponent {
+  activeTab = signal('overview');
   inputs: ApiProperty[] = [
     {
       name: 'size',

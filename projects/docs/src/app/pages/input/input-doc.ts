@@ -1,4 +1,6 @@
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { InputComponent, FormFieldComponent, KinPrefix, KinSuffix, KinInputError, KinInputHint } from '@kinetic-ui/core/input';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, FormsModule, Validators } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
@@ -25,11 +27,13 @@ import { ButtonComponent } from '@kinetic-ui/core/button';
     ApiTableComponent,
     CodeBlockComponent,
     FormField,
-    ButtonComponent
-  ],
+    ButtonComponent,
+    KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent
+  , ImportBlockComponent],
   templateUrl: './input-doc.html',
 })
 export class InputDocComponent {
+  activeTab = signal('overview');
   // Signal Form binding example
   readonly signalValue = signal('Initial signal value');
   readonly signalFormModel = signal({ username: '' });

@@ -1,6 +1,8 @@
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { CardComponent } from '@kinetic-ui/core/card';
 import { ButtonComponent } from '@kinetic-ui/core/button';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
@@ -8,7 +10,7 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
 @Component({
   selector: 'doc-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, CardComponent, ButtonComponent],
+  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, CardComponent, ButtonComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
   templateUrl: './card-doc.html',
   styles: [
     `
@@ -20,6 +22,7 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
   ],
 })
 export class CardDocComponent {
+  activeTab = signal('overview');
   inputs: ApiProperty[] = [
     {
       name: 'variant',

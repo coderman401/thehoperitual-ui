@@ -1,6 +1,8 @@
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { BadgeComponent } from '@kinetic-ui/core/badge';
 import { BadgeDirective } from '@kinetic-ui/core/badge';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
@@ -14,10 +16,12 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
     ApiTableComponent,
     BadgeComponent,
     BadgeDirective,
-  ],
+    KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent
+  , ImportBlockComponent],
   templateUrl: './badge-doc.html',
 })
 export class BadgeDocComponent {
+  activeTab = signal('overview');
   componentInputs: ApiProperty[] = [
     {
       name: 'text',

@@ -1,5 +1,7 @@
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { ButtonComponent } from '@kinetic-ui/core/button';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
@@ -7,10 +9,11 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
 @Component({
   selector: 'doc-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, ButtonComponent],
+  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, ButtonComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
   templateUrl: './button-doc.html',
 })
 export class ButtonDocComponent {
+  activeTab = signal('overview');
   inputs: ApiProperty[] = [
     {
       name: 'variant',

@@ -1,3 +1,4 @@
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, KinTabContentDirective } from '@kinetic-ui/core/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
@@ -17,10 +18,11 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
     KinTabContentDirective,
     ApiTableComponent,
     CodeBlockComponent
-  ],
+  , ImportBlockComponent],
   templateUrl: './tabs-doc.html',
 })
 export class TabsDocComponent {
+  activeTab = signal('overview');
   selectedDefaultTab = signal('home');
   selectedSegmentedTab = signal('monthly');
   lazyTab = signal('instant');

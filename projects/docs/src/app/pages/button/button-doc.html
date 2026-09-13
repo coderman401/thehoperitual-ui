@@ -1,146 +1,160 @@
 <doc-page
   title="Button"
   description="Trigger actions and navigation with accessible, themeable buttons."
-  importPath="@kinetic-ui/core/button"
-  importComponent="ButtonComponent"
 >
-  <section class="doc-section">
-    <h2 class="doc-section-title">API</h2>
-    <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
-  </section>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
 
-  <section class="doc-section">
-    <h2 class="doc-section-title">Colors & Variants</h2>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <div class="doc-example-label">Raised:</div>
-        <button kinButton color="primary">Primary</button>
-        <button kinButton color="secondary">Secondary</button>
-        <button kinButton color="success">Success</button>
-        <button kinButton color="danger">Danger</button>
-        <button kinButton color="warning">Warning</button>
-        <button kinButton color="neutral">Neutral</button>
-      </div>
-      <div class="doc-example-row">
-        <div class="doc-example-label">Filled:</div>
-        <button kinButton variant="filled" color="primary">Primary</button>
-        <button kinButton variant="filled" color="secondary">Secondary</button>
-        <button kinButton variant="filled" color="success">Success</button>
-        <button kinButton variant="filled" color="danger">Danger</button>
-        <button kinButton variant="filled" color="warning">Warning</button>
-        <button kinButton variant="filled" color="neutral">Neutral</button>
-      </div>
-      <div class="doc-example-row">
-        <div class="doc-example-label">Text:</div>
-        <button kinButton variant="text" color="primary">Primary</button>
-        <button kinButton variant="text" color="secondary">Secondary</button>
-        <button kinButton variant="text" color="success">Success</button>
-        <button kinButton variant="text" color="danger">Danger</button>
-        <button kinButton variant="text" color="warning">Warning</button>
-        <button kinButton variant="text" color="neutral">Neutral</button>
-      </div>
-      <div class="doc-example-row">
-        <div class="doc-example-label">Outlined:</div>
-        <button kinButton variant="outlined" color="primary">Primary</button>
-        <button kinButton variant="outlined" color="secondary">Secondary</button>
-        <button kinButton variant="outlined" color="success">Success</button>
-        <button kinButton variant="outlined" color="danger">Danger</button>
-        <button kinButton variant="outlined" color="warning">Warning</button>
-        <button kinButton variant="outlined" color="neutral">Neutral</button>
-      </div>
-      <div class="doc-example-row">
-        <div class="doc-example-label">Gradient:</div>
-        <button kinButton variant="gradient" color="primary">Primary</button>
-        <button kinButton variant="gradient" color="secondary">Secondary</button>
-        <button kinButton variant="gradient" color="success">Success</button>
-        <button kinButton variant="gradient" color="danger">Danger</button>
-        <button kinButton variant="gradient" color="warning">Warning</button>
-        <button kinButton variant="gradient" color="neutral">Neutral</button>
-      </div>
-      <div class="doc-example-row">
-        <div class="doc-example-label">Link:</div>
-        <button kinButton variant="link" color="primary">Primary</button>
-        <button kinButton variant="link" color="secondary">Secondary</button>
-        <button kinButton variant="link" color="success">Success</button>
-        <button kinButton variant="link" color="danger">Danger</button>
-        <button kinButton variant="link" color="warning">Warning</button>
-        <button kinButton variant="link" color="neutral">Neutral</button>
-      </div>
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors & Variants</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <div class="doc-example-label">Raised:</div>
+            <button kinButton color="primary">Primary</button>
+            <button kinButton color="secondary">Secondary</button>
+            <button kinButton color="success">Success</button>
+            <button kinButton color="danger">Danger</button>
+            <button kinButton color="warning">Warning</button>
+            <button kinButton color="neutral">Neutral</button>
+          </div>
+          <div class="doc-example-row">
+            <div class="doc-example-label">Filled:</div>
+            <button kinButton variant="filled" color="primary">Primary</button>
+            <button kinButton variant="filled" color="secondary">Secondary</button>
+            <button kinButton variant="filled" color="success">Success</button>
+            <button kinButton variant="filled" color="danger">Danger</button>
+            <button kinButton variant="filled" color="warning">Warning</button>
+            <button kinButton variant="filled" color="neutral">Neutral</button>
+          </div>
+          <div class="doc-example-row">
+            <div class="doc-example-label">Text:</div>
+            <button kinButton variant="text" color="primary">Primary</button>
+            <button kinButton variant="text" color="secondary">Secondary</button>
+            <button kinButton variant="text" color="success">Success</button>
+            <button kinButton variant="text" color="danger">Danger</button>
+            <button kinButton variant="text" color="warning">Warning</button>
+            <button kinButton variant="text" color="neutral">Neutral</button>
+          </div>
+          <div class="doc-example-row">
+            <div class="doc-example-label">Outlined:</div>
+            <button kinButton variant="outlined" color="primary">Primary</button>
+            <button kinButton variant="outlined" color="secondary">Secondary</button>
+            <button kinButton variant="outlined" color="success">Success</button>
+            <button kinButton variant="outlined" color="danger">Danger</button>
+            <button kinButton variant="outlined" color="warning">Warning</button>
+            <button kinButton variant="outlined" color="neutral">Neutral</button>
+          </div>
+          <div class="doc-example-row">
+            <div class="doc-example-label">Gradient:</div>
+            <button kinButton variant="gradient" color="primary">Primary</button>
+            <button kinButton variant="gradient" color="secondary">Secondary</button>
+            <button kinButton variant="gradient" color="success">Success</button>
+            <button kinButton variant="gradient" color="danger">Danger</button>
+            <button kinButton variant="gradient" color="warning">Warning</button>
+            <button kinButton variant="gradient" color="neutral">Neutral</button>
+          </div>
+          <div class="doc-example-row">
+            <div class="doc-example-label">Link:</div>
+            <button kinButton variant="link" color="primary">Primary</button>
+            <button kinButton variant="link" color="secondary">Secondary</button>
+            <button kinButton variant="link" color="success">Success</button>
+            <button kinButton variant="link" color="danger">Danger</button>
+            <button kinButton variant="link" color="warning">Warning</button>
+            <button kinButton variant="link" color="neutral">Neutral</button>
+          </div>
 
-      <div class="doc-example-row">
-        <div class="doc-example-label">Icon:</div>
-        <button kinButton variant="icon" color="primary">
-          <span class="material-symbols-rounded">add</span>
-        </button>
-        <button kinButton variant="icon" color="secondary">
-          <span class="material-symbols-rounded">add</span>
-        </button>
-        <button kinButton variant="icon" color="success">
-          <span class="material-symbols-rounded">add</span>
-        </button>
-        <button kinButton variant="icon" color="danger">
-          <span class="material-symbols-rounded">add</span>
-        </button>
-        <button kinButton variant="icon" color="warning">
-          <span class="material-symbols-rounded">add</span>
-        </button>
-        <button kinButton variant="icon" color="neutral">
-          <span class="material-symbols-rounded">add</span>
-        </button>
-      </div>
-    </div>
-    <doc-code-block [code]="basicCode" language="html"></doc-code-block>
-  </section>
+          <div class="doc-example-row">
+            <div class="doc-example-label">Icon:</div>
+            <button kinButton variant="icon" color="primary">
+              <span class="material-symbols-rounded">add</span>
+            </button>
+            <button kinButton variant="icon" color="secondary">
+              <span class="material-symbols-rounded">add</span>
+            </button>
+            <button kinButton variant="icon" color="success">
+              <span class="material-symbols-rounded">add</span>
+            </button>
+            <button kinButton variant="icon" color="danger">
+              <span class="material-symbols-rounded">add</span>
+            </button>
+            <button kinButton variant="icon" color="warning">
+              <span class="material-symbols-rounded">add</span>
+            </button>
+            <button kinButton variant="icon" color="neutral">
+              <span class="material-symbols-rounded">add</span>
+            </button>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
 
-  <section class="doc-section">
-    <h2 class="doc-section-title">Customization</h2>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <button kinButton [fullWidth]="true">Full Width</button>
-      </div>
-      <div class="doc-example-row">
-        <button kinButton [roundCorner]="true">Round Corner</button>
-      </div>
-    </div>
-    <doc-code-block [code]="customizationCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Customization</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton [fullWidth]="true">Full Width</button>
+          </div>
+          <div class="doc-example-row">
+            <button kinButton [roundCorner]="true">Round Corner</button>
+          </div>
+        </div>
+        <doc-code-block [code]="customizationCode" language="html"></doc-code-block>
+      </section>
 
-  <section class="doc-section">
-    <h2 class="doc-section-title">Sizes</h2>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <button kinButton size="sm">Small</button>
-        <button kinButton size="md">Medium</button>
-        <button kinButton size="lg">Large</button>
-      </div>
-    </div>
-    <doc-code-block [code]="sizeCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton size="sm">Small</button>
+            <button kinButton size="md">Medium</button>
+            <button kinButton size="lg">Large</button>
+          </div>
+        </div>
+        <doc-code-block [code]="sizeCode" language="html"></doc-code-block>
+      </section>
 
-  <section class="doc-section">
-    <h2 class="doc-section-title">States</h2>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <button kinButton [disabled]="true">Disabled</button>
-        <button kinButton [loading]="true">Loading</button>
-      </div>
-    </div>
-    <doc-code-block [code]="stateCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">States</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton [disabled]="true">Disabled</button>
+            <button kinButton [loading]="true">Loading</button>
+          </div>
+        </div>
+        <doc-code-block [code]="stateCode" language="html"></doc-code-block>
+      </section>
 
-  <!-- <section class="doc-section">
-    <h2 class="doc-section-title">Styling</h2>
-    <p>Override these CSS custom properties to customize button appearance:</p>
-    <doc-code-block [code]="cssTokens" language="css"></doc-code-block>
-  </section> -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            The <code>kinButton</code> selector binds directly to native
+            <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> elements. So keyboard focusable
+            by default.
+          </li>
+          <li>Loading state sets <code>aria-busy="true"</code> and disables interaction.</li>
+          <li>
+            Disabled state applies native <code>disabled</code> attribute and automatically sets
+            <code>aria-disabled="true"</code>.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
 
-  <!-- ── Accessibility ─────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Accessibility</h2>
-    <ul>
-      <li>The <code>kinButton</code> selector binds directly to native <code>&lt;button&gt;</code> and <code>&lt;a&gt;</code> elements. So keyboard focusable by default.</li>
-      <li>Loading state sets <code>aria-busy="true"</code> and disables interaction.</li>
-      <li>Disabled state applies native <code>disabled</code> attribute and automatically sets <code>aria-disabled="true"</code>.</li>
-    </ul>
-  </section>
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/button"
+        importComponent="ButtonComponent"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API</h2>
+        <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
 </doc-page>

@@ -1,4 +1,6 @@
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { SwitchComponent } from '@kinetic-ui/core/switch';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';
@@ -19,10 +21,12 @@ import { JsonPipe } from '@angular/common';
     ReactiveFormsModule,
     JsonPipe,
     FormField,
-  ],
+    KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent
+  , ImportBlockComponent],
   templateUrl: './switch-doc.html',
 })
 export class SwitchDocComponent {
+  activeTab = signal('overview');
   // Live demos
   readonly checked1 = signal(false);
   readonly checked2 = signal(true);

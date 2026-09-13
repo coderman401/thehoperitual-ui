@@ -1,88 +1,108 @@
-<doc-page title="Avatar" description="Displays initials, fallback icons, or images for user profiles."
-  importPath="@kinetic-ui/core/avatar" importComponent="AvatarComponent">
-  <!-- ── API Reference ─────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">API Reference</h2>
-    <doc-api-table [properties]="inputs"></doc-api-table>
-    <doc-api-table [properties]="outputs"></doc-api-table>
-  </section>
-  <!-- ── Basic Usage ───────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Basic Usage</h2>
-    <p>Avatars can render text (labels), Material symbols (icons), or an external image source.</p>
-    <div class="doc-example">
-      <div class="doc-example-row" style="gap: 32px">
-        <kin-avatar label="KH" color="primary"></kin-avatar>
-        <kin-avatar icon="person" color="secondary"></kin-avatar>
-        <kin-avatar image="https://i.pravatar.cc/150?img=37"></kin-avatar>
-      </div>
-    </div>
-    <doc-code-block [code]="basicCode" language="html"></doc-code-block>
-  </section>
+<doc-page
+  title="Avatar"
+  description="Displays initials, fallback icons, or images for user profiles."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
 
-  <!-- ── Sizes ───────────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Colors & Sizes</h2>
-    <p>
-      Avatar colors range from <code>primary</code> to <code>danger</code>. Sizes range from
-      <code>sm</code> (small) to <code>2xl</code> (extra extra large).
-    </p>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-avatar size="sm" label="SM"></kin-avatar>
-        <kin-avatar size="md" label="MD" color="primary"></kin-avatar>
-        <kin-avatar size="lg" label="LG" color="secondary"></kin-avatar>
-        <kin-avatar size="xl" label="XL" color="success"></kin-avatar>
-        <kin-avatar size="2xl" label="2X" color="warning"></kin-avatar>
-      </div>
-      <div class="doc-example-row">
-        <kin-avatar size="sm" icon="person" color="primary"></kin-avatar>
-        <kin-avatar size="md" icon="person" color="primary"></kin-avatar>
-        <kin-avatar size="lg" icon="person" color="primary"></kin-avatar>
-        <kin-avatar size="xl" icon="person" color="primary"></kin-avatar>
-        <kin-avatar size="2xl" icon="person" color="primary"></kin-avatar>
-      </div>
-      <div class="doc-example-row">
-        <kin-avatar size="sm" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
-        <kin-avatar size="md" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
-        <kin-avatar size="lg" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
-        <kin-avatar size="xl" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
-        <kin-avatar size="2xl" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
-      </div>
-    </div>
-    <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
-  </section>
+    <kin-tab-panel value="overview">
+      <!-- ── Basic Usage ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          Avatars can render text (labels), Material symbols (icons), or an external image source.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row" style="gap: 32px">
+            <kin-avatar label="KH" color="primary"></kin-avatar>
+            <kin-avatar icon="person" color="secondary"></kin-avatar>
+            <kin-avatar image="https://i.pravatar.cc/150?img=37"></kin-avatar>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
 
-  <!-- ── Shapes ────────────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Shapes</h2>
-    <p>Use <code>shape="square"</code> for sharp, slightly rounded corners.</p>
-    <div class="doc-example">
-      <div class="doc-example-row" style="align-items: center; gap: 32px">
-        <kin-avatar shape="circle" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
-        <kin-avatar shape="square" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
-      </div>
-    </div>
-    <doc-code-block [code]="shapesCode" language="html"></doc-code-block>
-  </section>
+      <!-- ── Sizes ───────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors & Sizes</h2>
+        <p>
+          Avatar colors range from <code>primary</code> to <code>danger</code>. Sizes range from
+          <code>sm</code> (small) to <code>2xl</code> (extra extra large).
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-avatar size="sm" label="SM"></kin-avatar>
+            <kin-avatar size="md" label="MD" color="primary"></kin-avatar>
+            <kin-avatar size="lg" label="LG" color="secondary"></kin-avatar>
+            <kin-avatar size="xl" label="XL" color="success"></kin-avatar>
+            <kin-avatar size="2xl" label="2X" color="warning"></kin-avatar>
+          </div>
+          <div class="doc-example-row">
+            <kin-avatar size="sm" icon="person" color="primary"></kin-avatar>
+            <kin-avatar size="md" icon="person" color="primary"></kin-avatar>
+            <kin-avatar size="lg" icon="person" color="primary"></kin-avatar>
+            <kin-avatar size="xl" icon="person" color="primary"></kin-avatar>
+            <kin-avatar size="2xl" icon="person" color="primary"></kin-avatar>
+          </div>
+          <div class="doc-example-row">
+            <kin-avatar size="sm" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
+            <kin-avatar size="md" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
+            <kin-avatar size="lg" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
+            <kin-avatar size="xl" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
+            <kin-avatar size="2xl" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
 
-  <!-- ── Accessibility ─────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Accessibility</h2>
-    <ul>
-      <li>
-        The component visually represents an entity. If it is purely decorative,
-        <code>aria-hidden</code> is recommended on the parent element.
-      </li>
-      <li>
-        If it conveys information (e.g., user profile status), ensure adequate
-        <code>aria-label</code> or <code>title</code> is applied on the surrounding interactive
-        element.
-      </li>
-      <li>
-        Colors used for text labels inherently abide by WCAG AA 4.5:1 contrast standards when paired
-        with their semantic background colors.
-      </li>
-    </ul>
-  </section>
+      <!-- ── Shapes ────────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Shapes</h2>
+        <p>Use <code>shape="square"</code> for sharp, slightly rounded corners.</p>
+        <div class="doc-example">
+          <div class="doc-example-row" style="align-items: center; gap: 32px">
+            <kin-avatar shape="circle" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
+            <kin-avatar shape="square" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
+          </div>
+        </div>
+        <doc-code-block [code]="shapesCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Accessibility ─────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            The component visually represents an entity. If it is purely decorative,
+            <code>aria-hidden</code> is recommended on the parent element.
+          </li>
+          <li>
+            If it conveys information (e.g., user profile status), ensure adequate
+            <code>aria-label</code> or <code>title</code> is applied on the surrounding interactive
+            element.
+          </li>
+          <li>
+            Colors used for text labels inherently abide by WCAG AA 4.5:1 contrast standards when
+            paired with their semantic background colors.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/avatar"
+        importComponent="AvatarComponent"
+      ></doc-import-block>
+      <!-- ── API Reference ─────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table [properties]="inputs"></doc-api-table>
+        <doc-api-table [properties]="outputs"></doc-api-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
 </doc-page>

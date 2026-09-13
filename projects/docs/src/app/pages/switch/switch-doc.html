@@ -1,140 +1,141 @@
 <doc-page title="Switch">
   <p class="doc-description">An accessible, animated toggle switch designed for boolean states.</p>
 
-  <!-- ── Basic Usage ───────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Basic Usage</h2>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-switch
-          [checked]="checked1()"
-          (checkedChange)="checked1.set($event)"
-          label="Enable Wi-Fi"
-        ></kin-switch>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
 
-        <kin-switch [disabled]="true" label="Disabled"></kin-switch>
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-switch
+              [checked]="checked1()"
+              (checkedChange)="checked1.set($event)"
+              label="Enable Wi-Fi"
+            ></kin-switch>
+            <kin-switch [disabled]="true" label="Disabled"></kin-switch>
+            <kin-switch [disabled]="true" [checked]="true" label="Disabled"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
 
-        <kin-switch [disabled]="true" [checked]="true" label="Disabled"></kin-switch>
-      </div>
-    </div>
-    <doc-code-block [code]="basicCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-switch color="primary" [checked]="true" label="Primary"></kin-switch>
+            <kin-switch color="secondary" [checked]="true" label="Secondary"></kin-switch>
+            <kin-switch color="success" [checked]="true" label="Success"></kin-switch>
+            <kin-switch color="warning" [checked]="true" label="Warning"></kin-switch>
+            <kin-switch color="danger" [checked]="true" label="Danger"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="colorsCode" language="html"></doc-code-block>
+      </section>
 
-  <!-- ── Colors ────────────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Colors</h2>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-switch color="primary" [checked]="true" label="Primary"></kin-switch>
-        <kin-switch color="secondary" [checked]="true" label="Secondary"></kin-switch>
-        <kin-switch color="success" [checked]="true" label="Success"></kin-switch>
-        <kin-switch color="warning" [checked]="true" label="Warning"></kin-switch>
-        <kin-switch color="danger" [checked]="true" label="Danger"></kin-switch>
-      </div>
-    </div>
-    <doc-code-block [code]="colorsCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-switch size="sm" [checked]="true" label="Small"></kin-switch>
+            <kin-switch size="md" [checked]="true" label="Medium (default)"></kin-switch>
+            <kin-switch size="lg" [checked]="true" label="Large"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
 
-  <!-- ── Sizes ───────────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Sizes</h2>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-switch size="sm" [checked]="true" label="Small"></kin-switch>
-        <kin-switch size="md" [checked]="true" label="Medium (default)"></kin-switch>
-        <kin-switch size="lg" [checked]="true" label="Large"></kin-switch>
-      </div>
-    </div>
-    <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Shapes</h2>
+        <p>
+          By default, switches are fully rounded pills. Use <code>rectangular</code> for sharp
+          corners.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-switch [checked]="true" label="Pill (Default)"></kin-switch>
+            <kin-switch [rectangular]="true" [checked]="true" label="Rectangular"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="shapesCode" language="html"></doc-code-block>
+      </section>
 
-  <!-- ── Shapes ────────────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Shapes</h2>
-    <p>
-      By default, switches are fully rounded pills. Use <code>rectangular</code> for sharp corners.
-    </p>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-switch [checked]="true" label="Pill (Default)"></kin-switch>
-        <kin-switch [rectangular]="true" [checked]="true" label="Rectangular"></kin-switch>
-      </div>
-    </div>
-    <doc-code-block [code]="shapesCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom Icons</h2>
+        <p>
+          You can embed Material Symbols inside the thumb using <code>checkedIcon</code> and
+          <code>uncheckedIcon</code>.
+        </p>
+        <div class="doc-example">
+          <kin-switch
+            [checked]="checked3()"
+            (checkedChange)="checked3.set($event)"
+            checkedIcon="check"
+            uncheckedIcon="close"
+            label="Accept Terms"
+          ></kin-switch>
+        </div>
+        <doc-code-block [code]="iconsCode" language="html"></doc-code-block>
+      </section>
 
-  <!-- ── Icons ─────────────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Custom Icons</h2>
-    <p>
-      You can embed Material Symbols inside the thumb using <code>checkedIcon</code> and
-      <code>uncheckedIcon</code>.
-    </p>
-    <div class="doc-example">
-      <kin-switch
-        [checked]="checked3()"
-        (checkedChange)="checked3.set($event)"
-        checkedIcon="check"
-        uncheckedIcon="close"
-        label="Accept Terms"
-      ></kin-switch>
-    </div>
-    <doc-code-block [code]="iconsCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Label Position</h2>
+        <div class="doc-example">
+          <div class="doc-example-row" style="gap: 32px">
+            <kin-switch labelPosition="after" [checked]="true" label="Label After"></kin-switch>
+            <kin-switch labelPosition="before" [checked]="true" label="Label Before"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="labelPosCode" language="html"></doc-code-block>
+      </section>
 
-  <!-- ── Label Position ──────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Label Position</h2>
-    <div class="doc-example">
-      <div class="doc-example-row" style="gap: 32px">
-        <kin-switch labelPosition="after" [checked]="true" label="Label After"></kin-switch>
-        <kin-switch labelPosition="before" [checked]="true" label="Label Before"></kin-switch>
-      </div>
-    </div>
-    <doc-code-block [code]="labelPosCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Signal-driven Forms</h2>
+        <p>Fully supports <code>@angular/forms/signals</code> integration.</p>
+        <div class="doc-example">
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <kin-switch [formField]="prefsForm.wifi" label="Wi-Fi"></kin-switch>
+            <kin-switch [formField]="prefsForm.bluetooth" label="Bluetooth"></kin-switch>
+            <kin-switch [formField]="prefsForm.airplane" label="Airplane Mode"></kin-switch>
+            <h3 style="margin-top: 16px; margin-bottom: 0; font-size: 16px; font-weight: 600">
+              You chose:
+            </h3>
+            <p style="margin: 0; font-family: monospace">{{ prefsForm().value() | json }}</p>
+          </div>
+        </div>
+        <doc-code-block [code]="signalCode" language="html"></doc-code-block>
+      </section>
 
-  <!-- ── Signal Forms ──────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Signal-driven Forms</h2>
-    <p>Fully supports <code>&#64;angular/forms/signals</code> integration.</p>
-    <div class="doc-example">
-      <div style="display: flex; flex-direction: column; gap: 16px">
-        <!-- Simulated form binding via events for demo purposes -->
-        <kin-switch [formField]="prefsForm.wifi" label="Wi-Fi"></kin-switch>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Employs a visually hidden native
+            <code>&lt;input type="checkbox" role="switch"&gt;</code> allowing robust native keyboard
+            arrow-key navigation.
+          </li>
+          <li>
+            Focus visibility achieved strictly through contrasting <code>outline</code> and
+            <code>box-shadow</code>.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
 
-        <kin-switch [formField]="prefsForm.bluetooth" label="Bluetooth"></kin-switch>
-
-        <kin-switch [formField]="prefsForm.airplane" label="Airplane Mode"></kin-switch>
-        <h3 style="margin-top: 16px; margin-bottom: 0; font-size: 16px; font-weight: 600">
-          You chose:
-        </h3>
-        <p style="margin: 0; font-family: monospace">{{ prefsForm().value() | json }}</p>
-      </div>
-
-    </div>
-    <doc-code-block [code]="signalCode" language="html"></doc-code-block>
-  </section>
-
-  <!-- ── API Reference ─────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">API Reference</h2>
-    <doc-api-table [properties]="inputs"></doc-api-table>
-  </section>
-
-  <!-- ── Accessibility ─────────────────────────────────────────────────── -->
-  <section class="doc-section">
-    <h2 class="doc-section-title">Accessibility</h2>
-    <ul>
-      <li>
-        Employs a visually hidden native
-        <code>&lt;input type="checkbox" role="switch"&gt;</code> allowing robust native keyboard
-        arrow-key navigation.
-      </li>
-      <li>
-        Focus visibility achieved strictly through contrasting <code>outline</code> and
-        <code>box-shadow</code>.
-      </li>
-    </ul>
-  </section>
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/switch"
+        importComponent="SwitchComponent"
+      ></doc-import-block>
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table [properties]="inputs"></doc-api-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
 </doc-page>
