@@ -42,4 +42,8 @@ export const routes: Routes = [
     path: 'components/input',
     loadComponent: () => import('./pages/input/input-doc').then((m) => m.InputDocComponent),
   },
+  {
+    path: 'components/tabs',
+    loadComponent: () => import('./pages/tabs/tabs-doc').then((m) => m.TabsDocComponent),
+  },
 ];

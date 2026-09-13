@@ -1,0 +1,135 @@
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, KinTabContentDirective } from '@kinetic-ui/core/tabs';
+import { DocPageComponent } from '../../layout/doc-page';
+import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
+import { CodeBlockComponent } from '../../shared/code-block/code-block';
+
+@Component({
+  selector: 'doc-tabs',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    DocPageComponent,
+    KinTabsComponent,
+    KinTabListComponent,
+    KinTabComponent,
+    KinTabPanelComponent,
+    KinTabContentDirective,
+    ApiTableComponent,
+    CodeBlockComponent
+  ],
+  templateUrl: './tabs-doc.html',
+})
+export class TabsDocComponent {
+  selectedDefaultTab = signal('home');
+  selectedSegmentedTab = signal('monthly');
+  lazyTab = signal('instant');
+  alignTab = signal('first');
+  stretchTab = signal('yes');
+  scrollTab = signal('tab-5');
+
+  // Generate 20 tabs
+  manyTabs = Array.from({ length: 20 }, (_, i) => `tab-${i + 1}`);
+
+  // --- API Tables ---
+  tabListApi: ApiProperty[] = [
+    { name: 'variant', type: "'default' | 'segmented'", default: "'default'", description: 'The visual style variant of the tab list.' },
+    { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Controls the font size and padding.' },
+    { name: 'align', type: "'start' | 'center' | 'end'", default: "'start'", description: 'Controls the flex alignment of the tabs.' },
+    { name: 'stretch', type: 'boolean', default: 'false', description: 'Whether the tabs should stretch to fill the available width evenly.' },
+    { name: '[(selectedTab)]', type: 'ModelSignal<string>', default: 'undefined', description: 'Two-way binding for the active tab value.' },
+  ];
+
+  tabApi: ApiProperty[] = [
+    { name: 'value', type: 'string', default: 'undefined', description: 'The unique identifier for the tab (required).' },
+    { name: 'disabled', type: 'boolean', default: 'false', description: 'Whether the tab is disabled.' },
+  ];
+
+  tabPanelApi: ApiProperty[] = [
+    { name: 'value', type: 'string', default: 'undefined', description: 'The unique identifier matching the tab value (required).' },
+  ];
+
+  tabContentApi: ApiProperty[] = [
+    { name: '*kinTabContent', type: 'Directive', default: '-', description: 'Structural directive to enable lazy loading (deferrable content) for the tab panel.' },
+  ];
+
+  // --- Code Snippets ---
+  defaultTabsCode = `<kin-tabs>
+  <kin-tab-list [(selectedTab)]="activeTab">
+    <button kin-tab value="home">
+      <span class="material-symbols-rounded">home</span> Home
+    </button>
+    <button kin-tab value="profile">Profile</button>
+    <button kin-tab value="settings" disabled>Settings</button>
+  </kin-tab-list>
+
+  <kin-tab-panel value="home">
+    <p>Welcome to the home tab!</p>
+  </kin-tab-panel>
+
+  <kin-tab-panel value="profile">
+    <p>This is the profile tab content.</p>
+  </kin-tab-panel>
+
+  <kin-tab-panel value="settings">
+    <p>Settings are disabled.</p>
+  </kin-tab-panel>
+</kin-tabs>`;
+
+  segmentedTabsCode = `<kin-tabs>
+  <kin-tab-list variant="segmented" [(selectedTab)]="billingCycle">
+    <button kin-tab value="monthly">Monthly billing</button>
+    <button kin-tab value="yearly">Yearly billing (-20%)</button>
+  </kin-tab-list>
+
+  <kin-tab-panel value="monthly">
+    <p>You selected monthly billing at $10/mo.</p>
+  </kin-tab-panel>
+
+  <kin-tab-panel value="yearly">
+    <p>You selected yearly billing at $96/yr.</p>
+  </kin-tab-panel>
+</kin-tabs>`;
+
+  lazyTabsCode = `<kin-tabs>
+  <kin-tab-list [(selectedTab)]="lazyTab">
+    <button kin-tab value="instant">Instant</button>
+    <button kin-tab value="deferred">Deferred Content</button>
+  </kin-tab-list>
+
+  <kin-tab-panel value="instant">
+    <p>This content renders immediately.</p>
+  </kin-tab-panel>
+
+  <kin-tab-panel value="deferred">
+    <ng-template kinTabContent>
+      <!-- Complex components placed here will not instantiate until the tab is opened -->
+      <app-heavy-chart></app-heavy-chart>
+    </ng-template>
+  </kin-tab-panel>
+</kin-tabs>`;
+
+  alignTabsCode = `<kin-tabs>
+  <kin-tab-list align="center" [(selectedTab)]="alignTab">
+    <button kin-tab value="start">Left</button>
+    <button kin-tab value="center">Center</button>
+    <button kin-tab value="end">Right</button>
+  </kin-tab-list>
+</kin-tabs>`;
+
+  stretchTabsCode = `<kin-tabs>
+  <kin-tab-list [stretch]="true" [(selectedTab)]="stretchTab">
+    <button kin-tab value="yes">Yes</button>
+    <button kin-tab value="no">No</button>
+    <button kin-tab value="maybe">Maybe</button>
+  </kin-tab-list>
+</kin-tabs>`;
+
+  scrollTabsCode = `<kin-tabs>
+  <kin-tab-list [(selectedTab)]="scrollTab">
+    @for (tab of manyTabs; track tab) {
+      <button kin-tab [value]="tab">Item {{ $index + 1 }}</button>
+    }
+  </kin-tab-list>
+</kin-tabs>`;
+}

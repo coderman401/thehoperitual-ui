@@ -1,0 +1,229 @@
+@use '../tokens/mixins' as m;
+
+.kin-tabs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+// ── Tab List ─────────────────────────────────────────────────────────────
+.kin-tab-list {
+  display: block;
+  width: 100%;
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 100%;
+  }
+
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    appearance: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--kin-color-on-surface-variant);
+    padding: 0 var(--space-2);
+    align-self: stretch;
+    z-index: 2;
+    @include m.transition(color, background-color);
+    border-radius: var(--radius-sm);
+
+    &:hover:not(:disabled) {
+      color: var(--kin-color-on-surface);
+      background-color: var(--kin-color-surface-container-high);
+    }
+
+    &:disabled {
+      @include m.disabled();
+    }
+  }
+
+  &__scroll-container {
+    flex: 1;
+    overflow-x: auto;
+    // We add padding and negative margin vertically so that
+    // the focus ring (box-shadow) on tabs does not get clipped
+    // by the block formatting context created by overflow-x.
+    padding: var(--space-1) 0;
+    margin: calc(var(--space-1) * -1) 0;
+    scrollbar-width: none; // Firefox
+
+    &::-webkit-scrollbar {
+      display: none; // Chrome/Safari
+    }
+  }
+
+  &__flex-container {
+    display: inline-flex;
+    position: relative;
+    align-items: stretch;
+    width: 100%; // Ensure it can fill container for alignment/stretch
+  }
+
+  // ── Alignment ─────────────────────────────────────────────────────────────
+  &--align-start .kin-tab-list__flex-container {
+    justify-content: flex-start;
+  }
+  &--align-center .kin-tab-list__flex-container {
+    justify-content: center;
+  }
+  &--align-end .kin-tab-list__flex-container {
+    justify-content: flex-end;
+  }
+
+  // ── Stretch ───────────────────────────────────────────────────────────────
+  &--stretch {
+    .kin-tab-list__flex-container {
+      display: flex;
+      width: 100%;
+    }
+    .kin-tab {
+      flex: 1;
+    }
+  }
+
+  &__indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background-color: var(--kin-color-primary);
+    @include m.transition(transform, width);
+    transform-origin: left;
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+// ── Default Variant ──────────────────────────────────────────────────────
+.kin-tab-list--default {
+  .kin-tab-list__wrapper {
+    border-bottom: 1px solid var(--kin-color-outline-variant);
+  }
+
+  .kin-tab {
+    appearance: none;
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    color: var(--kin-color-on-surface-variant);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-sm);
+    font-family: inherit;
+    position: relative;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    @include m.transition(color);
+    @include m.focus-inset();
+
+    &--selected {
+      color: var(--kin-color-primary);
+    }
+
+    &:hover:not(.kin-tab--selected):not(.kin-tab--disabled) {
+      color: var(--kin-color-on-surface);
+    }
+
+    &--disabled {
+      @include m.disabled();
+    }
+  }
+}
+
+// ── Segmented Variant ────────────────────────────────────────────────────
+.kin-tab-list--segmented {
+  .kin-tab-list__flex-container {
+    background: var(--kin-color-outline-variant);
+    border-radius: var(--radius-sm);
+    padding: var(--space-1);
+    gap: var(--space-1);
+    display: flex;
+    width: 100%;
+  }
+
+  .kin-tab-list__indicator {
+    height: calc(100% - var(--space-1) * 2);
+    bottom: var(--space-1);
+    background: var(--kin-color-surface);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-surface-hover);
+    z-index: 0; // Behind the tabs
+  }
+
+  .kin-tab {
+    appearance: none;
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    cursor: pointer;
+    position: relative;
+    z-index: 1; // Above the indicator
+    border-radius: var(--radius-md); // DO NOT CHANGE THIS (User rule)
+    color: var(--kin-color-on-surface-variant);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-sm);
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    flex: 1;
+    @include m.transition(color);
+    @include m.focus-inset();
+
+    &--selected {
+      color: var(--kin-color-on-surface);
+    }
+
+    &:hover:not(.kin-tab--selected):not(.kin-tab--disabled) {
+      color: var(--kin-color-on-surface);
+    }
+
+    &--disabled {
+      @include m.disabled();
+    }
+  }
+}
+
+// ── Tab Panel ────────────────────────────────────────────────────────────
+.kin-tab-panel {
+  display: none;
+  padding: var(--space-4) 0;
+
+  &--visible {
+    display: block;
+    animation: kin-tab-enter var(--duration-base) var(--ease-out) forwards;
+  }
+}
+
+@keyframes kin-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── Sizes ────────────────────────────────────────────────────────────────
+.kin-tab-list--sm .kin-tab {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-xs);
+}
+
+.kin-tab-list--lg .kin-tab {
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--font-size-md);
+}
