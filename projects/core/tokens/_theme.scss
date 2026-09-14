@@ -8,7 +8,7 @@
   $secondary,
   $tertiary: #f43f5e,
   $success:  #10b981,
-  $error:    #ef4444,
+  $danger:    #ef4444,
   $warning:  #f59e0b,
   $info:     #3b82f6
 ) {
@@ -17,7 +17,7 @@
   @include generate-palette('secondary', $secondary, false);
   @include generate-palette('tertiary', $tertiary, false);
   @include generate-palette('success', $success, false);
-  @include generate-palette('error', $error, false);
+  @include generate-palette('danger', $danger, false);
   @include generate-palette('warning', $warning, false);
   @include generate-palette('info', $info, false);
 
@@ -66,7 +66,7 @@
   $secondary,
   $tertiary: #fb7185,
   $success:  #34d399,
-  $error:    #f87171,
+  $danger:    #f87171,
   $warning:  #fbbf24,
   $info:     #60a5fa
 ) {
@@ -75,7 +75,7 @@
   @include generate-palette('secondary', $secondary, true);
   @include generate-palette('tertiary', $tertiary, true);
   @include generate-palette('success', $success, true);
-  @include generate-palette('error', $error, true);
+  @include generate-palette('danger', $danger, true);
   @include generate-palette('warning', $warning, true);
   @include generate-palette('info', $info, true);
 

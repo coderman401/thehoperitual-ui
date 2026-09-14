@@ -113,13 +113,7 @@
   width: 100%;
 }
 
-$colors: (
-  'primary': 'primary',
-  'secondary': 'secondary',
-  'success': 'success',
-  'danger': 'error',
-  'warning': 'warning',
-);
+$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
 
 // ── Raised ───────────────────────────────────────────────────────────
 .kin-btn--raised {
@@ -137,19 +131,19 @@ $colors: (
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $variant, $css-var in $colors {
-    &.kin-btn--#{$variant} {
-      background: var(--kin-color-#{$css-var});
-      color: var(--kin-color-on-#{$css-var});
-      box-shadow: var(--shadow-#{$css-var}-light);
+  @each $color in $colors {
+    &.kin-btn--#{$color} {
+      background: var(--kin-color-#{$color});
+      color: var(--kin-color-on-#{$color});
+      box-shadow: var(--shadow-#{$color}-light);
 
       &:hover:not([disabled]),
       &:focus-visible {
-        box-shadow: var(--shadow-#{$css-var});
-        filter: brightness(1.08);
+        box-shadow: var(--shadow-#{$color});
+        background-color: var(--kin-color-#{$color}-active);
       }
 
-      @include m.focus-ring(var(--kin-color-#{$css-var}));
+      @include m.focus-ring(var(--kin-color-#{$color}));
     }
   }
 }
@@ -168,17 +162,17 @@ $colors: (
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $variant, $css-var in $colors {
-    &.kin-btn--#{$variant} {
-      background: var(--kin-color-#{$css-var});
-      color: var(--kin-color-on-#{$css-var});
+  @each $color in $colors {
+    &.kin-btn--#{$color} {
+      background: var(--kin-color-#{$color});
+      color: var(--kin-color-on-#{$color});
 
       &:hover:not([disabled]),
       &:focus-visible {
-        filter: brightness(1.08);
+        background-color: var(--kin-color-#{$color}-active);
       }
 
-      @include m.focus-ring(var(--kin-color-#{$css-var}));
+      @include m.focus-ring(var(--kin-color-#{$color}));
     }
   }
 }
@@ -199,17 +193,17 @@ $colors: (
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $variant, $css-var in $colors {
-    &.kin-btn--#{$variant} {
-      border: 1.5px solid var(--kin-color-#{$css-var});
-      color: var(--kin-color-#{$css-var});
+  @each $color in $colors {
+    &.kin-btn--#{$color} {
+      border: 1.5px solid var(--kin-color-#{$color});
+      color: var(--kin-color-#{$color});
 
       &:hover:not([disabled]),
       &:focus-visible {
-        background: color-mix(in srgb, var(--kin-color-#{$css-var}) 10%, transparent);
+        background: color-mix(in srgb, var(--kin-color-#{$color}) 10%, transparent);
       }
 
-      @include m.focus-ring(var(--kin-color-#{$css-var}));
+      @include m.focus-ring(var(--kin-color-#{$color}));
     }
   }
 }
@@ -228,13 +222,13 @@ $colors: (
 
   &.kin-btn--neutral {
     color: var(--kin-color-on-surface);
-    // @include m.focus-ring(var(--kin-color-#{$css-var}));
+    // @include m.focus-ring(var(--kin-color-#{$color}));
   }
 
-  @each $variant, $css-var in $colors {
-    &.kin-btn--#{$variant} {
-      color: var(--kin-color-#{$css-var});
-      // @include m.focus-ring(var(--kin-color-#{$css-var}));
+  @each $color in $colors {
+    &.kin-btn--#{$color} {
+      color: var(--kin-color-#{$color});
+      // @include m.focus-ring(var(--kin-color-#{$color}));
     }
   }
 }
@@ -256,16 +250,16 @@ $colors: (
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $variant, $css-var in $colors {
-    &.kin-btn--#{$variant} {
-      color: var(--kin-color-#{$css-var});
+  @each $color in $colors {
+    &.kin-btn--#{$color} {
+      color: var(--kin-color-#{$color});
 
       &:hover:not([disabled]),
       &:focus-visible {
-        background: color-mix(in srgb, var(--kin-color-#{$css-var}) 10%, transparent);
+        background: color-mix(in srgb, var(--kin-color-#{$color}) 10%, transparent);
       }
 
-      @include m.focus-ring(var(--kin-color-#{$css-var}));
+      @include m.focus-ring(var(--kin-color-#{$color}));
     }
   }
 }
@@ -310,16 +304,16 @@ $colors: (
     @include m.focus-ring(var(--kin-color-neutral), var(--radius-full));
   }
 
-  @each $variant, $css-var in $colors {
-    &.kin-btn--#{$variant} {
-      color: var(--kin-color-#{$css-var});
+  @each $color in $colors {
+    &.kin-btn--#{$color} {
+      color: var(--kin-color-#{$color});
 
       &:hover:not([disabled]),
       &:focus-visible {
-        background: color-mix(in srgb, var(--kin-color-#{$css-var}) 10%, transparent);
+        background: color-mix(in srgb, var(--kin-color-#{$color}) 10%, transparent);
       }
 
-      @include m.focus-ring(var(--kin-color-#{$css-var}), var(--radius-full));
+      @include m.focus-ring(var(--kin-color-#{$color}), var(--radius-full));
     }
   }
 }
@@ -355,15 +349,15 @@ $colors: (
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $variant, $css-var in $colors {
-    &.kin-btn--#{$variant} {
-      background: var(--gradient-#{$css-var});
+  @each $color in $colors {
+    &.kin-btn--#{$color} {
+      background: var(--gradient-#{$color});
       color: var(--kin-color-on-gradient);
-      box-shadow: var(--shadow-#{$css-var}-light);
+      box-shadow: var(--shadow-#{$color}-light);
 
       &:hover:not([disabled]),
       &:focus-visible {
-        box-shadow: var(--shadow-#{$css-var});
+        box-shadow: var(--shadow-#{$color});
 
         &::after {
           background: color-mix(in srgb, white 10%, transparent);
@@ -374,7 +368,7 @@ $colors: (
         background: color-mix(in srgb, black 6%, transparent);
       }
 
-      @include m.focus-ring(var(--kin-color-#{$css-var}));
+      @include m.focus-ring(var(--kin-color-#{$color}));
     }
   }
 }
@@ -386,9 +380,9 @@ $colors: (
     @include m.focus-ring(var(--kin-color-neutral), var(--radius-2xl));
   }
 
-  @each $variant, $css-var in $colors {
-    &.kin-btn--#{$variant} {
-      @include m.focus-ring(var(--kin-color-#{$css-var}), var(--radius-2xl));
+  @each $color in $colors {
+    &.kin-btn--#{$color} {
+      @include m.focus-ring(var(--kin-color-#{$color}), var(--radius-2xl));
     }
   }
 }

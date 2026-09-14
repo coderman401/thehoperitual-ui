@@ -46,4 +46,12 @@ export const routes: Routes = [
     path: 'components/tabs',
     loadComponent: () => import('./pages/tabs/tabs-doc').then((m) => m.TabsDocComponent),
   },
+  {
+    path: 'components/dialog',
+    loadComponent: () => import('./pages/dialog/dialog-doc').then((m) => m.DialogDocComponent),
+  },
+  {
+    path: 'components/confirm-dialog',
+    loadComponent: () => import('./pages/confirm-dialog/confirm-dialog-doc').then((m) => m.ConfirmDialogDocComponent),
+  },
 ];

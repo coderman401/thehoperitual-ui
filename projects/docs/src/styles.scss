@@ -23,3 +23,17 @@ html[data-color-theme="teal-blue"] {
     @include ui.define-dark-theme(#2dd4bf, #60a5fa);
   }
 }
+
+
+.my-custom-backdrop {
+  background-color: color-mix(in srgb, var(--kin-color-primary) 20%, transparent) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.my-custom-dialog {
+  background: color-mix(in srgb, var(--kin-color-primary) 10%, var(--kin-color-surface)) !important;
+  color: var(--kin-color-primary) !important;
+  border: 1px solid var(--kin-color-primary) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px -10px color-mix(in srgb, var(--kin-color-primary) 30%, transparent) !important;
+}

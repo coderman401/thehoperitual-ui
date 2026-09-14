@@ -1,0 +1,235 @@
+<doc-page title="Dialog" description="A lightweight, declarative modal component built completely without CDK. Features native focus trapping, modern CSS animations, and light-dismiss.">
+  <kin-tabs>
+    <kin-tab-list [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <doc-import-block importPath="@kinetic-ui/core/dialog" importComponent="KinDialogComponent, KinDialogHeaderComponent, KinDialogContentComponent, KinDialogActionsComponent"></doc-import-block>
+
+      <!-- ── Basic Usage ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          Bind a boolean signal to the <code>[(open)]</code> input. The dialog handles the native <code>showModal()</code> API under the hood, guaranteeing it is rendered in the top-layer regardless of z-index.
+        </p>
+        <div class="doc-example">
+          <button kin-button (click)="isBasicOpen.set(true)">Open Basic Dialog</button>
+
+          <kin-dialog [(open)]="isBasicOpen">
+            <kin-dialog-header>Action Required</kin-dialog-header>
+
+            <kin-dialog-content>
+              <p style="margin-top: 0">This is a native dialog built without CDK. It uses modern CSS for animations and native focus management. Try pressing the <strong>ESC</strong> key or clicking outside to close it.</p>
+            </kin-dialog-content>
+
+            <kin-dialog-actions>
+              <button kin-button variant="outlined" (click)="isBasicOpen.set(false)">Cancel</button>
+              <button kin-button (click)="isBasicOpen.set(false)">Confirm</button>
+            </kin-dialog-actions>
+          </kin-dialog>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Mode ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Dialog vs Modal</h2>
+        <p>
+          By default, <code>&lt;kin-dialog&gt;</code> opens as a <code>modal</code> (blocking interaction, rendering a backdrop, and locking body scroll). Set <code>mode="dialog"</code> to render it as a non-modal dialog that floats over the content without blocking page interaction.
+        </p>
+        <div class="doc-example">
+          <button kin-button variant="outlined" (click)="isNonModalOpen.set(true)">Open Non-Modal Dialog</button>
+
+          <kin-dialog mode="dialog" [(open)]="isNonModalOpen">
+            <kin-dialog-header>Non-Modal Dialog</kin-dialog-header>
+            <kin-dialog-content>
+              <p>This is a non-modal dialog. You can still interact with the page behind it, and there is no backdrop.</p>
+            </kin-dialog-content>
+            <kin-dialog-actions>
+              <button kin-button (click)="isNonModalOpen.set(false)">Close</button>
+            </kin-dialog-actions>
+          </kin-dialog>
+        </div>
+        <doc-code-block [code]="nonModalCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Sizes ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <p>
+          Set the <code>size</code> input to control the width of the dialog. Options are <code>sm</code>, <code>md</code> (default), <code>lg</code>, and <code>fullscreen</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button variant="outlined" size="sm" (click)="isSmallOpen.set(true)">Small Dialog</button>
+            <button kin-button variant="outlined" size="sm" (click)="isMediumOpen.set(true)">Medium Dialog</button>
+            <button kin-button variant="outlined" size="sm" (click)="isLargeOpen.set(true)">Large Dialog</button>
+            <button kin-button variant="outlined" size="sm" (click)="isFullscreenOpen.set(true)">Fullscreen Dialog</button>
+          </div>
+          
+          <kin-dialog size="sm" [(open)]="isSmallOpen">
+            <kin-dialog-header>Small Dialog</kin-dialog-header>
+            <kin-dialog-content>Content for small dialog.</kin-dialog-content>
+            <kin-dialog-actions><button kin-button (click)="isSmallOpen.set(false)">Close</button></kin-dialog-actions>
+          </kin-dialog>
+          
+          <kin-dialog size="md" [(open)]="isMediumOpen">
+            <kin-dialog-header>Medium Dialog</kin-dialog-header>
+            <kin-dialog-content>Content for medium dialog.</kin-dialog-content>
+            <kin-dialog-actions><button kin-button (click)="isMediumOpen.set(false)">Close</button></kin-dialog-actions>
+          </kin-dialog>
+
+          <kin-dialog size="lg" [(open)]="isLargeOpen">
+            <kin-dialog-header>Large Dialog</kin-dialog-header>
+            <kin-dialog-content>Content for large dialog.</kin-dialog-content>
+            <kin-dialog-actions><button kin-button (click)="isLargeOpen.set(false)">Close</button></kin-dialog-actions>
+          </kin-dialog>
+
+          <kin-dialog size="fullscreen" [(open)]="isFullscreenOpen">
+            <kin-dialog-header>Fullscreen Dialog</kin-dialog-header>
+            <kin-dialog-content>Content for fullscreen dialog.</kin-dialog-content>
+            <kin-dialog-actions><button kin-button (click)="isFullscreenOpen.set(false)">Close</button></kin-dialog-actions>
+          </kin-dialog>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Positioning ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Positioning</h2>
+        <p>
+          You can change the position of the dialog using the <code>position</code> input.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button variant="outlined" size="sm" (click)="dialogPosition.set('top-left'); isPosOpen.set(true)">Top Left</button>
+            <button kin-button variant="outlined" size="sm" (click)="dialogPosition.set('top'); isPosOpen.set(true)">Top</button>
+            <button kin-button variant="outlined" size="sm" (click)="dialogPosition.set('top-right'); isPosOpen.set(true)">Top Right</button>
+            <button kin-button variant="outlined" size="sm" (click)="dialogPosition.set('left'); isPosOpen.set(true)">Left</button>
+            <button kin-button variant="outlined" size="sm" (click)="dialogPosition.set('center'); isPosOpen.set(true)">Center</button>
+            <button kin-button variant="outlined" size="sm" (click)="dialogPosition.set('right'); isPosOpen.set(true)">Right</button>
+            <button kin-button variant="outlined" size="sm" (click)="dialogPosition.set('bottom-left'); isPosOpen.set(true)">Bottom Left</button>
+            <button kin-button variant="outlined" size="sm" (click)="dialogPosition.set('bottom'); isPosOpen.set(true)">Bottom</button>
+            <button kin-button variant="outlined" size="sm" (click)="dialogPosition.set('bottom-right'); isPosOpen.set(true)">Bottom Right</button>
+          </div>
+
+          <kin-dialog [position]="dialogPosition()" [(open)]="isPosOpen">
+            <kin-dialog-header>Positioned Dialog</kin-dialog-header>
+            <kin-dialog-content>
+              <p>This dialog appears at the <strong>{{ dialogPosition() }}</strong>.</p>
+            </kin-dialog-content>
+            <kin-dialog-actions>
+              <button kin-button (click)="isPosOpen.set(false)">Close</button>
+            </kin-dialog-actions>
+          </kin-dialog>
+        </div>
+        <doc-code-block [code]="positionCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Popover Mode ────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Popover Mode</h2>
+        <p>
+          Set <code>mode="popover"</code> to use the native HTML5 Popover API. It renders without a backdrop, allowing you to interact with the background while staying in the top layer. It light-dismisses automatically when you click outside.
+        </p>
+        <div class="doc-example">
+          <button kin-button color="primary" (click)="isPopoverOpen.set(true)">Open Settings Popover</button>
+
+          <kin-dialog mode="popover" position="top-right" [(open)]="isPopoverOpen">
+            <kin-dialog-header>User Settings</kin-dialog-header>
+            <kin-dialog-content>
+              <p>This is a popover! It doesn't have a modal backdrop, allowing you to interact with the background.</p>
+              <p>It uses the native HTML5 Popover API and light dismisses automatically.</p>
+            </kin-dialog-content>
+            <kin-dialog-actions>
+              <button kin-button (click)="isPopoverOpen.set(false)">Done</button>
+            </kin-dialog-actions>
+          </kin-dialog>
+        </div>
+        <doc-code-block [code]="popoverCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Custom Classes ────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        
+        <h2 class="doc-section-title">Custom Classes</h2>
+        <p>
+          You can pass a <code>customClass</code> and a <code>backdropClass</code> to deeply customize the dialog and its backdrop styling.
+        </p>
+        <div class="doc-example">
+          <button kin-button color="primary" (click)="isCustomOpen.set(true)">Open Radically Custom Dialog</button>
+
+          <kin-dialog [(open)]="isCustomOpen" customClass="my-custom-dialog" backdropClass="my-custom-backdrop">
+            <kin-dialog-header>Radically Custom Dialog</kin-dialog-header>
+            <kin-dialog-content>
+              <p>This dialog uses standard CSS classes to completely override its visual appearance and the backdrop, without needing any weird <code>::backdrop</code> pseudo-selectors!</p>
+            </kin-dialog-content>
+            <kin-dialog-actions>
+              <button kin-button variant="filled" color="primary" (click)="isCustomOpen.set(false)">Awesome</button>
+            </kin-dialog-actions>
+          </kin-dialog>
+        </div>
+        <doc-code-block [code]="customClassCode" language="html"></doc-code-block>
+      </section>
+
+
+
+      <!-- ── Disable Close ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Disable Close</h2>
+        <p>
+          Set <code>[disableClose]="true"</code> to prevent the dialog from closing when the user clicks the backdrop or presses the ESC key. The user must use the action buttons to proceed.
+        </p>
+        <div class="doc-example">
+          <button kin-button color="danger" (click)="isPreventCloseOpen.set(true)">Open Strict Dialog</button>
+
+          <kin-dialog [(open)]="isPreventCloseOpen" [disableClose]="true">
+            <kin-dialog-header>Strict Action</kin-dialog-header>
+            <kin-dialog-content>
+              <p>You must click a button below to close this dialog. Clicking the backdrop or pressing ESC will not work.</p>
+            </kin-dialog-content>
+            <kin-dialog-actions>
+              <button kin-button color="danger" (click)="isPreventCloseOpen.set(false)">I Agree</button>
+            </kin-dialog-actions>
+          </kin-dialog>
+        </div>
+        <doc-code-block [code]="preventCloseCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Accessibility ─────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>Uses the native HTML5 <code>&lt;dialog&gt;</code> element, automatically mapping to the ARIA <code>dialog</code> role.</li>
+          <li>Focus is natively trapped inside the dialog by the browser engine.</li>
+          <li>Provides <code>ariaLabel</code> and <code>ariaLabelledBy</code> inputs to announce the dialog purpose to screen readers.</li>
+          <li>Animations use <code>transition-behavior: allow-discrete</code> to keep the element in the DOM until the animation completes, preventing screen reader glitches.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+
+        <h3 class="doc-api-heading">kin-dialog</h3>
+        <doc-api-table [properties]="api"></doc-api-table>
+
+
+
+
+        <h3 class="doc-api-heading">Sub-components</h3>
+        <p class="doc-api-subheading">
+          These components are purely structural and do not have any TypeScript inputs or outputs.
+        </p>
+        <ul class="doc-api-list">
+          <li><code>&lt;kin-dialog-header&gt;</code> - Renders the title section with appropriate padding and typography.</li>
+          <li><code>&lt;kin-dialog-content&gt;</code> - Renders the scrollable body of the dialog.</li>
+          <li><code>&lt;kin-dialog-actions&gt;</code> - Renders the footer actions area, aligned to the end.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

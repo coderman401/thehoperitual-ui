@@ -1,0 +1,194 @@
+
+@use '../tokens/mixins' as m;
+
+/*
+  Since the <dialog> breaks out of all positioning contexts and lives in the top layer,
+  we don't need any complex wrapper logic. The kin-dialog-wrapper host can be display: contents.
+*/
+.kin-dialog-wrapper {
+  display: contents;
+}
+
+/* 
+  The native dialog element is now just a full-screen flex container.
+  This allows us to use our own custom .kin-dialog-backdrop element inside it, 
+  which makes customizing the backdrop with a simple class completely trivial!
+*/
+.kin-dialog {
+  /* Reset */
+  margin: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* Flexbox for centering the container */
+  display: none; /* Default closed state */
+  align-items: center;
+  justify-content: center;
+}
+
+/* Open state */
+.kin-dialog[open],
+.kin-dialog:popover-open {
+  display: flex;
+}
+
+/* Remove native backdrop completely because we use our own */
+.kin-dialog::backdrop {
+  display: none;
+  background: transparent;
+}
+
+/* The custom backdrop */
+.kin-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(2px);
+  z-index: -1;
+
+  transition: background-color var(--duration-base, 200ms) ease-out,
+              backdrop-filter var(--duration-base, 200ms) ease-out;
+}
+
+/* When dialog/popover is open, animate the backdrop */
+.kin-dialog[open] .kin-dialog-backdrop,
+.kin-dialog:popover-open .kin-dialog-backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+
+  @starting-style {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}
+
+/* Non-modal dialogs and popovers shouldn't block background interactions */
+.kin-dialog[data-mode="dialog"],
+.kin-dialog[data-mode="popover"] {
+  pointer-events: none;
+}
+.kin-dialog[data-mode="dialog"] .kin-dialog-container,
+.kin-dialog[data-mode="popover"] .kin-dialog-container {
+  pointer-events: auto;
+}
+.kin-dialog[data-mode="dialog"] .kin-dialog-backdrop {
+  /* No backdrop color/blur for non-modals */
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+}
+
+/* Positioning Variants */
+.kin-dialog--pos-top { align-items: flex-start; padding-top: var(--space-4); }
+.kin-dialog--pos-bottom { align-items: flex-end; padding-bottom: var(--space-4); }
+.kin-dialog--pos-left { justify-content: flex-start; padding-left: var(--space-4); }
+.kin-dialog--pos-right { justify-content: flex-end; padding-right: var(--space-4); }
+.kin-dialog--pos-top-left { align-items: flex-start; justify-content: flex-start; padding-top: var(--space-4); padding-left: var(--space-4); }
+.kin-dialog--pos-top-right { align-items: flex-start; justify-content: flex-end; padding-top: var(--space-4); padding-right: var(--space-4); }
+.kin-dialog--pos-bottom-left { align-items: flex-end; justify-content: flex-start; padding-bottom: var(--space-4); padding-left: var(--space-4); }
+.kin-dialog--pos-bottom-right { align-items: flex-end; justify-content: flex-end; padding-bottom: var(--space-4); padding-right: var(--space-4); }
+
+
+/* Inner Container (The actual dialog box) */
+.kin-dialog-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  /* Apply Kinetic UI Styles */
+  background-color: var(--kin-color-surface);
+  color: var(--kin-color-on-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  
+  max-width: 90vw;
+  max-height: 90vh;
+  width: 100%;
+  height: 100%;
+
+  /* Animation - Base (closed) state */
+  opacity: 0;
+  transform: scale(0.95) translateY(10px);
+  
+  /* MANDATORY: transition display and overlay for top-layer elements */
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: var(--duration-base, 200ms);
+  transition-timing-function: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  transition-behavior: allow-discrete;
+}
+
+/* Trigger animation when open */
+.kin-dialog[open] .kin-dialog-container,
+.kin-dialog:popover-open .kin-dialog-container {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .kin-dialog-container {
+    transform: none;
+    transition-duration: var(--duration-fast, 120ms);
+  }
+  .kin-dialog[open] .kin-dialog-container,
+  .kin-dialog:popover-open .kin-dialog-container {
+    transform: none;
+    @starting-style {
+      transform: none;
+    }
+  }
+}
+
+/* Sizing Variants (Applied via JS to .kin-dialog but target .kin-dialog-container) */
+.kin-dialog--sm .kin-dialog-container { width: 400px; height: auto; }
+.kin-dialog--md .kin-dialog-container { width: 560px; height: auto; }
+.kin-dialog--lg .kin-dialog-container { width: 800px; height: auto; }
+.kin-dialog--fullscreen .kin-dialog-container {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0;
+}
+
+/* Sub-components */
+.kin-dialog-header {
+  padding: var(--space-6);
+  padding-bottom: var(--space-4);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  flex-shrink: 0;
+}
+
+.kin-dialog-content {
+  padding: 0 var(--space-6);
+  overflow-y: auto;
+  flex-grow: 1;
+  /* Add margin bottom to separate from actions if needed */
+  margin-bottom: var(--space-6);
+}
+
+.kin-dialog-actions {
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  border-bottom-left-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
+}
+
+/* Adjust radius for fullscreen */
+.kin-dialog--fullscreen .kin-dialog-actions {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}

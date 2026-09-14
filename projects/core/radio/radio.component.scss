@@ -16,13 +16,7 @@ $sizes: (
   ),
 );
 
-$colors: (
-  'primary': 'primary',
-  'secondary': 'secondary',
-  'success': 'success',
-  'danger': 'error',
-  'warning': 'warning',
-);
+$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
 
 .kin-radio {
   display: inline-flex;
@@ -106,28 +100,28 @@ $colors: (
   }
 
   // Color variants
-  @each $variant, $css-var in $colors {
-    &--#{$variant} {
+  @each $color in $colors {
+    &--#{$color} {
       .kin-radio__native:focus-visible ~ .kin-radio__box {
-        border-color: var(--kin-color-#{$css-var});
+        border-color: var(--kin-color-#{$color});
         box-shadow: 0
           0
           0
           var(--space-1)
-          color-mix(in srgb, var(--kin-color-#{$css-var}) 40%, transparent);
+          color-mix(in srgb, var(--kin-color-#{$color}) 40%, transparent);
       }
 
       &:not(.kin-radio--disabled) .kin-radio__label-wrap:hover .kin-radio__box {
-        border-color: var(--kin-color-#{$css-var});
+        border-color: var(--kin-color-#{$color});
       }
 
       .kin-radio__inner {
-        background: var(--kin-color-#{$css-var});
+        background: var(--kin-color-#{$color});
       }
 
       &.kin-radio--checked {
         .kin-radio__box {
-          border-color: var(--kin-color-#{$css-var});
+          border-color: var(--kin-color-#{$color});
         }
       }
     }

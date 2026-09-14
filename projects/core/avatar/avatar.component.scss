@@ -27,13 +27,7 @@ $sizes: (
     icon-size: 5rem,
   ),
 );
-$colors: (
-  'primary': 'primary',
-  'secondary': 'secondary',
-  'success': 'success',
-  'danger': 'error',
-  'warning': 'warning',
-);
+$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
 
 .kin-avatar {
   display: inline-flex;
@@ -83,10 +77,10 @@ $colors: (
     }
   }
 
-  @each $variant, $css-var in $colors {
-    &--#{$variant} {
-      color: var(--kin-color-#{$css-var});
-      background: color-mix(in srgb, var(--kin-color-#{$css-var}) 10%, transparent);
+  @each $color in $colors {
+    &--#{$color} {
+      color: var(--kin-color-#{$color});
+      background: color-mix(in srgb, var(--kin-color-#{$color}) 10%, transparent);
     }
   }
 }

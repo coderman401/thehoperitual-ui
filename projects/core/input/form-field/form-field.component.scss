@@ -94,7 +94,7 @@
   }
 
   &__error {
-    color: var(--kin-color-error);
+    color: var(--kin-color-danger);
   }
 
   &__hint--visible,
@@ -114,11 +114,11 @@
 
   // ── Error state ─────────────────────────────────────────────────────────────
   &--error &__container {
-    border-color: var(--kin-color-error);
+    border-color: var(--kin-color-danger);
   }
 
   &--error.kin-form-field--focused &__container {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-error) 14%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-danger) 14%, transparent);
   }
 
   // ── Disabled state ──────────────────────────────────────────────────────────

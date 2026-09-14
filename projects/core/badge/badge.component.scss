@@ -1,12 +1,6 @@
 @use 'sass:map';
 
-$colors: (
-  'primary': 'primary',
-  'secondary': 'secondary',
-  'success': 'success',
-  'danger': 'error',
-  'warning': 'warning',
-);
+$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
 
 $sizes: (
   'sm': (
@@ -88,11 +82,11 @@ $sizes: (
   }
 
   // Semantic Colors (including secondary)
-  @each $variant, $css-var in $colors {
-    &.kin-badge--#{$variant} {
+  @each $color in $colors {
+    &.kin-badge--#{$color} {
       .badge-label {
-        background: var(--kin-color-#{$css-var});
-        color: var(--kin-color-on-#{$css-var});
+        background: var(--kin-color-#{$color});
+        color: var(--kin-color-on-#{$color});
       }
     }
   }

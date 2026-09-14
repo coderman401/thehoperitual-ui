@@ -60,10 +60,10 @@
   &--error &__native,
   &.ng-invalid.ng-touched &__native,
   &.ng-invalid.ng-dirty &__native {
-    border-color: var(--kin-color-error);
+    border-color: var(--kin-color-danger);
 
     &:focus-visible {
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-error) 14%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-danger) 14%, transparent);
     }
   }
 

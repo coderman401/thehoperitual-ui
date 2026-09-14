@@ -65,7 +65,8 @@ export class SidebarComponent {
     {
       label: 'Overlays',
       items: [
-        { label: 'Modal', route: '/components/modal', icon: 'open_in_new' },
+                { label: 'Dialog', route: '/components/dialog', icon: 'open_in_new' },
+        { label: 'Confirm Dialog', route: '/components/confirm-dialog', icon: 'gpp_maybe' },
         { label: 'Bottom Sheet', route: '/components/bottom-sheet', icon: 'drag_handle' },
         { label: 'Toast', route: '/components/toast', icon: 'notifications' },
         { label: 'Tooltip', route: '/components/tooltip', icon: 'info' },

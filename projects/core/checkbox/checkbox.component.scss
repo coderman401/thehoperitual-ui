@@ -1,19 +1,28 @@
 @use 'sass:map';
 @use '../tokens/mixins' as m;
 
-$colors: (
-  'primary':   'primary',
-  'secondary': 'secondary',
-  'success':   'success',
-  'danger':    'error',
-  'warning':   'warning',
-);
+$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
 
 // ── Sizes ──────────────────────────────────────────────────────────────────────
 $sizes: (
-  'sm': (box: 14px, icon: 10px, radius: 3px, label: var(--font-size-xs)),
-  'md': (box: 18px, icon: 13px, radius: 4px, label: var(--font-size-sm)),
-  'lg': (box: 22px, icon: 16px, radius: 5px, label: var(--font-size-md)),
+  'sm': (
+    box: 14px,
+    icon: 10px,
+    radius: 3px,
+    label: var(--font-size-xs),
+  ),
+  'md': (
+    box: 18px,
+    icon: 13px,
+    radius: 4px,
+    label: var(--font-size-sm),
+  ),
+  'lg': (
+    box: 22px,
+    icon: 16px,
+    radius: 5px,
+    label: var(--font-size-md),
+  ),
 );
 
 // ── Root ───────────────────────────────────────────────────────────────────────
@@ -42,7 +51,7 @@ $sizes: (
     align-items: center;
     justify-content: center;
     border: 2px solid var(--kin-color-outline);
-    border-radius: 4px;                  // overridden per size below
+    border-radius: 4px; // overridden per size below
     background: transparent;
     @include m.transition(background, border-color, box-shadow);
   }
@@ -56,7 +65,7 @@ $sizes: (
   // ── Checkmark path (default — hidden via dashoffset) ─────────────────────────
   &__mark {
     stroke-dasharray: 30;
-    stroke-dashoffset: 30;              // fully hidden
+    stroke-dashoffset: 30; // fully hidden
     // No transition here so it snaps hidden instantly on uncheck
   }
 
@@ -112,7 +121,7 @@ $sizes: (
       // Color applied per-color below
     }
     .kin-checkbox__mark {
-      stroke-dashoffset: 0;             // draw the checkmark
+      stroke-dashoffset: 0; // draw the checkmark
       transition: stroke-dashoffset 90ms linear 90ms; // delay 90ms — box fills first
     }
   }
@@ -123,38 +132,42 @@ $sizes: (
       border-color: transparent;
     }
     .kin-checkbox__mark {
-      opacity: 0;                       // hide the checkmark
+      opacity: 0; // hide the checkmark
       stroke-dashoffset: 30;
     }
     .kin-checkbox__dash {
       opacity: 1;
-      stroke-dashoffset: 0;            // draw the dash
+      stroke-dashoffset: 0; // draw the dash
       transition: stroke-dashoffset 90ms linear 90ms; // delay 90ms
     }
   }
 
   // ── Colors ───────────────────────────────────────────────────────────────────
   // Focus ring adapts to the color
-  @each $variant, $css-var in $colors {
-    &--#{$variant} {
+  @each $color in $colors {
+    &--#{$color} {
       .kin-checkbox__native:focus-visible ~ .kin-checkbox__box {
-        border-color: var(--kin-color-#{$css-var});
-        box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--kin-color-#{$css-var}) 40%, transparent);
+        border-color: var(--kin-color-#{$color});
+        box-shadow: 0
+          0
+          0
+          var(--space-1)
+          color-mix(in srgb, var(--kin-color-#{$color}) 40%, transparent);
       }
 
       &.kin-checkbox--checked,
       &.kin-checkbox--indeterminate {
         .kin-checkbox__box {
-          background: var(--kin-color-#{$css-var});
-          color: var(--kin-color-on-#{$css-var});
+          background: var(--kin-color-#{$color});
+          color: var(--kin-color-on-#{$color});
         }
       }
 
       // Hover — subtle tint on the box
       &:not(.kin-checkbox--disabled) .kin-checkbox__label-wrap:hover {
         .kin-checkbox__box {
-          border-color: var(--kin-color-#{$css-var});
-          // background: color-mix(in srgb, var(--kin-color-#{$css-var}) 8%, transparent);
+          border-color: var(--kin-color-#{$color});
+          // background: color-mix(in srgb, var(--kin-color-#{$color}) 8%, transparent);
         }
 
         &.kin-checkbox--checked .kin-checkbox__box,

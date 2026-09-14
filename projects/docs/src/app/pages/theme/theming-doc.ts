@@ -59,7 +59,7 @@ export class ThemingDocComponent {
 --kin-color-primary          /* Main brand color */
 --kin-color-secondary        /* Accent color */
 --kin-color-success          /* Positive actions */
---kin-color-error            /* Destructive actions */
+--kin-color-danger            /* Destructive actions */
 --kin-color-warning          /* Cautionary actions */
 
 /* For each color above, the factory generates modifiers: */
