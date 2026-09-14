@@ -1,12 +1,12 @@
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { KinDialogComponent, KinDialogHeaderComponent, KinDialogContentComponent, KinDialogActionsComponent,
-} from '@kinetic-ui/core/dialog';
+} from '@kinetic-ui/core/archive/dialog';
 import { ButtonComponent } from '@kinetic-ui/core/button';
 import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
-import { CodeBlockComponent } from '../../shared/code-block/code-block';
-import { DocPageComponent } from '../../layout/doc-page';
-import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
-import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
+import { CodeBlockComponent } from '../../../shared/code-block/code-block';
+import { DocPageComponent } from '../../../layout/doc-page';
+import { ApiProperty, ApiTableComponent } from '../../../shared/api-table/api-table';
+import { ImportBlockComponent } from '../../../shared/import-block/import-block.component';
 
 @Component({
   selector: 'doc-dialog',
@@ -114,11 +114,11 @@ export class DialogDocComponent {
 <!-- Declarative Dialog -->
 <kin-dialog [(open)]="isOpen">
   <kin-dialog-header>Action Required</kin-dialog-header>
-  
+
   <kin-dialog-content>
     <p>This is a native dialog built without CDK. It uses modern CSS for animations and native focus management.</p>
   </kin-dialog-content>
-  
+
   <kin-dialog-actions>
     <button kin-button variant="outlined" (click)="isOpen.set(false)">Cancel</button>
     <button kin-button (click)="isOpen.set(false)">Confirm</button>
@@ -145,7 +145,7 @@ export class DialogDocComponent {
   <kin-dialog-content>Content for fullscreen dialog.</kin-dialog-content>
 </kin-dialog>`;
 
-  
+
   positionCode = `<kin-dialog [position]="dialogPosition()" [(open)]="isPosOpen">
   <kin-dialog-header>Positioned Dialog</kin-dialog-header>
   <kin-dialog-content>
@@ -203,11 +203,11 @@ export class DialogDocComponent {
 
   preventCloseCode = `<kin-dialog [(open)]="isStrictOpen" [disableClose]="true">
   <kin-dialog-header>Strict Action</kin-dialog-header>
-  
+
   <kin-dialog-content>
     <p>You must click a button below to close this dialog. Clicking the backdrop or pressing ESC will not work.</p>
   </kin-dialog-content>
-  
+
   <kin-dialog-actions>
     <button kin-button color="danger" (click)="isStrictOpen.set(false)">I Agree</button>
   </kin-dialog-actions>
