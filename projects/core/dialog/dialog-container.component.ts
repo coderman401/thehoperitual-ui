@@ -1,4 +1,5 @@
 import {
+  signal,
   Component,
   ChangeDetectionStrategy,
   ViewChild,
@@ -40,12 +41,14 @@ import { KinDialogRef } from './dialog-ref';
       "
     >
       @if (config().hasBackdrop !== false) {
-        <div #backdrop class="kin-dialog-backdrop" [ngClass]="config().backdropClass || ''"></div>
+        <div #backdrop class="kin-dialog-backdrop" [ngClass]="config().backdropClass || ''"
+          [class.kin-dialog-backdrop--hidden]="isClosing()"></div>
       }
       <div
         #container
         class="kin-dialog-container"
         [ngClass]="config().panelClass || ''"
+        [class.kin-dialog-container--hidden]="isClosing()"
         [style.width]="config().customWidth || null"
         [style.height]="config().customHeight || null"
       >
@@ -57,6 +60,7 @@ import { KinDialogRef } from './dialog-ref';
   `,
 })
 export class KinDialogContainerComponent implements AfterViewInit, OnDestroy {
+  isClosing = signal(false);
   config = input.required<KinDialogConfig>();
   componentType = input.required<Type<any>>();
 
@@ -130,6 +134,6 @@ export class KinDialogContainerComponent implements AfterViewInit, OnDestroy {
   }
 
   startCloseAnimation() {
-    this.dialogRef.nativeElement.close();
+    this.isClosing.set(true);
   }
 }
