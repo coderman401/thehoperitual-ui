@@ -1,0 +1,56 @@
+<doc-page
+  title="Confirm Dialog"
+  description="A specialized component intended to be used with KinDialog to request user confirmation."
+>
+  <kin-tabs>
+    <kin-tab-list [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <doc-import-block
+        importPath="@kinetic-ui/core/dialog"
+        importComponent="KinDialog, KinConfirmDialogComponent, KinConfirmDialogData"
+      >
+      </doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Danger Action (Default)</h2>
+        <p>By default, if you don't override the <code>iconColor</code>, it defaults to danger, useful for destructive actions.</p>
+        <div class="doc-example">
+          <button kin-button color="danger" (click)="onDeleteConfirmed()">Delete User</button>
+        </div>
+        <doc-code-block [code]="confirmCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Success Action</h2>
+        <p>You can customize the <code>iconColor</code> and button configurations to use success colors, round corners, and different variants.</p>
+        <div class="doc-example">
+          <button kin-button color="success" (click)="onApprove()">Approve Request</button>
+        </div>
+        <doc-code-block [code]="successCode" language="typescript"></doc-code-block>
+      </section>
+      
+      <section class="doc-section">
+        <h2 class="doc-section-title">Primary / Info Action</h2>
+        <p>Use soft and outlined button variants along with the primary color for non-destructive actions.</p>
+        <div class="doc-example">
+          <button kin-button color="primary" variant="outlined" (click)="onCustom()">Discard Changes?</button>
+        </div>
+        <doc-code-block [code]="customCode" language="typescript"></doc-code-block>
+      </section>
+
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+
+        <h3 class="doc-api-heading">KinConfirmDialogData</h3>
+        <doc-api-table [properties]="api"></doc-api-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

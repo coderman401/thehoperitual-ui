@@ -1,17 +1,8 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ViewEncapsulation,
-  input,
-  output,
-  model,
-} from '@angular/core';
-import {
-  KinDialogComponent,
-  KinDialogHeaderComponent,
-  KinDialogContentComponent,
-  KinDialogActionsComponent,
-} from './dialog.component';
+import { Component, ChangeDetectionStrategy, Inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { KinDialogRef } from './dialog-ref';
+import { KIN_DIALOG_DATA } from './dialog-tokens';
+import { KinDialogHeaderComponent, KinDialogContentComponent, KinDialogActionsComponent, KinDialogCloseDirective } from './dialog-directives';
 import { ButtonColor, ButtonComponent, ButtonSize, ButtonVariant } from '@kinetic-ui/core/button';
 
 export interface ButtonConfig {
@@ -22,117 +13,65 @@ export interface ButtonConfig {
   text: string;
 }
 
+export interface KinConfirmDialogData {
+  title: string;
+  message: string;
+  icon?: string;
+  iconColor?: 'primary' | 'danger' | 'success' | 'warning' | 'neutral';
+  confirmButtonConfig?: ButtonConfig;
+  cancelButtonConfig?: ButtonConfig;
+}
+
 @Component({
   selector: 'kin-confirm-dialog',
   standalone: true,
+  imports: [CommonModule, KinDialogHeaderComponent, KinDialogContentComponent, KinDialogActionsComponent, KinDialogCloseDirective, ButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
-  imports: [
-    KinDialogComponent,
-    KinDialogHeaderComponent,
-    KinDialogContentComponent,
-    KinDialogActionsComponent,
-    ButtonComponent,
-  ],
-  host: { class: 'kin-confirm-dialog' },
+  styleUrls: ['./confirm-dialog.component.scss'],
   template: `
-    <kin-dialog
-      [(open)]="open"
-      (closed)="onDialogClosed()"
-      size="sm"
-      [disableClose]="disableClose()"
-      [customClass]="customClass()"
-      [backdropClass]="backdropClass()"
-    >
-      <kin-dialog-header>
-        <div style="display: flex; align-items: center; gap: 8px;">
-          @if (icon()) {
-            <span class="material-symbols-rounded" [style.color]="iconColor() ? 'var(--kin-color-' + iconColor() + ')' : 'var(--kin-color-warning)'">{{
-              icon()
-            }}</span>
-          }
-          {{ title() }}
-        </div>
-      </kin-dialog-header>
+    <kin-dialog-header>
+      <div class="kin-confirm-header">
+        @if (data.icon) {
+          <span class="material-symbols-rounded kin-confirm-icon" [style.color]="iconColor()">
+            {{ data.icon }}
+          </span>
+        }
+        <span>{{ data.title }}</span>
+      </div>
+    </kin-dialog-header>
 
-      <kin-dialog-content>
-        <ng-content>
-          @if (message()) {
-            <p style="margin: 0;">{{ message() }}</p>
-          }
-        </ng-content>
-      </kin-dialog-content>
+    <kin-dialog-content>
+      <p class="kin-confirm-message">{{ data.message }}</p>
+    </kin-dialog-content>
 
-      <kin-dialog-actions>
-        <button
-          kin-button
-          [variant]="cancelButtonConfig().variant || 'outlined'"
-          [color]="cancelButtonConfig().color || 'neutral'"
-          [size]="cancelButtonConfig().size || 'md'"
-          [roundCorner]="!!cancelButtonConfig().roundCorner"
-          (click)="onCancel()"
-        >
-          {{ cancelButtonConfig().text }}
-        </button>
-        <button
-          kin-button
-          [variant]="confirmButtonConfig().variant || 'filled'"
-          [color]="confirmButtonConfig().color || 'danger'"
-          [size]="confirmButtonConfig().size || 'md'"
-          [roundCorner]="!!confirmButtonConfig().roundCorner"
-          (click)="onConfirm()"
-        >
-          {{ confirmButtonConfig().text }}
-        </button>
-      </kin-dialog-actions>
-    </kin-dialog>
-  `,
+    <kin-dialog-actions>
+      <button
+        kin-button
+        [variant]="data.cancelButtonConfig?.variant || 'text'"
+        [color]="data.cancelButtonConfig?.color || 'neutral'"
+        [roundCorner]="!!data.cancelButtonConfig?.roundCorner"
+        (click)="dialogRef.close(false)">
+        {{ data.cancelButtonConfig?.text || 'Cancel' }}
+      </button>
+      <button
+        kin-button
+        [variant]="data.confirmButtonConfig?.variant || 'filled'"
+        [color]="data.confirmButtonConfig?.color || 'danger'"
+        [roundCorner]="!!data.confirmButtonConfig?.roundCorner"
+        (click)="dialogRef.close(true)">
+        {{ data.confirmButtonConfig?.text || 'Confirm' }}
+      </button>
+    </kin-dialog-actions>
+  `
 })
 export class KinConfirmDialogComponent {
-  readonly open = model<boolean>(false);
+  constructor(
+    public dialogRef: KinDialogRef<boolean>,
+    @Inject(KIN_DIALOG_DATA) public data: KinConfirmDialogData
+  ) {}
 
-  readonly title = input<string>('Confirm Action');
-  readonly message = input<string>('');
-  readonly icon = input<string>(); // e.g., 'warning'
-  readonly iconColor = input<string>(); // e.g., 'warning'
-  readonly disableClose = input<boolean>(true);
-
-  confirmButtonConfig = input<ButtonConfig>({
-    text: 'Confirm',
-    variant: 'filled',
-    color: 'danger',
-  });
-
-  cancelButtonConfig = input<ButtonConfig>({
-    text: 'Cancel',
-    variant: 'outlined',
-    color: 'neutral',
-  });
-
-  readonly customClass = input<string>('');
-  readonly backdropClass = input<string>('');
-
-  readonly confirm = output<void>();
-  readonly cancel = output<void>();
-
-  private wasActionClicked = false;
-
-  onDialogClosed() {
-    if (!this.wasActionClicked) {
-      this.cancel.emit();
-    }
-    this.wasActionClicked = false; // Reset for next time
-  }
-
-  onConfirm() {
-    this.wasActionClicked = true;
-    this.confirm.emit();
-    this.open.set(false);
-  }
-
-  onCancel() {
-    this.wasActionClicked = true;
-    this.cancel.emit();
-    this.open.set(false);
+  iconColor() {
+    const color = this.data.iconColor || 'danger';
+    return `var(--kin-color-${color})`;
   }
 }
