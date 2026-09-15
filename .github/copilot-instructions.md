@@ -71,7 +71,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
   the "import only what you use" guarantee this library exists for.
 - **Accessibility is not optional.** Every interactive component must be
   fully keyboard-operable and pass an axe-core check before it's "done."
-  Build on Angular CDK (overlay, portal, a11y) and Angular Aria (listbox,
+  Build on (overlay, portal, a11y) and Angular Aria (listbox,
   menu, tabs, combobox, accordion patterns) instead of hand-rolling
   keyboard handling or focus management.
 
@@ -92,7 +92,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 1. `tokens/` — CSS custom properties only (color, spacing, radius,
    elevation, motion). Check here before hardcoding any visual value.
 2. `primitives/` — internal only, never published as a standalone entry
-   point. Thin wrappers around Angular CDK Overlay/Portal/a11y and Angular
+   point. Thin wrappers around A Overlay/Portal/a11y and Angular
    Aria patterns that the public components build on.
 3. `components/<name>/` — one folder per public component: the component,
    its demo page, `.spec.ts`, and a short README (props, slots, a11y notes).

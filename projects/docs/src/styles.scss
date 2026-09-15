@@ -26,7 +26,7 @@ html[data-color-theme="teal-blue"] {
 
 
 .my-custom-backdrop {
-  background-color: color-mix(in srgb, var(--kin-color-primary) 20%, transparent) !important;
+  background-color: red !important;//color-mix(in srgb, var(--kin-color-primary) 20%, transparent) !important;
   backdrop-filter: blur(8px) !important;
 }
 

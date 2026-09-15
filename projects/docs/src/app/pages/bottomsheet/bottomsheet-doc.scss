@@ -1,0 +1,27 @@
+.demo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.demo-list-item {
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  cursor: pointer;
+  border-bottom: 1px solid var(--kin-color-outline-variant);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.demo-list-item:last-child {
+  border-bottom: none;
+}
+
+.demo-list-item:hover {
+  background-color: var(--kin-color-surface-variant);
+}
+
+.demo-list-icon {
+  color: var(--kin-color-on-surface-variant);
+}

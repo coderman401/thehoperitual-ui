@@ -54,4 +54,8 @@ export const routes: Routes = [
     path: 'components/confirm-dialog',
     loadComponent: () => import('./pages/confirm-dialog/confirm-dialog-doc').then((m) => m.ConfirmDialogDocComponent),
   },
+  {
+    path: 'components/bottomsheet',
+    loadComponent: () => import('./pages/bottomsheet/bottomsheet-doc').then((m) => m.BottomSheetDocComponent),
+  },
 ];

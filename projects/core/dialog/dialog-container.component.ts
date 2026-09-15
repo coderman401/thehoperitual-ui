@@ -17,18 +17,19 @@ import {
   afterRenderEffect,
 } from '@angular/core';
 import { NgClass, NgComponentOutlet } from '@angular/common';
+import { KinFocusTrapDirective } from '@kinetic-ui/core/primitives';
 import { KinDialogConfig } from './dialog-config';
 import { KinDialogRef } from './dialog-ref';
 
 @Component({
   selector: 'kin-dialog-container',
   standalone: true,
-  imports: [NgComponentOutlet, NgClass],
+  imports: [NgComponentOutlet, NgClass, KinFocusTrapDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['./dialog.component.scss'],
   template: `
-    <dialog
+    <div role="dialog" aria-modal="true" kinFocusTrap tabindex="-1"
       #dialog
       class="kin-dialog"
       [ngClass]="getDialogClasses()"
@@ -41,22 +42,27 @@ import { KinDialogRef } from './dialog-ref';
       "
     >
       @if (config().hasBackdrop !== false) {
-        <div #backdrop class="kin-dialog-backdrop" [ngClass]="config().backdropClass || ''"
-          [class.kin-dialog-backdrop--hidden]="isClosing()"></div>
+        <div
+          #backdrop
+          class="kin-dialog-backdrop"
+          [ngClass]="config().backdropClass || ''"
+          [class.kin-dialog-backdrop--hidden]="isClosing()"
+        ></div>
       }
       <div
         #container
         class="kin-dialog-container"
         [ngClass]="config().panelClass || ''"
         [class.kin-dialog-container--hidden]="isClosing()"
-        [style.width]="config().customWidth || null"
         [style.height]="config().customHeight || null"
+        [style.width]="config().customWidth || null"
+        [style.max-width]="config().customWidth ? '100%' : null"
       >
         <div #outletHost class="kin-dialog-outlet">
           <ng-container *ngComponentOutlet="componentType()"></ng-container>
         </div>
       </div>
-    </dialog>
+    </div>
   `,
 })
 export class KinDialogContainerComponent implements AfterViewInit, OnDestroy {
@@ -64,11 +70,10 @@ export class KinDialogContainerComponent implements AfterViewInit, OnDestroy {
   config = input.required<KinDialogConfig>();
   componentType = input.required<Type<any>>();
 
-  @ViewChild('dialog') dialogRef!: ElementRef<HTMLDialogElement>;
+  @ViewChild('dialog') dialogRef!: ElementRef<HTMLDivElement>;
   @ViewChild('backdrop') backdropRef!: ElementRef<HTMLDivElement>;
 
   private outletHost = viewChild<ElementRef<HTMLElement>>('outletHost');
-  private renderer = inject(Renderer2); // fine here — this is a component
 
   constructor(private readonly kinDialogRef: KinDialogRef) {
     afterRenderEffect(() => {
@@ -86,10 +91,10 @@ export class KinDialogContainerComponent implements AfterViewInit, OnDestroy {
     }
 
     if (this.config().hasBackdrop === false) {
-      this.dialogRef.nativeElement.show();
+      
       this.dialogRef.nativeElement.setAttribute('data-mode', 'dialog');
     } else {
-      this.dialogRef.nativeElement.showModal();
+      
     }
   }
 

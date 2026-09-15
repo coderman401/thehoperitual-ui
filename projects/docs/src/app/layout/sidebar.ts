@@ -67,7 +67,7 @@ export class SidebarComponent {
       items: [
                 { label: 'Dialog', route: '/components/dialog', icon: 'open_in_new' },
         { label: 'Confirm Dialog', route: '/components/confirm-dialog', icon: 'gpp_maybe' },
-        { label: 'Bottom Sheet', route: '/components/bottom-sheet', icon: 'drag_handle' },
+        { label: 'BottomSheet', route: '/components/bottomsheet', icon: 'bottom_panel_open' },
         { label: 'Toast', route: '/components/toast', icon: 'notifications' },
         { label: 'Tooltip', route: '/components/tooltip', icon: 'info' },
         { label: 'Select', route: '/components/select', icon: 'arrow_drop_down' },

@@ -1,17 +1,17 @@
 @use '../tokens/mixins' as m;
 
 .kin-dialog {
-  /* Reset */
-  margin: 0;
-  border: none;
-  padding: 0;
-  background: transparent;
-  max-width: none;
-  max-height: none;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  z-index: 1000;
+  margin: 0 !important;
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
 
   /* Flexbox for centering the container */
   display: none; /* Default closed state */
@@ -20,20 +20,14 @@
 }
 
 /* Open state */
-.kin-dialog[open],
-.kin-dialog:popover-open {
+.kin-dialog {
   display: flex;
 }
 
-/* Remove native backdrop completely because we use our own */
-.kin-dialog::backdrop {
-  display: none;
-  background: transparent;
-}
 
 /* The custom backdrop */
 .kin-dialog-backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background-color: rgba(0, 0, 0, 0);
   backdrop-filter: blur(2px);
@@ -51,7 +45,7 @@
 }
 
 /* When dialog is open, animate the backdrop */
-.kin-dialog[open] .kin-dialog-backdrop {
+.kin-dialog .kin-dialog-backdrop {
   background-color: rgba(0, 0, 0, 0.4);
 
   @starting-style {
@@ -160,7 +154,7 @@
 }
 
 /* Trigger animation when open */
-.kin-dialog[open] .kin-dialog-container {
+.kin-dialog .kin-dialog-container {
   opacity: 1;
   transform: scale(1) translateY(0);
 
@@ -176,7 +170,7 @@
     transform: none;
     transition-duration: var(--duration-fast, 120ms);
   }
-  .kin-dialog[open] .kin-dialog-container {
+  .kin-dialog .kin-dialog-container {
     transform: none;
     @starting-style {
       transform: none;

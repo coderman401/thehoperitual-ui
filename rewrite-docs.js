@@ -1,0 +1,150 @@
+const fs = require('fs');
+
+const code = `import { Component, ChangeDetectionStrategy, signal, Inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { KinBottomSheet, KinBottomSheetRef, KIN_BOTTOMSHEET_DATA, KinBottomSheetHeaderComponent, KinBottomSheetContentComponent, KinBottomSheetActionsComponent, KinBottomSheetDragHandleComponent, KinBottomSheetCloseDirective } from '@kinetic-ui/core/bottomsheet';
+import { ButtonComponent } from '@kinetic-ui/core/button';
+import { KinRippleDirective } from '@kinetic-ui/core/primitives';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { CodeBlockComponent } from '../../shared/code-block/code-block';
+import { DocPageComponent } from '../../layout/doc-page';
+import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
+import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
+
+@Component({
+  selector: 'demo-bottomsheet-basic',
+  standalone: true,
+  imports: [CommonModule, KinBottomSheetHeaderComponent, KinBottomSheetContentComponent, KinBottomSheetActionsComponent, KinBottomSheetDragHandleComponent, KinBottomSheetCloseDirective, ButtonComponent, KinRippleDirective],
+  styleUrls: ['./bottomsheet-doc.scss'],
+  template: \`
+    <kin-bottomsheet-header [showCloseIcon]="true">
+      <kin-bottomsheet-drag-handle></kin-bottomsheet-drag-handle>
+      {{ data.title }}
+    </kin-bottomsheet-header>
+    <kin-bottomsheet-content>
+      <p style="margin-top: 0;">Select an action to perform on this file:</p>
+      <ul class="demo-list">
+        <li class="demo-list-item" kinRipple (click)="close('share')">
+          <span class="material-symbols-rounded demo-list-icon">share</span>
+          <span>Share</span>
+        </li>
+        <li class="demo-list-item" kinRipple (click)="close('link')">
+          <span class="material-symbols-rounded demo-list-icon">link</span>
+          <span>Get link</span>
+        </li>
+        <li class="demo-list-item" kinRipple (click)="close('edit')">
+          <span class="material-symbols-rounded demo-list-icon">edit</span>
+          <span>Edit name</span>
+        </li>
+        <li class="demo-list-item" kinRipple (click)="close('delete')" style="color: var(--kin-color-danger)">
+          <span class="material-symbols-rounded demo-list-icon" style="color: var(--kin-color-danger)">delete</span>
+          <span>Delete collection</span>
+        </li>
+      </ul>
+    </kin-bottomsheet-content>
+  \`
+})
+export class DemoBottomSheetBasic {
+  constructor(
+    public bottomSheetRef: KinBottomSheetRef,
+    @Inject(KIN_BOTTOMSHEET_DATA) public data: any
+  ) {}
+
+  close(result: string) {
+    this.bottomSheetRef.close(result);
+  }
+}
+
+@Component({
+  selector: 'app-bottomsheet-doc',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    CommonModule, 
+    ButtonComponent,
+    DocPageComponent,
+    CodeBlockComponent,
+    ApiTableComponent,
+    ImportBlockComponent,
+    KinTabsComponent,
+    KinTabListComponent,
+    KinTabComponent,
+    KinTabPanelComponent,
+  ],
+  templateUrl: './bottomsheet-doc.html',
+  styleUrls: ['./bottomsheet-doc.scss']
+})
+export class BottomSheetDocComponent {
+  activeTab = signal('overview');
+  lastResult = signal<string | null>(null);
+
+  api: ApiProperty[] = [
+    { name: 'data', type: 'any', default: 'undefined', description: 'Data to inject into the bottom sheet component.' },
+    { name: 'hasBackdrop', type: 'boolean', default: 'true', description: 'Whether the bottom sheet has a backdrop.' },
+    { name: 'backdropClass', type: 'string', default: "''", description: 'Custom class for the backdrop.' },
+    { name: 'panelClass', type: 'string', default: "''", description: 'Custom class for the panel container.' },
+    { name: 'disableClose', type: 'boolean', default: 'false', description: 'Prevent closing on backdrop click.' },
+    { name: 'closeOnEsc', type: 'boolean', default: 'true', description: 'Close when pressing Escape.' },
+    { name: 'customHeight', type: 'string', default: 'null', description: 'Custom height for the bottom sheet panel.' }
+  ];
+
+  basicCode = \`
+import { KinBottomSheet, KinBottomSheetRef, KIN_BOTTOMSHEET_DATA } from '@kinetic-ui/core/bottomsheet';
+
+@Component({
+  template: \\\`
+    <kin-bottomsheet-header [showCloseIcon]="true">
+      <kin-bottomsheet-drag-handle></kin-bottomsheet-drag-handle>
+      {{ data.title }}
+    </kin-bottomsheet-header>
+    <kin-bottomsheet-content>
+      <p>Bottom sheet content goes here.</p>
+    </kin-bottomsheet-content>
+  \\\`
+})
+export class MyBottomSheet {
+  constructor(
+    public ref: KinBottomSheetRef,
+    @Inject(KIN_BOTTOMSHEET_DATA) public data: any
+  ) {}
+}
+
+// In your calling component
+constructor(private bottomSheet: KinBottomSheet) {}
+
+open() {
+  const ref = this.bottomSheet.open(MyBottomSheet, { data: { title: 'Actions' } });
+  ref.afterClosed().subscribe(result => console.log(result));
+}
+\`;
+
+  constructor(private bottomSheet: KinBottomSheet) {}
+
+  openBasic() {
+    const ref = this.bottomSheet.open(DemoBottomSheetBasic, {
+      data: { title: 'File Actions' }
+    });
+    
+    ref.afterClosed().subscribe((result) => {
+      this.lastResult.set(result === undefined ? 'Dismissed' : result?.toString());
+    });
+  }
+
+  openCustomHeight() {
+    this.bottomSheet.open(DemoBottomSheetBasic, {
+      data: { title: 'Half Screen' },
+      customHeight: '50vh'
+    });
+  }
+
+  openDisableClose() {
+    this.bottomSheet.open(DemoBottomSheetBasic, {
+      data: { title: 'Mandatory Action' },
+      disableClose: true,
+      closeOnEsc: false
+    });
+  }
+}
+`;
+
+fs.writeFileSync('projects/docs/src/app/pages/bottomsheet/bottomsheet-doc.ts', code);
