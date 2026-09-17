@@ -1,104 +1,42 @@
 @use '../tokens/mixins' as m;
 
-:host {
-  z-index: 1000;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-}
-
-.kin-overlay-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  z-index: 1000;
-}
-
-.kin-bottomsheet {
-  justify-content: center;
-  align-items: flex-end;
-  background: none;
-  border: none;
-  padding: 0;
-  outline: 0;
-  overflow: visible;
-  position: fixed;
-  white-space: normal;
-  color: inherit;
-  text-decoration: none;
-  width: 100%;
-  height: 100%;
-  inset: auto;
-  top: 0;
-  left: 0;
-  z-index: 1000;
-}
-
-.kin-bottomsheet {
-  display: flex;
-}
-
+/* CDK Backdrop */
 .kin-bottomsheet-backdrop {
-  position: fixed;
-    z-index: auto;
-  inset: 0;
   background-color: rgba(0, 0, 0, 0);
   backdrop-filter: blur(2px);
-  z-index: -1;
 
   transition:
-    background-color var(--enter-duration, 200ms) ease-out,
-    backdrop-filter var(--enter-duration, 200ms) ease-out;
+    background-color var(--enter-duration, var(--duration-base, 200ms)) ease-out,
+    backdrop-filter var(--enter-duration, var(--duration-base, 200ms)) ease-out;
 }
 
-.kin-bottomsheet-backdrop--hidden {
-  background-color: rgba(0, 0, 0, 0) !important;
-  backdrop-filter: none !important;
-  transition-duration: var(--exit-duration, 200ms);
-}
-
-.kin-bottomsheet .kin-bottomsheet-backdrop {
+.kin-bottomsheet-backdrop.cdk-overlay-backdrop-showing {
   background-color: rgba(0, 0, 0, 0.4);
+}
 
-  @starting-style {
-    background-color: rgba(0, 0, 0, 0);
-  }
+/* CDK Panel (The actual bottomsheet box wrapper) */
+.kin-bottomsheet-panel {
+  max-width: 100vw;
+  max-height: 90vh;
+  width: 100%;
+  pointer-events: auto;
 }
 
 .kin-bottomsheet-container {
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-
-  /* Apply Kinetic UI Styles */
-  background-color: var(--kin-color-surface);
-  color: var(--kin-color-on-surface);
-  border-top-left-radius: var(--radius-2xl);
-  border-top-right-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-2xl);
-
-  max-width: 100%;
-  max-height: 90vh;
   width: 100%;
   height: 100%;
 
-  /* Animation - Base (closed) state */
-  transform: translateY(100vh);
-
-  /* MANDATORY: transition display and overlay for top-layer elements */
-  transition-property: transform, display, overlay;
-  transition-duration: var(--enter-duration, 200ms);
-  transition-timing-function: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
-  transition-behavior: allow-discrete;
+  display: block;
+  box-sizing: border-box;
+  max-height: inherit;
+  min-height: inherit;
+  min-width: inherit;
+  max-width: inherit;
+  outline: 0;
 }
-.kin-bottomsheet-outlet {
+.kin-bottomsheet-container .kin-bottomsheet-outlet {
   display: flex;
   flex-direction: column;
-  height: 100%;
   flex-grow: 0;
   flex-shrink: 0;
   box-sizing: border-box;
@@ -107,60 +45,68 @@
   position: relative;
   overflow-y: auto;
   outline: 0;
-}
-.kin-bottomsheet-host {
-  display: contents;
-}
-.kin-bottomsheet-container--hidden {
-  transform: translateY(100%) !important;
-  transition-duration: var(--exit-duration, 200ms);
+  /* Apply Kinetic UI Styles */
+  background-color: var(--kin-color-surface);
+  color: var(--kin-color-on-surface);
+  border-top-left-radius: var(--radius-2xl);
+  border-top-right-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  height: 100%;
+
+  /* Animation */
+  transform: translateY(100%);
+  transition-duration: var(--enter-duration, var(--duration-base, 200ms));
+  transition-property: transform;
+  transition-timing-function: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.kin-bottomsheet .kin-bottomsheet-container {
-  transform: translateY(0);
+.kin-bottomsheet--open .kin-bottomsheet-outlet{
+  transform: none;
+}
 
-  @starting-style {
-    /* Use 100vh instead of 100% because the browser cannot calculate
-       percentage heights on the exact frame it becomes display: flex */
-    transform: translateY(100vh);
-  }
+.kin-bottomsheet--closing .kin-bottomsheet-outlet {
+  transform: translateY(100%);
+  transition-duration: var(--exit-duration, var(--duration-base, 200ms));
 }
 
 /* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .kin-bottomsheet-container {
+    transition: none;
     transform: none;
-    transition-duration: var(--duration-fast, 120ms);
-  }
-  .kin-bottomsheet .kin-bottomsheet-container {
-    transform: none;
-    @starting-style {
-      transform: none;
-    }
   }
 }
 
-/* Sizing Variants */
-.kin-bottomsheet--sm .kin-bottomsheet-container {
+/* Sizing Variants applied to panel */
+.kin-bottomsheet--sm {
   width: 400px;
   height: auto;
 }
-.kin-bottomsheet--md .kin-bottomsheet-container {
-  width: 600px;
+.kin-bottomsheet--md {
+  width: 560px;
   height: auto;
 }
-.kin-bottomsheet--lg .kin-bottomsheet-container {
+.kin-bottomsheet--lg {
   width: 800px;
   height: auto;
 }
+
+.kin-bottomsheet--fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+}
 .kin-bottomsheet--fullscreen .kin-bottomsheet-container {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
   border-radius: 0;
 }
 
+.kin-bottomsheet-host {
+  display: contents;
+}
+
+/* Sub-components */
 .kin-bottomsheet-header {
   padding: var(--space-6);
   padding-bottom: var(--space-4);
@@ -170,14 +116,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.kin-bottomsheet-drag-handle {
-  width: 40px;
-  height: 4px;
-  background-color: var(--kin-color-outline-variant);
-  border-radius: var(--radius-full);
-  margin: 0 auto var(--space-4) auto;
 }
 
 .kin-bottomsheet-content {
@@ -199,7 +137,6 @@
   gap: var(--space-3);
   flex-shrink: 0;
 }
-
 .kin-bottomsheet-header-title {
   flex-grow: 1;
 }
@@ -221,4 +158,12 @@
 
 .kin-bottomsheet-close-btn:hover {
   background-color: color-mix(in srgb, var(--kin-color-on-surface) 8%, transparent);
+}
+
+.kin-bottomsheet-drag-handle {
+  width: 40px;
+  height: 4px;
+  background-color: var(--kin-color-outline-variant);
+  border-radius: var(--radius-full);
+  margin: 0 auto var(--space-4) auto;
 }

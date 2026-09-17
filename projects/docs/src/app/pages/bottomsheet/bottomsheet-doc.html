@@ -60,11 +60,11 @@
           <div class="doc-example-row">
             <button kin-button variant="outlined" (click)="openConfig({ disableClose: true })">Disable Close</button>
             <button kin-button variant="outlined" (click)="openConfig({ hasBackdrop: false })">No Backdrop</button>
-            <button kin-button variant="outlined" (click)="openConfig({ enterAnimationDuration: 1000, exitAnimationDuration: 1000 })">Slow Animations (1s)</button>
+            <button kin-button variant="outlined" (click)="openConfig({ enterAnimationDuration: 2000, exitAnimationDuration: 4000 })">Slow Animations (1s)</button>
           </div>
         </div>
       </section>
-      
+
       <!-- ── Custom Classes ────────────────────────────────────────────────── -->
       <section class="doc-section">
         <h2 class="doc-section-title">Custom Styling</h2>
@@ -83,10 +83,10 @@
     <kin-tab-panel value="api">
       <section class="doc-section">
         <h2 class="doc-section-title">API Reference</h2>
-        
+
         <h3 class="doc-api-heading">KinBottomSheetConfig</h3>
         <doc-api-table [properties]="api"></doc-api-table>
-        
+
         <h3 class="doc-api-heading">KinBottomSheetRef</h3>
         <ul class="doc-api-list">
           <li><code>close(result?: any)</code>: Closes the bottom sheet with an optional result.</li>

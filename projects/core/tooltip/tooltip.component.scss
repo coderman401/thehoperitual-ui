@@ -1,0 +1,72 @@
+@use '../tokens/theme' as *;
+
+.kin-tooltip {
+  position: relative;
+  box-sizing: border-box;
+  background-color: var(--kin-color-on-surface);
+  color: var(--kin-color-surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  z-index: var(--z-tooltip);
+
+  opacity: 0;
+  transform: scale(0.95);
+  transition-property: opacity, transform;
+  transition-duration: var(--duration-base);
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+  white-space: nowrap;
+
+  &--top { transform: translateY(6px) scale(0.95); }
+  &--bottom { transform: translateY(-6px) scale(0.95); }
+  &--left { transform: translateX(6px) scale(0.95); }
+  &--right { transform: translateX(-6px) scale(0.95); }
+
+  &--visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+
+  &--sm {
+    font-size: var(--font-size-xs);
+    padding: var(--space-1) var(--space-2);
+  }
+
+  &--lg {
+    font-size: var(--font-size-md);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  // Arrow base
+  &-arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: inherit;
+    transform: rotate(45deg);
+    z-index: -1;
+  }
+
+  &--top &-arrow {
+    bottom: -4px;
+    left: calc(50% - 4px);
+  }
+
+  &--bottom &-arrow {
+    top: -4px;
+    left: calc(50% - 4px);
+  }
+
+  &--left &-arrow {
+    right: -4px;
+    top: calc(50% - 4px);
+  }
+
+  &--right &-arrow {
+    left: -4px;
+    top: calc(50% - 4px);
+  }
+}

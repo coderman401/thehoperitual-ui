@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { KinDialog, KinConfirmDialogComponent } from '@kinetic-ui/core/dialog';
+import { KinConfirmDialog } from '@kinetic-ui/core/confirm-dialog';
 import { ButtonComponent } from '@kinetic-ui/core/button';
 import {
   KinTabsComponent,
@@ -33,20 +33,17 @@ import { ImportBlockComponent } from '../../shared/import-block/import-block.com
 export class ConfirmDialogDocComponent {
   activeTab = signal('overview');
 
-  constructor(private dialog: KinDialog) {}
+  constructor(private confirmDialog: KinConfirmDialog) { }
 
   onDeleteConfirmed() {
-    this.dialog
-      .open(KinConfirmDialogComponent, {
-        data: {
-          title: 'Delete User',
-          message: 'Are you sure you want to delete this user? This cannot be undone.',
-          icon: 'delete',
-          iconColor: 'danger',
-          confirmButtonConfig: { text: 'Delete', color: 'danger', variant: 'filled' },
-          cancelButtonConfig: { text: 'Cancel', color: 'neutral', variant: 'text' },
-        },
-        size: 'sm',
+    this.confirmDialog
+      .openConfirm({
+        title: 'Delete User',
+        message: 'Are you sure you want to delete this user? This cannot be undone.',
+        icon: 'delete',
+        iconColor: 'danger',
+        confirmButtonConfig: { text: 'Delete', color: 'danger', variant: 'filled' },
+        cancelButtonConfig: { text: 'Cancel', color: 'neutral', variant: 'text' },
       })
       .afterClosed()
       .subscribe((result) => {
@@ -55,27 +52,24 @@ export class ConfirmDialogDocComponent {
   }
 
   onApprove() {
-    this.dialog
-      .open(KinConfirmDialogComponent, {
-        data: {
-          title: 'Approve Request',
-          message: 'Are you sure you want to approve this request?',
-          icon: 'check_circle',
-          iconColor: 'success',
-          confirmButtonConfig: {
-            text: 'Approve',
-            color: 'success',
-            variant: 'filled',
-            roundCorner: true,
-          },
-          cancelButtonConfig: {
-            text: 'Cancel',
-            color: 'neutral',
-            variant: 'text',
-            roundCorner: true,
-          },
+    this.confirmDialog
+      .openConfirm({
+        title: 'Approve Request',
+        message: 'Are you sure you want to approve this request?',
+        icon: 'check_circle',
+        iconColor: 'success',
+        confirmButtonConfig: {
+          text: 'Approve',
+          color: 'success',
+          variant: 'filled',
+          roundCorner: true,
         },
-        size: 'sm',
+        cancelButtonConfig: {
+          text: 'Cancel',
+          color: 'neutral',
+          variant: 'text',
+          roundCorner: true,
+        },
       })
       .afterClosed()
       .subscribe((result) => {
@@ -84,17 +78,13 @@ export class ConfirmDialogDocComponent {
   }
 
   onCustom() {
-    this.dialog.open(KinConfirmDialogComponent, {
-      data: {
-        title: 'Discard Changes?',
-        message: 'You have unsaved changes. Discard them?',
-        icon: 'info',
-        iconColor: 'primary',
-        confirmButtonConfig: { text: 'Discard', color: 'primary', variant: 'text' },
-        cancelButtonConfig: { text: 'Keep Editing', color: 'primary', variant: 'outlined' },
-      },
-
-      size: 'sm',
+    this.confirmDialog.openConfirm({
+      title: 'Discard Changes?',
+      message: 'You have unsaved changes. Discard them?',
+      icon: 'info',
+      iconColor: 'primary',
+      confirmButtonConfig: { text: 'Discard', color: 'primary', variant: 'text' },
+      cancelButtonConfig: { text: 'Keep Editing', color: 'primary', variant: 'outlined' },
     });
   }
 
@@ -127,16 +117,35 @@ export class ConfirmDialogDocComponent {
     },
   ];
 
+  buttonConfigApi: ApiProperty[] = [
+    { name: 'variant', type: 'ButtonVariant', description: 'Button Variant like raised, flat, outline etc....' },
+    { name: 'color', type: 'ButtonColor', description: 'Button Color like primary, secondary, danger etc....' },
+    {
+      name: 'size',
+      type: 'ButtonSize',
+      description: 'Button Size like sm, md, lg',
+    },
+    {
+      name: 'roundCorner',
+      type: "boolean",
+      description: 'Makes button round from edges',
+    },
+    {
+      name: 'text',
+      type: 'string',
+
+      description: 'Text to be displayed on the button',
+    },
+  ];
+
   confirmCode = `
-this.dialog.open(KinConfirmDialogComponent, {
-  data: {
+this.confirmDialog.openConfirm({
     title: 'Delete User',
     message: 'Are you sure you want to delete this user? This cannot be undone.',
     icon: 'delete',
     iconColor: 'danger',
     confirmButtonConfig: { text: 'Delete', color: 'danger', variant: 'filled' },
     cancelButtonConfig: { text: 'Cancel', color: 'neutral', variant: 'text' }
-  }
 }).afterClosed().subscribe(result => {
   if (result) {
     // proceed with deletion
@@ -145,28 +154,24 @@ this.dialog.open(KinConfirmDialogComponent, {
 `;
 
   successCode = `
-this.dialog.open(KinConfirmDialogComponent, {
-  data: {
+this.confirmDialog.openConfirm({
     title: 'Approve Request',
     message: 'Are you sure you want to approve this request?',
     icon: 'check_circle',
     iconColor: 'success',
     confirmButtonConfig: { text: 'Approve', color: 'success', variant: 'filled', roundCorner: true },
     cancelButtonConfig: { text: 'Cancel', color: 'neutral', variant: 'text', roundCorner: true }
-  }
 });
 `;
 
   customCode = `
-this.dialog.open(KinConfirmDialogComponent, {
-  data: {
+this.confirmDialog.openConfirm({
     title: 'Discard Changes?',
     message: 'You have unsaved changes. Discard them?',
     icon: 'info',
     iconColor: 'primary',
     confirmButtonConfig: { text: 'Discard', color: 'primary', variant: 'text' },
     cancelButtonConfig: { text: 'Keep Editing', color: 'primary', variant: 'outlined' }
-  }
 });
 `;
 }

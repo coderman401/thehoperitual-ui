@@ -58,4 +58,8 @@ export const routes: Routes = [
     path: 'components/bottomsheet',
     loadComponent: () => import('./pages/bottomsheet/bottomsheet-doc').then((m) => m.BottomSheetDocComponent),
   },
+  {
+    path: 'components/tooltip',
+    loadComponent: () => import('./pages/tooltip/tooltip-doc').then((m) => m.TooltipDocComponent),
+  },
 ];

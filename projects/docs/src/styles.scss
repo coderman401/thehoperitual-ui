@@ -26,14 +26,19 @@ html[data-color-theme="teal-blue"] {
 
 
 .my-custom-backdrop {
-  background-color: red !important;//color-mix(in srgb, var(--kin-color-primary) 20%, transparent) !important;
+  background-color: color-mix(in srgb, var(--kin-color-primary) 20%, transparent) !important;
   backdrop-filter: blur(8px) !important;
 }
 
-.my-custom-dialog {
+.my-custom-dialog .kin-dialog-outlet,
+.my-custom-bottomsheet .kin-bottomsheet-outlet {
   background: color-mix(in srgb, var(--kin-color-primary) 10%, var(--kin-color-surface)) !important;
   color: var(--kin-color-primary) !important;
   border: 1px solid var(--kin-color-primary) !important;
   border-radius: 24px !important;
+  &.kin-bottomsheet-outlet {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
   box-shadow: 0 10px 40px -10px color-mix(in srgb, var(--kin-color-primary) 30%, transparent) !important;
 }

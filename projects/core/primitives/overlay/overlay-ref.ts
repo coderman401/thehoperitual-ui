@@ -3,7 +3,8 @@ import { Subject, Observable } from 'rxjs';
 export class KinOverlayRef<R = any> {
   private readonly _afterClosed = new Subject<R | undefined>();
   private closeFn?: (result?: R) => void;
-  
+  public hasClosed = false;
+
   constructor(closeFn?: (result?: R) => void) {
     if (closeFn) {
       this.closeFn = closeFn;
@@ -16,6 +17,8 @@ export class KinOverlayRef<R = any> {
   }
 
   close(result?: R): void {
+    if (this.hasClosed) return;
+    this.hasClosed = true;
     this._afterClosed.next(result);
     this._afterClosed.complete();
     if (this.closeFn) {

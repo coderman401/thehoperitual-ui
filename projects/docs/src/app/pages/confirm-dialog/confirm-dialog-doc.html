@@ -10,8 +10,8 @@
 
     <kin-tab-panel value="overview">
       <doc-import-block
-        importPath="@kinetic-ui/core/dialog"
-        importComponent="KinDialog, KinConfirmDialogComponent, KinConfirmDialogData"
+        importPath="@kinetic-ui/core/confirm-dialog"
+        importComponent="KinConfirmDialog, KinConfirmDialogData"
       >
       </doc-import-block>
 
@@ -32,7 +32,7 @@
         </div>
         <doc-code-block [code]="successCode" language="typescript"></doc-code-block>
       </section>
-      
+
       <section class="doc-section">
         <h2 class="doc-section-title">Primary / Info Action</h2>
         <p>Use soft and outlined button variants along with the primary color for non-destructive actions.</p>
@@ -48,8 +48,9 @@
       <section class="doc-section">
         <h2 class="doc-section-title">API Reference</h2>
 
-        <h3 class="doc-api-heading">KinConfirmDialogData</h3>
-        <doc-api-table [properties]="api"></doc-api-table>
+        <h3 class="doc-api-heading">Interfaces</h3>
+        <doc-api-table [properties]="api" label="KinConfirmDialogData"></doc-api-table>
+        <doc-api-table [properties]="buttonConfigApi" label="ButtonConfig"></doc-api-table>
       </section>
     </kin-tab-panel>
   </kin-tabs>
