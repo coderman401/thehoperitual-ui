@@ -2,7 +2,7 @@ import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { inject } from '@angular/core';
-import { BadgeComponent } from "@kinetic-ui/core/badge";
+import { BadgeComponent } from '@kinetic-ui/core/badge';
 
 interface NavGroup {
   label: string;
@@ -32,7 +32,7 @@ export class SidebarComponent {
   readonly availableThemes = [
     { value: 'indigo-cyan', label: 'Indigo / Cyan' },
     { value: 'rose-violet', label: 'Rose / Violet' },
-    { value: 'teal-blue', label: 'Teal / Blue' }
+    { value: 'teal-blue', label: 'Teal / Blue' },
   ];
 
   readonly navGroups: NavGroup[] = [
@@ -51,6 +51,7 @@ export class SidebarComponent {
         { label: 'Card', route: '/components/card', icon: 'dashboard' },
         { label: 'Chip', route: '/components/chip', icon: 'label' },
         { label: 'Avatar', route: '/components/avatar', icon: 'face', isNew: true },
+        { label: 'Alert', route: '/components/alert', icon: 'notification_important', isNew: true },
       ],
     },
     {

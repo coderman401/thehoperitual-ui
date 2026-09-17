@@ -62,4 +62,12 @@ export const routes: Routes = [
     path: 'components/tooltip',
     loadComponent: () => import('./pages/tooltip/tooltip-doc').then((m) => m.TooltipDocComponent),
   },
+  {
+    path: 'components/alert',
+    loadComponent: () => import('./pages/alert/alert-doc').then((m) => m.AlertDocComponent),
+  },
+  {
+    path: 'components/toast',
+    loadComponent: () => import('./pages/toast/toast-doc').then((m) => m.ToastDocComponent),
+  },
 ];

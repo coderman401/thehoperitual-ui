@@ -2,7 +2,7 @@ import { Component, computed, ElementRef, input, ViewEncapsulation } from '@angu
 
 export type ButtonVariant =
   'raised' | 'filled' | 'outlined' | 'text' | 'gradient' | 'link' | 'icon';
-export type ButtonColor = 'primary' | 'secondary' | 'danger' | 'success' | 'warning' | 'neutral';
+export type ButtonColor = 'primary' | 'secondary' | 'info' | 'danger' | 'success' | 'warning' | 'neutral';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 @Component({

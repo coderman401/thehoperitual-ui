@@ -38,7 +38,6 @@ export class KinDialogContainerComponent extends CdkDialogContainer {
     afterRenderEffect(() => {
       const hostClass = this.config?.hostClass || 'kin-dialog-host';
       const child = this.outletHost()?.nativeElement.firstElementChild;
-      console.log(this.outletHost(), child, hostClass);
       if (child && hostClass) {
         child?.classList?.add(hostClass);
       }
