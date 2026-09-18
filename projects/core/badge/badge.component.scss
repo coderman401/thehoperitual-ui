@@ -5,24 +5,28 @@ $colors: ('primary', 'secondary', 'success', 'danger', 'warning');
 $sizes: (
   'sm': (
     font-size: var(--font-size-xxs),
+    icon-size: var(--font-size-sm),
     size: var(--space-4),
     padding-inline: calc(var(--space-3) / 2),
     padding-notification: 0 var(--space-1),
   ),
   'md': (
     font-size: var(--font-size-sm),
+    icon-size: var(--font-size-md),
     size: var(--space-6),
     padding-inline: var(--space-2),
     padding-notification: 0 var(--space-2),
   ),
   'lg': (
     font-size: var(--font-size-md),
+    icon-size: var(--font-size-lg),
     size: var(--space-7),
     padding-inline: var(--space-2),
     padding-notification: 0 var(--space-2),
   ),
   'xl': (
     font-size: var(--font-size-lg),
+    icon-size: var(--font-size-xl),
     size: var(--space-8),
     padding-inline: var(--space-2),
     padding-notification: 0 var(--space-2),
@@ -61,6 +65,13 @@ $sizes: (
       .badge-label {
         padding-inline: map.get($map, padding-inline);
         padding-block: calc(var(--space-1) / 2);
+        span.material-symbols-rounded {
+          line-height: 1;
+          font-size: map.get($map, icon-size);
+          width: map.get($map, icon-size);
+          height: map.get($map, icon-size);
+        }
+
       }
       &.kin-badge--notification {
         height: map.get($map, size);
@@ -87,6 +98,17 @@ $sizes: (
       .badge-label {
         background: var(--kin-color-#{$color});
         color: var(--kin-color-on-#{$color});
+      }
+
+      &.kin-badge--tag {
+        .badge-label {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--space-2);
+          font-weight: 600;
+          background: color-mix(in srgb, var(--kin-color-#{$color}) 20%, var(--kin-color-surface));
+          color: color-mix(in srgb, var(--kin-color-#{$color}) 60%, var(--kin-color-danger));
+        }
       }
     }
   }

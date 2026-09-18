@@ -86,8 +86,8 @@ export class KinAlert implements OnInit, OnDestroy {
       'kin-alert',
       `kin-alert--${this.color()}`,
       this.dismissible() ? 'kin-alert--dismissible' : '',
-      this.hasAnimation() && this.isVisible() ? 'kin-alert--open' : '',
-      this.hasAnimation() && this.isRemoving() ? 'kin-alert--removing' : '',
+      this.isVisible() ? 'kin-alert--open' : '',
+      this.isRemoving() ? 'kin-alert--removing' : '',
       this.hasAnimation() ? 'kin-alert--animate' : '',
     ]
       .filter(Boolean)
