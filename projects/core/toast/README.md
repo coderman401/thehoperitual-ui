@@ -41,7 +41,7 @@ export class MyComponent {
 | `stackVisibleLimit` | `number` | `3` | Max visible toasts in stack (1–8) |
 | `width` | `string` | `'24rem'` | Fixed width of toast cards |
 | `color` | `KinAlertColor` | `'neutral'` | Semantic color |
-| `dismissable` | `boolean` | `true` | Shows close button |
+| `dismissible` | `boolean` | `true` | Shows close button |
 | `closeIcon` | `boolean` | `true` | Render close icon |
 | `duration` | `number` | `3000` | Auto-dismiss ms (0 = infinite). Timer pauses on hover. |
 

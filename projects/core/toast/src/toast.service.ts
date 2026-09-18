@@ -15,8 +15,8 @@ const DEFAULTS: ResolvedConfig = {
   stackVisibleLimit: 3,
   title: '',
   color: 'neutral',
-  dismissable: true,
-  closeIcon: true,
+  dismissible: true,
+  closeIcon: 'clear',
   duration: 3000,
   width: '24rem',
 };
@@ -91,7 +91,7 @@ export class KinToastService {
   }
 
   error(message: string, config?: Omit<KinToastConfig, 'color'>): KinToastRef {
-    return this.show(message, { ...config, color: 'error' });
+    return this.show(message, { ...config, color: 'danger' });
   }
 
   info(message: string, config?: Omit<KinToastConfig, 'color'>): KinToastRef {

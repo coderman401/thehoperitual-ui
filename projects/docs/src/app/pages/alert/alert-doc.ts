@@ -32,12 +32,12 @@ export class AlertDocComponent {
     },
     {
       name: 'color',
-      type: "'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'error' | 'neutral' | 'offline'",
+      type: "'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral' | 'contrast'",
       default: "'neutral'",
       description: 'The semantic color variant of the alert.',
     },
     {
-      name: 'dismissable',
+      name: 'dismissible',
       type: 'boolean',
       default: 'false',
       description: 'Whether the alert shows a close button.',
@@ -46,7 +46,7 @@ export class AlertDocComponent {
       name: 'closeIcon',
       type: 'boolean',
       default: 'true',
-      description: 'Whether to show the default close icon when dismissable is true.',
+      description: 'Whether to show the default close icon when dismissible is true.',
     },
     {
       name: 'duration',
@@ -70,18 +70,18 @@ export class AlertDocComponent {
 <kin-alert color="success" title="Success">Your changes have been saved successfully.</kin-alert>
 <kin-alert color="info" title="Information">Here is some useful information for you.</kin-alert>
 <kin-alert color="warning" title="Warning">Please be careful before proceeding.</kin-alert>
-<kin-alert color="error" title="Error">An unexpected error has occurred!</kin-alert>
+<kin-alert color="danger" title="Error">An unexpected error has occurred!</kin-alert>
 <kin-alert color="neutral">This is a neutral message (no title).</kin-alert>
-<kin-alert color="offline" title="Offline">You are currently offline.</kin-alert>`;
+<kin-alert color="contrast" title="Offline" icon="wifi_off">You are currently offline.</kin-alert>`;
 
-  dismissableCode = `<kin-alert color="success" title="Dismissable" [dismissable]="true" (dismissed)="onDismiss()">
+  dismissibleCode = `<kin-alert color="success" title="Dismissible" [dismissible]="true" (dismissed)="onDismiss()">
   This alert can be closed by the user.
 </kin-alert>`;
 
   showDynamicAlert = signal(false);
 
   dynamicCode = `@if (showAlert()) {
-  <kin-alert color="primary" title="Dynamic Alert" [dismissable]="true" (dismissed)="showAlert.set(false)">
+  <kin-alert color="primary" title="Dynamic Alert" [dismissible]="true" (dismissed)="showAlert.set(false)">
     This alert animates elegantly when entering and exiting the view!
   </kin-alert>
 }

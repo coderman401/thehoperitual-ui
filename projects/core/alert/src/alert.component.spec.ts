@@ -7,10 +7,10 @@ import { Component, signal } from '@angular/core';
   standalone: true,
   imports: [KinAlert],
   template: `
-    <kin-alert 
-      [color]="color()" 
-      [dismissable]="dismissable()" 
-      [duration]="duration()" 
+    <kin-alert
+      [color]="color()"
+      [dismissible]="dismissible()"
+      [duration]="duration()"
       (dismissed)="onDismiss()">
       Test Alert
     </kin-alert>
@@ -18,7 +18,7 @@ import { Component, signal } from '@angular/core';
 })
 class TestHostComponent {
   color = signal<any>('success');
-  dismissable = signal(true);
+  dismissible = signal(true);
   duration = signal(0);
   dismissed = false;
 
@@ -44,39 +44,40 @@ describe('KinAlert', () => {
   });
 
   it('should render the content', () => {
-    const content = alertElement.querySelector('.kin-alert-content');
+    const content = alertElement.querySelector('.kin-alert__content');
     expect(content?.textContent?.trim()).toBe('Test Alert');
   });
 
   it('should apply the correct color class', () => {
     expect(alertElement.classList.contains('kin-alert--success')).toBe(true);
-    
-    component.color.set('error');
+
+    component.color.set('danger');
     fixture.detectChanges();
-    expect(alertElement.classList.contains('kin-alert--error')).toBe(true);
+    expect(alertElement.classList.contains('kin-alert--danger')).toBe(true);
   });
 
   it('should set the correct ARIA role based on color', () => {
     expect(alertElement.getAttribute('role')).toBe('status');
-    
-    component.color.set('error');
+
+    component.color.set('danger');
     fixture.detectChanges();
     expect(alertElement.getAttribute('role')).toBe('alert');
   });
 
-  it('should render a close button when dismissable is true', () => {
-    let closeBtn = alertElement.querySelector('.kin-alert-close');
+  it('should render a close button when dismissible is true', () => {
+    let closeBtn = alertElement.querySelector('.kin-alert__close');
     expect(closeBtn).toBeTruthy();
 
-    component.dismissable.set(false);
+    component.dismissible.set(false);
     fixture.detectChanges();
-    closeBtn = alertElement.querySelector('.kin-alert-close');
+    closeBtn = alertElement.querySelector('.kin-alert__close');
     expect(closeBtn).toBeFalsy();
   });
 
-  it('should emit dismissed event when close button is clicked', () => {
-    const closeBtn = alertElement.querySelector('.kin-alert-close') as HTMLButtonElement;
+  it('should emit dismissed event when close button is clicked', async () => {
+    const closeBtn = alertElement.querySelector('.kin-alert__close') as HTMLButtonElement;
     closeBtn.click();
+    await new Promise(resolve => setTimeout(resolve, 350));
     expect(component.dismissed).toBe(true);
   });
 });

@@ -51,7 +51,7 @@ export class SidebarComponent {
         { label: 'Card', route: '/components/card', icon: 'dashboard' },
         { label: 'Chip', route: '/components/chip', icon: 'label' },
         { label: 'Avatar', route: '/components/avatar', icon: 'face', isNew: true },
-        { label: 'Alert', route: '/components/alert', icon: 'notification_important', isNew: true },
+        { label: 'Alert', route: '/components/alert', icon: 'notification_important'},
       ],
     },
     {

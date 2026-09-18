@@ -31,10 +31,10 @@ export interface KinToastConfig {
   color?: KinAlertColor;
 
   /** Whether the toast can be dismissed manually. Default is true */
-  dismissable?: boolean;
+  dismissible?: boolean;
 
-  /** Whether to show a close icon when dismissable. Default is true */
-  closeIcon?: boolean;
+  /** Whether to show a close icon when dismissible. Default is true */
+  closeIcon?: string;
 
   /** Auto-dismiss duration in milliseconds. 0 means infinite. Default is 3000 */
   duration?: number;

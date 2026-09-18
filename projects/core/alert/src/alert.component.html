@@ -1,0 +1,26 @@
+<div class="kin-alert__layout">
+  <div class="kin-alert__icon-container" aria-hidden="true">
+    @if (displayIcon()) {
+    <span class="material-symbols-rounded">{{displayIcon()}}</span>
+    } @else {
+    <ng-content select="[kin-alert-icon]">
+    </ng-content>
+    }
+  </div>
+
+  <div class="kin-alert__content">
+    @if (title()) {
+    <div class="kin-alert__title">{{ title() }}</div>
+    }
+    <div class="kin-alert__message">
+      <ng-content></ng-content>
+    </div>
+  </div>
+
+  @if (dismissible()) {
+  <button [color]="closeIconColor()" variant="icon" kin-button (click)="dismiss()" class="kin-alert__close"
+    aria-label="Dismiss alert">
+    <span class="material-symbols-rounded">{{closeIcon()}}</span>
+  </button>
+  }
+</div>

@@ -13,45 +13,50 @@
 
         <div class="doc-example">
           <div class="doc-example-row">
-          <kin-alert color="primary" title="Primary">This is a primary alert.</kin-alert>
-          <kin-alert color="secondary" title="Secondary">This is a secondary alert.</kin-alert>
-          <kin-alert color="success" title="Success">Your changes have been saved successfully.</kin-alert>
-          <kin-alert color="info" title="Information">Here is some useful information for you.</kin-alert>
-          <kin-alert color="warning" title="Warning">Please be careful before proceeding.</kin-alert>
-          <kin-alert color="error" title="Error">An unexpected error has occurred!</kin-alert>
-          <kin-alert color="neutral">This is a neutral message (no title).</kin-alert>
-          <kin-alert color="offline" title="Offline">You are currently offline.</kin-alert>
+            <kin-alert color="primary" title="Primary">This is a primary alert.</kin-alert>
+            <kin-alert color="secondary" title="Secondary">This is a secondary alert.</kin-alert>
+            <kin-alert color="success" title="Success">Your changes have been saved successfully.</kin-alert>
+            <kin-alert color="info" title="Information">Here is some useful information for you.</kin-alert>
+            <kin-alert color="warning" title="Warning">Please be careful before proceeding.</kin-alert>
+            <kin-alert color="danger" title="Error">An unexpected error has occurred!</kin-alert>
+            <kin-alert color="neutral">This is a neutral message (no title).</kin-alert>
+            <kin-alert color="contrast" title="Offline" icon="wifi_off">You are currently offline.</kin-alert>
+          </div>
+          <doc-code-block [code]="variantsCode"></doc-code-block>
         </div>
-        <doc-code-block [code]="variantsCode"></doc-code-block>
-      </div>
       </section>
 
 
       <section class="doc-section">
-        <h2 class="doc-section-title">Dismissable</h2>
-        <p class="doc-text">Alerts can be dismissed by the user. Bind to the <code>(dismissed)</code> event to handle the action.</p>
+        <h2 class="doc-section-title">Dismissible</h2>
+        <p class="doc-text">Alerts can be dismissed by the user. Bind to the <code>(dismissed)</code> event to handle
+          the action.</p>
 
         <div class="doc-example">
-          <kin-alert color="success" title="Dismissable" [dismissable]="true">
+          <kin-alert color="success" title="Dismissible" [dismissible]="true">
             This alert can be closed by the user.
           </kin-alert>
         </div>
-        <doc-code-block [code]="dismissableCode"></doc-code-block>
+        <doc-code-block [code]="dismissibleCode"></doc-code-block>
       </section>
 
       <section class="doc-section">
         <h2 class="doc-section-title">Dynamic Rendering</h2>
-        <p class="doc-text">Alerts automatically play a smooth entrance and exit animation when dynamically added or removed from the DOM using <code>&#64;if</code>. The component intercepts the dismissal to play its exit animation before emitting the <code>(dismissed)</code> event.</p>
+        <p class="doc-text">Alerts automatically play a smooth entrance and exit animation when dynamically added or
+          removed from the DOM using <code>&#64;if</code>. The component intercepts the dismissal to play its exit
+          animation before emitting the <code>(dismissed)</code> event.</p>
 
         <div class="doc-example">
           @if (showDynamicAlert()) {
-            <kin-alert color="primary" title="Dynamic Alert" [dismissable]="true" (dismissed)="showDynamicAlert.set(false)">
-              This alert animates elegantly when entering and exiting the view!
-            </kin-alert>
+          <kin-alert color="primary" title="Dynamic Alert" [dismissible]="true"
+            (dismissed)="showDynamicAlert.set(false)">
+            This alert animates elegantly when entering and exiting the view!
+          </kin-alert>
           }
 
           <div style="margin-top: 10px; display: flex; justify-content: flex-start;">
-            <button kin-button variant="outlined" (click)="showDynamicAlert.set(true)" [disabled]="showDynamicAlert()">Show Alert</button>
+            <button kin-button variant="outlined" (click)="showDynamicAlert.set(true)"
+              [disabled]="showDynamicAlert()">Show Alert</button>
           </div>
         </div>
         <doc-code-block [code]="dynamicCode"></doc-code-block>

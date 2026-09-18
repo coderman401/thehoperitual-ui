@@ -11,6 +11,7 @@ import {
 } from '@kinetic-ui/core/tabs';
 import { ButtonComponent } from '@kinetic-ui/core/button';
 import { KinToastService } from '@kinetic-ui/core/toast';
+import { KinAlertColor } from '@kinetic-ui/core/alert';
 
 @Component({
   selector: 'doc-toast',
@@ -110,7 +111,7 @@ export class ToastDocComponent {
       description: 'Fixed width of the toast card.',
     },
     {
-      name: 'dismissable',
+      name: 'dismissible',
       type: 'boolean',
       default: 'true',
       description: 'Whether the toast shows a close button.',
@@ -177,7 +178,7 @@ this.toast.warning('Warn',   { position: 'top-right' });
 
 // Bottom positions slide in from below
 this.toast.error('Error',    { position: 'bottom-left' });
-this.toast.show('Offline',   { position: 'bottom-center', color: 'offline' });
+this.toast.show('Contrast',   { position: 'bottom-center', color: 'contrast' });
 this.toast.show('Neutral',   { position: 'bottom-right' });`;
 
   stackedCode = `// Stacked mode (default): toasts stack and expand on hover
@@ -193,7 +194,7 @@ this.toast.info('Always visible', { mode: 'expanded' });`;
   // ── Demo triggers ─────────────────────────────────────────
 
   triggerSuccess() {
-    this.counter ++;
+    this.counter++;
     this.toast.success('Your account is now ready.', {
       title: 'Account Activated --- ' + this.counter,
       duration: 500000,
@@ -216,11 +217,11 @@ this.toast.info('Always visible', { mode: 'expanded' });`;
     this.toast.show('Processing may take a few moments.', { title: 'Processing' });
   }
 
-  triggerOffline() {
-    this.toast.show("You're currently in offline mode.", {
-      color: 'offline',
+  triggerContrast() {
+    this.toast.show("You're currently in contrast mode.", {
+      color: 'contrast',
       position: 'bottom-center',
-      title: 'Offline',
+      title: 'Contrast',
     });
   }
 
@@ -237,7 +238,7 @@ this.toast.info('Always visible', { mode: 'expanded' });`;
   triggerBottomCenter() {
     this.toast.show('Bottom Center!', {
       position: 'bottom-center',
-      color: 'offline',
+      color: 'contrast',
       title: 'Position',
     });
   }
@@ -248,7 +249,7 @@ this.toast.info('Always visible', { mode: 'expanded' });`;
   // Stack demos
   private stackCounter = 0;
   triggerStackedBurst() {
-    const colors = ['success', 'secondary', 'warning', 'error', 'info'] as const;
+    const colors = ['success', 'secondary', 'warning', 'error', 'info'] as KinAlertColor[];
     for (let i = 0; i < 5; i++) {
       setTimeout(() => {
         this.stackCounter++;

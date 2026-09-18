@@ -72,9 +72,10 @@ export interface ToastView {
                 <kin-alert
                   [color]="view.item.config.color"
                   [title]="view.item.config.title"
-                  [dismissable]="view.item.config.dismissable"
+                  [dismissible]="view.item.config.dismissible"
                   [closeIcon]="view.item.config.closeIcon"
                   [duration]="0"
+                  [hasAnimation]="false"
                   (dismissed)="dismissToast(view.item)">
                   {{ view.item.message }}
                 </kin-alert>
