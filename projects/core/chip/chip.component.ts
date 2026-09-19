@@ -4,7 +4,6 @@ export type ChipColor = 'primary' | 'secondary' | 'neutral' | 'success' | 'warni
 export type ChipSize = 'sm' | 'md';
 @Component({
   selector: 'kin-chip',
-  standalone: true,
   templateUrl: './chip.component.html',
   styleUrl: './chip.component.scss',
   encapsulation: ViewEncapsulation.None,

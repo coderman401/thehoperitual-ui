@@ -5,12 +5,11 @@ import { ButtonComponent } from '@kinetic-ui/core/button';
 
 @Directive({
   selector: '[kinBottomSheetClose]',
-  standalone: true
 })
 export class KinBottomSheetCloseDirective {
   @Input('kinBottomSheetClose') bottomSheetResult: any;
 
-  constructor(@Optional() private bottomSheetRef: KinBottomSheetRef) {}
+  constructor(@Optional() private bottomSheetRef: KinBottomSheetRef) { }
 
   @HostListener('click')
   onClick() {
@@ -22,7 +21,6 @@ export class KinBottomSheetCloseDirective {
 
 @Component({
   selector: 'kin-bottomsheet-header, [kin-bottomsheet-header], [kinBottomSheetTitle]',
-  standalone: true,
   imports: [CommonModule, KinBottomSheetCloseDirective, ButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -43,18 +41,16 @@ export class KinBottomSheetHeaderComponent {
 
 @Component({
   selector: 'kin-bottomsheet-drag-handle',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'kin-bottomsheet-drag-handle'
   },
   template: ``
 })
-export class KinBottomSheetDragHandleComponent {}
+export class KinBottomSheetDragHandleComponent { }
 
 @Component({
   selector: 'kin-bottomsheet-content, [kin-bottomsheet-content], [kinBottomSheetContent]',
-  standalone: true,
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -64,11 +60,10 @@ export class KinBottomSheetDragHandleComponent {}
     <ng-content></ng-content>
   `
 })
-export class KinBottomSheetContentComponent {}
+export class KinBottomSheetContentComponent { }
 
 @Component({
   selector: 'kin-bottomsheet-actions, [kin-bottomsheet-actions], [kinBottomSheetActions]',
-  standalone: true,
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -78,4 +73,4 @@ export class KinBottomSheetContentComponent {}
     <ng-content></ng-content>
   `
 })
-export class KinBottomSheetActionsComponent {}
+export class KinBottomSheetActionsComponent { }

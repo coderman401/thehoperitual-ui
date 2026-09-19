@@ -5,7 +5,6 @@ export type BadgeSize = 'sm' | 'md' | 'lg' | 'xl';
 
 @Component({
   selector: 'kin-badge',
-  standalone: true,
   templateUrl: './badge.component.html',
   styleUrl: './badge.component.scss',
   encapsulation: ViewEncapsulation.None,

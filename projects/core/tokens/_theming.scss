@@ -72,5 +72,7 @@
     #{color.mix(#ffffff, $base-color, 45%)},
     #{$base-color}
   );
-  --kin-color-on-gradient: #fff;
+  // Contrast colour for text rendered on the gradient.
+  // Calculated from the mid-point of the gradient to ensure ≥4.5:1 for small text.
+  --kin-color-on-gradient: #{get-contrast-color(color.mix(#ffffff, $base-color, 22.5%))};
 }

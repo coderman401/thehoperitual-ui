@@ -70,4 +70,24 @@ export const routes: Routes = [
     path: 'components/toast',
     loadComponent: () => import('./pages/toast/toast-doc').then((m) => m.ToastDocComponent),
   },
+  {
+    path: 'components/select',
+    loadComponent: () => import('./pages/select/select-doc').then((m) => m.SelectDocComponent),
+  },
+  {
+    path: 'components/accordion',
+    loadComponent: () => import('./pages/accordion/accordion-doc').then((m) => m.AccordionDocComponent),
+  },
+  {
+    path: 'components/breadcrumb',
+    loadComponent: () => import('./pages/breadcrumb/breadcrumb-doc').then((m) => m.BreadcrumbDocComponent),
+  },
+  {
+    path: 'components/pagination',
+    loadComponent: () => import('./pages/pagination/pagination-doc').then((m) => m.PaginationDocComponent),
+  },
+  {
+    path: 'components/carousel',
+    loadComponent: () => import('./pages/carousel/carousel-doc').then((m) => m.CarouselDocComponent),
+  },
 ];

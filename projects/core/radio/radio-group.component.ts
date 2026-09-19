@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, computed, model, forwardRef } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, computed, model, forwardRef, signal } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { KinFormControl } from '@kinetic-ui/core/core';
 
@@ -6,7 +6,6 @@ let nextUniqueId = 0;
 
 @Component({
   selector: 'kin-radio-group',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
@@ -20,18 +19,9 @@ let nextUniqueId = 0;
     '[class]': 'hostClasses()',
   },
   template: `<ng-content></ng-content>`,
-  styles: `
-    :host {
-      display: flex;
-      gap: var(--space-4);
-    }
-    :host(.kin-radio-group--vertical) {
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-  `,
+  styleUrl: './radio-group.component.scss',
 })
-export class RadioGroupComponent extends KinFormControl<any> {
+export class RadioGroupComponent extends KinFormControl<unknown> {
   readonly name = input<string>(`kin-radio-group-${nextUniqueId++}`);
   readonly direction = input<'horizontal' | 'vertical'>('vertical');
   readonly color = input<'primary' | 'secondary' | 'success' | 'warning' | 'danger'>('primary');
@@ -39,28 +29,30 @@ export class RadioGroupComponent extends KinFormControl<any> {
   readonly labelPosition = input<'before' | 'after'>('after');
   readonly disabled = input<boolean>(false);
 
-  readonly value = model<any>(null); // Signal model natively
+  readonly _formDisabled = signal<boolean>(false);
+  readonly value = model<unknown>(null); // Signal model natively
 
+  readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
   readonly hostClasses = computed(() => `kin-radio-group kin-radio-group--${this.direction()}`);
 
-  protected _onChange = (_: any) => {};
-  protected _onTouched = () => {};
+  protected _onChange = (_: unknown) => { };
+  protected _onTouched = () => { };
 
-  override writeValue(value: any): void {
+  override writeValue(value: unknown): void {
     this.value.set(value);
   }
-  override registerOnChange(fn: any): void {
-    this._onChange = fn;
+  override registerOnChange(fn: unknown): void {
+    this._onChange = fn as (value: unknown) => void;
   }
-  override registerOnTouched(fn: any): void {
-    this._onTouched = fn;
+  override registerOnTouched(fn: unknown): void {
+    this._onTouched = fn as () => void;
   }
   override setDisabledState(isDisabled: boolean): void {
-    // handled via input typically in signals, but available if reactive forms pushes it.
+    this._formDisabled.set(isDisabled);
   }
 
-  select(value: any) {
-    if (!this.disabled()) {
+  select(value: unknown) {
+    if (!this.isDisabled()) {
       this.value.set(value);
       this._onChange(value);
       this._onTouched();

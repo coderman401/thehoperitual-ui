@@ -31,7 +31,6 @@ import { ImportBlockComponent } from '../../shared/import-block/import-block.com
 
 @Component({
   selector: 'demo-dialog-basic',
-  standalone: true,
   imports: [
     CommonModule,
     ButtonComponent,
@@ -64,7 +63,7 @@ export class DemoDialogBasic {
   constructor(
     public dialogRef: KinDialogRef<boolean>,
     @Inject(KIN_DIALOG_DATA) public data: any,
-  ) {}
+  ) { }
 
   confirm() {
     this.dialogRef.close(true);
@@ -92,7 +91,7 @@ export class DialogDocComponent {
   activeTab = signal('overview');
   lastResult = signal<string | null>(null);
 
-  constructor(private dialog: KinDialog) {}
+  constructor(private dialog: KinDialog) { }
 
   openBasic() {
     const ref = this.dialog.open(DemoDialogBasic, {

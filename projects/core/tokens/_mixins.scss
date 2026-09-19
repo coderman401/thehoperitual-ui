@@ -4,44 +4,46 @@
 // Mixins
 // ─────────────────────────────────────────────────────────────────────────────
 // ── Focus ring ────────────────────────────────────────────────────────────────
-@mixin focus-ring(
-  $color: var(--kin-color-primary),
+// WCAG 2.1 SC 1.4.11 (Non-Text Contrast): uses a solid 2px outline for ≥3:1
+// contrast, plus a secondary glow for sighted-mouse visual polish.
+@mixin focus-ring($color: var(--kin-color-primary),
   $radius: var(--radius-xs),
   $offset: 2px,
-  $width: 2px
-) {
+  $width: 2px) {
   outline: none;
 
-  &:focus-visible{
+  &:focus-visible {
     border-radius: $radius;
-    outline: none;
-    outline: 0;
-    box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, $color 40%, transparent);
+    outline: $width solid $color;
+    outline-offset: $offset;
+    box-shadow: 0 0 0 4px color-mix(in srgb, $color 25%, transparent);
   }
 }
-@mixin focus-inset(
-  $color: var(--kin-color-primary),
+
+@mixin focus-inset($color: var(--kin-color-primary),
   $radius: var(--radius-xs),
   $offset: 2px,
-  $width: 2px
-) {
+  $width: 2px) {
   outline: none;
 
-  &:focus-visible{
+  &:focus-visible {
     border-radius: $radius;
-    outline: none;
-    outline: 0;
-    box-shadow: inset 0 0 0 var(--space-1) color-mix(in srgb, $color 40%, transparent);
+    outline: $width solid $color;
+    outline-offset: -#{$offset};
+    box-shadow: inset 0 0 0 4px color-mix(in srgb, $color 25%, transparent);
   }
 }
 
 // ── Smooth transition ─────────────────────────────────────────────────────────
 @mixin transition($props...) {
-  $result: ();
-  @each $prop in $props {
-    $result: list.append($result, #{$prop} var(--duration-base) var(--ease-out), comma);
-  }
-  transition: $result;
+  $result: (
+  );
+
+@each $prop in $props {
+  $result: list.append($result, #{$prop} var(--duration-base) var(--ease-out), comma);
+}
+
+transition: $result;
 }
 
 // ── Glass surface ─────────────────────────────────────────────────────────────
@@ -114,5 +116,39 @@
   to {
     transform: scale(2.5);
     opacity: 0;
+  }
+}
+
+// ── prefers-reduced-motion ────────────────────────────────────────────────────
+// Kills all transitions & animations for users who opt out of motion.
+// Physics-essential animations (spinners, indicators) are explicitly stopped.
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  // Named animations that carry meaning — stop them explicitly
+  .btn-spinner {
+    animation: none !important;
+  }
+
+  .kin-checkbox__mark,
+  .kin-checkbox__dash {
+    transition: none !important;
+  }
+
+  .kin-tab-list__indicator {
+    transition: none !important;
+  }
+
+  .ripple {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

@@ -16,7 +16,6 @@ const TABBABLE_SELECTOR = [
 
 @Directive({
   selector: '[kinFocusTrap]',
-  standalone: true
 })
 export class KinFocusTrapDirective implements AfterViewInit {
   @Input() kinFocusTrapActive = true;

@@ -5,12 +5,11 @@ import { ButtonComponent } from '@kinetic-ui/core/button';
 
 @Directive({
   selector: '[kinDialogClose]',
-  standalone: true
 })
 export class KinDialogCloseDirective {
   @Input('kinDialogClose') dialogResult: any;
 
-  constructor(@Optional() private dialogRef: KinDialogRef) {}
+  constructor(@Optional() private dialogRef: KinDialogRef) { }
 
   @HostListener('click')
   onClick() {
@@ -22,7 +21,6 @@ export class KinDialogCloseDirective {
 
 @Component({
   selector: 'kin-dialog-header, [kin-dialog-header], [kinDialogTitle]',
-  standalone: true,
   imports: [CommonModule, KinDialogCloseDirective, ButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -43,7 +41,6 @@ export class KinDialogHeaderComponent {
 
 @Component({
   selector: 'kin-dialog-content, [kin-dialog-content], [kinDialogContent]',
-  standalone: true,
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -53,11 +50,10 @@ export class KinDialogHeaderComponent {
     <ng-content></ng-content>
   `
 })
-export class KinDialogContentComponent {}
+export class KinDialogContentComponent { }
 
 @Component({
   selector: 'kin-dialog-actions, [kin-dialog-actions], [kinDialogActions]',
-  standalone: true,
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -67,4 +63,4 @@ export class KinDialogContentComponent {}
     <ng-content></ng-content>
   `
 })
-export class KinDialogActionsComponent {}
+export class KinDialogActionsComponent { }

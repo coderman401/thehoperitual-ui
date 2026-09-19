@@ -105,3 +105,55 @@
   margin: 0;
   padding-left: 20px;
 }
+
+// Inline flex column (for stacked demos inside a doc-example)
+.doc-example-col-inline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+
+// Left-align children inside a doc-example-row
+.doc-example-align-start {
+  align-items: flex-start;
+}
+
+// Indent child content (e.g. sub-task list under a parent checkbox)
+.doc-indent {
+  margin-inline-start: var(--space-8, 32px);
+  margin-top: var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+
+// Monospace value display
+.doc-monospace {
+  margin: 0;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: var(--font-size-sm);
+}
+
+// Muted value text
+.doc-value-muted {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--kin-color-on-surface-variant);
+}
+
+// Sub-heading inside examples (h3 level)
+.doc-example-heading {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--kin-color-on-surface);
+}
+
+// Small section label (form binding type label)
+.doc-form-label {
+  margin-top: var(--space-6, 24px);
+  margin-bottom: var(--space-2, 8px);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--kin-color-on-surface);
+}

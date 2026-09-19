@@ -61,6 +61,11 @@ export class CheckboxComponent extends KinFormControl<boolean> {
    */
   readonly indeterminate = input<boolean>(false);
 
+  /** Set by Angular reactive forms when FormControl.disable() is called. */
+  private readonly _formDisabled = signal(false);
+  /** True when disabled by input OR by reactive form. */
+  readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
+
   // ── Internal CVA callbacks ───────────────────────────────────────────
   protected _onChange: (value: boolean) => void = () => {};
   protected _onTouched: () => void = () => {};
@@ -82,7 +87,7 @@ export class CheckboxComponent extends KinFormControl<boolean> {
 
   // ── Interaction ─────────────────────────────────────────────────────
   toggle(): void {
-    if (this.disabled()) return;
+    if (this.isDisabled()) return;
     const next = !this.checked();
     this.checked.set(next);
     this._onChange(next);
@@ -103,9 +108,6 @@ export class CheckboxComponent extends KinFormControl<boolean> {
   }
 
   override setDisabledState(isDisabled: boolean): void {
-    // The `disabled` input is read-only (signal), so we reflect it via
-    // the host class only. Reactive forms call this; we honour it via
-    // the disabled check in `toggle()` and the host class binding.
-    // If you need programmatic override, use a writable signal here.
+    this._formDisabled.set(isDisabled);
   }
 }

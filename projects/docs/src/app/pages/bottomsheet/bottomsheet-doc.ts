@@ -24,7 +24,6 @@ import { ImportBlockComponent } from '../../shared/import-block/import-block.com
 
 @Component({
   selector: 'demo-bottomsheet-basic',
-  standalone: true,
   imports: [
     CommonModule,
     KinBottomSheetHeaderComponent,
@@ -74,7 +73,7 @@ export class DemoBottomSheetBasic {
   constructor(
     public bottomSheetRef: KinBottomSheetRef,
     @Inject(KIN_BOTTOMSHEET_DATA) public data: any,
-  ) {}
+  ) { }
 
   close(result: string) {
     this.bottomSheetRef.close(result);
@@ -83,7 +82,6 @@ export class DemoBottomSheetBasic {
 
 @Component({
   selector: 'app-bottomsheet-doc',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
@@ -203,12 +201,11 @@ open() {
 }
 `;
 
-  constructor(private bottomSheet: KinBottomSheet) {}
+  constructor(private bottomSheet: KinBottomSheet) { }
 
   openBasic() {
     const ref = this.bottomSheet.open(DemoBottomSheetBasic, {
       data: { title: 'File Actions' },
-      enterAnimationDuration: 400000,
     });
 
     ref.afterClosed().subscribe((result) => {

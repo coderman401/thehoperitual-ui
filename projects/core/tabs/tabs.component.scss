@@ -69,9 +69,11 @@
   &--align-start .kin-tab-list__flex-container {
     justify-content: flex-start;
   }
+
   &--align-center .kin-tab-list__flex-container {
     justify-content: center;
   }
+
   &--align-end .kin-tab-list__flex-container {
     justify-content: flex-end;
   }
@@ -82,6 +84,7 @@
       display: flex;
       width: 100%;
     }
+
     .kin-tab {
       flex: 1;
     }
@@ -93,6 +96,12 @@
     left: 0;
     height: 2px;
     background-color: var(--kin-color-primary);
+    // Position driven via CSS custom props set from TypeScript signals
+    width: var(--kin-indicator-width, 10px);
+    transform: var(--kin-indicator-transform, translateX(0));
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      width var(--duration-base) var(--ease-out);
     @include m.transition(transform, width);
     transform-origin: left;
     z-index: 1;
@@ -211,6 +220,7 @@
     opacity: 0;
     transform: translateY(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

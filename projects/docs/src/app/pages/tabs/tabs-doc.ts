@@ -7,7 +7,6 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
 
 @Component({
   selector: 'doc-tabs',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DocPageComponent,
@@ -18,7 +17,7 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
     KinTabContentDirective,
     ApiTableComponent,
     CodeBlockComponent
-  , ImportBlockComponent],
+    , ImportBlockComponent],
   templateUrl: './tabs-doc.html',
 })
 export class TabsDocComponent {

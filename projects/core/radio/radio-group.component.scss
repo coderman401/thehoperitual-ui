@@ -1,0 +1,11 @@
+@use '../tokens/mixins' as m;
+
+:host {
+  display: flex;
+  gap: var(--space-4);
+}
+
+:host(.kin-radio-group--vertical) {
+  flex-direction: column;
+  gap: var(--space-2);
+}

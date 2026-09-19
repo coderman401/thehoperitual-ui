@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, input, ViewEncapsulation } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, ViewEncapsulation } from '@angular/core';
 
 export type ButtonVariant =
   'raised' | 'filled' | 'outlined' | 'text' | 'gradient' | 'link' | 'icon';
@@ -8,7 +8,6 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 @Component({
   // kinlied to native <button> and <a> elements — preserves semantics and form behaviour
   selector: 'button[kinButton], a[kinButton], button[kin-button], a[kin-button]',
-  standalone: true,
   styleUrl: './button.component.scss',
   templateUrl: './button.component.html',
   encapsulation: ViewEncapsulation.None,
@@ -20,7 +19,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
   },
 })
 export class ButtonComponent {
-  constructor(private hostRef: ElementRef<HTMLElement>) { }
+  private readonly hostRef = inject(ElementRef<HTMLElement>);
 
   isButton() {
     return this.hostRef.nativeElement.tagName?.toLowerCase() === 'button';

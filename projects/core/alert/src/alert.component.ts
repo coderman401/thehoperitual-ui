@@ -17,7 +17,6 @@ export type KinAlertColor =
 
 @Component({
   selector: 'kin-alert',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './alert.component.html',

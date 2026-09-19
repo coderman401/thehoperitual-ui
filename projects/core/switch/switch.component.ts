@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, computed, model, ViewEncapsulation } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, computed, model, signal, ViewEncapsulation } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { KinFormControl } from '@kinetic-ui/core/core';
 
@@ -10,7 +10,6 @@ export type SwitchLabelPosition = 'before' | 'after';
 
 @Component({
   selector: 'kin-switch',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [
@@ -46,7 +45,9 @@ export class SwitchComponent extends KinFormControl<boolean> {
 
   readonly checked = model<boolean>(false); // Signal form [(checked)] support
 
-  readonly isDisabled = computed(() => this.disabled());
+  /** Set by Angular reactive forms when FormControl.disable() is called. */
+  private readonly _formDisabled = signal(false);
+  readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
 
   readonly hostClasses = computed(() => [
     'kin-switch',
@@ -57,20 +58,20 @@ export class SwitchComponent extends KinFormControl<boolean> {
     this.rectangular() ? 'kin-switch--rectangular' : ''
   ].filter(Boolean).join(' '));
 
-  protected _onChange = (_: any) => {};
-  protected _onTouched = () => {};
+  protected _onChange: (value: boolean) => void = () => { };
+  protected _onTouched: () => void = () => { };
 
-  override writeValue(value: any): void {
+  override writeValue(value: boolean): void {
     this.checked.set(!!value);
   }
-  override registerOnChange(fn: any): void {
+  override registerOnChange(fn: (value: boolean) => void): void {
     this._onChange = fn;
   }
-  override registerOnTouched(fn: any): void {
+  override registerOnTouched(fn: () => void): void {
     this._onTouched = fn;
   }
   override setDisabledState(isDisabled: boolean): void {
-    // Angular reactive forms disables
+    this._formDisabled.set(isDisabled);
   }
 
   toggle() {

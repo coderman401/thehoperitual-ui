@@ -2,7 +2,6 @@ import { Directive, ElementRef, HostListener, Input, Renderer2, inject, NgZone, 
 
 @Directive({
   selector: '[kinRipple]',
-  standalone: true
 })
 export class KinRippleDirective {
   @Input() kinRippleColor: string = 'currentColor';
@@ -32,7 +31,7 @@ export class KinRippleDirective {
     this.ngZone.runOutsideAngular(() => {
       const rect = this.element.getBoundingClientRect();
       const ripple = this.renderer.createElement('span');
-      
+
       const radius = Math.max(rect.width, rect.height);
       const x = clientX - rect.left - radius / 2;
       const y = clientY - rect.top - radius / 2;

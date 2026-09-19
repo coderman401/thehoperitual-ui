@@ -11,16 +11,14 @@ import {
   signal,
   ViewEncapsulation,
   OnDestroy,
-  AfterViewInit,
-  NgZone,
-  ViewChild,
+  afterNextRender,
+  viewChild,
 } from '@angular/core';
 import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 
 // ── Tabs Container ────────────────────────────────────────────────────────
 @Component({
   selector: 'kin-tabs',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [Tabs],
@@ -28,14 +26,13 @@ import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
     '[class.kin-tabs]': 'true',
   },
   template: `<ng-content></ng-content>`,
-  styleUrls: ['./tabs.component.scss'],
+  styleUrl: './tabs.component.scss',
 })
-export class KinTabsComponent {}
+export class KinTabsComponent { }
 
 // ── Tab Item ──────────────────────────────────────────────────────────────
 @Component({
   selector: 'button[kin-tab], a[kin-tab], kin-tab',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
@@ -65,7 +62,6 @@ export type TabSize = 'sm' | 'md' | 'lg';
 
 @Component({
   selector: 'kin-tab-list',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
@@ -97,7 +93,11 @@ export type TabSize = 'sm' | 'md' | 'lg';
       <div class="kin-tab-list__scroll-container" #scrollContainer (scroll)="checkScroll()">
         <div class="kin-tab-list__flex-container" #flexContainer>
           <ng-content></ng-content>
-          <div class="kin-tab-list__indicator" [style.transform]="indicatorTransform()" [style.width.px]="indicatorWidth()"></div>
+          <div class="kin-tab-list__indicator"
+          [style.transform]="indicatorTransform()" [style.width.px]="indicatorWidth()"
+            [style.--kin-indicator-transform]="indicatorTransform()"
+            [style.--kin-indicator-width.px]="indicatorWidth()">
+          </div>
         </div>
       </div>
       @if (hasScrollableContent()) {
@@ -108,7 +108,7 @@ export type TabSize = 'sm' | 'md' | 'lg';
     </div>
   `,
 })
-export class KinTabListComponent implements AfterViewInit, OnDestroy {
+export class KinTabListComponent implements OnDestroy {
   readonly variant = input<TabVariant>('default');
   readonly size = input<TabSize>('md');
   readonly align = input<'start' | 'center' | 'end'>('start');
@@ -116,15 +116,14 @@ export class KinTabListComponent implements AfterViewInit, OnDestroy {
 
   readonly tabList = inject(TabList);
   readonly elementRef = inject(ElementRef<HTMLElement>);
-  readonly zone = inject(NgZone);
 
   readonly tabs = contentChildren(KinTabComponent);
-  @ViewChild('scrollContainer') scrollContainerRef!: ElementRef<HTMLElement>;
-  @ViewChild('flexContainer') flexContainerRef!: ElementRef<HTMLElement>;
+  readonly scrollContainerRef = viewChild.required<ElementRef<HTMLElement>>('scrollContainer');
+  readonly flexContainerRef = viewChild<ElementRef<HTMLElement>>('flexContainer');
 
   readonly indicatorWidth = signal(0);
   readonly indicatorTransform = signal('translateX(0)');
-  
+
   readonly hasScrollableContent = signal(false);
   readonly canScrollLeft = signal(false);
   readonly canScrollRight = signal(false);
@@ -136,31 +135,27 @@ export class KinTabListComponent implements AfterViewInit, OnDestroy {
       // Re-calculate when selectedTab changes or tabs change
       const selectedValue = this.tabList.selectedTab();
       const currentTabs = this.tabs();
-
-      // We must untrack to just trigger the update visually without looping
       this.updateIndicator(selectedValue, currentTabs);
     });
-  }
 
-  ngAfterViewInit() {
-    // Setup ResizeObserver to handle window resizes or font loading
-    this.zone.runOutsideAngular(() => {
+    afterNextRender(() => {
+      // Setup ResizeObserver to handle window resizes or font loading
       this.resizeObserver = new ResizeObserver(() => {
         this.updateIndicator(this.tabList.selectedTab(), this.tabs());
-        this.zone.run(() => this.checkScroll());
+        this.checkScroll();
       });
       this.resizeObserver.observe(this.elementRef.nativeElement);
-      if (this.flexContainerRef) {
-        this.resizeObserver.observe(this.flexContainerRef.nativeElement);
+      const flexEl = this.flexContainerRef();
+      if (flexEl) {
+        this.resizeObserver.observe(flexEl.nativeElement);
       }
+      // Check initial scroll state
+      this.checkScroll();
     });
-
-    // Check initial scroll state
-    setTimeout(() => this.checkScroll());
   }
 
   checkScroll() {
-    const el = this.scrollContainerRef?.nativeElement;
+    const el = this.scrollContainerRef()?.nativeElement;
     if (!el) return;
 
     // Use a 1px tolerance for rounding issues
@@ -171,7 +166,7 @@ export class KinTabListComponent implements AfterViewInit, OnDestroy {
   }
 
   scroll(direction: 'left' | 'right') {
-    const el = this.scrollContainerRef?.nativeElement;
+    const el = this.scrollContainerRef()?.nativeElement;
     if (!el) return;
 
     const scrollAmount = Math.max(el.clientWidth * 0.9, 100);
@@ -222,7 +217,6 @@ export class KinTabListComponent implements AfterViewInit, OnDestroy {
 // ── Tab Panel ─────────────────────────────────────────────────────────────
 @Component({
   selector: 'kin-tab-panel',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
@@ -245,7 +239,6 @@ export class KinTabPanelComponent {
 // ── Tab Content (Lazy Loading) ────────────────────────────────────────────
 @Directive({
   selector: 'ng-template[kinTabContent]',
-  standalone: true,
   hostDirectives: [TabContent],
 })
-export class KinTabContentDirective {}
+export class KinTabContentDirective { }

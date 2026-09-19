@@ -73,7 +73,7 @@ $colors: ('primary', 'secondary', 'success', 'danger', 'warning');
 
   &__thumb {
     @include m.flex-center;
-    background: #ffffff; // Usually white
+    background: var(--kin-color-surface, #ffffff);
     border-radius: var(--radius-full);
     box-shadow: var(--shadow-sm);
     @include m.transition(transform, background-color);

@@ -1,6 +1,56 @@
 @use '@kinetic-ui/core/tokens' as ui;
 
+// ============================================================
+// Global resets — docs app only (not shipped in the library)
+// ============================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-md);
+  color: var(--kin-color-on-background);
+  background: var(--kin-color-background);
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
+  font-family:
+    var(--font-family-primary),
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol';
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+}
+
+.kin-link {
+  text-decoration: underline;
+  word-break: break-all;
+  text-underline-offset: 2px;
+  opacity: 0.9;
+}
+
+// ============================================================
 // Default Theme (Indigo - Cyan)
+// ============================================================
+
 :root {
   @include ui.define-light-theme(#6366f1, #06b6d4);
 }
@@ -42,3 +92,4 @@ html[data-color-theme="teal-blue"] {
   }
   box-shadow: 0 10px 40px -10px color-mix(in srgb, var(--kin-color-primary) 30%, transparent) !important;
 }
+

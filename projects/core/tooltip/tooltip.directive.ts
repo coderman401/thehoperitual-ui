@@ -4,7 +4,6 @@ import { KinTooltipPanelComponent } from './tooltip-panel.component';
 
 @Directive({
   selector: '[kinTooltip]',
-  standalone: true,
   host: {
     '[attr.aria-describedby]': 'isOpen() ? tooltipId : null'
   }

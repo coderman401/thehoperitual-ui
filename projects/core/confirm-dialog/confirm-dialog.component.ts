@@ -16,7 +16,6 @@ import { KinConfirmDialogData } from './confirm-dialog.interface';
 
 @Component({
   selector: 'kin-confirm-dialog',
-  standalone: true,
   imports: [
     CommonModule,
     KinDialogHeaderComponent,
@@ -70,7 +69,7 @@ export class KinConfirmDialogComponent {
   constructor(
     public dialogRef: KinDialogRef<boolean>,
     @Inject(KIN_DIALOG_DATA) public data: KinConfirmDialogData,
-  ) {}
+  ) { }
 
   iconColor() {
     const color = this.data.iconColor || 'danger';
