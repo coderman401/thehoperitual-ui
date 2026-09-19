@@ -1,7 +1,6 @@
 @use 'sass:map';
 @use '../tokens/mixins' as m;
-
-$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
+@use '../tokens/shared' as s;
 
 // ── Sizes ──────────────────────────────────────────────────────────────────────
 $sizes: (
@@ -32,11 +31,7 @@ $sizes: (
 
   // ── Label wrapper ────────────────────────────────────────────────────────────
   &__label-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    cursor: pointer;
-    user-select: none;
+    @include m.control-label-wrap;
   }
 
   // ── Visually hidden native input ─────────────────────────────────────────────
@@ -86,10 +81,6 @@ $sizes: (
 
   // ── Focus — proxy through the native input's focus-visible ───────────────────────
   // :has() is broadly supported (Chrome 105+, Firefox 121+, Safari 15.4+)
-  .kin-checkbox__label-wrap:has(.kin-checkbox__native:focus-visible) .kin-checkbox__box {
-    border-color: var(--kin-color-primary);
-    box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--kin-color-primary) 40%, transparent);
-  }
 
   // ── Sizes ────────────────────────────────────────────────────────────────────
   @each $size, $map in $sizes {
@@ -144,15 +135,10 @@ $sizes: (
 
   // ── Colors ───────────────────────────────────────────────────────────────────
   // Focus ring adapts to the color
-  @each $color in $colors {
+  @each $color in s.$semantic-colors {
     &--#{$color} {
-      .kin-checkbox__native:focus-visible ~ .kin-checkbox__box {
-        border-color: var(--kin-color-#{$color});
-        box-shadow: 0
-          0
-          0
-          var(--space-1)
-          color-mix(in srgb, var(--kin-color-#{$color}) 40%, transparent);
+      .kin-checkbox__label-wrap:has(.kin-checkbox__native:focus-visible) .kin-checkbox__box {
+        @include m.control-focus-ring(var(--kin-color-#{$color}));
       }
 
       &.kin-checkbox--checked,
@@ -167,7 +153,6 @@ $sizes: (
       &:not(.kin-checkbox--disabled) .kin-checkbox__label-wrap:hover {
         .kin-checkbox__box {
           border-color: var(--kin-color-#{$color});
-          // background: color-mix(in srgb, var(--kin-color-#{$color}) 8%, transparent);
         }
 
         &.kin-checkbox--checked .kin-checkbox__box,

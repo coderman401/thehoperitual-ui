@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use '../tokens/mixins' as m;
+@use '../tokens/shared' as s;
 
 $sizes: (
   'sm': (
@@ -28,17 +29,11 @@ $sizes: (
   ),
 );
 
-$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
-
 .kin-switch {
   display: inline-flex;
 
   &__label-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    cursor: pointer;
-    user-select: none;
+    @include m.control-label-wrap;
     color: var(--kin-color-on-surface);
     &--disabled {
       @include m.disabled;
@@ -55,8 +50,7 @@ $colors: ('primary', 'secondary', 'success', 'danger', 'warning');
     &:focus-visible ~ .kin-switch__track {
       outline: 2px solid var(--kin-color-primary);
       outline-offset: 2px;
-      box-shadow: 0 0 0 calc(var(--space-1) + 2px)
-        color-mix(in srgb, var(--kin-color-primary) 40%, transparent);
+      @include m.control-focus-ring(var(--kin-color-primary));
     }
   }
 
@@ -139,15 +133,11 @@ $colors: ('primary', 'secondary', 'success', 'danger', 'warning');
   }
 
   // Color variants and Checked state
-  @each $color in $colors {
+  @each $color in s.$semantic-colors {
     &--#{$color} {
       .kin-switch__native:focus-visible ~ .kin-switch__track {
         outline-color: var(--kin-color-#{$color});
-        box-shadow: 0
-          0
-          0
-          calc(var(--space-1) + 2px)
-          color-mix(in srgb, var(--kin-color-#{$color}) 40%, transparent);
+        @include m.control-focus-ring(var(--kin-color-#{$color}));
       }
 
       &.kin-switch--checked {

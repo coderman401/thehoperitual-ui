@@ -1,0 +1,135 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Premium Palette Generator
+// ─────────────────────────────────────────────────────────────────────────────
+// Generates a comprehensive 20+ token color palette from a single seed color.
+// Designed for premium, modern UI development with full light/dark mode support.
+//
+// Usage:
+//   @use '@kinetic-ui/core/tokens/palette' as p;
+//
+//   :root {
+//     @include p.generate-palette('brand', #6366f1);
+//   }
+//   [data-theme="dark"] {
+//     @include p.generate-palette('brand', #818cf8, $is-dark: true);
+//   }
+// ─────────────────────────────────────────────────────────────────────────────
+
+@use 'sass:color';
+@use 'sass:math';
+
+// ==========================================================================
+// 1. HELPER: CONTRAST CALCULATOR
+// Calculates if text should be black or white based on background luminance
+// ==========================================================================
+@function get-contrast-color($color) {
+  $r: color.red($color);
+  $g: color.green($color);
+  $b: color.blue($color);
+  $yiq: math.div(($r * 299) + ($g * 587) + ($b * 114), 1000);
+
+  @if ($yiq >= 160) {
+    @return #0f172a;
+  } @else {
+    @return #ffffff;
+  }
+}
+
+// ==========================================================================
+// HELPER: SHADOW GENERATOR
+// Creates a tinted box-shadow from a base color at a given spread.
+// ==========================================================================
+@function _tinted-shadow($base-color, $alpha, $y, $blur, $spread: 0) {
+  @return 0 #{$y} #{$blur} #{$spread} #{rgba($base-color, $alpha)};
+}
+
+// ==========================================================================
+// THE PREMIUM PALETTE FACTORY
+// Generates 20+ CSS custom properties from one seed color.
+// ==========================================================================
+@mixin generate-palette($name, $base-color, $is-dark: false) {
+  // ── Core ──────────────────────────────────────────────────────────────────
+  --kin-color-#{$name}: #{$base-color};
+  --kin-color-on-#{$name}: #{get-contrast-color($base-color)};
+  @if not $is-dark {
+    // ── Light-mode tokens ─────────────────────────────────────────────────
+
+    // Interactive states
+    --kin-color-#{$name}-hover: #{color.mix(#000000, $base-color, 10%)};
+    --kin-color-#{$name}-active: #{color.mix(#000000, $base-color, 20%)};
+    --kin-color-#{$name}-focus: #{color.mix(#ffffff, $base-color, 10%)};
+
+    // Soft backgrounds
+    --kin-color-#{$name}-subtle: #{color.mix(#ffffff, $base-color, 92%)};
+    --kin-color-#{$name}-subtle-hover: #{color.mix(#ffffff, $base-color, 85%)};
+
+    // Muted (de-emphasized)
+    --kin-color-#{$name}-muted: #{color.mix(#ffffff, $base-color, 40%)};
+
+    // Container (card/panel tints)
+    --kin-color-#{$name}-container: #{color.mix(#ffffff, $base-color, 82%)};
+    --kin-color-#{$name}-container-on: #{color.mix(#000000, $base-color, 60%)};
+    --kin-color-#{$name}-container-hover: #{color.mix(#ffffff, $base-color, 72%)};
+
+    // Borders
+    --kin-color-#{$name}-border: #{color.mix(#ffffff, $base-color, 50%)};
+    --kin-color-#{$name}-border-hover: #{color.mix(#ffffff, $base-color, 25%)};
+
+    // Focus ring
+    --kin-color-#{$name}-ring: #{rgba($base-color, 0.25)};
+
+    // Contrast text (dark text for reading ON subtle/container backgrounds)
+    --kin-color-#{$name}-contrast: #{color.mix(#000000, $base-color, 55%)};
+  } @else {
+    // ── Dark-mode tokens ──────────────────────────────────────────────────
+
+    // Interactive states (lighter on dark backgrounds)
+    --kin-color-#{$name}-hover: #{color.mix(#ffffff, $base-color, 12%)};
+    --kin-color-#{$name}-active: #{color.mix(#ffffff, $base-color, 25%)};
+    --kin-color-#{$name}-focus: #{color.mix(#ffffff, $base-color, 20%)};
+
+    // Soft backgrounds (mixed heavily with black)
+    --kin-color-#{$name}-subtle: #{color.mix(#000000, $base-color, 88%)};
+    --kin-color-#{$name}-subtle-hover: #{color.mix(#000000, $base-color, 80%)};
+
+    // Muted
+    --kin-color-#{$name}-muted: #{color.mix(#000000, $base-color, 35%)};
+
+    // Container
+    --kin-color-#{$name}-container: #{color.mix(#000000, $base-color, 75%)};
+    --kin-color-#{$name}-container-on: #{color.mix(#ffffff, $base-color, 80%)};
+    --kin-color-#{$name}-container-hover: #{color.mix(#000000, $base-color, 65%)};
+
+    // Borders
+    --kin-color-#{$name}-border: #{color.mix(#000000, $base-color, 45%)};
+    --kin-color-#{$name}-border-hover: #{color.mix(#000000, $base-color, 20%)};
+
+    // Focus ring
+    --kin-color-#{$name}-ring: #{rgba($base-color, 0.3)};
+
+    // Contrast text (bright text for reading ON subtle/container backgrounds)
+    --kin-color-#{$name}-contrast: #{color.mix(#ffffff, $base-color, 80%)};
+  }
+
+  // ── Theme-independent tokens ────────────────────────────────────────────
+
+  // Elevation shadows (tinted with the palette color)
+  --kin-color-#{$name}-shadow-sm: #{_tinted-shadow($base-color, 0.15, 2px, 8px)};
+  --kin-color-#{$name}-shadow-md: #{_tinted-shadow($base-color, 0.25, 6px, 20px)};
+  --kin-color-#{$name}-shadow-lg: #{_tinted-shadow($base-color, 0.3, 12px, 36px, -4px)};
+
+  // Gradients
+  --kin-color-#{$name}-gradient: linear-gradient(
+    135deg,
+    #{color.mix(#ffffff, $base-color, 30%)} 0%,
+    #{$base-color} 50%,
+    #{color.mix(#000000, $base-color, 15%)} 100%
+  );
+  --kin-color-#{$name}-gradient-on: #{get-contrast-color(color.mix(#ffffff, $base-color, 15%))};
+  --kin-color-#{$name}-gradient-radial: radial-gradient(
+    circle at 30% 30%,
+    #{color.mix(#ffffff, $base-color, 35%)},
+    #{$base-color},
+    #{color.mix(#000000, $base-color, 20%)}
+  );
+}

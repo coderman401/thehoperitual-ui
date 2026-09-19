@@ -1,5 +1,6 @@
 @use 'sass:map';
 @use '../tokens/mixins' as m;
+@use '../tokens/shared' as s;
 
 $sizes: (
   'sm': (
@@ -16,17 +17,11 @@ $sizes: (
   ),
 );
 
-$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
-
 .kin-radio {
   display: inline-flex;
 
   &__label-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    cursor: pointer;
-    user-select: none;
+    @include m.control-label-wrap;
     &--disabled {
       cursor: not-allowed;
       opacity: 0.6;
@@ -100,15 +95,10 @@ $colors: ('primary', 'secondary', 'success', 'danger', 'warning');
   }
 
   // Color variants
-  @each $color in $colors {
+  @each $color in s.$semantic-colors {
     &--#{$color} {
       .kin-radio__native:focus-visible ~ .kin-radio__box {
-        border-color: var(--kin-color-#{$color});
-        box-shadow: 0
-          0
-          0
-          var(--space-1)
-          color-mix(in srgb, var(--kin-color-#{$color}) 40%, transparent);
+        @include m.control-focus-ring(var(--kin-color-#{$color}));
       }
 
       &:not(.kin-radio--disabled) .kin-radio__label-wrap:hover .kin-radio__box {

@@ -1,4 +1,4 @@
-$colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info', 'neutral');
+@use '../../tokens/shared' as s;
 
 .kin-alert {
   display: grid;
@@ -31,7 +31,7 @@ $colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info', 'neutr
     transition-timing-function: linear;
 
     .kin-alert__layout {
-      // border-width: 0;
+      border-width: 0;
       padding: 0 var(--space-4);
       transition-property: padding, border-width;
       transition-duration: inherit;
@@ -41,7 +41,7 @@ $colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info', 'neutr
       grid-template-rows: 1fr;
       opacity: 1;
       .kin-alert__layout {
-        // border-width: 1px;
+        border-width: 1px;
         padding: var(--space-3) var(--space-4);
       }
     }
@@ -88,7 +88,7 @@ $colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info', 'neutr
   }
 
   // Semantic Colors (including secondary)
-  @each $color in $colors {
+  @each $color in s.$all-colors-with-neutral {
     &.kin-alert--#{$color} {
       .kin-alert__layout {
         background: var(--kin-color-#{$color}-subtle);

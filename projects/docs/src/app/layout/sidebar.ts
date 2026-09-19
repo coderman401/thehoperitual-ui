@@ -28,11 +28,11 @@ interface NavItem {
 export class SidebarComponent {
   private readonly document = inject(DOCUMENT);
   readonly isDark = signal(false);
-  readonly activeTheme = signal('indigo-cyan');
+  readonly activeTheme = signal('teal-amber');
   readonly availableThemes = [
+    { value: 'teal-amber', label: 'Teal / Amber' },
     { value: 'indigo-cyan', label: 'Indigo / Cyan' },
     { value: 'rose-violet', label: 'Rose / Violet' },
-    { value: 'teal-blue', label: 'Teal / Blue' },
   ];
 
   readonly navGroups: NavGroup[] = [
@@ -51,7 +51,7 @@ export class SidebarComponent {
         { label: 'Card', route: '/components/card', icon: 'dashboard' },
         { label: 'Chip', route: '/components/chip', icon: 'label' },
         { label: 'Avatar', route: '/components/avatar', icon: 'face', isNew: true },
-        { label: 'Alert', route: '/components/alert', icon: 'notification_important'},
+        { label: 'Alert', route: '/components/alert', icon: 'notification_important' },
       ],
     },
     {
@@ -66,7 +66,7 @@ export class SidebarComponent {
     {
       label: 'Overlays',
       items: [
-                { label: 'Dialog', route: '/components/dialog', icon: 'open_in_new' },
+        { label: 'Dialog', route: '/components/dialog', icon: 'open_in_new' },
         { label: 'Confirm Dialog', route: '/components/confirm-dialog', icon: 'gpp_maybe' },
         { label: 'BottomSheet', route: '/components/bottomsheet', icon: 'bottom_panel_open' },
         { label: 'Toast', route: '/components/toast', icon: 'notifications' },
@@ -86,6 +86,10 @@ export class SidebarComponent {
     },
   ];
 
+  constructor() {
+    this.document.documentElement.setAttribute('data-color-theme', this.activeTheme());
+  }
+
   toggleTheme(): void {
     const next = !this.isDark();
     this.isDark.set(next);
@@ -95,11 +99,6 @@ export class SidebarComponent {
   changeTheme(event: Event): void {
     const select = event.target as HTMLSelectElement;
     this.activeTheme.set(select.value);
-
-    if (select.value === 'indigo-cyan') {
-      this.document.documentElement.removeAttribute('data-color-theme');
-    } else {
-      this.document.documentElement.setAttribute('data-color-theme', select.value);
-    }
+    this.document.documentElement.setAttribute('data-color-theme', select.value);
   }
 }

@@ -1,4 +1,5 @@
 @use '../tokens/mixins' as m;
+@use '../tokens/shared' as s;
 
 // ── Host = the native <button> or <a> ────────────────────────────────────────
 :host,
@@ -113,8 +114,6 @@
   width: 100%;
 }
 
-$colors: ('primary', 'secondary', 'info', 'success', 'danger', 'warning');
-
 // ── Raised ───────────────────────────────────────────────────────────
 .kin-btn--raised {
   &.kin-btn--neutral {
@@ -131,7 +130,7 @@ $colors: ('primary', 'secondary', 'info', 'success', 'danger', 'warning');
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $color in $colors {
+  @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
       background: var(--kin-color-#{$color});
       color: var(--kin-color-on-#{$color});
@@ -162,7 +161,7 @@ $colors: ('primary', 'secondary', 'info', 'success', 'danger', 'warning');
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $color in $colors {
+  @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
       background: var(--kin-color-#{$color});
       color: var(--kin-color-on-#{$color});
@@ -193,7 +192,7 @@ $colors: ('primary', 'secondary', 'info', 'success', 'danger', 'warning');
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $color in $colors {
+  @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
       border: 1.5px solid var(--kin-color-#{$color});
       color: var(--kin-color-#{$color});
@@ -225,7 +224,7 @@ $colors: ('primary', 'secondary', 'info', 'success', 'danger', 'warning');
     // @include m.focus-ring(var(--kin-color-#{$color}));
   }
 
-  @each $color in $colors {
+  @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
       color: var(--kin-color-#{$color});
       // @include m.focus-ring(var(--kin-color-#{$color}));
@@ -250,7 +249,7 @@ $colors: ('primary', 'secondary', 'info', 'success', 'danger', 'warning');
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $color in $colors {
+  @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
       color: var(--kin-color-#{$color});
 
@@ -304,7 +303,7 @@ $colors: ('primary', 'secondary', 'info', 'success', 'danger', 'warning');
     @include m.focus-ring(var(--kin-color-neutral), var(--radius-full));
   }
 
-  @each $color in $colors {
+  @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
       color: var(--kin-color-#{$color});
 
@@ -349,7 +348,7 @@ $colors: ('primary', 'secondary', 'info', 'success', 'danger', 'warning');
     @include m.focus-ring(var(--kin-color-neutral));
   }
 
-  @each $color in $colors {
+  @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
       background: var(--gradient-#{$color});
       color: var(--kin-color-on-gradient);
@@ -380,7 +379,7 @@ $colors: ('primary', 'secondary', 'info', 'success', 'danger', 'warning');
     @include m.focus-ring(var(--kin-color-neutral), var(--radius-2xl));
   }
 
-  @each $color in $colors {
+  @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
       @include m.focus-ring(var(--kin-color-#{$color}), var(--radius-2xl));
     }

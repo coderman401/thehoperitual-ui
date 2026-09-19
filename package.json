@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "npm run build:schematics && ng build core",
+    "postbuild": "npm run build:tokens-css",
+    "build:tokens-css": "sass projects/core/tokens/_compile-tokens.scss dist/core/tokens/tokens.css --style=compressed --no-source-map && sass projects/core/tokens/themes/indigo-cyan.scss dist/core/tokens/themes/indigo-cyan.css --style=compressed --no-source-map && sass projects/core/tokens/themes/rose-violet.scss dist/core/tokens/themes/rose-violet.css --style=compressed --no-source-map && sass projects/core/tokens/themes/teal-amber.scss dist/core/tokens/themes/teal-amber.css --style=compressed --no-source-map",
     "build:schematics": "tsc -p projects/core/schematics/tsconfig.schematics.json",
     "watch": "ng build --watch --configuration development",
     "test": "vitest",

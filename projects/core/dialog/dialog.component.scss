@@ -1,63 +1,18 @@
 @use '../tokens/mixins' as m;
 
-/* CDK Backdrop */
-.kin-dialog-backdrop {
-  background-color: rgba(0, 0, 0, 0);
-  backdrop-filter: blur(2px);
+// Shared overlay structure
+@include m.overlay-backdrop('dialog');
+@include m.overlay-panel('dialog');
+@include m.overlay-container('dialog');
 
-  transition:
-    background-color var(--enter-duration, var(--duration-base, 200ms)) ease-out,
-    backdrop-filter var(--enter-duration, var(--duration-base, 200ms)) ease-out;
-}
-
-.kin-dialog-backdrop.cdk-overlay-backdrop-showing {
-  background-color: rgba(0, 0, 0, 0.4);
-}
-
-/* CDK Panel (The actual dialog box wrapper) */
-.kin-dialog-panel {
-  max-width: 90vw;
-  max-height: 90vh;
-  width: 100%;
-  pointer-events: auto;
-}
-
-/* Our Custom Container Component */
-.kin-dialog-container {
-  width: 100%;
-  height: 100%;
-
-  display: block;
-  box-sizing: border-box;
-  max-height: inherit;
-  min-height: inherit;
-  min-width: inherit;
-  max-width: inherit;
-  outline: 0;
-}
-
+// Dialog-specific: outlet styling (border-radius + animation)
 .kin-dialog-container .kin-dialog-outlet {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 0;
-  flex-shrink: 0;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  position: relative;
-  overflow-y: auto;
-  outline: 0;
-  /* Apply Kinetic UI Styles */
-  background-color: var(--kin-color-surface);
-  color: var(--kin-color-on-surface);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-xl);
-
-  /* Animation */
+  
+  // Animation
   opacity: 0;
   transform: scale(0.8) translateY(10px);
   transition-duration: var(--enter-duration, var(--duration-base, 200ms));
-
   transition-property: opacity, transform;
   transition-timing-function: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
@@ -73,74 +28,12 @@
   transition-duration: var(--exit-duration, var(--duration-base, 200ms));
 }
 
-/* Respect user preference for reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .kin-dialog-container {
-    transition: none;
-    opacity: 1;
-    transform: none;
-  }
-}
+@include m.overlay-reduced-motion('dialog');
+@include m.overlay-sizing('dialog');
+@include m.overlay-sub-components('dialog');
 
-/* Sizing Variants applied to panel */
-.kin-dialog--sm {
-  width: 400px;
-  height: auto;
-}
-.kin-dialog--md {
-  width: 560px;
-  height: auto;
-}
-.kin-dialog--lg {
-  width: 800px;
-  height: auto;
-}
-
-.kin-dialog--fullscreen {
-  width: 100vw;
-  height: 100vh;
-  max-width: 100vw;
-  max-height: 100vh;
-}
-.kin-dialog--fullscreen .kin-dialog-container {
-  border-radius: 0;
-}
-
-
-.kin-dialog-host {
-  display: contents;
-}
-
-/* Sub-components */
-.kin-dialog-header {
-  padding: var(--space-6);
-  padding-bottom: var(--space-4);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-semibold);
-  flex-shrink: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.kin-dialog-content {
-  display: block;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0 var(--space-6);
-  overflow-y: auto;
-  flex-grow: 1;
-  min-height: 0;
-  margin-bottom: var(--space-6);
-  max-height: 65vh;
-}
-
+// Dialog-specific: actions border-radius
 .kin-dialog-actions {
-  padding: var(--space-4) var(--space-6);
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-3);
-  flex-shrink: 0;
   border-bottom-left-radius: var(--radius-xl);
   border-bottom-right-radius: var(--radius-xl);
 }
@@ -148,27 +41,4 @@
 .kin-dialog--fullscreen .kin-dialog-actions {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-}
-
-.kin-dialog-header-title {
-  flex-grow: 1;
-}
-
-.kin-dialog-close-btn {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: var(--kin-color-on-surface-variant);
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: -8px;
-  transition: background-color var(--duration-fast, 120ms);
-}
-
-.kin-dialog-close-btn:hover {
-  background-color: color-mix(in srgb, var(--kin-color-on-surface) 8%, transparent);
 }

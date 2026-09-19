@@ -1,6 +1,5 @@
 @use '../tokens/mixins' as m;
-
-$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
+@use '../tokens/shared' as s;
 
 .kin-chip {
   display: inline-flex;
@@ -53,7 +52,7 @@ $colors: ('primary', 'secondary', 'success', 'danger', 'warning');
   }
 
   // Semantic Colors (including secondary)
-  @each $color in $colors {
+  @each $color in s.$semantic-colors {
     &.kin-chip--#{$color} {
       border: 1px solid var(--kin-color-#{$color});
       color: var(--kin-color-#{$color});

@@ -1,0 +1,17 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Shared SCSS Lists & Maps
+// Canonical definitions used across multiple components.
+// Import once — `@use '../tokens/shared' as s;` — instead of redeclaring.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Core semantic colors (no info, no neutral).
+/// Used by: checkbox, radio, switch, chip, badge, avatar.
+$semantic-colors: ('primary', 'secondary', 'success', 'danger', 'warning') !default;
+
+/// Semantic colors + info.
+/// Used by: button (all variants).
+$all-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info') !default;
+
+/// Full set including neutral.
+/// Used by: alert.
+$all-colors-with-neutral: ('primary', 'secondary', 'success', 'danger', 'warning', 'info', 'neutral') !default;

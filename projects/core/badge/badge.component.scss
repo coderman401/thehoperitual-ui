@@ -1,6 +1,5 @@
 @use 'sass:map';
-
-$colors: ('primary', 'secondary', 'success', 'danger', 'warning');
+@use '../tokens/shared' as s;
 
 $sizes: (
   'sm': (
@@ -93,7 +92,7 @@ $sizes: (
   }
 
   // Semantic Colors (including secondary)
-  @each $color in $colors {
+  @each $color in s.$semantic-colors {
     &.kin-badge--#{$color} {
       .badge-label {
         background: var(--kin-color-#{$color});
