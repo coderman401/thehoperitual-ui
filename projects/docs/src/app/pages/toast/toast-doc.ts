@@ -12,12 +12,12 @@ import {
 import { ButtonComponent } from '@kinetic-ui/core/button';
 import { KinToastService } from '@kinetic-ui/core/toast';
 import { KinAlertColor } from '@kinetic-ui/core/alert';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-toast',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DocPageComponent,
+  imports: [DocCssTokenTableComponent, DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
     ImportBlockComponent,
@@ -32,6 +32,16 @@ import { KinAlertColor } from '@kinetic-ui/core/alert';
 export class ToastDocComponent {
   private toast = inject(KinToastService);
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-toast-border-radius', fallback: 'var(--radius-xs)',    description: 'Border radius of each toast card.' },
+    { name: '--kin-toast-shadow',        fallback: 'var(--shadow-md)',     description: 'Box shadow of each toast card.' },
+    { name: '--kin-toast-width',         fallback: '24rem',                description: 'Width of the toast container column.' },
+    { name: '--kin-toast-stack-gap',     fallback: '0.75rem',              description: 'Gap between stacked toasts.' },
+    { name: '--kin-toast-z-index',       fallback: 'var(--z-toast)',       description: 'z-index of the toast region.' },
+    { name: '--kin-toast-enter-duration',fallback: 'var(--duration-slow)', description: 'Duration of the entry animation.' },
+    { name: '--kin-toast-exit-duration', fallback: 'var(--duration-slow)', description: 'Duration of the exit animation.' },
+  ];
 
   serviceMethods: ApiProperty[] = [
     {
@@ -277,4 +287,11 @@ this.toast.info('Always visible', { mode: 'expanded' });`;
       }, i * 200);
     }
   }
+
+  stylingCode = `/* Wider toasts with a more rounded look */
+:root {
+  --kin-toast-width:         28rem;
+  --kin-toast-border-radius: var(--radius-md);
+  --kin-toast-stack-gap:     1rem;
+}`;
 }

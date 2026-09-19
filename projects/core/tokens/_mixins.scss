@@ -174,33 +174,33 @@
 // ── Input native base ─────────────────────────────────────────────────────────
 // Base styles shared by kin-input and kin-textarea native elements.
 @mixin input-native-base {
-  border: 1.5px solid var(--kin-color-outline);
-  border-radius: var(--radius-xs);
+  border: var(--kin-input-border-width) solid var(--kin-input-border-color);
+  border-radius: var(--kin-input-border-radius);
   outline: none;
-  background: transparent;
+  background: var(--kin-input-background);
   font-family: inherit;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
-  color: var(--kin-color-on-surface);
-  caret-color: var(--kin-color-primary);
+  color: var(--kin-input-color);
+  caret-color: var(--kin-input-caret-color);
   padding: var(--space-3) var(--space-4);
   line-height: var(--line-height-normal);
   @include transition(border-color, box-shadow, background);
 
   &::placeholder {
-    color: var(--kin-color-outline);
+    color: var(--kin-input-color-placeholder);
   }
 
   &:disabled {
     cursor: not-allowed;
-    background: var(--kin-color-outline-variant);
-    border-color: var(--kin-color-outline-variant);
+    background: var(--kin-input-background-disabled);
+    border-color: var(--kin-input-background-disabled);
     color: var(--kin-color-on-surface-variant);
   }
 
   &:focus-visible {
-    border-color: var(--kin-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-primary) 14%, transparent);
+    border-color: var(--kin-input-border-color-focus);
+    box-shadow: 0 0 0 var(--kin-input-focus-ring-width) color-mix(in srgb, var(--kin-input-focus-ring-color) 14%, transparent);
   }
 }
 
@@ -222,10 +222,10 @@
 // ── Input error state ─────────────────────────────────────────────────────────
 // Error styling shared by kin-input and kin-textarea.
 @mixin input-error-state {
-  border-color: var(--kin-color-danger);
+  border-color: var(--kin-input-border-color-error);
 
   &:focus-visible {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-danger) 14%, transparent);
+    box-shadow: 0 0 0 var(--kin-input-focus-ring-width) color-mix(in srgb, var(--kin-input-border-color-error) 14%, transparent);
   }
 }
 

@@ -7,24 +7,25 @@
 
 // Bottomsheet-specific: outlet styling (top border-radius + slide animation)
 .kin-bottomsheet-container .kin-bottomsheet-outlet {
-  border-top-left-radius: var(--radius-2xl);
-  border-top-right-radius: var(--radius-2xl);
+  border-radius: var(--kin-bottomsheet-border-radius) var(--kin-bottomsheet-border-radius) 0 0;
   // Note: width/height already set by overlay-container mixin
   
   // Animation
+  opacity: 0;
   transform: translateY(100%);
-  transition-duration: var(--enter-duration, var(--duration-base, 200ms));
-  transition-property: transform;
+  transition-duration: var(--enter-duration, var(--kin-bottomsheet-enter-duration, 200ms));
+  transition-property: opacity, transform;
   transition-timing-function: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .kin-bottomsheet--open .kin-bottomsheet-outlet {
+  opacity: 1;
   transform: none;
 }
 
 .kin-bottomsheet--closing .kin-bottomsheet-outlet {
   transform: translateY(100%);
-  transition-duration: var(--exit-duration, var(--duration-base, 200ms));
+  transition-duration: var(--exit-duration, var(--kin-bottomsheet-exit-duration, 200ms));
 }
 
 @include m.overlay-reduced-motion('bottomsheet');
@@ -33,9 +34,15 @@
 
 // Bottomsheet-specific: drag handle
 .kin-bottomsheet-drag-handle {
-  width: 40px;
-  height: 4px;
-  background-color: var(--kin-color-outline-variant);
+  width: var(--kin-bottomsheet-drag-handle-width);
+  height: var(--kin-bottomsheet-drag-handle-height);
+  background: var(--kin-bottomsheet-drag-handle-color);
   border-radius: var(--radius-full);
-  margin: 0 auto var(--space-4) auto;
+  margin: 0 auto var(--space-4);
+  cursor: grab;
+  flex-shrink: 0;
+
+  &:active {
+    cursor: grabbing;
+  }
 }

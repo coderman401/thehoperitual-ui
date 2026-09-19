@@ -7,12 +7,12 @@
 
 // Dialog-specific: outlet styling (border-radius + animation)
 .kin-dialog-container .kin-dialog-outlet {
-  border-radius: var(--radius-xl);
+  border-radius: var(--kin-dialog-border-radius);
   
   // Animation
   opacity: 0;
   transform: scale(0.8) translateY(10px);
-  transition-duration: var(--enter-duration, var(--duration-base, 200ms));
+  transition-duration: var(--enter-duration, var(--kin-dialog-enter-duration, 200ms));
   transition-property: opacity, transform;
   transition-timing-function: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
@@ -34,8 +34,8 @@
 
 // Dialog-specific: actions border-radius
 .kin-dialog-actions {
-  border-bottom-left-radius: var(--radius-xl);
-  border-bottom-right-radius: var(--radius-xl);
+  border-bottom-left-radius: var(--kin-dialog-border-radius);
+  border-bottom-right-radius: var(--kin-dialog-border-radius);
 }
 
 .kin-dialog--fullscreen .kin-dialog-actions {

@@ -5,15 +5,31 @@ import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComp
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-chip',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, ChipComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
+  imports: [DocCssTokenTableComponent, DocPageComponent, CodeBlockComponent, ApiTableComponent, ChipComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
   templateUrl: './chip-doc.html',
 })
 export class ChipDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-chip-border-radius',          fallback: 'var(--radius-xs)',              description: 'Border radius for the default chip.' },
+    { name: '--kin-chip-border-radius-sm',       fallback: 'var(--radius-xxs)',             description: 'Border radius for the small chip size.' },
+    { name: '--kin-chip-border-radius-round',    fallback: 'var(--radius-full)',            description: 'Border radius for the pill/round chip.' },
+    { name: '--kin-chip-border-width',           fallback: '1px',                           description: 'Border width of the chip.' },
+    { name: '--kin-chip-border-color',           fallback: 'var(--kin-color-outline)',      description: 'Border color of the chip.' },
+    { name: '--kin-chip-color',                  fallback: 'var(--kin-color-on-surface)',   description: 'Text color of the chip.' },
+    { name: '--kin-chip-background',             fallback: 'transparent',                   description: 'Default background of the chip.' },
+    { name: '--kin-chip-background-hover',       fallback: 'var(--kin-color-surface-active)',description: 'Background on hover.' },
+    { name: '--kin-chip-background-selected',    fallback: 'var(--kin-color-primary)',      description: 'Background when the chip is selected.' },
+    { name: '--kin-chip-color-selected',         fallback: 'var(--kin-color-on-primary)',   description: 'Text color when the chip is selected.' },
+    { name: '--kin-chip-font-size',              fallback: 'var(--font-size-xs)',           description: 'Font size of the chip label.' },
+    { name: '--kin-chip-font-weight',            fallback: 'var(--font-weight-medium)',     description: 'Font weight of the chip label.' },
+  ];
   inputs: ApiProperty[] = [
     {
       name: 'color',
@@ -113,4 +129,12 @@ export class ChipDocComponent {
 >
   Custom Check
 </kin-chip>`;
+
+  stylingCode = `/* Custom pill chip */
+.my-chip {
+  --kin-chip-border-radius:          var(--radius-full);
+  --kin-chip-background-selected:    var(--kin-color-secondary);
+  --kin-chip-color-selected:         var(--kin-color-on-secondary);
+  --kin-chip-border-color:           var(--kin-color-secondary);
+}`;
 }

@@ -2,7 +2,7 @@
 
 .kin-card {
   display: block;
-  color: var(--kin-color-on-surface);
+  color: var(--kin-card-color);
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
@@ -35,9 +35,9 @@
     }
   }
 
-  /* ── Elevated ─────────────────────────────────────────────────────────────── */
+  /* ── Elevated ───────────────────────────────────────────────────────────── */
   &--elevated {
-    background: var(--kin-color-surface);
+    background: var(--kin-card-background);
 
     @each $size in (xs, sm, md, lg, xl) {
       &.kin-card--elvation-#{$size} {
@@ -48,8 +48,8 @@
     &.kin-card--interactive {
       cursor: pointer;
       &:hover {
-        box-shadow: var(--shadow-lg);
-        background: var(--kin-color-surface-hover);
+        box-shadow: var(--kin-card-shadow-hover);
+        background: var(--kin-card-background-hover);
         transform: translateY(-2px);
       }
       &:active {
@@ -59,19 +59,19 @@
     }
   }
 
-  /* ── Outlined ─────────────────────────────────────────────────────────────── */
+  /* ── Outlined ───────────────────────────────────────────────────────────── */
   &--outlined {
-    background: var(--kin-color-surface);
-    border: 1px solid var(--kin-color-outline-variant);
+    background: var(--kin-card-background);
+    border: var(--kin-card-border-width) solid var(--kin-card-border-color);
 
     &.kin-card--interactive {
       cursor: pointer;
       &:hover {
-        border-color: var(--kin-color-outline);
-        background: var(--kin-color-surface-hover);
+        border-color: var(--kin-card-border-color-hover);
+        background: var(--kin-card-background-hover);
       }
       &:active {
-        background: var(--kin-color-surface);
+        background: var(--kin-card-background);
         border-color: var(--kin-color-primary);
       }
     }
@@ -117,7 +117,7 @@
     .card-title {
       font-size: var(--font-size-lg);
       font-weight: var(--font-weight-semibold);
-      color: var(--kin-color-on-surface);
+      color: var(--kin-card-color);
       margin: 0;
       line-height: var(--line-height-tight);
     }
@@ -132,8 +132,8 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-4) var(--space-6);
-    border-top: 1px solid var(--kin-color-outline-variant);
+    padding: var(--kin-card-footer-padding);
+    border-top: var(--kin-card-border-width) solid var(--kin-card-footer-border-color);
 
     &[action-end] {
       justify-content: flex-end;

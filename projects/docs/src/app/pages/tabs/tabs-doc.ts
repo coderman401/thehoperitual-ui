@@ -4,12 +4,12 @@ import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComp
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-tabs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DocPageComponent,
+  imports: [DocCssTokenTableComponent, DocPageComponent,
     KinTabsComponent,
     KinTabListComponent,
     KinTabComponent,
@@ -22,6 +22,21 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
 })
 export class TabsDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-tabs-border-color',              fallback: 'var(--kin-color-outline-variant)', description: 'Bottom border color of the default tab list.' },
+    { name: '--kin-tabs-tab-color',                 fallback: 'var(--kin-color-on-surface-variant)',description: 'Text color of inactive tabs.' },
+    { name: '--kin-tabs-tab-color-selected',        fallback: 'var(--kin-color-primary)',          description: 'Text color of the selected tab.' },
+    { name: '--kin-tabs-tab-color-hover',           fallback: 'var(--kin-color-on-surface)',       description: 'Text color on hover.' },
+    { name: '--kin-tabs-tab-font-size',             fallback: 'var(--font-size-sm)',               description: 'Font size of tab labels.' },
+    { name: '--kin-tabs-tab-font-weight',           fallback: 'var(--font-weight-medium)',         description: 'Font weight of tab labels.' },
+    { name: '--kin-tabs-indicator-color',           fallback: 'var(--kin-color-primary)',          description: 'Color of the sliding indicator in the default variant.' },
+    { name: '--kin-tabs-indicator-height',          fallback: '2px',                               description: 'Height of the sliding indicator.' },
+    { name: '--kin-tabs-seg-border-radius',         fallback: 'var(--radius-sm)',                  description: 'Border radius of the segmented container.' },
+    { name: '--kin-tabs-seg-background',            fallback: 'var(--kin-color-outline-variant)',  description: 'Background of the segmented container.' },
+    { name: '--kin-tabs-seg-indicator-background',  fallback: 'var(--kin-color-surface)',          description: 'Background of the active segment indicator.' },
+    { name: '--kin-tabs-seg-indicator-shadow',      fallback: 'var(--shadow-surface-hover)',       description: 'Shadow of the active segment indicator.' },
+  ];
   selectedDefaultTab = signal('home');
   selectedSegmentedTab = signal('monthly');
   lazyTab = signal('instant');
@@ -133,4 +148,11 @@ export class TabsDocComponent {
     }
   </kin-tab-list>
 </kin-tabs>`;
+
+  stylingCode = `/* Custom tabs with secondary color indicator */
+.my-tabs {
+  --kin-tabs-indicator-color:      var(--kin-color-secondary);
+  --kin-tabs-tab-color-selected:   var(--kin-color-secondary);
+  --kin-tabs-indicator-height:     3px;
+}`;
 }

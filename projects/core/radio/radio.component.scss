@@ -43,9 +43,9 @@ $sizes: (
   &__box {
     @include m.flex-center;
     flex-shrink: 0;
-    border: 2px solid var(--kin-color-outline);
+    border: var(--kin-radio-border-width) solid var(--kin-radio-border-color);
     border-radius: 50%;
-    background: transparent;
+    background: var(--kin-radio-background);
     @include m.transition(border-color, background-color, box-shadow);
   }
 
@@ -55,11 +55,11 @@ $sizes: (
     height: calc(50% + 2px);
     transform: scale3d(0, 0, 0);
     transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
-    background: var(--kin-color-primary);
+    background: var(--kin-radio-dot-color);
   }
 
   &__label-text {
-    color: var(--kin-color-on-surface);
+    color: var(--kin-radio-label-color);
     line-height: 1.4;
     @include m.transition(color);
   }
@@ -80,14 +80,14 @@ $sizes: (
   // Hover state for box
   &:not(.kin-radio--disabled) {
     .kin-radio__label-wrap:hover .kin-radio__box {
-      border-color: var(--kin-color-primary);
+      border-color: var(--kin-radio-border-color-hover);
     }
   }
 
   // Checked states
   &--checked {
     .kin-radio__box {
-      border-color: var(--kin-color-primary);
+      border-color: var(--kin-radio-border-color-checked);
     }
     .kin-radio__inner {
       transform: scale3d(1, 1, 1);
@@ -97,21 +97,26 @@ $sizes: (
   // Color variants
   @each $color in s.$semantic-colors {
     &--#{$color} {
+      --kin-radio-border-color-hover:   var(--kin-color-#{$color});
+      --kin-radio-border-color-checked: var(--kin-color-#{$color});
+      --kin-radio-dot-color:            var(--kin-color-#{$color});
+      --kin-radio-focus-ring-color:     var(--kin-color-#{$color});
+
       .kin-radio__native:focus-visible ~ .kin-radio__box {
-        @include m.control-focus-ring(var(--kin-color-#{$color}));
+        @include m.control-focus-ring(var(--kin-radio-focus-ring-color));
       }
 
       &:not(.kin-radio--disabled) .kin-radio__label-wrap:hover .kin-radio__box {
-        border-color: var(--kin-color-#{$color});
+        border-color: var(--kin-radio-border-color-hover);
       }
 
       .kin-radio__inner {
-        background: var(--kin-color-#{$color});
+        background: var(--kin-radio-dot-color);
       }
 
       &.kin-radio--checked {
         .kin-radio__box {
-          border-color: var(--kin-color-#{$color});
+          border-color: var(--kin-radio-border-color-checked);
         }
       }
     }

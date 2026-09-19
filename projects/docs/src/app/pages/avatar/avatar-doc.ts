@@ -5,15 +5,26 @@ import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComp
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-avatar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, AvatarComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
+  imports: [DocCssTokenTableComponent, DocPageComponent, CodeBlockComponent, ApiTableComponent, AvatarComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
   templateUrl: './avatar-doc.html',
 })
 export class AvatarDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-avatar-border-radius',         fallback: 'var(--radius-full)',  description: 'Border radius for the circle shape.' },
+    { name: '--kin-avatar-border-radius-square',  fallback: 'var(--radius-xs)',   description: 'Border radius for the square shape.' },
+    { name: '--kin-avatar-border-radius-rounded', fallback: 'var(--radius-md)',   description: 'Border radius for the rounded shape.' },
+    { name: '--kin-avatar-background',            fallback: 'var(--kin-color-neutral)',    description: 'Background color of the avatar.' },
+    { name: '--kin-avatar-color',                 fallback: 'var(--kin-color-on-neutral)', description: 'Text/icon color inside the avatar.' },
+    { name: '--kin-avatar-border-width',          fallback: '0px',                description: 'Border width of the avatar.' },
+    { name: '--kin-avatar-border-color',          fallback: 'transparent',        description: 'Border color of the avatar.' },
+  ];
   inputs: ApiProperty[] = [
     {
       name: 'size',
@@ -99,4 +110,11 @@ export class AvatarDocComponent {
   getEpoch(): string {
     return Date.now()?.toString();
   }
+
+  stylingCode = `/* Custom avatar with a ring */
+.my-avatar {
+  --kin-avatar-border-width:   3px;
+  --kin-avatar-border-color:   var(--kin-color-primary);
+  --kin-avatar-border-radius:  var(--radius-md);
+}`;
 }

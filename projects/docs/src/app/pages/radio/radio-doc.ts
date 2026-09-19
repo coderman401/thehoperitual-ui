@@ -8,12 +8,12 @@ import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { JsonPipe } from '@angular/common';
 import { form, FormField } from '@angular/forms/signals';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-radio',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DocPageComponent,
+  imports: [DocCssTokenTableComponent, DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
     RadioGroupComponent,
@@ -28,6 +28,17 @@ import { form, FormField } from '@angular/forms/signals';
 })
 export class RadioDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-radio-border-width',            fallback: '2px',                          description: 'Border width of the radio outer ring.' },
+    { name: '--kin-radio-border-color',            fallback: 'var(--kin-color-outline)',      description: 'Border color in the unchecked state.' },
+    { name: '--kin-radio-border-color-hover',      fallback: 'var(--kin-color-primary)',      description: 'Border color on hover.' },
+    { name: '--kin-radio-border-color-checked',    fallback: 'var(--kin-color-primary)',      description: 'Border color in the checked state.' },
+    { name: '--kin-radio-background',              fallback: 'transparent',                   description: 'Background of the radio outer ring.' },
+    { name: '--kin-radio-dot-color',               fallback: 'var(--kin-color-primary)',      description: 'Color of the inner selection dot.' },
+    { name: '--kin-radio-focus-ring-color',        fallback: 'var(--kin-color-primary)',      description: 'Focus ring color.' },
+    { name: '--kin-radio-label-color',             fallback: 'var(--kin-color-on-surface)',   description: 'Label text color.' },
+  ];
   // Live demos
   readonly selectedColor = signal('primary');
   readonly selectedDirection = signal('horizontal');
@@ -169,6 +180,7 @@ readonly fruitControl = new FormControl('apple');
 
   signalCode = `<!-- Signal-driven forms -->
 import { form, FormField } from '@angular/forms/signals';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 readonly pizzaFormModel = signal({
   crust: 'thin'
@@ -185,4 +197,11 @@ readonly pizzaForm = form(this.pizzaFormModel);
 
 <h3>You chose:</h3>
 <p>{{pizzaForm().value() | json}}</p>`;
+
+  stylingCode = `/* Custom success radio */
+.my-radio {
+  --kin-radio-border-color-checked: var(--kin-color-success);
+  --kin-radio-dot-color:            var(--kin-color-success);
+  --kin-radio-focus-ring-color:     var(--kin-color-success);
+}`;
 }

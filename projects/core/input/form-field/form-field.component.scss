@@ -9,7 +9,7 @@
     display: block;
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
-    color: var(--kin-color-on-surface);
+    color: var(--kin-input-color-label);
     margin-bottom: var(--space-1);
   }
 
@@ -17,9 +17,9 @@
   &__container {
     display: flex;
     align-items: center;
-    border: 1.5px solid var(--kin-color-outline);
-    border-radius: var(--radius-xs);
-    background: transparent;
+    border: var(--kin-input-border-width) solid var(--kin-input-border-color);
+    border-radius: var(--kin-input-border-radius);
+    background: var(--kin-input-background);
     @include m.transition(border-color, box-shadow, background);
   }
 
@@ -30,7 +30,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: var(--kin-color-on-surface-variant);
+    color: var(--kin-input-prefix-suffix-color);
     padding: 0 var(--space-3);
 
     .material-symbols-rounded {
@@ -90,11 +90,11 @@
   }
 
   &__hint {
-    color: var(--kin-color-on-surface-variant);
+    color: var(--kin-input-color-hint);
   }
 
   &__error {
-    color: var(--kin-color-danger);
+    color: var(--kin-input-color-error);
   }
 
   &__hint--visible,
@@ -108,23 +108,23 @@
 
   // ── Focused state ───────────────────────────────────────────────────────────
   &--focused &__container {
-    border-color: var(--kin-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-primary) 14%, transparent);
+    border-color: var(--kin-input-border-color-focus);
+    box-shadow: 0 0 0 var(--kin-input-focus-ring-width) color-mix(in srgb, var(--kin-input-focus-ring-color) 14%, transparent);
   }
 
   // ── Error state ─────────────────────────────────────────────────────────────
   &--error &__container {
-    border-color: var(--kin-color-danger);
+    border-color: var(--kin-input-border-color-error);
   }
 
   &--error.kin-form-field--focused &__container {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--kin-color-danger) 14%, transparent);
+    box-shadow: 0 0 0 var(--kin-input-focus-ring-width) color-mix(in srgb, var(--kin-input-border-color-error) 14%, transparent);
   }
 
   // ── Disabled state ──────────────────────────────────────────────────────────
   &--disabled &__container {
-    background: var(--kin-color-outline-variant);
-    border-color: var(--kin-color-outline-variant);
+    background: var(--kin-input-background-disabled);
+    border-color: var(--kin-input-background-disabled);
     cursor: not-allowed;
   }
 

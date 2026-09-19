@@ -5,15 +5,27 @@ import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComp
 import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocPageComponent, CodeBlockComponent, ApiTableComponent, ButtonComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
+  imports: [DocCssTokenTableComponent, DocPageComponent, CodeBlockComponent, ApiTableComponent, ButtonComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
   templateUrl: './button-doc.html',
 })
 export class ButtonDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-btn-border-radius',       fallback: 'var(--radius-xs)',            description: 'Default border radius of the button.' },
+    { name: '--kin-btn-border-radius-round', fallback: 'var(--radius-2xl)',           description: 'Border radius for the round variant.' },
+    { name: '--kin-btn-border-radius-icon',  fallback: 'var(--radius-full)',          description: 'Border radius for the icon button variant.' },
+    { name: '--kin-btn-font-weight',         fallback: 'var(--font-weight-medium)',   description: 'Font weight of the button label.' },
+    { name: '--kin-btn-letter-spacing',      fallback: '0.01em',                      description: 'Letter spacing of the button label.' },
+    { name: '--kin-btn-border-width',        fallback: '1.5px',                       description: 'Border width for outlined/ghost variants.' },
+    { name: '--kin-btn-focus-ring-color',    fallback: 'var(--kin-color-primary)',    description: 'Color of the focus ring.' },
+    { name: '--kin-btn-focus-ring-width',    fallback: '3px',                         description: 'Width of the focus ring.' },
+  ];
   inputs: ApiProperty[] = [
     {
       name: 'variant',
@@ -81,7 +93,7 @@ export class ButtonDocComponent {
   stateCode = `<button kinButton [disabled]="true">Disabled</button>
 <button kinButton [loading]="true">Loading</button>`;
 
-  cssTokens = `.kin-btn {
+  cssTokensCode = `.kin-btn {
   --kin-color-primary
   --kin-color-on-primary
   --shadow-primary
@@ -90,4 +102,12 @@ export class ButtonDocComponent {
   --kin-color-on-secondary
 }
 `;
+
+  stylingCode = `/* Custom round, thicker border button */
+.my-btn {
+  --kin-btn-border-radius:       var(--radius-md);
+  --kin-btn-border-radius-round: var(--radius-full);
+  --kin-btn-border-width:        2px;
+  --kin-btn-font-weight:         var(--font-weight-semibold);
+}`;
 }

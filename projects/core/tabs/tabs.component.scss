@@ -94,8 +94,8 @@
     position: absolute;
     bottom: 0;
     left: 0;
-    height: 2px;
-    background-color: var(--kin-color-primary);
+    height: var(--kin-tabs-indicator-height);
+    background-color: var(--kin-tabs-indicator-color);
     // Position driven via CSS custom props set from TypeScript signals
     width: var(--kin-indicator-width, 10px);
     transform: var(--kin-indicator-transform, translateX(0));
@@ -109,10 +109,10 @@
   }
 }
 
-// ── Default Variant ──────────────────────────────────────────────────────
+// ── Default Variant ─────────────────────────────────────────────────────────
 .kin-tab-list--default {
   .kin-tab-list__wrapper {
-    border-bottom: 1px solid var(--kin-color-outline-variant);
+    border-bottom: 1px solid var(--kin-tabs-border-color);
   }
 
   .kin-tab {
@@ -121,9 +121,9 @@
     border: none;
     margin: 0;
     padding: var(--space-3) var(--space-4);
-    color: var(--kin-color-on-surface-variant);
-    font-weight: var(--font-weight-medium);
-    font-size: var(--font-size-sm);
+    color: var(--kin-tabs-tab-color);
+    font-weight: var(--kin-tabs-tab-font-weight);
+    font-size: var(--kin-tabs-tab-font-size);
     font-family: inherit;
     position: relative;
     cursor: pointer;
@@ -135,11 +135,11 @@
     @include m.focus-inset();
 
     &--selected {
-      color: var(--kin-color-primary);
+      color: var(--kin-tabs-tab-color-selected);
     }
 
     &:hover:not(.kin-tab--selected):not(.kin-tab--disabled) {
-      color: var(--kin-color-on-surface);
+      color: var(--kin-tabs-tab-color-hover);
     }
 
     &--disabled {
@@ -148,23 +148,23 @@
   }
 }
 
-// ── Segmented Variant ────────────────────────────────────────────────────
+// ── Segmented Variant ────────────────────────────────────────────────────────────
 .kin-tab-list--segmented {
   .kin-tab-list__flex-container {
-    background: var(--kin-color-outline-variant);
-    border-radius: var(--radius-sm);
-    padding: var(--space-1);
-    gap: var(--space-1);
+    background: var(--kin-tabs-seg-background);
+    border-radius: var(--kin-tabs-seg-border-radius);
+    padding: var(--kin-tabs-seg-padding);
+    gap: var(--kin-tabs-seg-gap);
     display: flex;
     width: 100%;
   }
 
   .kin-tab-list__indicator {
-    height: calc(100% - var(--space-1) * 2);
-    bottom: var(--space-1);
-    background: var(--kin-color-surface);
-    border-radius: var(--radius-xs);
-    box-shadow: var(--shadow-surface-hover);
+    height: calc(100% - var(--kin-tabs-seg-padding) * 2);
+    bottom: var(--kin-tabs-seg-padding);
+    background: var(--kin-tabs-seg-indicator-background);
+    border-radius: var(--kin-tabs-seg-tab-border-radius);
+    box-shadow: var(--kin-tabs-seg-indicator-shadow);
     z-index: 0; // Behind the tabs
   }
 
@@ -178,9 +178,9 @@
     position: relative;
     z-index: 1; // Above the indicator
     border-radius: var(--radius-md); // DO NOT CHANGE THIS (User rule)
-    color: var(--kin-color-on-surface-variant);
-    font-weight: var(--font-weight-medium);
-    font-size: var(--font-size-sm);
+    color: var(--kin-tabs-tab-color);
+    font-weight: var(--kin-tabs-tab-font-weight);
+    font-size: var(--kin-tabs-tab-font-size);
     font-family: inherit;
     display: inline-flex;
     align-items: center;
@@ -191,11 +191,11 @@
     @include m.focus-inset();
 
     &--selected {
-      color: var(--kin-color-on-surface);
+      color: var(--kin-tabs-tab-color-hover);
     }
 
     &:hover:not(.kin-tab--selected):not(.kin-tab--disabled) {
-      color: var(--kin-color-on-surface);
+      color: var(--kin-tabs-tab-color-hover);
     }
 
     &--disabled {

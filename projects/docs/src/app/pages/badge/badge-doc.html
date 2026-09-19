@@ -170,6 +170,18 @@
         <doc-api-table label="BadgeComponent Inputs" [properties]="componentInputs"></doc-api-table>
         <doc-api-table label="BadgeDirective Inputs" [properties]="directiveInputs"></doc-api-table>
       </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize the badge by setting CSS custom properties on a host element or a class.
+          Color variants override <code>--kin-badge-background</code> and <code>--kin-badge-color</code>
+          internally — you can further override these per-instance.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Badge CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
     </kin-tab-panel>
   </kin-tabs>
 </doc-page>

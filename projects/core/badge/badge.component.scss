@@ -50,11 +50,14 @@ $sizes: (
     box-sizing: border-box;
     display: inline-block;
     text-align: center;
-    border-radius: var(--radius-xxs);
+    background: var(--kin-badge-background);
+    color: var(--kin-badge-color);
+    font-weight: var(--kin-badge-font-weight);
+    border-radius: var(--kin-badge-border-radius);
   }
   &--rounded {
     .badge-label {
-      border-radius: var(--radius-full);
+      border-radius: var(--kin-badge-border-radius-round);
     }
   }
 
@@ -83,21 +86,17 @@ $sizes: (
     }
   }
 
-  // Default / Neutral
+  // Default / Neutral — overrides the component token
   &.kin-badge--neutral {
-    .badge-label {
-      background: var(--kin-color-surface-active, #e2e8f0);
-      color: var(--kin-color-on-surface);
-    }
+    --kin-badge-background: var(--kin-color-surface-active, #e2e8f0);
+    --kin-badge-color: var(--kin-color-on-surface);
   }
 
-  // Semantic Colors (including secondary)
+  // Semantic Colors — override component tokens, not properties directly
   @each $color in s.$semantic-colors {
     &.kin-badge--#{$color} {
-      .badge-label {
-        background: var(--kin-color-#{$color});
-        color: var(--kin-color-on-#{$color});
-      }
+      --kin-badge-background: var(--kin-color-#{$color});
+      --kin-badge-color: var(--kin-color-on-#{$color});
 
       &.kin-badge--tag {
         .badge-label {

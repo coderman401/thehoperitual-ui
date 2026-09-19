@@ -100,6 +100,17 @@
         <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
         <doc-api-table label="Outputs" [properties]="outputs"></doc-api-table>
       </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Chip CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
     </kin-tab-panel>
   </kin-tabs>
 </doc-page>

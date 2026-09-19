@@ -28,10 +28,10 @@ interface NavItem {
 export class SidebarComponent {
   private readonly document = inject(DOCUMENT);
   readonly isDark = signal(false);
-  readonly activeTheme = signal('teal-amber');
+  readonly activeTheme = signal('indigo-cyan');
   readonly availableThemes = [
-    { value: 'teal-amber', label: 'Teal / Amber' },
     { value: 'indigo-cyan', label: 'Indigo / Cyan' },
+    { value: 'teal-amber', label: 'Teal / Amber' },
     { value: 'rose-violet', label: 'Rose / Violet' },
   ];
 

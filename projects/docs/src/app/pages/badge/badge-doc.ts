@@ -6,6 +6,7 @@ import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComp
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-badge',
@@ -14,6 +15,7 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
     DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
+    DocCssTokenTableComponent,
     BadgeComponent,
     BadgeDirective,
     KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent
@@ -22,6 +24,18 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
 })
 export class BadgeDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-badge-background',         fallback: 'var(--kin-color-primary)',     description: 'Background color of the badge.' },
+    { name: '--kin-badge-color',              fallback: 'var(--kin-color-on-primary)',  description: 'Text/icon color inside the badge.' },
+    { name: '--kin-badge-font-weight',        fallback: 'var(--font-weight-medium)',    description: 'Font weight of the badge label.' },
+    { name: '--kin-badge-font-size',          fallback: 'var(--font-size-sm)',          description: 'Base font size (overridden per size variant).' },
+    { name: '--kin-badge-border-radius',      fallback: 'var(--radius-xxs)',            description: 'Border radius for the rectangular mode.' },
+    { name: '--kin-badge-border-radius-round',fallback: 'var(--radius-full)',           description: 'Border radius for the pill (rounded) mode.' },
+    { name: '--kin-badge-padding-block',      fallback: 'calc(var(--space-1) / 2)',     description: 'Vertical padding of the badge label.' },
+    { name: '--kin-badge-padding-inline',     fallback: 'var(--space-2)',               description: 'Horizontal padding of the badge label.' },
+  ];
+
   componentInputs: ApiProperty[] = [
     {
       name: 'text',
@@ -132,4 +146,20 @@ import { BadgeDirective } from '@kinetic-ui/core/badge';
 <span kinBadge text="2" position="top-left">...</span>
 <span kinBadge text="3" position="bottom-right">...</span>
 <span kinBadge text="4" position="bottom-left">...</span>`;
+
+  stylingCode = `/* Override on a custom class */
+.my-badge {
+  --kin-badge-background:          #7c3aed;
+  --kin-badge-color:               #ffffff;
+  --kin-badge-border-radius:       var(--radius-xs);
+  --kin-badge-border-radius-round: var(--radius-md);
+  --kin-badge-font-weight:         var(--font-weight-bold);
+}
+
+/* Apply inline on the host element */
+<kin-badge
+  color="primary"
+  text="Custom"
+  style="--kin-badge-background: #7c3aed; --kin-badge-color: #fff;"
+></kin-badge>`;
 }

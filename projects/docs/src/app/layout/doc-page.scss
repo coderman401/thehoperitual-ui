@@ -39,6 +39,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4, 16px);
+  margin-bottom: var(--space-6);
+
+  p {
+    margin: 0;
+  }
 }
 
 .doc-section-title {
@@ -76,8 +81,9 @@
 .example-card {
   max-width: 340px;
 }
+
 .doc-section {
-  :not(.code-block-pre) > code {
+  :not(.code-block-pre)>code {
     padding: 2px 6px;
     border-radius: 4px;
     background: color-mix(in srgb, var(--kin-color-on-surface) 6%, transparent);

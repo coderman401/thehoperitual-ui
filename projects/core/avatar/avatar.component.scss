@@ -33,7 +33,9 @@ $sizes: (
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--kin-color-neutral);
+  background-color: var(--kin-avatar-background);
+  color: var(--kin-avatar-color);
+  border: var(--kin-avatar-border-width) solid var(--kin-avatar-border-color);
 
   img {
     width: 100%;
@@ -46,23 +48,23 @@ $sizes: (
   }
 
   &--circle {
-    border-radius: var(--radius-full);
+    border-radius: var(--kin-avatar-border-radius);
     img {
-      border-radius: var(--radius-full);
+      border-radius: var(--kin-avatar-border-radius);
     }
   }
 
   &--square {
-    border-radius: var(--radius-xs);
+    border-radius: var(--kin-avatar-border-radius-square);
     img {
-      border-radius: var(--radius-xs);
+      border-radius: var(--kin-avatar-border-radius-square);
     }
   }
 
   &--rounded {
-    border-radius: var(--radius-md);
+    border-radius: var(--kin-avatar-border-radius-rounded);
     img {
-      border-radius: var(--radius-md);
+      border-radius: var(--kin-avatar-border-radius-rounded);
     }
   }
 
@@ -79,8 +81,8 @@ $sizes: (
 
   @each $color in s.$semantic-colors {
     &--#{$color} {
-      color: var(--kin-color-#{$color});
-      background: color-mix(in srgb, var(--kin-color-#{$color}) 10%, transparent);
+      --kin-avatar-color:      var(--kin-color-#{$color});
+      --kin-avatar-background: color-mix(in srgb, var(--kin-color-#{$color}) 10%, transparent);
     }
   }
 }

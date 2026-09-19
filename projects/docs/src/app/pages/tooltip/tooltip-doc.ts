@@ -6,12 +6,12 @@ import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComp
 import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-tooltip',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DocPageComponent,
+  imports: [DocCssTokenTableComponent, DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
     KinTooltipDirective,
@@ -26,6 +26,16 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
 })
 export class TooltipDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-tooltip-border-radius', fallback: 'var(--radius-sm)',            description: 'Border radius of the tooltip balloon.' },
+    { name: '--kin-tooltip-background',    fallback: 'var(--kin-color-on-surface)',  description: 'Background color of the tooltip.' },
+    { name: '--kin-tooltip-color',         fallback: 'var(--kin-color-surface)',     description: 'Text color of the tooltip.' },
+    { name: '--kin-tooltip-shadow',        fallback: 'var(--shadow-md)',             description: 'Box shadow of the tooltip.' },
+    { name: '--kin-tooltip-font-size',     fallback: 'var(--font-size-sm)',          description: 'Font size of the tooltip text.' },
+    { name: '--kin-tooltip-padding',       fallback: 'var(--space-2) var(--space-3)',description: 'Padding inside the tooltip.' },
+    { name: '--kin-tooltip-max-width',     fallback: '20rem',                        description: 'Maximum width of the tooltip balloon.' },
+  ];
   inputs: ApiProperty[] = [
     {
       name: 'kinTooltip',
@@ -88,14 +98,10 @@ export class TooltipDocComponent {
   eventCode = `<button kinButton kinTooltip="Triggers on Hover" tooltipEvent="hover">Hover Only</button>
 <button kinButton kinTooltip="Triggers on Focus" tooltipEvent="focus">Focus Only</button>
 <button kinButton kinTooltip="Triggers on Both" tooltipEvent="both">Hover & Focus</button>`;
-
-  cssTokens = `.kin-tooltip {
-  --kin-color-surface-overlay
-  --kin-color-on-surface
-  --kin-radius-md
-  --kin-shadow-md
-  --kin-motion-duration-sm
-  --kin-motion-easing-standard
-}
-`;
+  stylingCode = `/* Custom brand tooltip */
+.my-tooltip-trigger {
+  --kin-tooltip-background:    var(--kin-color-primary);
+  --kin-tooltip-color:         var(--kin-color-on-primary);
+  --kin-tooltip-border-radius: var(--radius-xs);
+}`;
 }

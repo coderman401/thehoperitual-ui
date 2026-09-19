@@ -106,6 +106,17 @@
           <li><code>[kinDialogClose]="result"</code>: Automatically closes the dialog on click with the provided result.</li>
         </ul>
       </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Dialog CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
     </kin-tab-panel>
   </kin-tabs>
 </doc-page>

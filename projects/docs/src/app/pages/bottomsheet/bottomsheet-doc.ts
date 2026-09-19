@@ -21,6 +21,10 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
+import {
+  CssToken,
+  DocCssTokenTableComponent,
+} from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'demo-bottomsheet-basic',
@@ -73,7 +77,7 @@ export class DemoBottomSheetBasic {
   constructor(
     public bottomSheetRef: KinBottomSheetRef,
     @Inject(KIN_BOTTOMSHEET_DATA) public data: any,
-  ) { }
+  ) {}
 
   close(result: string) {
     this.bottomSheetRef.close(result);
@@ -94,12 +98,61 @@ export class DemoBottomSheetBasic {
     KinTabListComponent,
     KinTabComponent,
     KinTabPanelComponent,
-  ],
+    DocCssTokenTableComponent
+],
   templateUrl: './bottomsheet-doc.html',
   styleUrls: ['./bottomsheet-doc.scss'],
 })
 export class BottomSheetDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    {
+      name: '--kin-bottomsheet-border-radius',
+      fallback: 'var(--radius-2xl)',
+      description: 'Top border radius of the bottom sheet panel.',
+    },
+    {
+      name: '--kin-bottomsheet-background',
+      fallback: 'var(--kin-color-surface)',
+      description: 'Background color of the bottom sheet.',
+    },
+    {
+      name: '--kin-bottomsheet-color',
+      fallback: 'var(--kin-color-on-surface)',
+      description: 'Default text color inside the bottom sheet.',
+    },
+    {
+      name: '--kin-bottomsheet-shadow',
+      fallback: 'var(--shadow-xl)',
+      description: 'Box shadow of the bottom sheet panel.',
+    },
+    {
+      name: '--kin-bottomsheet-drag-handle-color',
+      fallback: 'var(--kin-color-outline-variant)',
+      description: 'Color of the drag handle pill.',
+    },
+    {
+      name: '--kin-bottomsheet-drag-handle-width',
+      fallback: '40px',
+      description: 'Width of the drag handle.',
+    },
+    {
+      name: '--kin-bottomsheet-drag-handle-height',
+      fallback: '4px',
+      description: 'Height of the drag handle.',
+    },
+    {
+      name: '--kin-bottomsheet-enter-duration',
+      fallback: 'var(--duration-base)',
+      description: 'Duration of the slide-up open animation.',
+    },
+    {
+      name: '--kin-bottomsheet-exit-duration',
+      fallback: 'var(--duration-base)',
+      description: 'Duration of the slide-down close animation.',
+    },
+  ];
   lastResult = signal<string | null>(null);
 
   api: ApiProperty[] = [
@@ -201,7 +254,7 @@ open() {
 }
 `;
 
-  constructor(private bottomSheet: KinBottomSheet) { }
+  constructor(private bottomSheet: KinBottomSheet) {}
 
   openBasic() {
     const ref = this.bottomSheet.open(DemoBottomSheetBasic, {
@@ -248,4 +301,11 @@ open() {
       closeOnEsc: false,
     });
   }
+
+  stylingCode = `/* Rounder bottom sheet with visible handle */
+.my-sheet-panel {
+  --kin-bottomsheet-border-radius:     var(--radius-3xl);
+  --kin-bottomsheet-drag-handle-color: var(--kin-color-primary);
+  --kin-bottomsheet-drag-handle-width: 56px;
+}`;
 }

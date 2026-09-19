@@ -8,12 +8,12 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { JsonPipe } from '@angular/common';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DocPageComponent,
+  imports: [DocCssTokenTableComponent, DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
     SwitchComponent,
@@ -27,6 +27,19 @@ import { JsonPipe } from '@angular/common';
 })
 export class SwitchDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-switch-track-border-radius',         fallback: 'var(--radius-full)',               description: 'Track border radius (pill shape by default).' },
+    { name: '--kin-switch-track-border-radius-rect',    fallback: 'var(--radius-xs)',                 description: 'Track border radius for the rectangular variant.' },
+    { name: '--kin-switch-track-background',            fallback: 'var(--kin-color-neutral-hover)',    description: 'Track background in the unchecked state.' },
+    { name: '--kin-switch-track-background-checked',    fallback: 'var(--kin-color-primary)',          description: 'Track background in the checked state.' },
+    { name: '--kin-switch-thumb-border-radius',         fallback: 'var(--radius-full)',               description: 'Thumb border radius (circle by default).' },
+    { name: '--kin-switch-thumb-border-radius-rect',    fallback: 'var(--radius-xxs)',                description: 'Thumb border radius for the rectangular variant.' },
+    { name: '--kin-switch-thumb-background',            fallback: 'var(--kin-color-surface)',          description: 'Thumb background color.' },
+    { name: '--kin-switch-thumb-shadow',                fallback: 'var(--shadow-sm)',                  description: 'Box shadow of the thumb.' },
+    { name: '--kin-switch-focus-ring-color',            fallback: 'var(--kin-color-primary)',          description: 'Focus ring color.' },
+    { name: '--kin-switch-label-color',                 fallback: 'var(--kin-color-on-surface)',       description: 'Label text color.' },
+  ];
   // Live demos
   readonly checked1 = signal(false);
   readonly checked2 = signal(true);
@@ -155,4 +168,10 @@ readonly prefsForm = form(this.prefsFormModel);
 
 <h3>You chose:</h3>
 <p>{{prefsForm().value() | json}}</p>`;
+
+  stylingCode = `/* Custom switch with danger color */
+.my-switch {
+  --kin-switch-track-background-checked: var(--kin-color-danger);
+  --kin-switch-focus-ring-color:         var(--kin-color-danger);
+}`;
 }

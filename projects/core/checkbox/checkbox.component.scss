@@ -39,15 +39,15 @@ $sizes: (
     @include m.sr-only;
   }
 
-  // ── Visual box ───────────────────────────────────────────────────────────────
+  // ── Visual box ───────────────────────────────────────────────────────────────────
   &__box {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--kin-color-outline);
-    border-radius: 4px; // overridden per size below
-    background: transparent;
+    border: var(--kin-checkbox-border-width) solid var(--kin-checkbox-border-color);
+    border-radius: var(--kin-checkbox-border-radius); // overridden per size below
+    background: var(--kin-checkbox-background);
     @include m.transition(background, border-color, box-shadow);
   }
 
@@ -72,9 +72,9 @@ $sizes: (
     // No transition here so it snaps hidden instantly on uncheck
   }
 
-  // ── Label text ───────────────────────────────────────────────────────────────
+  // ── Label text ───────────────────────────────────────────────────────────────────
   &__label-text {
-    color: var(--kin-color-on-surface);
+    color: var(--kin-checkbox-label-color);
     line-height: 1.4;
     @include m.transition(color);
   }
@@ -88,7 +88,7 @@ $sizes: (
       .kin-checkbox__box {
         width: map.get($map, box);
         height: map.get($map, box);
-        border-radius: map.get($map, radius);
+        border-radius: if($size == 'lg', var(--kin-checkbox-border-radius-lg), var(--kin-checkbox-border-radius));
       }
       .kin-checkbox__icon {
         width: map.get($map, icon);
@@ -100,9 +100,9 @@ $sizes: (
     }
   }
 
-  // ── Circular modifier ────────────────────────────────────────────────────────
+  // ── Circular modifier ───────────────────────────────────────────────────────────────────
   &--circular .kin-checkbox__box {
-    border-radius: var(--radius-full);
+    border-radius: var(--kin-checkbox-border-radius-circle);
   }
 
   // ── Checked state ────────────────────────────────────────────────────────────
@@ -137,22 +137,27 @@ $sizes: (
   // Focus ring adapts to the color
   @each $color in s.$semantic-colors {
     &--#{$color} {
+      --kin-checkbox-border-color-hover:    var(--kin-color-#{$color});
+      --kin-checkbox-background-checked:    var(--kin-color-#{$color});
+      --kin-checkbox-color-checked:         var(--kin-color-on-#{$color});
+      --kin-checkbox-focus-ring-color:      var(--kin-color-#{$color});
+
       .kin-checkbox__label-wrap:has(.kin-checkbox__native:focus-visible) .kin-checkbox__box {
-        @include m.control-focus-ring(var(--kin-color-#{$color}));
+        @include m.control-focus-ring(var(--kin-checkbox-focus-ring-color));
       }
 
       &.kin-checkbox--checked,
       &.kin-checkbox--indeterminate {
         .kin-checkbox__box {
-          background: var(--kin-color-#{$color});
-          color: var(--kin-color-on-#{$color});
+          background: var(--kin-checkbox-background-checked);
+          color: var(--kin-checkbox-color-checked);
         }
       }
 
       // Hover — subtle tint on the box
       &:not(.kin-checkbox--disabled) .kin-checkbox__label-wrap:hover {
         .kin-checkbox__box {
-          border-color: var(--kin-color-#{$color});
+          border-color: var(--kin-checkbox-border-color-hover);
         }
 
         &.kin-checkbox--checked .kin-checkbox__box,

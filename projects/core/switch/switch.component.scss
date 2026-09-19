@@ -58,8 +58,8 @@ $sizes: (
     position: relative;
     display: flex;
     align-items: center;
-    background: var(--kin-color-neutral-hover);
-    border-radius: var(--radius-full);
+    background: var(--kin-switch-track-background);
+    border-radius: var(--kin-switch-track-border-radius);
     flex-shrink: 0;
     direction: ltr;
     @include m.transition(background-color, outline, box-shadow);
@@ -67,9 +67,9 @@ $sizes: (
 
   &__thumb {
     @include m.flex-center;
-    background: var(--kin-color-surface, #ffffff);
-    border-radius: var(--radius-full);
-    box-shadow: var(--shadow-sm);
+    background: var(--kin-switch-thumb-background);
+    border-radius: var(--kin-switch-thumb-border-radius);
+    box-shadow: var(--kin-switch-thumb-shadow);
     @include m.transition(transform, background-color);
   }
 
@@ -89,10 +89,10 @@ $sizes: (
   // Rectangular variants
   &--rectangular {
     .kin-switch__track {
-      border-radius: var(--radius-xs);
+      border-radius: var(--kin-switch-track-border-radius-rect);
     }
     .kin-switch__thumb {
-      border-radius: var(--radius-xxs);
+      border-radius: var(--kin-switch-thumb-border-radius-rect);
     }
   }
 
@@ -135,17 +135,20 @@ $sizes: (
   // Color variants and Checked state
   @each $color in s.$semantic-colors {
     &--#{$color} {
+      --kin-switch-track-background-checked: var(--kin-color-#{$color});
+      --kin-switch-focus-ring-color:         var(--kin-color-#{$color});
+
       .kin-switch__native:focus-visible ~ .kin-switch__track {
-        outline-color: var(--kin-color-#{$color});
-        @include m.control-focus-ring(var(--kin-color-#{$color}));
+        outline-color: var(--kin-switch-focus-ring-color);
+        @include m.control-focus-ring(var(--kin-switch-focus-ring-color));
       }
 
       &.kin-switch--checked {
         .kin-switch__track {
-          background: var(--kin-color-#{$color});
+          background: var(--kin-switch-track-background-checked);
         }
         .kin-switch__icon {
-          color: var(--kin-color-#{$color});
+          color: var(--kin-switch-track-background-checked);
         }
         &:not(.kin-switch--disabled) .kin-switch__label-wrap:hover .kin-switch__track {
           filter: brightness(1.08); // lighter when colored

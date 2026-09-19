@@ -5,19 +5,19 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  border-radius: var(--radius-xs);
+  border-radius: var(--kin-chip-border-radius);
   &--sm {
-    border-radius: var(--radius-xxs);
-    padding: var(--space-1) var(--space-3);
+    border-radius: var(--kin-chip-border-radius-sm);
+    padding: var(--kin-chip-padding-sm);
   }
   &--md {
-    padding: var(--space-2) var(--space-5);
+    padding: var(--kin-chip-padding-md);
   }
   &--rounded {
-    border-radius: var(--radius-full);
+    border-radius: var(--kin-chip-border-radius-round);
   }
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--kin-chip-font-size);
+  font-weight: var(--kin-chip-font-weight);
   line-height: 1;
   white-space: nowrap;
   @include m.transition(background-color, border-color, color, box-shadow, transform);
@@ -34,13 +34,13 @@
 
   // Default / Neutral
   &.kin-chip--neutral {
-    border: 1px solid var(--kin-color-surface-active);
-    color: var(--kin-color-on-surface);
+    border: var(--kin-chip-border-width) solid var(--kin-color-surface-active);
+    color: var(--kin-chip-color);
 
     &.kin-chip--selectable:hover,
     &.kin-chip--selectable:focus-visible {
       background: color-mix(in srgb, var(--kin-color-surface-active) 40%, transparent);
-      color: var(--kin-color-on-surface);
+      color: var(--kin-chip-color);
     }
     &.kin-chip--selectable:focus-visible {
       box-shadow: 0 0 0 var(--space-1)
@@ -51,28 +51,35 @@
     }
   }
 
-  // Semantic Colors (including secondary)
+  // Semantic Colors — override component tokens, not properties directly
   @each $color in s.$semantic-colors {
     &.kin-chip--#{$color} {
-      border: 1px solid var(--kin-color-#{$color});
-      color: var(--kin-color-#{$color});
+      --kin-chip-border-color: var(--kin-color-#{$color});
+      --kin-chip-color: var(--kin-color-#{$color});
+      --kin-chip-background-hover: var(--kin-color-#{$color}-container);
+      --kin-chip-background-selected: var(--kin-color-#{$color});
+      --kin-chip-color-selected: var(--kin-color-on-#{$color});
+      --kin-chip-focus-ring-color: var(--kin-color-#{$color});
+
+      border: var(--kin-chip-border-width) solid var(--kin-chip-border-color);
+      color: var(--kin-chip-color);
 
       &.kin-chip--selectable:hover,
       &.kin-chip--selectable:focus-visible {
-        background: var(--kin-color-#{$color}-container);
-        color: var(--kin-color-#{$color});
+        background: var(--kin-chip-background-hover);
+        color: var(--kin-chip-color);
       }
       &.kin-chip--selectable:focus-visible {
         box-shadow: 0
           0
           0
           var(--space-1)
-          color-mix(in srgb, var(--kin-color-#{$color}) 40%, transparent);
+          color-mix(in srgb, var(--kin-chip-focus-ring-color) 40%, transparent);
       }
       &.kin-chip--selected {
-        background: var(--kin-color-#{$color});
-        color: var(--kin-color-on-#{$color});
-        border-color: var(--kin-color-#{$color});
+        background: var(--kin-chip-background-selected);
+        color: var(--kin-chip-color-selected);
+        border-color: var(--kin-chip-background-selected);
       }
     }
   }

@@ -6,12 +6,12 @@ import { ImportBlockComponent } from '../../shared/import-block/import-block.com
 import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
 import { KinAlert } from '@kinetic-ui/core/alert';
 import { ButtonComponent } from '@kinetic-ui/core/button';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-alert',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DocPageComponent,
+  imports: [DocCssTokenTableComponent, DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
     ImportBlockComponent,
@@ -22,6 +22,19 @@ import { ButtonComponent } from '@kinetic-ui/core/button';
 })
 export class AlertDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-alert-border-radius',  fallback: 'var(--radius-xs)',                    description: 'Border radius of the alert.' },
+    { name: '--kin-alert-padding',        fallback: 'var(--space-3) var(--space-4)',        description: 'Padding inside the alert.' },
+    { name: '--kin-alert-font-size',      fallback: 'var(--font-size-sm)',                  description: 'Font size of the alert text.' },
+    { name: '--kin-alert-font-weight',    fallback: 'var(--font-weight-medium)',            description: 'Font weight of the alert text.' },
+    { name: '--kin-alert-gap',            fallback: 'var(--space-3)',                       description: 'Gap between icon and text.' },
+    { name: '--kin-alert-border-width',   fallback: '1px',                                  description: 'Border width of the alert.' },
+    { name: '--kin-alert-background',     fallback: 'var(--kin-color-surface-container)',   description: 'Background color of the alert.' },
+    { name: '--kin-alert-color',          fallback: 'var(--kin-color-on-surface-container)',description: 'Text color of the alert.' },
+    { name: '--kin-alert-border-color',   fallback: 'transparent',                          description: 'Border color of the alert.' },
+    { name: '--kin-alert-icon-color',     fallback: 'var(--kin-color-on-surface-container)',description: 'Icon color inside the alert.' },
+  ];
 
   componentInputs: ApiProperty[] = [
     {
@@ -87,4 +100,12 @@ export class AlertDocComponent {
 }
 
 <button kin-button variant="outlined" (click)="showAlert.set(true)" [disabled]="showAlert()">Show Alert</button>`;
+
+  stylingCode = `/* Custom alert styling */
+.my-alert {
+  --kin-alert-border-radius:  var(--radius-md);
+  --kin-alert-background:     #f0fdf4;
+  --kin-alert-border-color:   #22c55e;
+  --kin-alert-color:          #15803d;
+}`;
 }

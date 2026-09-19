@@ -258,6 +258,17 @@
         <h3 style="margin-top: 24px; font-size: var(--font-size-md)">kinTabContent</h3>
         <doc-api-table [properties]="tabContentApi" />
       </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Tabs CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
     </kin-tab-panel>
   </kin-tabs>
 </doc-page>

@@ -9,12 +9,12 @@ import { JsonPipe } from '@angular/common';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ButtonComponent } from '@kinetic-ui/core/button';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'doc-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DocPageComponent,
+  imports: [DocCssTokenTableComponent, DocPageComponent,
     InputComponent,
     FormFieldComponent,
     KinPrefix,
@@ -34,6 +34,25 @@ import { ButtonComponent } from '@kinetic-ui/core/button';
 })
 export class InputDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-input-border-radius',         fallback: 'var(--radius-xs)',                description: 'Border radius of the input field.' },
+    { name: '--kin-input-border-width',          fallback: '1.5px',                           description: 'Border width of the input field.' },
+    { name: '--kin-input-border-color',          fallback: 'var(--kin-color-outline)',         description: 'Border color in the default state.' },
+    { name: '--kin-input-border-color-focus',    fallback: 'var(--kin-color-primary)',         description: 'Border color in the focused state.' },
+    { name: '--kin-input-border-color-error',    fallback: 'var(--kin-color-danger)',          description: 'Border color in the error state.' },
+    { name: '--kin-input-background',            fallback: 'transparent',                      description: 'Background of the input field.' },
+    { name: '--kin-input-background-disabled',   fallback: 'var(--kin-color-outline-variant)', description: 'Background in the disabled state.' },
+    { name: '--kin-input-color',                 fallback: 'var(--kin-color-on-surface)',      description: 'Text color of the input.' },
+    { name: '--kin-input-color-placeholder',     fallback: 'var(--kin-color-outline)',         description: 'Placeholder text color.' },
+    { name: '--kin-input-color-label',           fallback: 'var(--kin-color-on-surface)',      description: 'Label text color.' },
+    { name: '--kin-input-color-hint',            fallback: 'var(--kin-color-on-surface-variant)',description: 'Hint text color.' },
+    { name: '--kin-input-color-error',           fallback: 'var(--kin-color-danger)',          description: 'Error message text color.' },
+    { name: '--kin-input-focus-ring-color',      fallback: 'var(--kin-color-primary)',         description: 'Focus ring glow color.' },
+    { name: '--kin-input-focus-ring-width',      fallback: '3px',                              description: 'Spread of the focus ring.' },
+    { name: '--kin-input-caret-color',           fallback: 'var(--kin-color-primary)',         description: 'Cursor caret color.' },
+    { name: '--kin-input-prefix-suffix-color',   fallback: 'var(--kin-color-on-surface-variant)',description: 'Color of prefix/suffix icons or text.' },
+  ];
   // Signal Form binding example
   readonly signalValue = signal('Initial signal value');
   readonly signalFormModel = signal({ username: '' });
@@ -125,4 +144,12 @@ readonly signalForm = form(this.signalFormModel);
 <kin-form-field label="Signal Bound Input">
   <kin-input [formField]="signalForm.username" placeholder="Type here..." />
 </kin-form-field>`;
+
+  stylingCode = `/* Custom branded input */
+.my-input {
+  --kin-input-border-radius:      var(--radius-md);
+  --kin-input-border-color-focus: var(--kin-color-secondary);
+  --kin-input-focus-ring-color:   var(--kin-color-secondary);
+  --kin-input-caret-color:        var(--kin-color-secondary);
+}`;
 }

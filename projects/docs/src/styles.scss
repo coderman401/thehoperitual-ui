@@ -52,9 +52,9 @@ body {
 // ============================================================
 
 html[data-color-theme="indigo-cyan"] {
-  @include ui.define-light-theme(#8c57ff, #4caf50);
+  @include ui.define-light-theme(#8c57ff, #06b6d4);
   &[data-theme="dark"] {
-    @include ui.define-dark-theme(#8c57ff, #4caf50);
+    @include ui.define-dark-theme(#8c57ff, #22d3ee);
 }
 }
 

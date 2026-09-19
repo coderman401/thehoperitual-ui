@@ -11,16 +11,16 @@
     overflow: hidden;
     display: flex;
     align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
+    gap: var(--kin-alert-gap);
+    padding: var(--kin-alert-padding);
     font-family: var(--font-family-primary);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
+    font-size: var(--kin-alert-font-size);
+    font-weight: var(--kin-alert-font-weight);
     box-sizing: border-box;
-    border: 1px solid transparent;
-    border-radius: var(--radius-xs);
-    background: var(--kin-color-surface-container);
-    color: var(--kin-color-on-surface-container);
+    border: var(--kin-alert-border-width) solid var(--kin-alert-border-color);
+    border-radius: var(--kin-alert-border-radius);
+    background: var(--kin-alert-background);
+    color: var(--kin-alert-color);
   }
 
   &--animate {
@@ -87,17 +87,16 @@
     opacity: 0.9;
   }
 
-  // Semantic Colors (including secondary)
+  // Semantic Colors — override component tokens, not properties directly
   @each $color in s.$all-colors-with-neutral {
     &.kin-alert--#{$color} {
-      .kin-alert__layout {
-        background: var(--kin-color-#{$color}-subtle);
-        color: var(--kin-color-#{$color}-contrast);
-        border-color: var(--kin-color-#{$color}-active);
-      }
+      --kin-alert-background:    var(--kin-color-#{$color}-subtle);
+      --kin-alert-color:         var(--kin-color-#{$color}-contrast);
+      --kin-alert-border-color:  var(--kin-color-#{$color}-active);
+      --kin-alert-icon-color:    var(--kin-color-#{$color}-contrast);
 
       .kin-alert__icon-container {
-        color: var(--kin-color-#{$color}-contrast);
+        color: var(--kin-alert-icon-color);
       }
     }
   }

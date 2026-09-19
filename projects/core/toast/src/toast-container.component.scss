@@ -12,79 +12,45 @@
 
 /* ── Region (one per position) ─────────────────────────────── */
 
-.kin-toast-region {
+.kin-toast-container {
   position: fixed;
+  z-index: var(--kin-toast-z-index);
   display: flex;
   flex-direction: column;
-  gap: var(--stack-gap, 0.75rem);
-  padding: var(--space-4);
+  gap: var(--kin-toast-stack-gap);
   pointer-events: none;
+  width: var(--kin-toast-width);
+  box-sizing: border-box;
+
+  &--top-right     { top: var(--space-4);    right:  var(--space-4); align-items: flex-end; }
+  &--top-left      { top: var(--space-4);    left:   var(--space-4); align-items: flex-start; }
+  &--bottom-right  { bottom: var(--space-4); right:  var(--space-4); align-items: flex-end; flex-direction: column-reverse; }
+  &--bottom-left   { bottom: var(--space-4); left:   var(--space-4); align-items: flex-start; flex-direction: column-reverse; }
+  &--top-center    { top: var(--space-4);    left: 50%;              transform: translateX(-50%); align-items: center; }
+  &--bottom-center { bottom: var(--space-4); left: 50%;              transform: translateX(-50%); align-items: center; flex-direction: column-reverse; }
+  &--center        { top: 50%;               left: 50%;              transform: translate(-50%, -50%); align-items: center; }
 }
 
 /* Children receive pointer-events */
-.kin-toast-region > * {
+.kin-toast-container > * {
   pointer-events: auto;
-}
-
-/* ── Region positioning ────────────────────────────────────── */
-
-.kin-toast-region--top-left {
-  top: 0;
-  left: 0;
-  align-items: flex-start;
-}
-.kin-toast-region--top-center {
-  top: 0;
-  left: 50%;
-  translate: -50% 0;
-  align-items: center;
-}
-.kin-toast-region--top-right {
-  top: 0;
-  right: 0;
-  align-items: flex-end;
-}
-
-.kin-toast-region--bottom-left {
-  bottom: 0;
-  left: 0;
-  flex-direction: column-reverse;
-  align-items: flex-start;
-}
-.kin-toast-region--bottom-center {
-  bottom: 0;
-  left: 50%;
-  translate: -50% 0;
-  flex-direction: column-reverse;
-  align-items: center;
-}
-.kin-toast-region--bottom-right {
-  bottom: 0;
-  right: 0;
-  flex-direction: column-reverse;
-  align-items: flex-end;
-}
-
-.kin-toast-region--center {
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  align-items: center;
 }
 
 /* ── Toast wrapper ─────────────────────────────────────────── */
 
-.kin-toast-wrapper {
+.kin-toast {
   position: relative; /* Needed for ::after bridge */
-  width: var(--toast-width, 24rem);
+  width: 100%;
   max-width: calc(100vw - 2rem);
-  border-radius: var(--radius-xs);
-  box-shadow: var(--shadow-md);
+  border-radius: var(--kin-toast-border-radius);
+  box-shadow: var(--kin-toast-shadow);
   will-change: transform, opacity;
+  box-sizing: border-box;
+  pointer-events: auto;
 }
 
 /* Ensure inner alert inherits radius since we dropped overflow: hidden */
-.kin-toast-wrapper > * {
+.kin-toast > * {
   border-radius: inherit;
 }
 

@@ -28,6 +28,10 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
+import {
+  CssToken,
+  DocCssTokenTableComponent,
+} from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
   selector: 'demo-dialog-basic',
@@ -63,7 +67,7 @@ export class DemoDialogBasic {
   constructor(
     public dialogRef: KinDialogRef<boolean>,
     @Inject(KIN_DIALOG_DATA) public data: any,
-  ) { }
+  ) {}
 
   confirm() {
     this.dialogRef.close(true);
@@ -83,15 +87,54 @@ export class DemoDialogBasic {
     KinTabListComponent,
     KinTabComponent,
     KinTabPanelComponent,
+    DocCssTokenTableComponent,
   ],
   templateUrl: './dialog-doc.html',
   styleUrls: ['./dialog-doc.scss'],
 })
 export class DialogDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    {
+      name: '--kin-dialog-border-radius',
+      fallback: 'var(--radius-xl)',
+      description: 'Border radius of the dialog panel.',
+    },
+    {
+      name: '--kin-dialog-background',
+      fallback: 'var(--kin-color-surface)',
+      description: 'Background color of the dialog.',
+    },
+    {
+      name: '--kin-dialog-color',
+      fallback: 'var(--kin-color-on-surface)',
+      description: 'Default text color inside the dialog.',
+    },
+    {
+      name: '--kin-dialog-shadow',
+      fallback: 'var(--shadow-xl)',
+      description: 'Box shadow of the dialog panel.',
+    },
+    {
+      name: '--kin-dialog-padding',
+      fallback: 'var(--space-6)',
+      description: 'Padding of dialog header and content sections.',
+    },
+    {
+      name: '--kin-dialog-enter-duration',
+      fallback: 'var(--duration-base)',
+      description: 'Duration of the open animation.',
+    },
+    {
+      name: '--kin-dialog-exit-duration',
+      fallback: 'var(--duration-base)',
+      description: 'Duration of the close animation.',
+    },
+  ];
   lastResult = signal<string | null>(null);
 
-  constructor(private dialog: KinDialog) { }
+  constructor(private dialog: KinDialog) {}
 
   openBasic() {
     const ref = this.dialog.open(DemoDialogBasic, {
@@ -248,4 +291,10 @@ this.dialog.open(MyDialog, {
   position: 'top-right'
 });
 `;
+
+  stylingCode = `/* Smaller border radius and faster animation */
+.my-dialog-panel {
+  --kin-dialog-border-radius:  var(--radius-md);
+  --kin-dialog-enter-duration: 150ms;
+}`;
 }

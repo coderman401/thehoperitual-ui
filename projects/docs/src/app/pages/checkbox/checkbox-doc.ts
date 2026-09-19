@@ -8,6 +8,7 @@ import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { JsonPipe } from '@angular/common';
 import { form, FormField } from '@angular/forms/signals';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 export interface Task {
   name: string;
@@ -18,8 +19,7 @@ export interface Task {
 @Component({
   selector: 'doc-checkbox',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DocPageComponent,
+  imports: [DocCssTokenTableComponent, DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
     CheckboxComponent,
@@ -33,6 +33,20 @@ export interface Task {
 })
 export class CheckboxDocComponent {
   activeTab = signal('overview');
+
+  cssTokens: CssToken[] = [
+    { name: '--kin-checkbox-border-radius',         fallback: '4px',                         description: 'Border radius of the checkbox box (default size).' },
+    { name: '--kin-checkbox-border-radius-lg',      fallback: '6px',                         description: 'Border radius for the large size variant.' },
+    { name: '--kin-checkbox-border-radius-circle',  fallback: 'var(--radius-full)',           description: 'Border radius for the circular variant.' },
+    { name: '--kin-checkbox-border-width',          fallback: '2px',                         description: 'Border width of the checkbox box.' },
+    { name: '--kin-checkbox-border-color',          fallback: 'var(--kin-color-outline)',     description: 'Border color in the unchecked state.' },
+    { name: '--kin-checkbox-border-color-hover',    fallback: 'var(--kin-color-primary)',     description: 'Border color on hover.' },
+    { name: '--kin-checkbox-background',            fallback: 'transparent',                  description: 'Background in the unchecked state.' },
+    { name: '--kin-checkbox-background-checked',    fallback: 'var(--kin-color-primary)',     description: 'Background in the checked/indeterminate state.' },
+    { name: '--kin-checkbox-color-checked',         fallback: 'var(--kin-color-on-primary)',  description: 'Icon color in the checked/indeterminate state.' },
+    { name: '--kin-checkbox-focus-ring-color',      fallback: 'var(--kin-color-primary)',     description: 'Focus ring color.' },
+    { name: '--kin-checkbox-label-color',           fallback: 'var(--kin-color-on-surface)',  description: 'Label text color.' },
+  ];
   // Live demo signals
   readonly checked = signal(false);
   readonly formCtrl = new FormControl(false);
@@ -209,6 +223,7 @@ readonly agreed = new FormControl(false);
 
   signalCode = `<!-- Signal-driven forms -->
 import { form, FormField } from '@angular/forms/signals';
+import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 readonly toppingsFormModel = signal({
   pepperoni: false,
@@ -227,4 +242,12 @@ readonly toppingsForm = form(this.toppingsFormModel);
 
 <h3>You chose:</h3>
 <p>{{toppingsForm().value() | json}}</p>`;
+
+  stylingCode = `/* Custom secondary color checkbox */
+.my-checkbox {
+  --kin-checkbox-background-checked:   var(--kin-color-secondary);
+  --kin-checkbox-color-checked:        var(--kin-color-on-secondary);
+  --kin-checkbox-border-color-hover:   var(--kin-color-secondary);
+  --kin-checkbox-focus-ring-color:     var(--kin-color-secondary);
+}`;
 }

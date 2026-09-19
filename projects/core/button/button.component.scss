@@ -26,12 +26,12 @@
   overflow: hidden;
 
   // Typography
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0.01em;
+  font-weight: var(--kin-btn-font-weight);
+  letter-spacing: var(--kin-btn-letter-spacing);
   line-height: 1;
 
   // Shape
-  border-radius: var(--radius-xs);
+  border-radius: var(--kin-btn-border-radius);
 
   @include m.transition(
     background-color,
@@ -62,7 +62,7 @@
 .kin-btn--sm {
   font-size: var(--font-size-xs);
   padding: var(--space-2) var(--space-3);
-  border-radius: calc(var(--radius-xs) / 2);
+  border-radius: calc(var(--kin-btn-border-radius) / 2);
   gap: var(--space-1);
 
   [btn-icon-left],
@@ -95,7 +95,7 @@
 .kin-btn--lg {
   font-size: var(--font-size-md);
   padding: var(--space-4) var(--space-8);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-sm); // lg intentionally uses a larger radius
 
   [btn-icon-left],
   [btn-icon-right] {
@@ -181,7 +181,7 @@
   background: transparent;
 
   &.kin-btn--neutral {
-    border: 1.5px solid var(--kin-color-neutral-hover);
+    border: var(--kin-btn-border-width) solid var(--kin-color-neutral-hover);
     color: var(--kin-color-on-neutral);
 
     &:hover:not([disabled]),
@@ -194,7 +194,7 @@
 
   @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
-      border: 1.5px solid var(--kin-color-#{$color});
+      border: var(--kin-btn-border-width) solid var(--kin-color-#{$color});
       color: var(--kin-color-#{$color});
 
       &:hover:not([disabled]),
@@ -268,7 +268,7 @@
   background: transparent;
   flex-shrink: 0;
   border: none;
-  border-radius: var(--radius-full);
+  border-radius: var(--kin-btn-border-radius-icon);
   padding: var(--space-2);
 
   &.kin-btn--sm {
@@ -300,7 +300,7 @@
       background: var(--kin-color-neutral);
     }
 
-    @include m.focus-ring(var(--kin-color-neutral), var(--radius-full));
+    @include m.focus-ring(var(--kin-color-neutral), var(--kin-btn-border-radius-icon));
   }
 
   @each $color in s.$all-colors {
@@ -312,7 +312,7 @@
         background: color-mix(in srgb, var(--kin-color-#{$color}) 10%, transparent);
       }
 
-      @include m.focus-ring(var(--kin-color-#{$color}), var(--radius-full));
+      @include m.focus-ring(var(--kin-color-#{$color}), var(--kin-btn-border-radius-icon));
     }
   }
 }
@@ -373,15 +373,15 @@
 }
 
 .kin-btn--round {
-  border-radius: var(--radius-2xl);
+  border-radius: var(--kin-btn-border-radius-round);
 
   &.kin-btn--neutral {
-    @include m.focus-ring(var(--kin-color-neutral), var(--radius-2xl));
+    @include m.focus-ring(var(--kin-color-neutral), var(--kin-btn-border-radius-round));
   }
 
   @each $color in s.$all-colors {
     &.kin-btn--#{$color} {
-      @include m.focus-ring(var(--kin-color-#{$color}), var(--radius-2xl));
+      @include m.focus-ring(var(--kin-color-#{$color}), var(--kin-btn-border-radius-round));
     }
   }
 }
