@@ -27,7 +27,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use `input()` and `output()` functions instead of decorators
 - Use `computed()` for derived state
 - Set `changeDetection: ChangeDetectionStrategy.OnPush` in `@Component` decorator
-- Prefer inline templates for small components
+- Prefer inline templates for small components ( template having not more than 5 to 10 lines only)
 - Prefer Reactive forms instead of Template-driven ones
 - Do NOT use `ngClass`, use `class` bindings instead
 - Do NOT use `ngStyle`, use `style` bindings instead
@@ -74,38 +74,30 @@ You are an expert in TypeScript, Angular, and scalable web application developme
   Build on Angular CDK (overlay, portal, a11y) and Angular Aria (listbox,
   menu, tabs, combobox, accordion patterns) instead of hand-rolling
   keyboard handling or focus management.
+- **Styling.**. Strictly avoid inline styles for libs and docs both. 
+  Check for `variable.scss` and `_theme.scss` for the css tokens variable before create or using it. 
+  If required create under variable.scss file only.
 
 ## Stack
 
 - Angular 21+, TypeScript strict mode
 - ng-packagr, multi-entry-point single library (not Nx, unless told
   otherwise)
-- Vitest for unit tests, axe-core for accessibility checks
 - CSS custom properties for theming. SCSS `@use` is fine for authoring
   tokens, but the compiled output must expose plain CSS custom properties
   so consumers can theme without needing Sass.
 - No Bootstrap/Tailwind/CSS framework inside shipped component styles.
-  Tailwind is fine inside the `demo/` app only, never in the library itself.
 
 ## Architecture layers
 
-1. `tokens/` — CSS custom properties only (color, spacing, radius,
-   elevation, motion). Check here before hardcoding any visual value. **Always check and memorize existing CSS custom properties (e.g. `--radius-md`, `--shadow-md`) by searching the `tokens/` directory before using them. NEVER invent or hallucinate undefined variables.**
-2. `primitives/` — internal only, never published as a standalone entry
+1. `primitives/` — internal only, never published as a standalone entry
    point. Thin wrappers around Angular CDK Overlay/Portal/a11y and Angular
    Aria patterns that the public components build on.
-3. `components/<name>/` — one folder per public component: the component,
-   its demo page, `.spec.ts`, and a short README (props, slots, a11y notes).
-
-## Conventions
-
-- Every component: `ChangeDetectionStrategy.OnPush`, host bindings via the
-  `host: {}` object in `@Component`, not `@HostBinding`/`@HostListener`.
-- Public API kept intentionally small — expose signal inputs/outputs, not
+2. `components/<name>/` — one folder per public component: the component,
+   its docs page,  and a README (props, slots, a11y notes).
+3. Public API kept intentionally small — expose signal inputs/outputs, not
   internal state.
-- Every change to a component should update its `.spec.ts` and, if it
-  completes a roadmap task, the matching checkbox in `ROADMAP.md`.
-- **Linting:** All new files and existing file updates MUST follow the repository's linting rules. `npm run lint` before finishing any task to ensure no errors are introduced.
+
 
 ## Forms Architecture Requirements
 
@@ -121,3 +113,15 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - **Native over ARIA:** When building interactive controls (checkboxes, radios, etc.), ALWAYS use a visually hidden native `<input>` element (`@include sr-only;`) rather than relying on generic `<div>` elements with `role="..."`. This guarantees perfect native screen-reader parsing, native keyboard tabbing/arrow-keys, and native form submission behavior.
 - **WAI-ARIA Polish:** Only use ARIA attributes to supplement native inputs when necessary (e.g. `aria-checked="mixed"` for indeterminate states). When a state is strictly native (true/false), avoid redundant ARIA attributes that cause screen-readers to double-speak (e.g., if it's a native checkbox, don't output `aria-checked="true|false"`; output `null` instead).
 - **Focus Rings & Contrast:** Always provide high-contrast keyboard focus indicators (`:focus-visible`). Do NOT rely solely on background-color shifts or low-opacity box-shadows. Ensure a strict 3:1 WCAG contrast ratio by shifting the `border-color` to a highly visible semantic color _alongside_ any glowing `box-shadow` effects.
+
+
+## Docs Project
+ - Follow this rules when creating new doc page or updating existing one.
+ - Same as lib avoid inline styling, use class instead.
+ - don't add class to div without checking if the style is already exist for that class or not.
+ - I have created `doc-page.ts` and `sidebar.ts` under layout folder to provide a shared layout across the app.
+ -  When creating a new doc page for any component, use the `<doc-page>` and extend documentation
+ - Follow this rules for documentation: 
+   1. there will be 2 Tabs for Documentation Overview and API (use <kin-tabs></kin-tabs>)
+   2. Overview Tabs contains the Basic Usage, Working Examples for each property and variations of component along with code, the code should be bind under `<doc-code-block>` component.
+   3. API tabs should have `<doc-import-block>` for showing the import path of particular component/directive/service, `<doc-api-table>` for showing the properties, events, etc. 

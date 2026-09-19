@@ -18,7 +18,7 @@ html[data-color-theme="rose-violet"] {
 
 // Teal - Blue Theme
 html[data-color-theme="teal-blue"] {
-  @include ui.define-light-theme(#0d9488, #3b82f6);
+  @include ui.define-light-theme(#0d9488, #3b82f6,);
   &[data-theme="dark"] {
     @include ui.define-dark-theme(#2dd4bf, #60a5fa);
   }
