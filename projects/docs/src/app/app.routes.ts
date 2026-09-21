@@ -90,4 +90,8 @@ export const routes: Routes = [
     path: 'components/carousel',
     loadComponent: () => import('./pages/carousel/carousel-doc').then((m) => m.CarouselDocComponent),
   },
+  {
+    path: 'components/progress',
+    loadComponent: () => import('./pages/progress/progress-doc').then((m) => m.ProgressDocComponent),
+  },
 ];

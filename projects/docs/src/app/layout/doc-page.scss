@@ -72,10 +72,21 @@
   min-width: 120px;
 }
 
+// Narrow label variant for size rows (e.g., "xs", "sm")
+.doc-example-label--narrow {
+  min-width: 28px;
+}
+
 .doc-example-col {
   display: flex;
   flex-direction: column;
   gap: var(--space-3, 12px);
+}
+
+// Row variant that wraps and uses a comfortable gap for icon/spinner grids
+.doc-example-row--wrap {
+  flex-wrap: wrap;
+  gap: var(--space-6, 24px);
 }
 
 .example-card {

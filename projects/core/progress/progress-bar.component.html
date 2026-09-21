@@ -1,0 +1,18 @@
+@if (showLabel()) {
+  <div class="progress-bar__header">
+    <span class="progress-bar__label">{{ label() || 'Progress' }}</span>
+    @if (!indeterminate()) {
+      <span class="progress-bar__value">{{ percent() | number:'1.0-0' }}%</span>
+    }
+  </div>
+}
+<div class="progress-bar__track">
+  @if (!indeterminate()) {
+    <div
+      class="progress-bar__fill"
+      [style.width.%]="percent()"
+    ></div>
+  } @else {
+    <div class="progress-bar__fill progress-bar__fill--slide"></div>
+  }
+</div>

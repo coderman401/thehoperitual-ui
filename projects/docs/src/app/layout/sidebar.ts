@@ -52,6 +52,7 @@ export class SidebarComponent {
         { label: 'Chip', route: '/components/chip', icon: 'label' },
         { label: 'Avatar', route: '/components/avatar', icon: 'face', isNew: true },
         { label: 'Alert', route: '/components/alert', icon: 'notification_important' },
+        { label: 'Progress', route: '/components/progress', icon: 'linear_scale', isNew: true },
       ],
     },
     {
