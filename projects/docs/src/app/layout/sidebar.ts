@@ -47,13 +47,15 @@ export class SidebarComponent {
       label: 'Foundation',
       items: [
         { label: 'Button', route: '/components/button', icon: 'smart_button' },
-        { label: 'Badge', route: '/components/badge', icon: 'label', isNew: true },
+        { label: 'Badge', route: '/components/badge', icon: 'label' },
         { label: 'Card', route: '/components/card', icon: 'dashboard' },
         { label: 'Chip', route: '/components/chip', icon: 'label' },
         { label: 'Avatar', route: '/components/avatar', icon: 'face', isNew: true },
         { label: 'Alert', route: '/components/alert', icon: 'notification_important' },
-        { label: 'Progress', route: '/components/progress', icon: 'linear_scale', isNew: true },
+        { label: 'Progress', route: '/components/progress', icon: 'linear_scale' },
         { label: 'Skeleton', route: '/components/skeleton', icon: 'texture', isNew: true },
+        { label: 'BlockUI', route: '/components/block-ui', icon: 'lock', isNew: true },
+        { label: 'Divider', route: '/components/divider', icon: 'horizontal_rule' },
       ],
     },
     {

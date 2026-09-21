@@ -66,7 +66,7 @@ export class TabsDocComponent {
   ];
 
   tabContentApi: ApiProperty[] = [
-    { name: '*kinTabContent', type: 'Directive', default: '-', description: 'Structural directive to enable lazy loading (deferrable content) for the tab panel.' },
+    { name: 'kinTabContent', type: 'Directive', default: '-', description: 'Structural directive to enable lazy loading (deferrable content) for the tab panel.' },
   ];
 
   // --- Code Snippets ---

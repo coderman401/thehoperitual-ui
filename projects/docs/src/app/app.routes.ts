@@ -98,4 +98,12 @@ export const routes: Routes = [
     path: 'components/skeleton',
     loadComponent: () => import('./pages/skeleton/skeleton-doc').then((m) => m.SkeletonDocComponent),
   },
+  {
+    path: 'components/block-ui',
+    loadComponent: () => import('./pages/block-ui/block-ui-doc').then((m) => m.BlockUIDocComponent),
+  },
+  {
+    path: 'components/divider',
+    loadComponent: () => import('./pages/divider/divider-doc').then((m) => m.DividerDocComponent),
+  },
 ];

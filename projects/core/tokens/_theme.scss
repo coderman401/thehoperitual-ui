@@ -3,15 +3,13 @@
 // ==========================================================================
 // 3. GENERATE LIGHT THEME
 // ==========================================================================
-@mixin define-light-theme(
-  $primary,
+@mixin define-light-theme($primary,
   $secondary,
   $tertiary: #f43f5e,
-  $success:  #10b981,
-  $danger:    #ef4444,
-  $warning:  #f59e0b,
-  $info:     #3b82f6
-) {
+  $success: #10b981,
+  $danger: #ef4444,
+  $warning: #f59e0b,
+  $info: #3b82f6) {
   // Loop the palettes through our factory!
   @include generate-palette('primary', $primary, false);
   @include generate-palette('secondary', $secondary, false);
@@ -33,7 +31,7 @@
   --kin-color-surface-contrast: #334155;
   --kin-color-surface-container: #ffffff;
   --kin-color-on-surface-container: #1e293b;
-  --kin-color-surface-overlay: rgba(255, 255, 255, 0.85);
+  --kin-color-surface-overlay: rgba(0, 0, 0, 0.45);
   --kin-color-surface-muted: #f1f5f9;
 
   // Outline
@@ -45,9 +43,9 @@
 
   // Neutral — distinct from --kin-color-background (#f8fafc) and --kin-color-surface (#ffffff)
   // Text #1e293b on #e2e8f0 = 11.87:1 AAA ✓
-  --kin-color-neutral:            #e2e8f0;
-  --kin-color-on-neutral:         #1e293b;
-  --kin-color-neutral-hover:      #cbd5e1;
+  --kin-color-neutral: #e2e8f0;
+  --kin-color-on-neutral: #1e293b;
+  --kin-color-neutral-hover: #cbd5e1;
 
 
   // Shadows
@@ -61,15 +59,13 @@
 // ==========================================================================
 // 4. GENERATE DARK THEME
 // ==========================================================================
-@mixin define-dark-theme(
-  $primary,
+@mixin define-dark-theme($primary,
   $secondary,
   $tertiary: #fb7185,
-  $success:  #34d399,
-  $danger:    #f87171,
-  $warning:  #fbbf24,
-  $info:     #60a5fa
-) {
+  $success: #34d399,
+  $danger: #f87171,
+  $warning: #fbbf24,
+  $info: #60a5fa) {
   // Loop the palettes through our factory, flag as Dark Mode!
   @include generate-palette('primary', $primary, true);
   @include generate-palette('secondary', $secondary, true);
@@ -91,7 +87,7 @@
   --kin-color-surface-contrast: #e2e8f0;
   --kin-color-surface-container: #1e293b;
   --kin-color-on-surface-container: #f8fafc;
-  --kin-color-surface-overlay: rgba(15, 23, 42, 0.85);
+  --kin-color-surface-overlay: color-mix(in srgb, var(--kin-color-on-surface) 8%, transparent);
   --kin-color-surface-muted: #1e293b;
 
   // Outline
@@ -103,9 +99,9 @@
 
   // Neutral — distinct from --kin-color-background (#030712) and --kin-color-surface (#0f172a)
   // Text #f1f5f9 on #334155 = ~8:1 AAA ✓
-  --kin-color-neutral:            #334155;
-  --kin-color-on-neutral:         #f1f5f9;
-  --kin-color-neutral-hover:      #475569;
+  --kin-color-neutral: #334155;
+  --kin-color-on-neutral: #f1f5f9;
+  --kin-color-neutral-hover: #475569;
 
 
   // Shadows (Darker for visibility on dark backgrounds)
@@ -115,4 +111,3 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -4px rgba(0, 0, 0, 0.6);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.6);
 }
-

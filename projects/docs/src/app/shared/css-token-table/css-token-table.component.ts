@@ -2,7 +2,10 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 
 export interface CssToken {
   name: string;
-  fallback: string;
+  /**
+   * @deprecated fallback option is deprecated and will be removed
+   */
+  fallback?: string; // not required
   description: string;
 }
 
@@ -22,7 +25,6 @@ export interface CssToken {
           <thead>
             <tr>
               <th>Token</th>
-              <!-- <th>Default Fallback</th> -->
               <th>Description</th>
             </tr>
           </thead>
@@ -30,7 +32,6 @@ export interface CssToken {
             @for (token of tokens(); track token.name) {
               <tr>
                 <td><code>{{ token.name }}</code></td>
-                <!-- <td><code>{{ token.fallback }}</code></td> -->
                 <td>{{ token.description }}</td>
               </tr>
             }

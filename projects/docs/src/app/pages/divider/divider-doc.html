@@ -1,0 +1,151 @@
+<doc-page
+  title="Divider"
+  description="A thin separator element that visually divides content horizontally or vertically. Supports solid, dashed, and dotted styles with optional centered labels or rich projected content."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- OVERVIEW TAB                                                       -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <kin-tab-panel value="overview">
+
+      <!-- ── Basic Usage ─────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          <code>&lt;kin-divider&gt;</code> renders a full-width horizontal line by default.
+          Add a <code>label</code> to display centred text between the lines.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-divider></kin-divider>
+            <kin-divider label="OR"></kin-divider>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Layout ──────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Layout</h2>
+        <p>
+          Use <code>layout="vertical"</code> to separate items in a horizontal flex row.
+          The divider stretches to fill the available height via <code>align-self: stretch</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">horizontal</span>
+              <kin-divider></kin-divider>
+            </div>
+            <div class="doc-example-row doc-divider-vertical-demo">
+              <span class="doc-example-label--narrow">vertical</span>
+              <span>Left</span>
+              <kin-divider layout="vertical"></kin-divider>
+              <span>Right</span>
+              <kin-divider layout="vertical"></kin-divider>
+              <span>Third</span>
+            </div>
+          </div>
+        </div>
+        <doc-code-block [code]="layoutCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Type ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Type</h2>
+        <p>
+          Three border styles: <code>solid</code> (default), <code>dashed</code>, and <code>dotted</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-divider type="solid" label="solid"></kin-divider>
+            <kin-divider type="dashed" label="dashed"></kin-divider>
+            <kin-divider type="dotted" label="dotted"></kin-divider>
+          </div>
+        </div>
+        <doc-code-block [code]="typeCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Align ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Label Alignment</h2>
+        <p>
+          Control where the label sits using <code>align</code>.
+          <code>start</code> and <code>end</code> shorten the respective side to
+          a fixed stub; omitting <code>align</code> centres the label (default).
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-divider label="start" align="start"></kin-divider>
+            <kin-divider label="center (default)"></kin-divider>
+            <kin-divider label="end" align="end"></kin-divider>
+          </div>
+        </div>
+        <doc-code-block [code]="alignCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Custom Content ──────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom Content</h2>
+        <p>
+          Project any markup between the lines via <code>&lt;ng-content&gt;</code>.
+          Icons, badges, or styled chips all work here.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-divider>
+              <span class="material-symbols-rounded" aria-hidden="true">lock</span>
+              <span>Secure Section</span>
+            </kin-divider>
+          </div>
+        </div>
+        <doc-code-block [code]="customContentCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Accessibility ──────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            The host element carries <code>role="separator"</code> and
+            <code>aria-orientation</code> matching the <code>layout</code> input.
+          </li>
+          <li>
+            Decorative dividers (no label) are automatically hidden from the
+            accessibility tree via the line <code>aria-hidden="true"</code>
+            on the inner <code>&lt;span&gt;</code> elements.
+          </li>
+          <li>
+            When using a label, ensure it's meaningful (e.g. <code>"OR"</code>,
+            <code>"Secure Section"</code>) so screen readers can announce the separator's purpose.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- API TAB                                                            -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/divider"
+        [importComponent]="['DividerComponent', 'DividerLayout', 'DividerType', 'DividerAlign']"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <doc-api-table label="DividerComponent Inputs" [properties]="inputs"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">CSS Tokens</h2>
+        <p>Override these to customise the divider without touching the global theme.</p>
+        <doc-css-token-table label="Divider CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>
