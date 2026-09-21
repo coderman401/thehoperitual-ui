@@ -94,4 +94,8 @@ export const routes: Routes = [
     path: 'components/progress',
     loadComponent: () => import('./pages/progress/progress-doc').then((m) => m.ProgressDocComponent),
   },
+  {
+    path: 'components/skeleton',
+    loadComponent: () => import('./pages/skeleton/skeleton-doc').then((m) => m.SkeletonDocComponent),
+  },
 ];

@@ -53,6 +53,7 @@ export class SidebarComponent {
         { label: 'Avatar', route: '/components/avatar', icon: 'face', isNew: true },
         { label: 'Alert', route: '/components/alert', icon: 'notification_important' },
         { label: 'Progress', route: '/components/progress', icon: 'linear_scale', isNew: true },
+        { label: 'Skeleton', route: '/components/skeleton', icon: 'texture', isNew: true },
       ],
     },
     {

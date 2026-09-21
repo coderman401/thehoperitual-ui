@@ -66,6 +66,9 @@
   gap: var(--space-3, 12px);
   align-items: center;
   margin-bottom: var(--space-4, 16px);
+  &.no-wrap {
+    flex-wrap: nowrap;
+  }
 }
 
 .doc-example-label {
@@ -83,11 +86,6 @@
   gap: var(--space-3, 12px);
 }
 
-// Row variant that wraps and uses a comfortable gap for icon/spinner grids
-.doc-example-row--wrap {
-  flex-wrap: wrap;
-  gap: var(--space-6, 24px);
-}
 
 .example-card {
   max-width: 340px;
@@ -173,4 +171,19 @@
   font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--kin-color-on-surface);
+}
+
+// ── Skeleton doc helpers ───────────────────────────────────────────────────
+// Card-row: avatar + text lines side-by-side
+.doc-skeleton-card-row {
+  align-items: flex-start;
+  gap: var(--space-3);
+  flex-wrap: nowrap;
+}
+
+.doc-skeleton-card-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
 }

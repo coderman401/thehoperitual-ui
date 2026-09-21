@@ -1,0 +1,43 @@
+// ── Component tokens ────────────────────────────────────────────────────────
+.kin-skeleton {
+  --kin-skeleton-base:     color-mix(in srgb, var(--kin-color-on-surface) 6%, var(--kin-color-surface));
+  --kin-skeleton-shine:    color-mix(in srgb, var(--kin-color-on-surface) 12%, transparent);
+  --kin-skeleton-radius:   var(--radius-md);
+  --kin-skeleton-duration: 1.5s;
+
+  // ── Base structure ────────────────────────────────────────────────────────
+  display: block;
+  position: relative;
+  overflow: hidden;   // clips the ::after shimmer to the element's shape
+  border-radius: var(--kin-skeleton-radius);
+  background-color: var(--kin-skeleton-base);
+
+  // ── Shimmer sweep via ::after ─────────────────────────────────────────────
+  // translateX(-100% → 100%) moves the gradient stripe across the full width.
+  // overflow: hidden clips it to circle/square/rectangle correctly.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent                  0%,
+      var(--kin-skeleton-shine)   50%,
+      transparent                100%
+    );
+    animation: kin-skeleton-shimmer var(--kin-skeleton-duration) ease-in-out infinite;
+  }
+
+  // ── Shape modifiers ───────────────────────────────────────────────────────
+  &--circle {
+    // For circle, --kin-skeleton-radius is never set on the host (see component TS),
+    // so the fallback var(--radius-full) in the base rule always applies cleanly.
+    border-radius: var(--radius-full);
+  }
+}
+
+// ── Keyframe ──────────────────────────────────────────────────────────────
+@keyframes kin-skeleton-shimmer {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(100%); }
+}
