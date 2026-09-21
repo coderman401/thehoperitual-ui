@@ -1,17 +1,17 @@
 .doc-api-table {
   display: block;
-  margin: var(--kin-space-2) 0;
+  margin: var(--space-2) 0;
 }
 
 .api-table-title {
-  margin: 0 0 var(--kin-space-3, 12px) 0;
+  margin: 0 0 var(--space-3, 12px) 0;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--kin-color-on-surface, #1e293b);
 }
 
 .api-table-wrapper {
-  border-radius: var(--kin-radius-md, 8px);
+  border-radius: var(--radius-xs, 8px);
   border: 1px solid var(--kin-color-outline-variant, #e2e8f0);
   overflow-x: auto;
 }
@@ -23,7 +23,7 @@
 
   th,
   td {
-    padding: var(--kin-space-3, 12px) var(--kin-space-4, 16px);
+    padding: var(--space-3, 12px) var(--space-4, 16px);
     text-align: left;
     border-bottom: 1px solid var(--kin-color-outline-variant, #e2e8f0);
   }

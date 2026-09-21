@@ -59,7 +59,7 @@
   display: inline-flex;
   align-items: center;
   padding: 10px 24px;
-  border-radius: var(--kin-radius-md, 8px);
+  border-radius: var(--radius-xs, 8px);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -94,7 +94,7 @@
 
 .home-feature-card {
   padding: var(--kin-space-6, 24px);
-  border-radius: var(--kin-radius-lg, 12px);
+  border-radius: var(--radius-sm, 12px);
   border: 1px solid var(--kin-color-outline-variant, #e2e8f0);
   transition: border-color 200ms ease;
 
@@ -152,7 +152,7 @@
   align-items: center;
   gap: var(--kin-space-2, 8px);
   padding: var(--kin-space-5, 20px) var(--kin-space-4, 16px);
-  border-radius: var(--kin-radius-lg, 12px);
+  border-radius: var(--radius-sm, 12px);
   border: 1px solid var(--kin-color-outline-variant, #e2e8f0);
   font-size: 0.8125rem;
   font-weight: 500;

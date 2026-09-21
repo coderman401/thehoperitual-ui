@@ -59,6 +59,16 @@ export class SidebarComponent {
       ],
     },
     {
+      label: 'Data',
+      items: [
+        { label: 'Table', route: '/components/table', icon: 'table_chart' },
+        { label: 'List', route: '/components/list', icon: 'list' },
+        {
+          label: 'Infinite Scroll', route: '/components/infinite-scroll', icon: 'view_stream'
+        }
+      ],
+    },
+    {
       label: 'Forms',
       items: [
         { label: 'Input', route: '/components/input', icon: 'text_fields' },

@@ -89,11 +89,18 @@
     @include m.flex-center;
     flex-shrink: 0;
     span {
-      color: inherit;
-      width: var(--space-4);
-      height: var(--space-4);
-      font-size: var(--font-size-md);
+      @extend .chip-icon;
     }
+  }
+  [chip-icon-left] {
+    @extend .chip-icon;
+  }
+
+  .chip-icon {
+    color: inherit;
+    width: var(--space-4);
+    height: var(--space-4);
+    font-size: var(--font-size-md);
   }
 
   .chip-label {

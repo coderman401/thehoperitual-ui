@@ -3,6 +3,8 @@
   <span class="chip-check" aria-hidden="true">
     <span class="material-symbols-rounded"> {{ checkIcon() }} </span>
   </span>
+} @else {
+  <ng-content select="[chip-icon-left]" />
 }
 
 <span class="chip-label"><ng-content /></span>
