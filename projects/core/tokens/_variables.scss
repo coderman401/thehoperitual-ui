@@ -270,14 +270,6 @@
    --kin-tabs-seg-padding: var(--space-1);
    --kin-tabs-seg-gap: var(--space-1);
 
-   /* ── Tooltip ──────────────────────────────────────────────── */
-   --kin-tooltip-border-radius: var(--radius-sm);
-   --kin-tooltip-background: var(--kin-color-on-surface);
-   --kin-tooltip-color: var(--kin-color-surface);
-   --kin-tooltip-shadow: var(--shadow-md);
-   --kin-tooltip-font-size: var(--font-size-sm);
-   --kin-tooltip-padding: var(--space-2) var(--space-3);
-   --kin-tooltip-max-width: 20rem;
 
    /* ── Dialog ───────────────────────────────────────────────── */
    --kin-dialog-border-radius: var(--radius-xl);
@@ -324,4 +316,18 @@
    --kin-divider-label-color: var(--kin-color-on-surface-variant);
    --kin-divider-label-gap: var(--space-3);
    --kin-divider-label-font-size: var(--font-size-sm);
+
+   /* ── Pagination ────────────────────────────────────────────────────────── */
+   --kin-pagination-gap: var(--space-1);
+   --kin-pagination-item-size: 40px;
+   --kin-pagination-item-padding: var(--space-1);
+   --kin-pagination-item-border-radius: var(--radius-full);
+   --kin-pagination-item-color: var(--kin-color-on-surface-variant);
+   --kin-pagination-item-color-hover: var(--kin-color-on-surface);
+   --kin-pagination-item-bg-hover: color-mix(in srgb, var(--kin-color-on-surface) 4%, transparent);
+   --kin-pagination-item-color-active: var(--kin-color-on-primary);
+   --kin-pagination-item-bg-active: var(--kin-color-primary);
+   --kin-pagination-focus-ring-color: var(--kin-color-primary);
+   --kin-pagination-font-size: var(--font-size-sm);
+   --kin-pagination-font-weight: var(--font-weight-medium);
 }

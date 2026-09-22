@@ -1,0 +1,80 @@
+<nav aria-label="Pagination" class="kin-pagination-nav">
+  <ul class="kin-pagination-list">
+    <li>
+      @if (showFirstLastPageArrow()) {
+        <button
+          type="button"
+          [disabled]="currentPage() <= 1"
+          (click)="goToPage(1)"
+          aria-label="First page"
+          kin-button
+          variant="icon"
+          color="neutral"
+        >
+          <span class="material-symbols-rounded" aria-hidden="true">first_page</span>
+        </button>
+      }
+    </li>
+    <li>
+      <button
+        type="button"
+        [disabled]="currentPage() <= 1"
+        (click)="goToPage(currentPage() - 1)"
+        aria-label="Previous page"
+        kin-button
+        variant="icon"
+        color="neutral"
+      >
+        <span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>
+      </button>
+    </li>
+
+    @for (item of pages(); track $index) {
+      <li>
+        @if (item === '...') {
+          <span class="kin-pagination-ellipsis" aria-hidden="true">...</span>
+        } @else {
+          <button
+            type="button"
+            class="kin-pagination-button kin-pagination-page"
+            [class.kin-pagination-active]="item === currentPage()"
+            [attr.aria-current]="item === currentPage() ? 'page' : null"
+            [attr.aria-label]="'Page ' + item"
+            (click)="goToPage(item)"
+          >
+            {{ item }}
+          </button>
+        }
+      </li>
+    }
+
+    <li>
+      <button
+        type="button"
+        [disabled]="currentPage() >= totalPages()"
+        (click)="goToPage(currentPage() + 1)"
+        aria-label="Next page"
+        kin-button
+        variant="icon"
+        color="neutral"
+      >
+        <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
+      </button>
+    </li>
+    <li>
+      @if (showFirstLastPageArrow()) {
+        <button
+          type="button"
+          [disabled]="currentPage() >= totalPages()"
+          (click)="goToPage(totalPages())"
+          aria-label="Last page"
+          kin-button
+          variant="icon"
+          color="neutral"
+        >
+          <span class="material-symbols-rounded" aria-hidden="true">last_page</span>
+        </button>
+      }
+    </li>
+  </ul>
+</nav>
