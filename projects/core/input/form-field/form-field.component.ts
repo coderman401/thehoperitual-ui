@@ -10,22 +10,16 @@ import {
   forwardRef,
   signal,
 } from '@angular/core';
-import { InputComponent } from '../input.component';
+// Removed unused InputComponent import
 import { KinPrefix } from '../directives/prefix.directive';
 import { KinSuffix } from '../directives/suffix.directive';
 import { KinInputError } from '../directives/error.directive';
 import { KinInputHint } from '../directives/hint.directive';
-import { KIN_FORM_FIELD, FormFieldContext } from '@kinetic-ui/core/core';
+import { KIN_FORM_FIELD, FormFieldContext, KIN_FORM_FIELD_CONTROL, KinFormFieldControl } from '@kinetic-ui/core/core';
 
 let nextId = 0;
 
-/**
- * Shared shape that both InputComponent and TextareaComponent expose.
- */
-interface FormFieldChild {
-  readonly focused: Signal<boolean>;
-  readonly isDisabled: Signal<boolean>;
-}
+// Removed local interface in favor of KinFormFieldControl from core
 
 export type FormFieldSize = 'sm' | 'md' | 'lg';
 
@@ -86,13 +80,13 @@ export class FormFieldComponent implements FormFieldContext {
   readonly errorId = signal(`kin-form-field-error-${nextId++}`);
   readonly hintId = signal(`kin-form-field-hint-${nextId++}`);
 
-  readonly inputChild = contentChild(InputComponent);
+  readonly inputChild = contentChild(KIN_FORM_FIELD_CONTROL);
   readonly prefixes = contentChildren(KinPrefix);
   readonly suffixes = contentChildren(KinSuffix);
   readonly errors = contentChildren(KinInputError);
   readonly hints = contentChildren(KinInputHint);
 
-  readonly activeChild = computed<FormFieldChild | undefined>(() => {
+  readonly activeChild = computed<KinFormFieldControl | undefined>(() => {
     return this.inputChild() ?? undefined;
   });
 

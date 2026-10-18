@@ -51,6 +51,19 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/dialog/dialog-doc').then((m) => m.DialogDocComponent),
   },
   {
+    path: 'components/dropdown',
+    loadComponent: () => import('./pages/dropdown/dropdown-doc').then((m) => m.DropdownDocComponent),
+  },
+  {
+    path: 'components/list',
+    loadComponent: () => import('./pages/list/list-doc').then((m) => m.ListDocComponent),
+  },
+  {
+    path: 'components/select',
+    loadComponent: () => import('./pages/select/select-doc').then((m) => m.SelectDocComponent),
+  },
+
+  {
     path: 'components/confirm-dialog',
     loadComponent: () => import('./pages/confirm-dialog/confirm-dialog-doc').then((m) => m.ConfirmDialogDocComponent),
   },

@@ -110,6 +110,106 @@
 
    --shadow-glass: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 
+   
+   /* =========================================================
+     M3 SEMANTIC SHAPE ROLES
+     ========================================================= */
+   --sys-shape-none: 0px;
+   --sys-shape-extra-small: var(--radius-xxs);
+   --sys-shape-small: var(--radius-xs);
+   --sys-shape-medium: var(--radius-md);
+   --sys-shape-large: var(--radius-lg);
+   --sys-shape-extra-large: var(--radius-2xl);
+   --sys-shape-full: var(--radius-full);
+
+   /* =========================================================
+     M3 ELEVATION SYSTEM
+     ========================================================= */
+   --sys-elevation-level0: none;
+   --sys-elevation-level1: var(--shadow-xs);
+   --sys-elevation-level2: var(--shadow-sm);
+   --sys-elevation-level3: var(--shadow-md);
+   --sys-elevation-level4: var(--shadow-lg);
+   --sys-elevation-level5: var(--shadow-xl);
+
+   /* =========================================================
+     M3 TYPOGRAPHY ROLES
+     ========================================================= */
+   --sys-typescale-display-large-font: var(--font-family-primary);
+   --sys-typescale-display-large-size: var(--font-size-4xl);
+   --sys-typescale-display-large-weight: var(--font-weight-regular);
+   --sys-typescale-display-large-line-height: var(--line-height-tight);
+
+   --sys-typescale-display-medium-font: var(--font-family-primary);
+   --sys-typescale-display-medium-size: var(--font-size-3xl);
+   --sys-typescale-display-medium-weight: var(--font-weight-regular);
+   --sys-typescale-display-medium-line-height: var(--line-height-tight);
+
+   --sys-typescale-display-small-font: var(--font-family-primary);
+   --sys-typescale-display-small-size: var(--font-size-2xl);
+   --sys-typescale-display-small-weight: var(--font-weight-regular);
+   --sys-typescale-display-small-line-height: var(--line-height-tight);
+
+   --sys-typescale-headline-large-font: var(--font-family-primary);
+   --sys-typescale-headline-large-size: var(--font-size-2xl);
+   --sys-typescale-headline-large-weight: var(--font-weight-medium);
+   --sys-typescale-headline-large-line-height: var(--line-height-tight);
+
+   --sys-typescale-headline-medium-font: var(--font-family-primary);
+   --sys-typescale-headline-medium-size: var(--font-size-xl);
+   --sys-typescale-headline-medium-weight: var(--font-weight-medium);
+   --sys-typescale-headline-medium-line-height: var(--line-height-tight);
+
+   --sys-typescale-headline-small-font: var(--font-family-primary);
+   --sys-typescale-headline-small-size: var(--font-size-lg);
+   --sys-typescale-headline-small-weight: var(--font-weight-medium);
+   --sys-typescale-headline-small-line-height: var(--line-height-tight);
+
+   --sys-typescale-title-large-font: var(--font-family-primary);
+   --sys-typescale-title-large-size: var(--font-size-lg);
+   --sys-typescale-title-large-weight: var(--font-weight-semibold);
+   --sys-typescale-title-large-line-height: var(--line-height-normal);
+
+   --sys-typescale-title-medium-font: var(--font-family-primary);
+   --sys-typescale-title-medium-size: var(--font-size-md);
+   --sys-typescale-title-medium-weight: var(--font-weight-medium);
+   --sys-typescale-title-medium-line-height: var(--line-height-normal);
+
+   --sys-typescale-title-small-font: var(--font-family-primary);
+   --sys-typescale-title-small-size: var(--font-size-sm);
+   --sys-typescale-title-small-weight: var(--font-weight-medium);
+   --sys-typescale-title-small-line-height: var(--line-height-normal);
+
+   --sys-typescale-body-large-font: var(--font-family-primary);
+   --sys-typescale-body-large-size: var(--font-size-md);
+   --sys-typescale-body-large-weight: var(--font-weight-regular);
+   --sys-typescale-body-large-line-height: var(--line-height-normal);
+
+   --sys-typescale-body-medium-font: var(--font-family-primary);
+   --sys-typescale-body-medium-size: var(--font-size-sm);
+   --sys-typescale-body-medium-weight: var(--font-weight-regular);
+   --sys-typescale-body-medium-line-height: var(--line-height-normal);
+
+   --sys-typescale-body-small-font: var(--font-family-primary);
+   --sys-typescale-body-small-size: var(--font-size-xs);
+   --sys-typescale-body-small-weight: var(--font-weight-regular);
+   --sys-typescale-body-small-line-height: var(--line-height-normal);
+
+   --sys-typescale-label-large-font: var(--font-family-primary);
+   --sys-typescale-label-large-size: var(--font-size-sm);
+   --sys-typescale-label-large-weight: var(--font-weight-medium);
+   --sys-typescale-label-large-line-height: var(--line-height-normal);
+
+   --sys-typescale-label-medium-font: var(--font-family-primary);
+   --sys-typescale-label-medium-size: var(--font-size-xs);
+   --sys-typescale-label-medium-weight: var(--font-weight-medium);
+   --sys-typescale-label-medium-line-height: var(--line-height-normal);
+
+   --sys-typescale-label-small-font: var(--font-family-primary);
+   --sys-typescale-label-small-size: var(--font-size-xxs);
+   --sys-typescale-label-small-weight: var(--font-weight-medium);
+   --sys-typescale-label-small-line-height: var(--line-height-normal);
+
    /* =========================================================
      COMPONENT TOKENS
      Override these on a host element or custom class to
@@ -248,6 +348,38 @@
    --kin-input-focus-ring-width: 3px;
    --kin-input-caret-color: var(--kin-color-primary);
    --kin-input-prefix-suffix-color: var(--kin-color-on-surface-variant);
+
+   /* ── Dropdown ─────────────────────────────────────────────── */
+   --kin-dropdown-background: var(--kin-color-surface-container);
+   --kin-dropdown-border-radius: var(--radius-md);
+   --kin-dropdown-border-color: var(--kin-color-outline-variant);
+   --kin-dropdown-shadow: var(--shadow-lg);
+   --kin-dropdown-padding: var(--space-2) 0;
+   --kin-dropdown-min-width: 200px;
+
+   /* ── List ─────────────────────────────────────────────────── */
+   --kin-list-background: transparent;
+   --kin-list-border-color: var(--kin-color-outline-variant);
+   --kin-list-border-radius: var(--radius-md);
+   --kin-list-item-background: transparent;
+   --kin-list-item-background-hover: var(--kin-color-surface-hover);
+   --kin-list-item-background-selected: var(--kin-color-surface-active);
+   --kin-list-item-color: var(--kin-color-on-surface);
+   --kin-list-item-color-secondary: var(--kin-color-on-surface-variant);
+   --kin-list-item-divider-color: var(--kin-color-outline-variant);
+   --kin-list-item-min-height: 48px;
+
+   /* ── Select ───────────────────────────────────────────────── */
+   --kin-select-panel-background: var(--kin-color-surface-container);
+   --kin-select-panel-border-radius: var(--radius-md);
+   --kin-select-panel-shadow: var(--shadow-glass);
+   --kin-select-border-radius: var(--radius-xs);
+   --kin-select-border-color: var(--kin-color-outline-variant);
+   --kin-select-background: transparent;
+   --kin-select-color: var(--kin-color-on-surface);
+   --kin-select-focus-ring-color: var(--kin-color-primary);
+   --kin-select-option-hover-background: var(--kin-color-surface-hover);
+   --kin-select-option-selected-background: var(--kin-color-surface-active);
 
    /* ── Textarea (extends input tokens) ─────────────────────── */
    --kin-textarea-min-height: 5rem;

@@ -1,4 +1,4 @@
-import { KinFormControl, KIN_FORM_FIELD } from '@kinetic-ui/core/core';
+import { KinFormControl, KIN_FORM_FIELD, KIN_FORM_FIELD_CONTROL, KinFormFieldControl } from '@kinetic-ui/core/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -32,9 +32,13 @@ export type TextareaResize = 'none' | 'vertical' | 'horizontal' | 'both' | 'auto
       useExisting: forwardRef(() => TextareaComponent),
       multi: true,
     },
+    {
+      provide: KIN_FORM_FIELD_CONTROL,
+      useExisting: forwardRef(() => TextareaComponent),
+    }
   ],
 })
-export class TextareaComponent extends KinFormControl<string> implements AfterViewInit {
+export class TextareaComponent extends KinFormControl<string> implements AfterViewInit, KinFormFieldControl {
   private readonly formField = inject(KIN_FORM_FIELD, { optional: true });
 
   readonly label = input<string>('');

@@ -5,7 +5,8 @@ import { KinTooltipPanelComponent } from './tooltip-panel.component';
 @Directive({
   selector: '[kinTooltip]',
   host: {
-    '[attr.aria-describedby]': 'isOpen() ? tooltipId : null'
+    '[attr.aria-describedby]': 'isOpen() ? tooltipId : null',
+    '(mouseenter)': 'onMouseEnter($event)',
   }
 })
 export class KinTooltipDirective implements OnDestroy {
@@ -29,8 +30,7 @@ export class KinTooltipDirective implements OnDestroy {
   isOpen = signal(false);
   tooltipId = `kin-tooltip-${Math.random().toString(36).substr(2, 9)}`;
 
-  @HostListener('mouseenter')
-  onMouseEnter() {
+  onMouseEnter(event: Event) {
     if (this.tooltipEvent() === 'hover' || this.tooltipEvent() === 'both') {
       this.show();
     }

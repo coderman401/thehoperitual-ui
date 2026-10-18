@@ -1,0 +1,79 @@
+<doc-page
+  title="Dropdown"
+  description="A generic popover triggered by an element, backed by the CDK Overlay."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>The dropdown is attached to a trigger element via the <code>kinDropdown</code> directive. You pass an <code>ng-template</code> containing the content you want to display.</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <ng-template #myDropdown>
+              <div style="padding: 16px; min-width: 200px;">
+                <h4 style="margin: 0 0 8px 0;">Profile</h4>
+                <p style="margin: 0; color: var(--kin-color-on-surface-variant); font-size: var(--font-size-sm);">View your profile details here.</p>
+              </div>
+            </ng-template>
+            <button kin-btn [kinDropdown]="myDropdown">Open Dropdown</button>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Positions</h2>
+        <p>You can prefer the dropdown to open on the top, bottom, left, or right.</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <ng-template #posMenu>
+              <div style="padding: 16px;">I am a dropdown</div>
+            </ng-template>
+            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="top">Top</button>
+            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="bottom">Bottom (default)</button>
+            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="left">Left</button>
+            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="right">Right</button>
+          </div>
+        </div>
+        <doc-code-block [code]="positionsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Hover Trigger</h2>
+        <p>By default, the dropdown opens on click. You can change this to hover by setting <code>trigger="hover"</code>.</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <ng-template #hoverMenu>
+              <div style="padding: 16px;">Hovered content!</div>
+            </ng-template>
+            <button kin-btn variant="secondary" [kinDropdown]="hoverMenu" trigger="hover">Hover me</button>
+          </div>
+        </div>
+        <doc-code-block [code]="hoverCode" language="html"></doc-code-block>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/dropdown"
+        importComponent="KinDropdownDirective"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
+        <doc-api-table label="Outputs" [properties]="outputs"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <doc-css-token-table label="Dropdown CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

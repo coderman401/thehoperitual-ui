@@ -1,0 +1,100 @@
+<doc-page
+  title="List"
+  description="Displays a collection of items in a structured vertical format. Can be purely presentational or interactive via selection modes."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>A simple list with borders and dividers.</p>
+        <div class="doc-example">
+          <div class="doc-example-row doc-example-align-start" style="width: 100%;">
+            <kin-list [bordered]="true" [dividers]="true" style="width: 300px;">
+              <kin-list-item>First item</kin-list-item>
+              <kin-list-item>Second item</kin-list-item>
+              <kin-list-item>Third item</kin-list-item>
+            </kin-list>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">With Avatars & Multiple Lines</h2>
+        <p>Use the <code>kinListItemStart</code> and <code>kinListItemLine2</code> slots for richer items.</p>
+        <div class="doc-example">
+          <div class="doc-example-row doc-example-align-start" style="width: 100%;">
+            <kin-list style="width: 300px;" [bordered]="true" [dividers]="true">
+              <kin-list-item [lines]="2" [clickable]="true">
+                <kin-avatar kinListItemStart name="John Doe"></kin-avatar>
+                John Doe
+                <span kinListItemLine2>john.doe&#64;example.com</span>
+              </kin-list-item>
+              <kin-list-item [lines]="2" [clickable]="true">
+                <kin-avatar kinListItemStart name="Jane Smith"></kin-avatar>
+                Jane Smith
+                <span kinListItemLine2>jane.smith&#64;example.com</span>
+              </kin-list-item>
+            </kin-list>
+          </div>
+        </div>
+        <doc-code-block [code]="avatarCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Selection Mode</h2>
+        <p>Enable <code>selectionMode="single"</code> or <code>"multi"</code> to turn the list into an interactive selection list. The list acts as a ControlValueAccessor and each item automatically gets a radio button or checkbox.</p>
+        <div class="doc-example">
+          <div class="doc-example-row doc-example-align-start" style="width: 100%; gap: 32px; flex-wrap: wrap;">
+            <div>
+              <h4 style="margin-top: 0;">Single Selection</h4>
+              <kin-list selectionMode="single" [(ngModel)]="singleSelected" [bordered]="true" [dividers]="true" style="width: 250px;">
+                <kin-list-item value="apple">Apple</kin-list-item>
+                <kin-list-item value="banana">Banana</kin-list-item>
+                <kin-list-item value="cherry">Cherry</kin-list-item>
+              </kin-list>
+              <p class="doc-value-muted" style="margin-top: 8px;">Value: <strong>{{ singleSelected() }}</strong></p>
+            </div>
+            <div>
+              <h4 style="margin-top: 0;">Multi Selection</h4>
+              <kin-list selectionMode="multi" [(ngModel)]="multiSelected" [bordered]="true" [dividers]="true" style="width: 250px;">
+                <kin-list-item value="apple">Apple</kin-list-item>
+                <kin-list-item value="banana">Banana</kin-list-item>
+                <kin-list-item value="cherry">Cherry</kin-list-item>
+              </kin-list>
+              <p class="doc-value-muted" style="margin-top: 8px;">Value: <strong>{{ multiSelected() | json }}</strong></p>
+            </div>
+          </div>
+        </div>
+        <doc-code-block [code]="selectionCode" language="html"></doc-code-block>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/list"
+        importComponent="KinListComponent, KinListItemComponent"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">KinListComponent API</h2>
+        <doc-api-table label="Inputs" [properties]="listInputs"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">KinListItemComponent API</h2>
+        <doc-api-table label="Inputs" [properties]="itemInputs"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <doc-css-token-table label="List CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

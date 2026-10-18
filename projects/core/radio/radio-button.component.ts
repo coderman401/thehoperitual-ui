@@ -22,6 +22,7 @@ export class RadioButtonComponent {
   readonly inputId = input<string>(`kin-radio-${nextUniqueId++}`);
   readonly size = input<'sm' | 'md' | 'lg'>();
   readonly labelPosition = input<'before' | 'after'>();
+  readonly checked = input<boolean>(false);
 
   readonly name = computed(() => this.group?.name() ?? this.inputId());
   readonly color = computed(() => this.group?.color() ?? 'primary');
@@ -29,7 +30,7 @@ export class RadioButtonComponent {
   readonly computedLabelPosition = computed(() => this.labelPosition() ?? this.group?.labelPosition() ?? 'after');
 
   readonly isDisabled = computed(() => this.disabled() || (this.group?.disabled() ?? false));
-  readonly isChecked = computed(() => this.group?.value() === this.value());
+  readonly isChecked = computed(() => this.group ? this.group.value() === this.value() : this.checked());
 
   readonly hostClasses = computed(() => [
     'kin-radio',

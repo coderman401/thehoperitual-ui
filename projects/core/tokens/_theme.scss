@@ -41,6 +41,23 @@
   // Text Variants
   --kin-color-on-surface-variant: #64748b;
 
+  // M3 Surface Roles (Light)
+  --kin-color-surface-dim: #d9d9d9;
+  --kin-color-surface-bright: #ffffff;
+  --kin-color-surface-container-lowest: #ffffff;
+  --kin-color-surface-container-low: #f8fafc;
+  --kin-color-surface-container-high: #e2e8f0;
+  --kin-color-surface-container-highest: #cbd5e1;
+  --kin-color-inverse-surface: #0f172a;
+  --kin-color-inverse-on-surface: #f1f5f9;
+  --kin-color-inverse-primary: #818cf8;
+  --kin-color-scrim: #000000;
+  --kin-color-shadow: #000000;
+
+  // Error Alias for Danger
+  @include generate-palette('error', $danger, false);
+
+
   // Neutral — distinct from --kin-color-background (#f8fafc) and --kin-color-surface (#ffffff)
   // Text #1e293b on #e2e8f0 = 11.87:1 AAA ✓
   --kin-color-neutral: #e2e8f0;
@@ -96,6 +113,23 @@
 
   // Text Variants
   --kin-color-on-surface-variant: #94a3b8;
+
+  // M3 Surface Roles (Dark)
+  --kin-color-surface-dim: #020617;
+  --kin-color-surface-bright: #1e293b;
+  --kin-color-surface-container-lowest: #000000;
+  --kin-color-surface-container-low: #020617;
+  --kin-color-surface-container-high: #334155;
+  --kin-color-surface-container-highest: #475569;
+  --kin-color-inverse-surface: #f1f5f9;
+  --kin-color-inverse-on-surface: #0f172a;
+  --kin-color-inverse-primary: #4f46e5;
+  --kin-color-scrim: #000000;
+  --kin-color-shadow: #000000;
+
+  // Error Alias for Danger
+  @include generate-palette('error', $danger, true);
+
 
   // Neutral — distinct from --kin-color-background (#030712) and --kin-color-surface (#0f172a)
   // Text #f1f5f9 on #334155 = ~8:1 AAA ✓

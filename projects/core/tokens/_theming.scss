@@ -99,7 +99,7 @@
 
     // Container
     --kin-color-#{$name}-container: #{color.mix(#000000, $base-color, 75%)};
-    --kin-color-#{$name}-container-on: #{color.mix(#ffffff, $base-color, 80%)};
+    --kin-color-on-#{$name}-container: #{color.mix(#ffffff, $base-color, 80%)};
     --kin-color-#{$name}-container-hover: #{color.mix(#000000, $base-color, 65%)};
   }
 

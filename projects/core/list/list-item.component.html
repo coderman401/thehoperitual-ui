@@ -1,0 +1,49 @@
+<div class="kin-list-item__container">
+  <!-- Selection Control (Radio/Checkbox) -->
+  @if (selectionMode() === 'multi') {
+    <div class="kin-list-item__control">
+      <kin-checkbox 
+        [checked]="isSelected()" 
+        [disabled]="isDisabled()"
+        tabindex="-1">
+      </kin-checkbox>
+    </div>
+  }
+  @if (selectionMode() === 'single') {
+    <div class="kin-list-item__control">
+      <kin-radio 
+        [value]="value()"
+        [checked]="isSelected()" 
+        [disabled]="isDisabled()"
+        tabindex="-1">
+      </kin-radio>
+    </div>
+  }
+
+  <!-- Start Slot (Avatar/Icon) -->
+  <div class="kin-list-item__start">
+    <ng-content select="[kinListItemStart]"></ng-content>
+  </div>
+
+  <!-- Content Slot -->
+  <div class="kin-list-item__content">
+    <div class="kin-list-item__line1">
+      <ng-content></ng-content>
+    </div>
+    @if (lines() > 1) {
+      <div class="kin-list-item__line2">
+        <ng-content select="[kinListItemLine2]"></ng-content>
+      </div>
+    }
+    @if (lines() > 2) {
+      <div class="kin-list-item__line3">
+        <ng-content select="[kinListItemLine3]"></ng-content>
+      </div>
+    }
+  </div>
+
+  <!-- End Slot (Action/Meta) -->
+  <div class="kin-list-item__end">
+    <ng-content select="[kinListItemEnd]"></ng-content>
+  </div>
+</div>

@@ -62,7 +62,7 @@ export class SidebarComponent {
       label: 'Data',
       items: [
         { label: 'Table', route: '/components/table', icon: 'table_chart' },
-        { label: 'List', route: '/components/list', icon: 'list' },
+        { label: 'List', route: '/components/list', icon: 'list', isNew: true },
         {
           label: 'Infinite Scroll', route: '/components/infinite-scroll', icon: 'view_stream'
         }
@@ -85,7 +85,8 @@ export class SidebarComponent {
         { label: 'BottomSheet', route: '/components/bottomsheet', icon: 'bottom_panel_open' },
         { label: 'Toast', route: '/components/toast', icon: 'notifications' },
         { label: 'Tooltip', route: '/components/tooltip', icon: 'info' },
-        { label: 'Select', route: '/components/select', icon: 'arrow_drop_down' },
+        { label: 'Dropdown', route: '/components/dropdown', icon: 'arrow_drop_down_circle', isNew: true },
+        { label: 'Select', route: '/components/select', icon: 'arrow_drop_down', isNew: true },
       ],
     },
     {

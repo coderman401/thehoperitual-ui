@@ -1,0 +1,64 @@
+@use '../tokens/mixins' as m;
+
+.kin-select-panel {
+  background: var(--kin-select-panel-background);
+  border: 1px solid var(--kin-select-border-color);
+  border-radius: var(--kin-select-panel-border-radius);
+  box-shadow: var(--kin-select-panel-shadow);
+  min-width: 100%; // Will be set explicitly by JS if we want to match trigger width
+  max-width: 90vw;
+  max-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  
+  opacity: 0;
+  transform: scaleY(0.8);
+  transform-origin: top center;
+  transition: opacity var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+
+  &--top { transform-origin: bottom center; }
+
+  &--visible {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--kin-select-border-color);
+    flex-shrink: 0;
+  }
+
+  &__search-icon {
+    font-size: var(--font-size-lg);
+    color: var(--kin-color-on-surface-variant);
+    margin-right: var(--space-2);
+  }
+
+  &__search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--kin-color-on-surface);
+    font-size: var(--font-size-sm);
+    outline: none;
+
+    &::placeholder {
+      color: var(--kin-color-outline);
+    }
+  }
+
+  &__content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-1);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}

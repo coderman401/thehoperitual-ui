@@ -1,4 +1,4 @@
-import { KinFormControl, KIN_FORM_FIELD } from '@kinetic-ui/core/core';
+import { KinFormControl, KIN_FORM_FIELD, KIN_FORM_FIELD_CONTROL, KinFormFieldControl } from '@kinetic-ui/core/core';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, forwardRef, inject, input, model, output, signal, viewChild, ViewEncapsulation } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -18,9 +18,13 @@ export type InputSize = 'sm' | 'md' | 'lg';
       useExisting: forwardRef(() => InputComponent),
       multi: true,
     },
+    {
+      provide: KIN_FORM_FIELD_CONTROL,
+      useExisting: forwardRef(() => InputComponent),
+    }
   ],
 })
-export class InputComponent extends KinFormControl<string> {
+export class InputComponent extends KinFormControl<string> implements KinFormFieldControl {
   private readonly formField = inject(KIN_FORM_FIELD, { optional: true });
 
   readonly label = input<string>('');

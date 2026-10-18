@@ -1,0 +1,26 @@
+<div
+  class="kin-select-panel"
+  [ngClass]="[
+    'kin-select-panel--' + position()
+  ]"
+  [class.kin-select-panel--visible]="isVisible()"
+  kinFocusTrap
+  tabindex="-1"
+>
+  @if (searchable()) {
+    <div class="kin-select-panel__search">
+      <span class="material-symbols-rounded kin-select-panel__search-icon">search</span>
+      <input 
+        class="kin-select-panel__search-input" 
+        type="text" 
+        placeholder="Search..." 
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+      />
+    </div>
+  }
+
+  <div class="kin-select-panel__content" role="listbox">
+    <ng-container *ngTemplateOutlet="templateRef()"></ng-container>
+  </div>
+</div>

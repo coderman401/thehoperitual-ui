@@ -68,7 +68,7 @@
 
     // Container (card/panel tints)
     --kin-color-#{$name}-container: #{color.mix(#ffffff, $base-color, 82%)};
-    --kin-color-#{$name}-container-on: #{color.mix(#000000, $base-color, 60%)};
+    --kin-color-on-#{$name}-container: #{color.mix(#000000, $base-color, 60%)};
     --kin-color-#{$name}-container-hover: #{color.mix(#ffffff, $base-color, 72%)};
 
     // Borders
@@ -97,7 +97,7 @@
 
     // Container
     --kin-color-#{$name}-container: #{color.mix(#000000, $base-color, 75%)};
-    --kin-color-#{$name}-container-on: #{color.mix(#ffffff, $base-color, 80%)};
+    --kin-color-on-#{$name}-container: #{color.mix(#ffffff, $base-color, 80%)};
     --kin-color-#{$name}-container-hover: #{color.mix(#000000, $base-color, 65%)};
 
     // Borders

@@ -17,6 +17,8 @@ export interface KinConnectedOverlayConfig {
   hasBackdrop?: boolean;
   data?: any;
   offset?: number;
+  width?: string | number;
+  minWidth?: string | number;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -98,6 +100,8 @@ export class KinOverlayService {
       hasBackdrop: config.hasBackdrop ?? false,
       backdropClass: config.backdropClass,
       panelClass: config.panelClass,
+      width: config.width,
+      minWidth: config.minWidth,
       scrollStrategy: this.overlay.scrollStrategies.reposition()
     });
 

@@ -6,7 +6,7 @@ import {
   computed,
   ViewEncapsulation,
 } from '@angular/core';
-import { ButtonComponent } from '../button/button.component';
+import { ButtonComponent } from '@kinetic-ui/core/button';
 
 @Component({
   selector: 'kin-pagination',
