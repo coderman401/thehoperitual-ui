@@ -5,6 +5,8 @@ import { NG_VALUE_ACCESSOR } from '@angular/forms';
 export type InputType = 'text' | 'email' | 'password' | 'number' | 'search' | 'tel' | 'url';
 export type InputSize = 'sm' | 'md' | 'lg';
 
+let nextInputId = 0;
+
 @Component({
   selector: 'kin-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +43,14 @@ export class InputComponent extends KinFormControl<string> implements KinFormFie
   readonly _formDisabled = signal(false);
   readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
   readonly isInvalid = computed(() => this.formField?.hasError() ?? false);
+
+  /** Unique per instance; the previous label-derived id collided for unlabeled inputs. */
+  protected readonly inputId = `kin-input-${nextInputId++}`;
+
+  /** Inside a labelled form field the visible label names the control. */
+  readonly labelledBy = computed(() =>
+    !this.label() && this.formField?.hasLabel?.() ? this.formField.labelId() : null,
+  );
 
   readonly ariaDescribedBy = computed(() => {
     if (this.formField?.hasError()) {

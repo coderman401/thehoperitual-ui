@@ -6,7 +6,7 @@
   background: var(--kin-list-background);
 
   &--bordered {
-    border: 1px solid var(--kin-list-border-color);
+    border: var(--kin-border-width) solid var(--kin-list-border-color);
     border-radius: var(--kin-list-border-radius);
   }
 

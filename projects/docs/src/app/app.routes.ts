@@ -7,6 +7,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/theme/theming-doc').then((m) => m.ThemingDocComponent),
   },
   {
+    path: 'theme-builder',
+    loadComponent: () => import('./pages/theme-builder/theme-builder').then((m) => m.ThemeBuilderComponent),
+  },
+  {
     path: 'components/badge',
     loadComponent: () => import('./pages/badge/badge-doc').then((m) => m.BadgeDocComponent),
   },

@@ -61,39 +61,64 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 
 // ── Focus ring ────────────────────────────────────────────────────────────────
-// WCAG 2.1 SC 1.4.11 (Non-Text Contrast): uses a solid 2px outline for ≥3:1
-// contrast, plus a secondary glow for sighted-mouse visual polish.
-@mixin focus-ring($color: var(--kin-color-primary),
-  $radius: var(--radius-xs),
+// WCAG 2.2 SC 2.4.11 / 1.4.11: a solid outline that is >= 3:1 against the surface.
+// The generated `-ring` tokens are guaranteed to meet that. No blurred glow.
+@mixin focus-ring($color: var(--kin-color-primary-ring),
+  $radius: var(--radius-base),
   $offset: 2px,
-  $width: 2px) {
+  $width: 3px) {
   outline: none;
 
   &:focus-visible {
     border-radius: $radius;
     outline: $width solid $color;
     outline-offset: $offset;
-    box-shadow: 0 0 0 4px color-mix(in srgb, $color 25%, transparent);
   }
 }
 
-@mixin focus-inset($color: var(--kin-color-primary),
-  $radius: var(--radius-xs),
+@mixin focus-inset($color: var(--kin-color-primary-ring),
+  $radius: var(--radius-base),
   $offset: 2px,
-  $width: 2px) {
+  $width: 3px) {
   outline: none;
 
   &:focus-visible {
     border-radius: $radius;
     outline: $width solid $color;
     outline-offset: -#{$offset};
-    box-shadow: inset 0 0 0 4px color-mix(in srgb, $color 25%, transparent);
+  }
+}
+
+// ── Pressable edge ────────────────────────────────────────────────────────────
+// The signature "thick marker" depth: a solid bottom edge that collapses on press.
+// Use on anything clickable that should feel physical (buttons, chips, cards).
+// Requires `box-sizing: border-box`. Sets border widths; the caller sets colours.
+@mixin pressable($border-width: var(--kin-border-width), $edge: var(--kin-edge), $press: var(--kin-press)) {
+  border-style: solid;
+  border-width: $border-width;
+  border-bottom-width: $edge;
+
+  // Release springs back (overshoots slightly); the press itself is instant, so the
+  // control answers the pointer on pointer-down and stays interruptible.
+  transition:
+    transform var(--duration-release) var(--ease-pop),
+    border-bottom-width var(--duration-release) var(--ease-pop),
+    margin-bottom var(--duration-release) var(--ease-pop),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+
+  &:active:not([disabled]):not([aria-disabled='true']) {
+    transition-duration: 0ms, 0ms, 0ms, var(--duration-fast), var(--duration-fast), var(--duration-fast);
+    border-bottom-width: $border-width;
+    transform: translateY($press);
+    margin-bottom: $press;
   }
 }
 
 // ── Disabled state ────────────────────────────────────────────────────────────
 @mixin disabled {
-  opacity: 0.42;
+  opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
   user-select: none;
@@ -114,13 +139,11 @@
   transition: $result;
 }
 
-// ── Glass surface ─────────────────────────────────────────────────────────────
+// ── Flat surface ──────────────────────────────────────────────────────────────
+// Kept as `glass` for backwards compatibility: the system has no translucency or blur.
 @mixin glass {
-  background: rgba(248, 250, 252, 0.1);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border: 1px solid rgba(248, 250, 252, 0.2);
+  background: var(--kin-color-surface);
+  border: var(--kin-border-width) solid var(--kin-color-outline-variant);
 }
 
 // ── Ripple placeholder (add JS ripple class) ──────────────────────────────────
@@ -162,9 +185,9 @@
 // ── Control focus ring ────────────────────────────────────────────────────────
 // Focus ring applied to a visual box when a hidden native input receives focus.
 // Shared by checkbox, radio, switch color loops.
-@mixin control-focus-ring($color: var(--kin-color-primary)) {
-  border-color: $color;
-  box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, $color 40%, transparent);
+@mixin control-focus-ring($color: var(--kin-color-primary-ring)) {
+  outline: 3px solid $color;
+  outline-offset: 2px;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -180,12 +203,13 @@
   background: var(--kin-input-background);
   font-family: inherit;
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-regular);
+  font-weight: var(--font-weight-medium);
   color: var(--kin-input-color);
   caret-color: var(--kin-input-caret-color);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--space-4);
   line-height: var(--line-height-normal);
-  @include transition(border-color, box-shadow, background);
+  letter-spacing: var(--letter-spacing-base);
+  @include transition(border-color, background);
 
   &::placeholder {
     color: var(--kin-input-color-placeholder);
@@ -200,7 +224,8 @@
 
   &:focus-visible {
     border-color: var(--kin-input-border-color-focus);
-    box-shadow: 0 0 0 var(--kin-input-focus-ring-width) color-mix(in srgb, var(--kin-input-focus-ring-color) 14%, transparent);
+    outline: var(--kin-input-focus-ring-width) solid var(--kin-input-focus-ring-color);
+    outline-offset: 1px;
   }
 }
 
@@ -209,13 +234,13 @@
 @mixin input-size($size) {
   @if $size == 'sm' {
     font-size: var(--font-size-xs);
-    padding: var(--space-2) var(--space-3);
+    padding: calc(var(--space-1) + var(--space-0)) var(--space-3);
   } @else if $size == 'md' {
     font-size: var(--font-size-sm);
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-4);
   } @else if $size == 'lg' {
     font-size: var(--font-size-md);
-    padding: var(--space-3) var(--space-6);
+    padding: var(--space-3) var(--space-4);
   }
 }
 
@@ -225,7 +250,7 @@
   border-color: var(--kin-input-border-color-error);
 
   &:focus-visible {
-    box-shadow: 0 0 0 var(--kin-input-focus-ring-width) color-mix(in srgb, var(--kin-input-border-color-error) 14%, transparent);
+    outline-color: var(--kin-input-border-color-error);
   }
 }
 
@@ -233,11 +258,15 @@
 // Strips native input borders when embedded inside a kin-form-field.
 @mixin input-form-field-strip {
   border: none;
+  border: none;
   border-radius: 0;
-  box-shadow: none !important;
+  outline: none;
+  // The field's container draws the background; a filled native control would poke
+  // square corners through the container's rounded border.
+  background: transparent;
 
   &:focus-visible {
-    box-shadow: none !important;
+    outline: none;
   }
 }
 
@@ -248,15 +277,12 @@
 // ── Overlay backdrop ──────────────────────────────────────────────────────────
 @mixin overlay-backdrop($name) {
   .kin-#{$name}-backdrop {
-    background-color: rgba(0, 0, 0, 0);
-    backdrop-filter: blur(2px);
-    transition:
-      background-color var(--enter-duration, var(--duration-base, 200ms)) ease-out,
-      backdrop-filter var(--enter-duration, var(--duration-base, 200ms)) ease-out;
+    background-color: transparent;
+    transition: background-color var(--enter-duration, var(--duration-base, 200ms)) ease-out;
   }
 
   .kin-#{$name}-backdrop.cdk-overlay-backdrop-showing {
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: color-mix(in srgb, var(--kin-color-scrim) 55%, transparent);
   }
 }
 
@@ -297,7 +323,8 @@
     outline: 0;
     background-color: var(--kin-color-surface);
     color: var(--kin-color-on-surface);
-    box-shadow: var(--shadow-xl);
+    border: var(--kin-floating-border);
+    border-bottom: var(--kin-floating-edge);
   }
 }
 
@@ -376,9 +403,9 @@
     border: none;
     cursor: pointer;
     color: var(--kin-color-on-surface-variant);
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
+    border-radius: var(--radius-base);
+    width: 2.5rem;
+    height: 2.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -387,7 +414,7 @@
   }
 
   .kin-#{$name}-close-btn:hover {
-    background-color: color-mix(in srgb, var(--kin-color-on-surface) 8%, transparent);
+    background-color: var(--kin-color-surface-hover);
   }
 }
 

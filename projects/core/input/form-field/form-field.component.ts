@@ -43,7 +43,7 @@ export type FormFieldSize = 'sm' | 'md' | 'lg';
 
     <div class="kin-form-field__container">
       @if (hasPrefix()) {
-        <span class="kin-form-field__prefix" aria-hidden="true">
+        <span class="kin-form-field__prefix">
           <ng-content select="[kinPrefix]" />
         </span>
       }
@@ -53,7 +53,7 @@ export type FormFieldSize = 'sm' | 'md' | 'lg';
       </div>
 
       @if (hasSuffix()) {
-        <span class="kin-form-field__suffix" aria-hidden="true">
+        <span class="kin-form-field__suffix">
           <ng-content select="[kinSuffix]" />
         </span>
       }
@@ -90,6 +90,7 @@ export class FormFieldComponent implements FormFieldContext {
     return this.inputChild() ?? undefined;
   });
 
+  readonly hasLabel = computed(() => !!this.label());
   readonly hasPrefix = computed(() => this.prefixes().length > 0);
   readonly hasSuffix = computed(() => this.suffixes().length > 0);
   readonly hasError = computed(() => this.errors().length > 0);

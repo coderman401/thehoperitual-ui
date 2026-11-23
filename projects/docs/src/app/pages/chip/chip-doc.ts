@@ -29,6 +29,9 @@ export class ChipDocComponent {
     { name: '--kin-chip-color-selected',         fallback: 'var(--kin-color-on-primary)',   description: 'Text color when the chip is selected.' },
     { name: '--kin-chip-font-size',              fallback: 'var(--font-size-xs)',           description: 'Font size of the chip label.' },
     { name: '--kin-chip-font-weight',            fallback: 'var(--font-weight-medium)',     description: 'Font weight of the chip label.' },
+    { name: '--kin-chip-padding-sm', description: 'Padding of the small chip.' },
+    { name: '--kin-chip-padding-md', description: 'Padding of the default (medium) chip.' },
+    { name: '--kin-chip-focus-ring-color', description: 'Focus ring color (follows the chip color by default).' },
   ];
   inputs: ApiProperty[] = [
     {

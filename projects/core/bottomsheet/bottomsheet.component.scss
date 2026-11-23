@@ -8,6 +8,7 @@
 // Bottomsheet-specific: outlet styling (top border-radius + slide animation)
 .kin-bottomsheet-container .kin-bottomsheet-outlet {
   border-radius: var(--kin-bottomsheet-border-radius) var(--kin-bottomsheet-border-radius) 0 0;
+  border-bottom-width: 0;
   // Note: width/height already set by overlay-container mixin
   
   // Animation

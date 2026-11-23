@@ -36,7 +36,6 @@ export class CheckboxDocComponent {
 
   cssTokens: CssToken[] = [
     { name: '--kin-checkbox-border-radius',         fallback: '4px',                         description: 'Border radius of the checkbox box (default size).' },
-    { name: '--kin-checkbox-border-radius-lg',      fallback: '6px',                         description: 'Border radius for the large size variant.' },
     { name: '--kin-checkbox-border-radius-circle',  fallback: 'var(--radius-full)',           description: 'Border radius for the circular variant.' },
     { name: '--kin-checkbox-border-width',          fallback: '2px',                         description: 'Border width of the checkbox box.' },
     { name: '--kin-checkbox-border-color',          fallback: 'var(--kin-color-outline)',     description: 'Border color in the unchecked state.' },

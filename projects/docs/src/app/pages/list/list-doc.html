@@ -52,8 +52,8 @@
         <div class="doc-example">
           <div class="doc-example-row doc-example-align-start" style="width: 100%; gap: 32px; flex-wrap: wrap;">
             <div>
-              <h4 style="margin-top: 0;">Single Selection</h4>
-              <kin-list selectionMode="single" [(ngModel)]="singleSelected" [bordered]="true" [dividers]="true" style="width: 250px;">
+              <h3 style="margin-top: 0;">Single Selection</h3>
+              <kin-list selectionMode="single" aria-label="Favourite fruit" [(ngModel)]="singleSelected" [bordered]="true" [dividers]="true" style="width: 250px;">
                 <kin-list-item value="apple">Apple</kin-list-item>
                 <kin-list-item value="banana">Banana</kin-list-item>
                 <kin-list-item value="cherry">Cherry</kin-list-item>
@@ -61,8 +61,8 @@
               <p class="doc-value-muted" style="margin-top: 8px;">Value: <strong>{{ singleSelected() }}</strong></p>
             </div>
             <div>
-              <h4 style="margin-top: 0;">Multi Selection</h4>
-              <kin-list selectionMode="multi" [(ngModel)]="multiSelected" [bordered]="true" [dividers]="true" style="width: 250px;">
+              <h3 style="margin-top: 0;">Multi Selection</h3>
+              <kin-list selectionMode="multi" aria-label="Fruit basket" [(ngModel)]="multiSelected" [bordered]="true" [dividers]="true" style="width: 250px;">
                 <kin-list-item value="apple">Apple</kin-list-item>
                 <kin-list-item value="banana">Banana</kin-list-item>
                 <kin-list-item value="cherry">Cherry</kin-list-item>

@@ -113,21 +113,6 @@ export class BottomSheetDocComponent {
       description: 'Top border radius of the bottom sheet panel.',
     },
     {
-      name: '--kin-bottomsheet-background',
-      fallback: 'var(--kin-color-surface)',
-      description: 'Background color of the bottom sheet.',
-    },
-    {
-      name: '--kin-bottomsheet-color',
-      fallback: 'var(--kin-color-on-surface)',
-      description: 'Default text color inside the bottom sheet.',
-    },
-    {
-      name: '--kin-bottomsheet-shadow',
-      fallback: 'var(--shadow-xl)',
-      description: 'Box shadow of the bottom sheet panel.',
-    },
-    {
       name: '--kin-bottomsheet-drag-handle-color',
       fallback: 'var(--kin-color-outline-variant)',
       description: 'Color of the drag handle pill.',

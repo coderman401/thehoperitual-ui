@@ -56,6 +56,10 @@
               }
             ],
             "styles": [
+              "projects/core/tokens/themes/meadow.css",
+              "projects/core/tokens/themes/indigo-cyan.css",
+              "projects/core/tokens/themes/rose-violet.css",
+              "projects/core/tokens/themes/teal-amber.css",
               "projects/docs/src/styles.scss"
             ]
           },

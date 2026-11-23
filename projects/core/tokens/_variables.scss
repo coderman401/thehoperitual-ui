@@ -1,465 +1,187 @@
-// Core Design Tokens
+// ─────────────────────────────────────────────────────────────────────────────
+// Core design tokens — "playful classroom" system
+//
+// Principles (every component follows them):
+//   1. One corner radius.   --radius-base for anything you touch; --radius-inner (half)
+//                           for controls under 32px tall; --radius-full only for circles.
+//   2. Depth is a border.   Pressable things carry a solid bottom edge (--kin-edge) that
+//                           collapses when pressed. Static surfaces are flat outlines.
+//                           There are no drop shadows and no gradients.
+//   3. One rhythm.          Spacing sits on a 4px grid (--space-*).
+//   4. Open tracking.       Text uses --letter-spacing-base; only display type tightens.
+//
+// Colours live in the generated theme (see @kinetic-ui/core/theme); everything here is
+// theme-independent.
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'sass:list';
+@use 'derived';
+
 :root {
-
-   --font-family-primary: 'Plus Jakarta Sans', sans-serif;
-
-   --font-size-xxs: 0.625rem;
-   --font-size-xs: 0.75rem;
-   --font-size-sm: 0.875rem;
-   --font-size-md: 1rem;
-   --font-size-lg: 1.125rem;
-   --font-size-xl: 1.25rem;
-   --font-size-2xl: 1.5rem;
-   --font-size-3xl: 2rem;
-   --font-size-4xl: 2.5rem;
-
-   --font-weight-regular: 400;
-   --font-weight-medium: 500;
-   --font-weight-semibold: 600;
-   --font-weight-bold: 700;
-
-   --line-height-tight: 1.2;
-   --line-height-normal: 1.5;
-   --line-height-relaxed: 1.8;
-
-   /* =========================================================
-     SPACING SYSTEM
+  /* =========================================================
+     TYPOGRAPHY
      ========================================================= */
+  --font-family-primary:
+    'Nunito', 'DIN Round Pro', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+  --font-family-display: var(--font-family-primary);
 
-   --space-0: 0.125rem;
-   --space-1: 0.25rem;
-   --space-2: 0.5rem;
-   --space-3: 0.75rem;
-   --space-4: 1rem;
-   --space-5: 1.25rem;
-   --space-6: 1.5rem;
-   --space-7: 2rem;
-   --space-8: 2.5rem;
-   --space-9: 3rem;
-   --space-10: 4rem;
+  --font-size-xxs: 0.6875rem; // 11
+  --font-size-xs: 0.8125rem; // 13  caption
+  --font-size-sm: 0.9375rem; // 15  body
+  --font-size-md: 1.0625rem; // 17
+  --font-size-lg: 1.1875rem; // 19  heading-sm
+  --font-size-xl: 1.5rem; // 24
+  --font-size-2xl: 2rem; // 32  heading
+  --font-size-3xl: 3rem; // 48  display
+  --font-size-4xl: 4rem; // 64  display-xl
 
-   --size-0: .75rem;
-   --size-1: 1.5rem;
-   --size-2: 2.25rem;
-   --size-3: 3rem;
-   --size-4: 3.75rem;
-   --size-5: 4.5rem;
-   --size-6: 5.25rem;
-   --size-7: 6rem;
-   --size-8: 6.75rem;
-   --size-9: 7.5rem;
+  --font-weight-regular: 500;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 700;
+  --font-weight-display: 800;
 
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.47;
+  --line-height-relaxed: 1.65;
 
-   /* =========================================================
-     BORDER RADIUS
+  --letter-spacing-base: 0.053em;
+  --letter-spacing-display: -0.02em;
+
+  /* =========================================================
+     SPACING — 4px grid
      ========================================================= */
+  --space-0: 0.125rem; // 2
+  --space-1: 0.25rem; // 4
+  --space-2: 0.5rem; // 8
+  --space-3: 0.75rem; // 12
+  --space-4: 1rem; // 16
+  --space-5: 1.25rem; // 20
+  --space-6: 1.5rem; // 24
+  --space-7: 2rem; // 32
+  --space-8: 2.5rem; // 40
+  --space-9: 3rem; // 48
+  --space-10: 4rem; // 64
+  --space-11: 5rem; // 80
+  --space-12: 6rem; // 96
 
-   --radius-xxs: 0.25rem;
-   --radius-xs: 0.5rem;
-   --radius-sm: 0.75rem;
-   --radius-md: 1rem;
-   --radius-lg: 1.25rem;
-   --radius-xl: 1.5rem;
-   --radius-2xl: 2rem;
-   --radius-3xl: 2.5rem;
-   --radius-full: 9999px;
+  --size-0: 0.75rem;
+  --size-1: 1.5rem;
+  --size-2: 2.25rem;
+  --size-3: 3rem;
+  --size-4: 3.75rem;
+  --size-5: 4.5rem;
+  --size-6: 5.25rem;
+  --size-7: 6rem;
+  --size-8: 6.75rem;
+  --size-9: 7.5rem;
 
-   /* =========================================================
-     TRANSITIONS
+  /* =========================================================
+     SHAPE — one radius, one border, one edge
+     The theme builder overrides --radius-base, --kin-border-width and --kin-edge-width.
      ========================================================= */
+  --radius-base: 12px;
+  --radius-full: 9999px;
 
-   --transition-fast: 0.15s ease;
-   --transition-normal: 0.25s ease;
-   --transition-slow: 0.4s ease;
-   --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Controls: 2px. Static surfaces use --kin-hairline (also 2px; set 1px for a finer look). */
+  --kin-border-width: 2px;
+  --kin-hairline: 2px;
+  --kin-edge-width: 4px;
 
-   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  /* =========================================================
+     MOTION
+     ========================================================= */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-   --duration-fast: 120ms;
-   --duration-base: 200ms;
-   --duration-slow: 320ms;
+  --duration-press: 80ms;
+  --duration-release: 280ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
 
-   /* =========================================================
+  --transition-fast: var(--duration-fast) var(--ease-out);
+  --transition-normal: var(--duration-base) var(--ease-out);
+  --transition-slow: var(--duration-slow) var(--ease-out);
+  --transition: all var(--duration-base) var(--ease-out);
+
+  /* =========================================================
      Z-INDEX
      ========================================================= */
+  --z-dropdown: 1000;
+  --z-sticky: 1010;
+  --z-overlay: 1020;
+  --z-modal: 1030;
+  --z-toast: 1040;
+  --z-tooltip: 1050;
 
-   --z-dropdown: 1000;
-   --z-sticky: 1010;
-   --z-overlay: 1020;
-   --z-modal: 1030;
-   --z-toast: 1040;
-   --z-tooltip: 1050;
-
-   /* =========================================================
+  /* =========================================================
      LAYOUT
      ========================================================= */
+  --container-width: 75rem; // 1200
+  --sidebar-width: 17.5rem;
+  --navbar-height: 4rem;
+  --section-gap: 6.25rem; // 100
 
-   --container-width: 80rem;
-   --sidebar-width: 17.5rem;
-   --navbar-height: 3.5rem;
-
-   /* =========================================================
-     BLUR EFFECTS
+  /* =========================================================
+     ELEVATION — borders, not shadows.
+     Legacy --shadow-* names are kept (as `none`) so existing overrides keep working.
      ========================================================= */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-surface-hover: none;
+  --shadow-glass: none;
 
-   --blur-backdrop: blur(1rem);
+  --sys-elevation-level0: none;
+  --sys-elevation-level1: none;
+  --sys-elevation-level2: none;
+  --sys-elevation-level3: none;
+  --sys-elevation-level4: none;
+  --sys-elevation-level5: none;
 
-   // General Shadows
-   --shadow-surface-hover: 0 4px 12px rgba(0, 0, 0, 0.05);
-
-   --shadow-glass: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-
-   
-   /* =========================================================
-     M3 SEMANTIC SHAPE ROLES
+  /* =========================================================
+     TYPE ROLES
      ========================================================= */
-   --sys-shape-none: 0px;
-   --sys-shape-extra-small: var(--radius-xxs);
-   --sys-shape-small: var(--radius-xs);
-   --sys-shape-medium: var(--radius-md);
-   --sys-shape-large: var(--radius-lg);
-   --sys-shape-extra-large: var(--radius-2xl);
-   --sys-shape-full: var(--radius-full);
+  $roles: (
+    'display-large': (4xl, display, tight),
+    'display-medium': (3xl, display, tight),
+    'display-small': (2xl, display, tight),
+    'headline-large': (2xl, bold, tight),
+    'headline-medium': (xl, bold, tight),
+    'headline-small': (lg, bold, tight),
+    'title-large': (lg, bold, normal),
+    'title-medium': (md, bold, normal),
+    'title-small': (sm, bold, normal),
+    'body-large': (md, regular, normal),
+    'body-medium': (sm, regular, normal),
+    'body-small': (xs, regular, normal),
+    'label-large': (sm, bold, normal),
+    'label-medium': (xs, bold, normal),
+    'label-small': (xxs, bold, normal),
+  );
 
-   /* =========================================================
-     M3 ELEVATION SYSTEM
-     ========================================================= */
-   --sys-elevation-level0: none;
-   --sys-elevation-level1: var(--shadow-xs);
-   --sys-elevation-level2: var(--shadow-sm);
-   --sys-elevation-level3: var(--shadow-md);
-   --sys-elevation-level4: var(--shadow-lg);
-   --sys-elevation-level5: var(--shadow-xl);
+  @each $role, $spec in $roles {
+    $size: list.nth($spec, 1);
+    $weight: list.nth($spec, 2);
+    $leading: list.nth($spec, 3);
+    $font: '--font-family-primary';
+    $tracking: '--letter-spacing-base';
+    @if $weight == display {
+      $font: '--font-family-display';
+      $tracking: '--letter-spacing-display';
+    }
+    --sys-typescale-#{$role}-font: var(#{$font});
+    --sys-typescale-#{$role}-size: var(--font-size-#{$size});
+    --sys-typescale-#{$role}-weight: var(--font-weight-#{$weight});
+    --sys-typescale-#{$role}-line-height: var(--line-height-#{$leading});
+    --sys-typescale-#{$role}-tracking: var(#{$tracking});
+  }
+}
 
-   /* =========================================================
-     M3 TYPOGRAPHY ROLES
-     ========================================================= */
-   --sys-typescale-display-large-font: var(--font-family-primary);
-   --sys-typescale-display-large-size: var(--font-size-4xl);
-   --sys-typescale-display-large-weight: var(--font-weight-regular);
-   --sys-typescale-display-large-line-height: var(--line-height-tight);
-
-   --sys-typescale-display-medium-font: var(--font-family-primary);
-   --sys-typescale-display-medium-size: var(--font-size-3xl);
-   --sys-typescale-display-medium-weight: var(--font-weight-regular);
-   --sys-typescale-display-medium-line-height: var(--line-height-tight);
-
-   --sys-typescale-display-small-font: var(--font-family-primary);
-   --sys-typescale-display-small-size: var(--font-size-2xl);
-   --sys-typescale-display-small-weight: var(--font-weight-regular);
-   --sys-typescale-display-small-line-height: var(--line-height-tight);
-
-   --sys-typescale-headline-large-font: var(--font-family-primary);
-   --sys-typescale-headline-large-size: var(--font-size-2xl);
-   --sys-typescale-headline-large-weight: var(--font-weight-medium);
-   --sys-typescale-headline-large-line-height: var(--line-height-tight);
-
-   --sys-typescale-headline-medium-font: var(--font-family-primary);
-   --sys-typescale-headline-medium-size: var(--font-size-xl);
-   --sys-typescale-headline-medium-weight: var(--font-weight-medium);
-   --sys-typescale-headline-medium-line-height: var(--line-height-tight);
-
-   --sys-typescale-headline-small-font: var(--font-family-primary);
-   --sys-typescale-headline-small-size: var(--font-size-lg);
-   --sys-typescale-headline-small-weight: var(--font-weight-medium);
-   --sys-typescale-headline-small-line-height: var(--line-height-tight);
-
-   --sys-typescale-title-large-font: var(--font-family-primary);
-   --sys-typescale-title-large-size: var(--font-size-lg);
-   --sys-typescale-title-large-weight: var(--font-weight-semibold);
-   --sys-typescale-title-large-line-height: var(--line-height-normal);
-
-   --sys-typescale-title-medium-font: var(--font-family-primary);
-   --sys-typescale-title-medium-size: var(--font-size-md);
-   --sys-typescale-title-medium-weight: var(--font-weight-medium);
-   --sys-typescale-title-medium-line-height: var(--line-height-normal);
-
-   --sys-typescale-title-small-font: var(--font-family-primary);
-   --sys-typescale-title-small-size: var(--font-size-sm);
-   --sys-typescale-title-small-weight: var(--font-weight-medium);
-   --sys-typescale-title-small-line-height: var(--line-height-normal);
-
-   --sys-typescale-body-large-font: var(--font-family-primary);
-   --sys-typescale-body-large-size: var(--font-size-md);
-   --sys-typescale-body-large-weight: var(--font-weight-regular);
-   --sys-typescale-body-large-line-height: var(--line-height-normal);
-
-   --sys-typescale-body-medium-font: var(--font-family-primary);
-   --sys-typescale-body-medium-size: var(--font-size-sm);
-   --sys-typescale-body-medium-weight: var(--font-weight-regular);
-   --sys-typescale-body-medium-line-height: var(--line-height-normal);
-
-   --sys-typescale-body-small-font: var(--font-family-primary);
-   --sys-typescale-body-small-size: var(--font-size-xs);
-   --sys-typescale-body-small-weight: var(--font-weight-regular);
-   --sys-typescale-body-small-line-height: var(--line-height-normal);
-
-   --sys-typescale-label-large-font: var(--font-family-primary);
-   --sys-typescale-label-large-size: var(--font-size-sm);
-   --sys-typescale-label-large-weight: var(--font-weight-medium);
-   --sys-typescale-label-large-line-height: var(--line-height-normal);
-
-   --sys-typescale-label-medium-font: var(--font-family-primary);
-   --sys-typescale-label-medium-size: var(--font-size-xs);
-   --sys-typescale-label-medium-weight: var(--font-weight-medium);
-   --sys-typescale-label-medium-line-height: var(--line-height-normal);
-
-   --sys-typescale-label-small-font: var(--font-family-primary);
-   --sys-typescale-label-small-size: var(--font-size-xxs);
-   --sys-typescale-label-small-weight: var(--font-weight-medium);
-   --sys-typescale-label-small-line-height: var(--line-height-normal);
-
-   /* =========================================================
-     COMPONENT TOKENS
-     Override these on a host element or custom class to
-     customize a single component without touching the theme.
-     ========================================================= */
-
-   /* ── Badge ────────────────────────────────────────────────── */
-   --kin-badge-border-radius: var(--radius-xxs);
-   --kin-badge-border-radius-round: var(--radius-full);
-   --kin-badge-background: var(--kin-color-primary);
-   --kin-badge-color: var(--kin-color-on-primary);
-   --kin-badge-font-weight: var(--font-weight-medium);
-   --kin-badge-padding-block: calc(var(--space-1) / 2);
-   --kin-badge-padding-inline: var(--space-2);
-   --kin-badge-font-size: var(--font-size-sm);
-
-   /* ── Button ───────────────────────────────────────────────── */
-   --kin-btn-border-radius: var(--radius-xs);
-   --kin-btn-border-radius-round: var(--radius-2xl);
-   --kin-btn-border-radius-icon: var(--radius-full);
-   --kin-btn-font-weight: var(--font-weight-medium);
-   --kin-btn-letter-spacing: 0.01em;
-   --kin-btn-background: var(--kin-color-primary);
-   --kin-btn-color: var(--kin-color-on-primary);
-   --kin-btn-background-hover: var(--kin-color-primary-active);
-   --kin-btn-border-width: 1.5px;
-   --kin-btn-border-color: var(--kin-color-primary);
-   --kin-btn-focus-ring-color: var(--kin-color-primary);
-   --kin-btn-focus-ring-width: 3px;
-
-   /* ── Card ─────────────────────────────────────────────────── */
-   --kin-card-border-radius: var(--radius-md);
-   --kin-card-background: var(--kin-color-surface);
-   --kin-card-color: var(--kin-color-on-surface);
-   --kin-card-border-color: var(--kin-color-outline-variant);
-   --kin-card-border-width: 1px;
-   --kin-card-padding: var(--space-4) var(--space-6);
-   --kin-card-shadow: var(--shadow-sm);
-   --kin-card-background-hover: var(--kin-color-surface-hover);
-   --kin-card-shadow-hover: var(--shadow-lg);
-   --kin-card-border-color-hover: var(--kin-color-outline);
-   --kin-card-footer-border-color: var(--kin-color-outline-variant);
-   --kin-card-footer-padding: var(--space-4) var(--space-6);
-
-   /* ── Chip ─────────────────────────────────────────────────── */
-   --kin-chip-border-radius: var(--radius-xs);
-   --kin-chip-border-radius-sm: var(--radius-xxs);
-   --kin-chip-border-radius-round: var(--radius-full);
-   --kin-chip-border-width: 1px;
-   --kin-chip-border-color: var(--kin-color-outline);
-   --kin-chip-background: transparent;
-   --kin-chip-background-hover: var(--kin-color-surface-active);
-   --kin-chip-background-selected: var(--kin-color-primary);
-   --kin-chip-color: var(--kin-color-on-surface);
-   --kin-chip-color-selected: var(--kin-color-on-primary);
-   --kin-chip-font-size: var(--font-size-xs);
-   --kin-chip-font-weight: var(--font-weight-medium);
-   --kin-chip-padding-sm: var(--space-1) var(--space-3);
-   --kin-chip-padding-md: var(--space-2) var(--space-5);
-   --kin-chip-focus-ring-color: var(--kin-color-primary);
-
-   /* ── Alert ────────────────────────────────────────────────── */
-   --kin-alert-border-radius: var(--radius-xs);
-   --kin-alert-padding: var(--space-3) var(--space-4);
-   --kin-alert-font-size: var(--font-size-sm);
-   --kin-alert-font-weight: var(--font-weight-medium);
-   --kin-alert-gap: var(--space-3);
-   --kin-alert-border-width: 1px;
-   --kin-alert-background: var(--kin-color-surface-container);
-   --kin-alert-color: var(--kin-color-on-surface-container);
-   --kin-alert-border-color: transparent;
-   --kin-alert-icon-color: var(--kin-color-on-surface-container);
-
-   /* ── Avatar ───────────────────────────────────────────────── */
-   --kin-avatar-border-radius: var(--radius-full);
-   --kin-avatar-border-radius-square: var(--radius-xs);
-   --kin-avatar-border-radius-rounded: var(--radius-md);
-   --kin-avatar-background: var(--kin-color-neutral);
-   --kin-avatar-color: var(--kin-color-on-neutral);
-   --kin-avatar-border-width: 0px;
-   --kin-avatar-border-color: transparent;
-   --kin-avatar-size: var(--size-3);
-   --kin-avatar-font-size: var(--font-size-lg);
-
-   /* ── Checkbox ─────────────────────────────────────────────── */
-   --kin-checkbox-border-radius: 4px;
-   --kin-checkbox-border-radius-lg: 6px;
-   --kin-checkbox-border-radius-circle: var(--radius-full);
-   --kin-checkbox-border-width: 2px;
-   --kin-checkbox-border-color: var(--kin-color-outline);
-   --kin-checkbox-border-color-hover: var(--kin-color-primary);
-   --kin-checkbox-background: transparent;
-   --kin-checkbox-background-checked: var(--kin-color-primary);
-   --kin-checkbox-color-checked: var(--kin-color-on-primary);
-   --kin-checkbox-focus-ring-color: var(--kin-color-primary);
-   --kin-checkbox-focus-ring-width: var(--space-1);
-   --kin-checkbox-label-color: var(--kin-color-on-surface);
-
-   /* ── Radio ────────────────────────────────────────────────── */
-   --kin-radio-border-width: 2px;
-   --kin-radio-border-color: var(--kin-color-outline);
-   --kin-radio-border-color-hover: var(--kin-color-primary);
-   --kin-radio-border-color-checked: var(--kin-color-primary);
-   --kin-radio-background: transparent;
-   --kin-radio-dot-color: var(--kin-color-primary);
-   --kin-radio-focus-ring-color: var(--kin-color-primary);
-   --kin-radio-focus-ring-width: var(--space-1);
-   --kin-radio-label-color: var(--kin-color-on-surface);
-
-   /* ── Switch ───────────────────────────────────────────────── */
-   --kin-switch-track-border-radius: var(--radius-full);
-   --kin-switch-track-border-radius-rect: var(--radius-xs);
-   --kin-switch-track-background: var(--kin-color-neutral-hover);
-   --kin-switch-track-background-checked: var(--kin-color-primary);
-   --kin-switch-thumb-border-radius: var(--radius-full);
-   --kin-switch-thumb-border-radius-rect: var(--radius-xxs);
-   --kin-switch-thumb-background: var(--kin-color-surface);
-   --kin-switch-thumb-shadow: var(--shadow-sm);
-   --kin-switch-focus-ring-color: var(--kin-color-primary);
-   --kin-switch-label-color: var(--kin-color-on-surface);
-
-   /* ── Input / Form Field ───────────────────────────────────── */
-   --kin-input-border-radius: var(--radius-xs);
-   --kin-input-border-width: 1.5px;
-   --kin-input-border-color: var(--kin-color-outline);
-   --kin-input-border-color-focus: var(--kin-color-primary);
-   --kin-input-border-color-error: var(--kin-color-danger);
-   --kin-input-background: transparent;
-   --kin-input-background-disabled: var(--kin-color-outline-variant);
-   --kin-input-color: var(--kin-color-on-surface);
-   --kin-input-color-placeholder: var(--kin-color-outline);
-   --kin-input-color-label: var(--kin-color-on-surface);
-   --kin-input-color-hint: var(--kin-color-on-surface-variant);
-   --kin-input-color-error: var(--kin-color-danger);
-   --kin-input-focus-ring-color: var(--kin-color-primary);
-   --kin-input-focus-ring-width: 3px;
-   --kin-input-caret-color: var(--kin-color-primary);
-   --kin-input-prefix-suffix-color: var(--kin-color-on-surface-variant);
-
-   /* ── Dropdown ─────────────────────────────────────────────── */
-   --kin-dropdown-background: var(--kin-color-surface-container);
-   --kin-dropdown-border-radius: var(--radius-md);
-   --kin-dropdown-border-color: var(--kin-color-outline-variant);
-   --kin-dropdown-shadow: var(--shadow-lg);
-   --kin-dropdown-padding: var(--space-2) 0;
-   --kin-dropdown-min-width: 200px;
-
-   /* ── List ─────────────────────────────────────────────────── */
-   --kin-list-background: transparent;
-   --kin-list-border-color: var(--kin-color-outline-variant);
-   --kin-list-border-radius: var(--radius-md);
-   --kin-list-item-background: transparent;
-   --kin-list-item-background-hover: var(--kin-color-surface-hover);
-   --kin-list-item-background-selected: var(--kin-color-surface-active);
-   --kin-list-item-color: var(--kin-color-on-surface);
-   --kin-list-item-color-secondary: var(--kin-color-on-surface-variant);
-   --kin-list-item-divider-color: var(--kin-color-outline-variant);
-   --kin-list-item-min-height: 48px;
-
-   /* ── Select ───────────────────────────────────────────────── */
-   --kin-select-panel-background: var(--kin-color-surface-container);
-   --kin-select-panel-border-radius: var(--radius-md);
-   --kin-select-panel-shadow: var(--shadow-glass);
-   --kin-select-border-radius: var(--radius-xs);
-   --kin-select-border-color: var(--kin-color-outline-variant);
-   --kin-select-background: transparent;
-   --kin-select-color: var(--kin-color-on-surface);
-   --kin-select-focus-ring-color: var(--kin-color-primary);
-   --kin-select-option-hover-background: var(--kin-color-surface-hover);
-   --kin-select-option-selected-background: var(--kin-color-surface-active);
-
-   /* ── Textarea (extends input tokens) ─────────────────────── */
-   --kin-textarea-min-height: 5rem;
-
-   /* ── Tabs ─────────────────────────────────────────────────── */
-   --kin-tabs-border-color: var(--kin-color-outline-variant);
-   --kin-tabs-tab-color: var(--kin-color-on-surface-variant);
-   --kin-tabs-tab-color-selected: var(--kin-color-primary);
-   --kin-tabs-tab-color-hover: var(--kin-color-on-surface);
-   --kin-tabs-tab-font-size: var(--font-size-sm);
-   --kin-tabs-tab-font-weight: var(--font-weight-medium);
-   --kin-tabs-indicator-color: var(--kin-color-primary);
-   --kin-tabs-indicator-height: 2px;
-   --kin-tabs-indicator-border-radius: var(--radius-full);
-   --kin-tabs-seg-border-radius: var(--radius-sm);
-   --kin-tabs-seg-background: var(--kin-color-outline-variant);
-   --kin-tabs-seg-tab-border-radius: var(--radius-xs);
-   --kin-tabs-seg-indicator-background: var(--kin-color-surface);
-   --kin-tabs-seg-indicator-shadow: var(--shadow-surface-hover);
-   --kin-tabs-seg-padding: var(--space-1);
-   --kin-tabs-seg-gap: var(--space-1);
-
-
-   /* ── Dialog ───────────────────────────────────────────────── */
-   --kin-dialog-border-radius: var(--radius-xl);
-   --kin-dialog-background: var(--kin-color-surface);
-   --kin-dialog-color: var(--kin-color-on-surface);
-   --kin-dialog-shadow: var(--shadow-xl);
-   --kin-dialog-padding: var(--space-6);
-   --kin-dialog-backdrop-color: rgba(0, 0, 0, 0.4);
-   --kin-dialog-enter-duration: var(--duration-base);
-   --kin-dialog-exit-duration: var(--duration-base);
-
-   /* ── Bottom Sheet ─────────────────────────────────────────── */
-   --kin-bottomsheet-border-radius: var(--radius-2xl);
-   --kin-bottomsheet-background: var(--kin-color-surface);
-   --kin-bottomsheet-color: var(--kin-color-on-surface);
-   --kin-bottomsheet-shadow: var(--shadow-xl);
-   --kin-bottomsheet-backdrop-color: rgba(0, 0, 0, 0.4);
-   --kin-bottomsheet-drag-handle-color: var(--kin-color-outline-variant);
-   --kin-bottomsheet-drag-handle-width: 40px;
-   --kin-bottomsheet-drag-handle-height: 4px;
-   --kin-bottomsheet-enter-duration: var(--duration-base);
-   --kin-bottomsheet-exit-duration: var(--duration-base);
-
-   /* ── Toast ────────────────────────────────────────────────────────────── */
-   --kin-toast-border-radius: var(--radius-xs);
-   --kin-toast-shadow: var(--shadow-md);
-   --kin-toast-width: 24rem;
-   --kin-toast-stack-gap: 0.75rem;
-   --kin-toast-z-index: var(--z-toast);
-   --kin-toast-enter-duration: var(--duration-slow);
-   --kin-toast-exit-duration: var(--duration-slow);
-
-   /* ── BlockUI ───────────────────────────────────────────────────────────── */
-   --kin-block-ui-backdrop: var(--kin-color-surface-overlay);
-   --kin-block-ui-backdrop-blur: blur(1px);
-   --kin-block-ui-icon-color: var(--kin-color-on-surface-variant);
-   --kin-block-ui-icon-size: 3rem;
-   --kin-block-ui-message-color: var(--kin-color-on-surface-variant);
-   --kin-block-ui-z-index: var(--z-overlay);
-
-   /* ── Divider ───────────────────────────────────────────────────────────── */
-   --kin-divider-color: var(--kin-color-outline-variant);
-   --kin-divider-thickness: 1px;
-   --kin-divider-label-color: var(--kin-color-on-surface-variant);
-   --kin-divider-label-gap: var(--space-3);
-   --kin-divider-label-font-size: var(--font-size-sm);
-
-   /* ── Pagination ────────────────────────────────────────────────────────── */
-   --kin-pagination-gap: var(--space-1);
-   --kin-pagination-item-size: 40px;
-   --kin-pagination-item-padding: var(--space-1);
-   --kin-pagination-item-border-radius: var(--radius-full);
-   --kin-pagination-item-color: var(--kin-color-on-surface-variant);
-   --kin-pagination-item-color-hover: var(--kin-color-on-surface);
-   --kin-pagination-item-bg-hover: color-mix(in srgb, var(--kin-color-on-surface) 4%, transparent);
-   --kin-pagination-item-color-active: var(--kin-color-on-primary);
-   --kin-pagination-item-bg-active: var(--kin-color-primary);
-   --kin-pagination-focus-ring-color: var(--kin-color-primary);
-   --kin-pagination-font-size: var(--font-size-sm);
-   --kin-pagination-font-weight: var(--font-weight-medium);
+:root {
+  @include derived.derived-tokens;
 }

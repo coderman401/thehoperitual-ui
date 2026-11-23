@@ -79,7 +79,7 @@ export class DropdownDocComponent {
     { name: '--kin-dropdown-background', fallback: 'var(--kin-color-surface-container)', description: 'Background color of the dropdown panel.' },
     { name: '--kin-dropdown-border-radius', fallback: 'var(--radius-md)', description: 'Border radius of the panel.' },
     { name: '--kin-dropdown-border-color', fallback: 'var(--kin-color-outline-variant)', description: 'Border color of the panel.' },
-    { name: '--kin-dropdown-shadow', fallback: 'var(--shadow-lg)', description: 'Box shadow applied to the panel.' },
+    { name: '--kin-dropdown-padding', description: 'Padding inside the panel.' },
     { name: '--kin-dropdown-min-width', fallback: '200px', description: 'Minimum width of the panel.' },
   ];
 
@@ -92,12 +92,12 @@ export class DropdownDocComponent {
 </ng-template>
 
 <!-- Attach the template to a trigger element -->
-<button kin-btn [kinDropdown]="myDropdown">Click me</button>`;
+<button kinButton [kinDropdown]="myDropdown">Click me</button>`;
 
-  positionsCode = `<button kin-btn [kinDropdown]="menu" position="top">Top</button>
-<button kin-btn [kinDropdown]="menu" position="bottom">Bottom</button>
-<button kin-btn [kinDropdown]="menu" position="left">Left</button>
-<button kin-btn [kinDropdown]="menu" position="right">Right</button>`;
+  positionsCode = `<button kinButton [kinDropdown]="menu" position="top">Top</button>
+<button kinButton [kinDropdown]="menu" position="bottom">Bottom</button>
+<button kinButton [kinDropdown]="menu" position="left">Left</button>
+<button kinButton [kinDropdown]="menu" position="right">Right</button>`;
 
-  hoverCode = `<button kin-btn variant="outline" [kinDropdown]="menu" trigger="hover">Hover me</button>`;
+  hoverCode = `<button kinButton variant="outlined" [kinDropdown]="menu" trigger="hover">Hover me</button>`;
 }

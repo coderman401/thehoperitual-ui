@@ -92,8 +92,8 @@ export class BlockUIDocComponent {
       description: 'Background color of the blocking overlay backdrop.',
     },
     {
-      name: '--kin-block-ui-backdrop-blur',
-      description: 'CSS backdrop-filter blur applied to the overlay.',
+      name: '--kin-block-ui-border-radius',
+      description: 'Border radius of the overlay (inherits the host by default).',
     },
     {
       name: '--kin-block-ui-icon-color',

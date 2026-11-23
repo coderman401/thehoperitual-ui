@@ -24,34 +24,39 @@
   justify-content: center;
   min-width: var(--kin-pagination-item-size);
   height: var(--kin-pagination-item-size);
+  box-sizing: border-box;
   padding: 0 var(--kin-pagination-item-padding);
-  border: none;
+  border: var(--kin-border-width) solid transparent;
+  border-bottom-width: var(--kin-edge);
   border-radius: var(--kin-pagination-item-border-radius);
   background: transparent;
   color: var(--kin-pagination-item-color);
   font-family: inherit;
   font-size: var(--kin-pagination-font-size);
-  line-height: var(--line-height-sm, 1.25rem);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-base);
   font-weight: var(--kin-pagination-font-weight);
   cursor: pointer;
-  transition: all var(--kin-motion-duration-short, 150ms)
-    var(--kin-motion-easing-standard, cubic-bezier(0.4, 0, 0.2, 1));
+  @include m.transition(background-color, border-color, color);
 
   &:hover:not(:disabled) {
     background-color: var(--kin-pagination-item-bg-hover);
+    border-color: var(--kin-color-outline-variant);
     color: var(--kin-pagination-item-color-hover);
   }
 
   @include m.focus-ring(var(--kin-pagination-focus-ring-color), var(--kin-pagination-item-border-radius));
 
   &:disabled {
-    opacity: 0.38;
+    opacity: 0.5;
     cursor: not-allowed;
   }
 
   &.kin-pagination-active,
   &.kin-pagination-active:hover:not(:disabled) {
     background-color: var(--kin-pagination-item-bg-active);
+    border-color: var(--kin-pagination-item-bg-active);
+    border-bottom-color: var(--kin-color-primary-edge);
     color: var(--kin-pagination-item-color-active);
     @include m.focus-ring(var(--kin-pagination-focus-ring-color), var(--kin-pagination-item-border-radius));
   }
@@ -65,5 +70,5 @@
   height: var(--kin-pagination-item-size);
   color: var(--kin-pagination-item-color);
   font-size: var(--kin-pagination-font-size);
-  letter-spacing: 2px;
+  letter-spacing: var(--space-0);
 }

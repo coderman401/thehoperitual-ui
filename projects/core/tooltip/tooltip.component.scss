@@ -1,13 +1,7 @@
-@use '../tokens/theme' as *;
-
 .kin-tooltip {
   /* ── Tooltip ──────────────────────────────────────────────── */
-  --kin-tooltip-border-radius: var(--radius-xs);
-  --kin-tooltip-background: var(--kin-color-on-surface);
-  --kin-tooltip-color: var(--kin-color-surface);
-  --kin-tooltip-shadow: var(--shadow-md);
-  --kin-tooltip-font-size: var(--font-size-sm);
-  --kin-tooltip-padding: var(--space-1) var(--space-3);
+  --kin-tooltip-font-size: var(--font-size-xs);
+  --kin-tooltip-padding: var(--space-2) var(--space-3);
   --kin-tooltip-max-width: 20rem;
 
   position: relative;
@@ -15,7 +9,9 @@
   background-color: var(--kin-tooltip-background);
   color: var(--kin-tooltip-color);
   border-radius: var(--kin-tooltip-border-radius);
-  box-shadow: var(--kin-tooltip-shadow);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-base);
+  line-height: var(--line-height-tight);
   padding: var(--kin-tooltip-padding);
   font-family: var(--font-family-primary);
   font-size: var(--kin-tooltip-font-size);
@@ -26,7 +22,7 @@
   transform: scale(0.95);
   transition-property: opacity, transform;
   transition-duration: var(--duration-base);
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-timing-function: var(--ease-out);
   pointer-events: none;
   white-space: nowrap;
 
@@ -41,21 +37,22 @@
   }
 
   &--sm {
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-xxs);
     padding: var(--space-1) var(--space-2);
   }
 
   &--lg {
-    font-size: var(--font-size-md);
-    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-sm);
+    padding: var(--space-3) var(--space-4);
   }
 
   // Arrow base
   &-arrow {
     position: absolute;
-    width: 8px;
-    height: 8px;
+    width: var(--space-2);
+    height: var(--space-2);
     background-color: inherit;
+    border-radius: var(--space-0);
     transform: rotate(45deg);
     z-index: -1;
   }

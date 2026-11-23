@@ -29,11 +29,8 @@ export class BadgeDocComponent {
     { name: '--kin-badge-background',         fallback: 'var(--kin-color-primary)',     description: 'Background color of the badge.' },
     { name: '--kin-badge-color',              fallback: 'var(--kin-color-on-primary)',  description: 'Text/icon color inside the badge.' },
     { name: '--kin-badge-font-weight',        fallback: 'var(--font-weight-medium)',    description: 'Font weight of the badge label.' },
-    { name: '--kin-badge-font-size',          fallback: 'var(--font-size-sm)',          description: 'Base font size (overridden per size variant).' },
     { name: '--kin-badge-border-radius',      fallback: 'var(--radius-xxs)',            description: 'Border radius for the rectangular mode.' },
     { name: '--kin-badge-border-radius-round',fallback: 'var(--radius-full)',           description: 'Border radius for the pill (rounded) mode.' },
-    { name: '--kin-badge-padding-block',      fallback: 'calc(var(--space-1) / 2)',     description: 'Vertical padding of the badge label.' },
-    { name: '--kin-badge-padding-inline',     fallback: 'var(--space-2)',               description: 'Horizontal padding of the badge label.' },
   ];
 
   componentInputs: ApiProperty[] = [

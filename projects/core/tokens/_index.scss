@@ -1,6 +1,8 @@
+// Kinetic UI tokens.
+// Colours are not authored in Sass: they come from the accessible palette generator
+// (`@kinetic-ui/core/theme`, or `npm run theme`) which emits plain CSS custom properties.
 @forward 'variables';
+@forward 'derived';
 @forward 'shared';
-@forward 'theming';
-@forward 'theme';
 @forward 'mixins';
 @forward 'spacing';

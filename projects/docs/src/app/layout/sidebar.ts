@@ -1,8 +1,7 @@
-import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ViewEncapsulation, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { DOCUMENT } from '@angular/common';
-import { inject } from '@angular/core';
 import { BadgeComponent } from '@kinetic-ui/core/badge';
+import { ThemeService } from './theme.service';
 
 interface NavGroup {
   label: string;
@@ -26,14 +25,7 @@ interface NavItem {
   styleUrl: './sidebar.scss',
 })
 export class SidebarComponent {
-  private readonly document = inject(DOCUMENT);
-  readonly isDark = signal(false);
-  readonly activeTheme = signal('indigo-cyan');
-  readonly availableThemes = [
-    { value: 'indigo-cyan', label: 'Indigo / Cyan' },
-    { value: 'teal-amber', label: 'Teal / Amber' },
-    { value: 'rose-violet', label: 'Rose / Violet' },
-  ];
+  protected readonly theme = inject(ThemeService);
 
   readonly navGroups: NavGroup[] = [
     {
@@ -41,6 +33,7 @@ export class SidebarComponent {
       items: [
         { label: 'Overview', route: '/', icon: 'home' },
         { label: 'Theming', route: '/theming', icon: 'palette' },
+        { label: 'Theme Builder', route: '/theme-builder', icon: 'colorize', isNew: true },
       ],
     },
     {
@@ -101,19 +94,7 @@ export class SidebarComponent {
     },
   ];
 
-  constructor() {
-    this.document.documentElement.setAttribute('data-color-theme', this.activeTheme());
-  }
-
-  toggleTheme(): void {
-    const next = !this.isDark();
-    this.isDark.set(next);
-    this.document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light');
-  }
-
   changeTheme(event: Event): void {
-    const select = event.target as HTMLSelectElement;
-    this.activeTheme.set(select.value);
-    this.document.documentElement.setAttribute('data-color-theme', select.value);
+    this.theme.setPreset((event.target as HTMLSelectElement).value);
   }
 }

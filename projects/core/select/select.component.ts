@@ -31,6 +31,9 @@ import { KinSelectOptionComponent } from './select-option.component';
     '[class]': 'hostClasses()',
     '[attr.role]': '"combobox"',
     '[attr.aria-expanded]': 'isOpen()',
+    '[attr.aria-haspopup]': '"listbox"',
+    '[attr.aria-labelledby]': 'labelledBy()',
+    '[attr.aria-label]': 'ariaLabel() || null',
     '[attr.aria-disabled]': 'isDisabled()',
     '[attr.tabindex]': 'isDisabled() ? null : 0',
     '(click)': 'onClick($event)',
@@ -64,6 +67,12 @@ export class KinSelectComponent extends KinFormControl<any | any[]> implements K
   readonly placeholder = input<string>('Select an option');
   readonly disabled = input<boolean>(false);
   readonly searchable = input<boolean>(false);
+  /** Accessible name when the select is not inside a labelled form field. */
+  readonly ariaLabel = input<string>('', { alias: 'aria-label' });
+
+  readonly labelledBy = computed(() =>
+    !this.ariaLabel() && this.formField?.hasLabel?.() ? this.formField.labelId() : null,
+  );
   
   readonly value = model<any | any[]>();
 

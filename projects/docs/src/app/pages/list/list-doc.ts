@@ -89,8 +89,14 @@ export class ListDocComponent {
 
   cssTokens: CssToken[] = [
     { name: '--kin-list-background', fallback: 'transparent', description: 'Background of the list container.' },
+    { name: '--kin-list-border-color', description: 'Border color of the bordered list.' },
+    { name: '--kin-list-border-radius', description: 'Border radius of the bordered list and its items.' },
+    { name: '--kin-list-item-background', description: 'Resting background of a list item.' },
     { name: '--kin-list-item-background-hover', fallback: 'var(--kin-color-surface-hover)', description: 'Background of a clickable item on hover.' },
     { name: '--kin-list-item-background-selected', fallback: 'var(--kin-color-surface-active)', description: 'Background of a selected item.' },
+    { name: '--kin-list-item-color', description: 'Text color of a list item.' },
+    { name: '--kin-list-item-color-secondary', description: 'Text color of secondary (supporting) text.' },
+    { name: '--kin-list-item-divider-color', description: 'Color of the divider between items.' },
     { name: '--kin-list-item-min-height', fallback: '48px', description: 'Minimum height of a single-line list item.' },
   ];
 

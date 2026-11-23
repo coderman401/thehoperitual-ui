@@ -1,7 +1,7 @@
 <input
   #nativeInput
   class="kin-input__native"
-  [id]="'kin-input-' + label()"
+  [id]="inputId"
   [type]="type()"
   [placeholder]="placeholder() || label()"
   [disabled]="isDisabled()"
@@ -10,7 +10,8 @@
   (input)="onInput($event)"
   (focus)="onFocus($event)"
   (blur)="onBlur($event)"
-  [attr.aria-label]="label()"
+  [attr.aria-label]="label() || null"
+  [attr.aria-labelledby]="labelledBy()"
   [attr.aria-describedby]="ariaDescribedBy()"
   [attr.aria-invalid]="isInvalid() ? true : null"
 />

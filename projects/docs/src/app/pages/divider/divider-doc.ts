@@ -73,6 +73,10 @@ export class DividerDocComponent {
       description: 'Width (horizontal) or height (vertical) of the divider line.',
     },
     {
+      name: '--kin-divider-style',
+      description: 'Line style (solid, dashed or dotted). Set automatically by the dashed and dotted variants.',
+    },
+    {
       name: '--kin-divider-label-color',
       fallback: 'var(--kin-color-on-surface-variant)',
       description: 'Color of the label text.',

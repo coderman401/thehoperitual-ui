@@ -20,7 +20,7 @@
                 <p style="margin: 0; color: var(--kin-color-on-surface-variant); font-size: var(--font-size-sm);">View your profile details here.</p>
               </div>
             </ng-template>
-            <button kin-btn [kinDropdown]="myDropdown">Open Dropdown</button>
+            <button kinButton [kinDropdown]="myDropdown">Open Dropdown</button>
           </div>
         </div>
         <doc-code-block [code]="basicCode" language="html"></doc-code-block>
@@ -34,10 +34,10 @@
             <ng-template #posMenu>
               <div style="padding: 16px;">I am a dropdown</div>
             </ng-template>
-            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="top">Top</button>
-            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="bottom">Bottom (default)</button>
-            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="left">Left</button>
-            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="right">Right</button>
+            <button kinButton variant="outlined" [kinDropdown]="posMenu" position="top">Top</button>
+            <button kinButton variant="outlined" [kinDropdown]="posMenu" position="bottom">Bottom (default)</button>
+            <button kinButton variant="outlined" [kinDropdown]="posMenu" position="left">Left</button>
+            <button kinButton variant="outlined" [kinDropdown]="posMenu" position="right">Right</button>
           </div>
         </div>
         <doc-code-block [code]="positionsCode" language="html"></doc-code-block>
@@ -51,7 +51,7 @@
             <ng-template #hoverMenu>
               <div style="padding: 16px;">Hovered content!</div>
             </ng-template>
-            <button kin-btn variant="secondary" [kinDropdown]="hoverMenu" trigger="hover">Hover me</button>
+            <button kinButton color="secondary" [kinDropdown]="hoverMenu" trigger="hover">Hover me</button>
           </div>
         </div>
         <doc-code-block [code]="hoverCode" language="html"></doc-code-block>

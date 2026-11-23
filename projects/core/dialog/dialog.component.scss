@@ -8,10 +8,10 @@
 // Dialog-specific: outlet styling (border-radius + animation)
 .kin-dialog-container .kin-dialog-outlet {
   border-radius: var(--kin-dialog-border-radius);
-  
+
   // Animation
   opacity: 0;
-  transform: scale(0.8) translateY(10px);
+  transform: scale(0.94) translateY(var(--space-2));
   transition-duration: var(--enter-duration, var(--kin-dialog-enter-duration, 200ms));
   transition-property: opacity, transform;
   transition-timing-function: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
@@ -24,7 +24,7 @@
 
 .kin-dialog--closing .kin-dialog-outlet {
   opacity: 0;
-  transform: scale(0.8) translateY(10px);
+  transform: scale(0.94) translateY(var(--space-2));
   transition-duration: var(--exit-duration, var(--duration-base, 200ms));
 }
 
