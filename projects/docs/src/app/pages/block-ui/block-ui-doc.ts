@@ -156,7 +156,7 @@ export class BlockUIDocComponent {
     <div kinBlockContent class="status-overlay status-overlay--premium">
       <span class="material-symbols-rounded status-overlay__icon" aria-hidden="true">workspace_premium</span>
       <strong class="status-overlay__title">Members Only</strong>
-      <p class="status-overlay__desc">Upgrade your plan to unlock</p>
+      <p class="status-overlay__desc">Available on the Pro plan</p>
       <button kin-button size="sm">Upgrade Plan</button>
     </div>
   </kin-block-ui>

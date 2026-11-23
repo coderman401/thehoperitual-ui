@@ -1,5 +1,104 @@
+// Below this width the sidebar becomes a drawer opened from the top bar.
+$doc-drawer-breakpoint: 56rem;
+$doc-topbar-height: 3.5rem;
+
 .doc-main {
   flex: 1;
-  margin-inline-start: 260px;
+  margin-inline-start: 16.25rem;
   min-height: 100vh;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.doc-skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 200;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-base);
+  background: var(--kin-color-primary);
+  color: var(--kin-color-on-primary);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+    outline: 2px solid var(--kin-color-on-surface);
+    outline-offset: 2px;
+  }
+}
+
+.doc-topbar,
+.doc-backdrop {
+  display: none;
+}
+
+@media (max-width: $doc-drawer-breakpoint) {
+  .doc-main {
+    margin-inline-start: 0;
+    min-height: calc(100vh - #{$doc-topbar-height});
+  }
+
+  .doc-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: $doc-topbar-height;
+    padding: 0 var(--space-3);
+    background: var(--kin-color-surface);
+    border-bottom: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  }
+
+  .doc-topbar-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: var(--kin-border-width) solid transparent;
+    border-radius: var(--radius-base);
+    background: none;
+    color: var(--kin-color-on-surface);
+    cursor: pointer;
+
+    .material-symbols-rounded {
+      font-size: var(--font-size-2xl, 1.5rem);
+    }
+
+    &:hover {
+      background: var(--kin-color-surface-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--kin-color-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  .doc-topbar-title {
+    font-family: var(--font-family-display);
+    font-weight: var(--font-weight-display);
+    font-size: var(--font-size-md);
+    color: var(--kin-color-primary-text);
+    letter-spacing: var(--letter-spacing-display);
+  }
+
+  .doc-backdrop {
+    display: block;
+    position: fixed;
+    inset: $doc-topbar-height 0 0 0;
+    z-index: 90;
+    padding: 0;
+    border: 0;
+    background: color-mix(in srgb, var(--kin-color-scrim) 55%, transparent);
+    cursor: default;
+  }
 }

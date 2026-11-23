@@ -1,6 +1,7 @@
 <doc-page
   title="BlockUI"
   description="Blocks interaction with a specific element or the entire viewport. Supports a default lock icon, a status message, or fully custom projected content via the [kinBlockContent] directive."
+  usage="Use BlockUI to stop interaction with one region, or the whole page, while an action runs."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -145,7 +146,7 @@
                   <div kinBlockContent class="doc-status-overlay doc-status-overlay--premium">
                     <span class="material-symbols-rounded doc-status-overlay__icon" aria-hidden="true">workspace_premium</span>
                     <strong class="doc-status-overlay__title">Members Only</strong>
-                    <p class="doc-status-overlay__desc">Upgrade your plan to unlock</p>
+                    <p class="doc-status-overlay__desc">Available on the Pro plan</p>
                     <button kin-button size="sm">Upgrade Plan</button>
                   </div>
                 </kin-block-ui>

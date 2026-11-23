@@ -1,6 +1,7 @@
 <doc-page
   title="Input"
   description="Text input field with form field wrapping, floating labels, hints, and errors."
+  usage="Use an input for short free text. When the answer comes from a fixed set of options, use Select."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -40,14 +41,8 @@
           (<code>FormControl</code>).
         </p>
         <div
-          class="kin-doc-alert kin-doc-alert--warning"
-          style="
-            margin-top: 16px;
-            padding: 16px;
-            background: var(--kin-color-warning-container);
-            color: var(--kin-color-on-warning-container);
-            border-radius: 8px;
-          "
+          class="kin-doc-alert kin-doc-alert--warning doc-mt-4 doc-p-4 doc-surface-warning doc-on-warning doc-radius"
+         
         >
           <strong>Note:</strong> <code>kin-form-field</code> is strictly a visual wrapper and
           <strong>does not</strong> implement a value accessor. You must place all form bindings
@@ -56,14 +51,14 @@
           <code>&lt;kin-textarea&gt;</code> element.
         </div>
 
-        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm)">
+        <h3 class="doc-mt-6 doc-mb-2 doc-text-sm">
           Reactive Forms (FormControl)
         </h3>
         <div class="doc-example">
-          <div style="display: flex; flex-direction: column; gap: 16px; width: 100%">
-            <form
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full">
+            <form class="doc-flex doc-dir-col doc-gap-4 doc-maxw-400"
               [formGroup]="reactiveForm"
-              style="display: flex; flex-direction: column; gap: 16px; max-width: 400px"
+             
             >
               <kin-form-field label="Email">
                 <span kinPrefix class="material-symbols-rounded">mail</span>
@@ -96,7 +91,7 @@
                 </button>
               </kin-form-field>
             </form>
-            <p style="margin: 0; font-family: monospace">
+            <p class="doc-m-0 doc-mono">
               Form Value: {{ reactiveForm.value | json }}<br />
               Form Valid: {{ reactiveForm.valid }}
             </p>
@@ -104,38 +99,38 @@
         </div>
         <doc-code-block [code]="reactiveCode" language="typescript"></doc-code-block>
 
-        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm)">
+        <h3 class="doc-mt-6 doc-mb-2 doc-text-sm">
           Template-driven Forms (ngModel)
         </h3>
         <div class="doc-example">
           <div
-            class="doc-example-row"
-            style="flex-direction: column; align-items: flex-start; gap: 8px; width: 100%"
+            class="doc-example-row doc-dir-col doc-items-start doc-gap-2 doc-w-full"
+           
           >
-            <div style="max-width: 400px; width: 100%">
+            <div class="doc-maxw-400 doc-w-full">
               <kin-form-field label="Template Driven Input">
                 <kin-input [(ngModel)]="templateDrivenValue" placeholder="Type here..." />
                 <span kinInputHint>Bound with ngModel</span>
               </kin-form-field>
             </div>
-            <p style="margin: 0; font-family: monospace">
+            <p class="doc-m-0 doc-mono">
               Value: <strong>{{ templateDrivenValue }}</strong>
             </p>
           </div>
         </div>
         <doc-code-block [code]="templateDrivenCode" language="html"></doc-code-block>
 
-        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-sm)">
+        <h3 class="doc-mt-6 doc-mb-2 doc-text-sm">
           Signal-driven (@angular/forms/signals model binding)
         </h3>
         <div class="doc-example">
-          <div style="display: flex; flex-direction: column; gap: 16px; width: 100%">
-            <div style="max-width: 400px; width: 100%">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full">
+            <div class="doc-maxw-400 doc-w-full">
               <kin-form-field label="Signal Bound Input">
                 <kin-input [formField]="signalForm.username" placeholder="Type here..." />
               </kin-form-field>
             </div>
-            <p style="margin: 0; font-family: monospace">
+            <p class="doc-m-0 doc-mono">
               Value: <strong>{{ signalForm().value() | json }}</strong>
             </p>
           </div>
@@ -177,29 +172,24 @@
       <section class="doc-section">
         <h2 class="doc-section-title">API Reference</h2>
 
-        <h3 style="margin-top: 16px; margin-bottom: 8px; font-size: var(--font-size-md)">
+        <h3 class="doc-mt-4 doc-mb-2 doc-text-md">
           kin-input
         </h3>
         <doc-api-table label="Input Properties" [properties]="inputApi"></doc-api-table>
 
-        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-md)">
+        <h3 class="doc-mt-6 doc-mb-2 doc-text-md">
           kin-form-field
         </h3>
         <doc-api-table label="Form Field Properties" [properties]="formFieldApi"></doc-api-table>
 
-        <h3 style="margin-top: 24px; margin-bottom: 8px; font-size: var(--font-size-md)">
+        <h3 class="doc-mt-6 doc-mb-2 doc-text-md">
           Form Field Directives
         </h3>
-        <p
-          style="
-            font-size: var(--font-size-sm);
-            color: var(--kin-color-on-surface-variant);
-            margin-bottom: 12px;
-            line-height: 1.5;
-          "
+        <p class="doc-text-sm doc-text-muted doc-mb-3 doc-leading-normal"
+         
         >
           These structural directives are used exclusively inside <code>kin-form-field</code> to
-          project rich content directly into the form field architecture. Because they are projected
+          project content directly into the form field architecture. Because they are projected
           into specific slots, they automatically integrate with ARIA descriptions, focus states,
           and error styling.
         </p>

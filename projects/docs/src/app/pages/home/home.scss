@@ -144,8 +144,14 @@
   }
 }
 
+// The sidebar takes 16rem of the viewport, so the two-column hero needs more room than 56rem.
+@media (max-width: 72rem) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 56rem) {
-  .home-hero,
   .home-principle-list {
     grid-template-columns: 1fr;
   }

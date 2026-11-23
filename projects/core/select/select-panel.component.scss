@@ -1,5 +1,11 @@
 @use '../tokens/mixins' as m;
 
+// The host is an inline custom element; opt in to filling the overlay pane (the trigger width).
+.kin-select-panel-host--full {
+  display: block;
+  width: 100%;
+}
+
 .kin-select-panel {
   background: var(--kin-select-panel-background);
   border: var(--kin-floating-border);

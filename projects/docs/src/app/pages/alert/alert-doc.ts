@@ -95,7 +95,7 @@ export class AlertDocComponent {
 
   dynamicCode = `@if (showAlert()) {
   <kin-alert color="primary" title="Dynamic Alert" [dismissible]="true" (dismissed)="showAlert.set(false)">
-    This alert animates elegantly when entering and exiting the view!
+    This alert fades in and out when it is shown or dismissed.
   </kin-alert>
 }
 

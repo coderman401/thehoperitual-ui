@@ -1,6 +1,7 @@
 <doc-page
   title="Chip"
   description="Compact elements for tags, filters, choices, and status indicators."
+  usage="Use a chip for a compact choice or filter that people can select. For read-only status, use Badge."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -16,7 +17,7 @@
           true, they fill with a solid background.
         </p>
         <div class="doc-example">
-          <div class="doc-example-row" style="flex-wrap: wrap">
+          <div class="doc-example-row doc-wrap">
             <kin-chip color="neutral">Neutral</kin-chip>
             <kin-chip color="primary">Primary</kin-chip>
             <kin-chip color="secondary">Secondary</kin-chip>
@@ -35,7 +36,7 @@
           toggle the pill shape using <code>[rounded]="false"</code>.
         </p>
         <div class="doc-example">
-          <div class="doc-example-row" style="flex-wrap: wrap; align-items: center">
+          <div class="doc-example-row doc-wrap doc-items-center">
             <kin-chip size="sm">Small Tag</kin-chip>
             <kin-chip size="md">Medium Tag</kin-chip>
             <kin-chip [rounded]="false">Sharp Corners</kin-chip>

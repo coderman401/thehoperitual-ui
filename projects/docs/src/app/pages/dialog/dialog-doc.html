@@ -1,6 +1,7 @@
 <doc-page
   title="Dialog"
-  description="A service-based dialog component for presenting highly customizable content on top of the application."
+  description="A service-based dialog component for presenting custom content on top of the application."
+  usage="Use a dialog for a task that needs focused input on top of the page. For a quick yes or no, use Confirm Dialog."
 >
   <kin-tabs>
     <kin-tab-list [(selectedTab)]="activeTab">
@@ -9,12 +10,6 @@
     </kin-tab-list>
 
     <kin-tab-panel value="overview">
-      <doc-import-block
-        importPath="@kinetic-ui/core/dialog"
-        importComponent="KinDialog, KinDialogRef, KIN_DIALOG_DATA"
-      >
-      </doc-import-block>
-
       <!-- ── Basic Usage ─────────────────────────────────────────────────── -->
       <section class="doc-section">
         <h2 class="doc-section-title">Basic Usage</h2>
@@ -26,7 +21,7 @@
             <button kin-button (click)="openBasic()">Open Basic Dialog</button>
           </div>
           @if (lastResult()) {
-            <p style="margin-top: 16px; font-size: 14px;"><strong>Result:</strong> {{ lastResult() }}</p>
+            <p class="doc-mt-4 doc-text-sm"><strong>Result:</strong> {{ lastResult() }}</p>
           }
         </div>
         <doc-code-block [code]="basicCode" language="typescript"></doc-code-block>
@@ -86,6 +81,12 @@
     </kin-tab-panel>
 
     <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/dialog"
+        importComponent="KinDialog, KinDialogRef, KIN_DIALOG_DATA"
+      >
+      </doc-import-block>
+
       <section class="doc-section">
         <h2 class="doc-section-title">API Reference</h2>
 

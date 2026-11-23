@@ -9,16 +9,17 @@ import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-tabl
 import { KinSelectComponent, KinSelectOptionComponent, KinSelectOptionGroupComponent } from '@kinetic-ui/core/select';
 import { FormFieldComponent } from '@kinetic-ui/core/input';
 import { FormsModule } from '@angular/forms';
+import { BindingCodeComponent, BindingSnippets } from '../../shared/binding-code/binding-code';
 import { KinPrefix } from '@kinetic-ui/core/input';
 
 @Component({
   selector: 'doc-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DocPageComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, 
-    KinTabPanelComponent, CodeBlockComponent, ApiTableComponent, ImportBlockComponent, 
+    DocPageComponent, KinTabsComponent, KinTabListComponent, KinTabComponent,
+    KinTabPanelComponent, CodeBlockComponent, ApiTableComponent, ImportBlockComponent,
     DocCssTokenTableComponent, KinSelectComponent, KinSelectOptionComponent, KinSelectOptionGroupComponent,
-    FormFieldComponent, FormsModule, KinPrefix, JsonPipe
+    FormFieldComponent, FormsModule, KinPrefix, JsonPipe, BindingCodeComponent
   ],
   templateUrl: './select-doc.html',
 })
@@ -27,6 +28,7 @@ export class SelectDocComponent {
 
   singleValue = signal<string>('pizza');
   multiValue = signal<string[]>(['pizza', 'burger']);
+  fullWidthValue = signal<string>('pizza');
 
   selectInputs: ApiProperty[] = [
     {
@@ -46,6 +48,12 @@ export class SelectDocComponent {
       type: 'boolean',
       default: 'false',
       description: 'Shows a search input inside the dropdown panel.',
+    },
+    {
+      name: 'panelFullWidth',
+      type: 'boolean',
+      default: 'false',
+      description: 'Stretches the options panel to the full width of the select trigger.',
     },
     {
       name: 'disabled',
@@ -87,6 +95,47 @@ export class SelectDocComponent {
     { name: '--kin-select-option-hover-background', fallback: 'var(--kin-color-surface-hover)', description: 'Option hover background.' },
     { name: '--kin-select-option-selected-background', fallback: 'var(--kin-color-surface-active)', description: 'Option selected background.' },
   ];
+
+  bindingSnippets: BindingSnippets = {
+    templateDriven: `// imports: [FormsModule, KinSelectComponent, KinSelectOptionComponent]
+food = signal('pizza');
+
+<kin-select [(ngModel)]="food">
+  <kin-select-option value="pizza" label="Pizza">Pizza</kin-select-option>
+  <kin-select-option value="taco" label="Taco">Taco</kin-select-option>
+</kin-select>`,
+    reactive: `// imports: [ReactiveFormsModule, KinSelectComponent, KinSelectOptionComponent]
+readonly food = new FormControl('pizza');
+
+<kin-select [formControl]="food">
+  <kin-select-option value="pizza" label="Pizza">Pizza</kin-select-option>
+  <kin-select-option value="taco" label="Taco">Taco</kin-select-option>
+</kin-select>`,
+    signalForms: `// imports: [FormField, KinSelectComponent, KinSelectOptionComponent]
+import { form, FormField } from '@angular/forms/signals';
+
+readonly orderModel = signal({ food: 'pizza' });
+readonly orderForm = form(this.orderModel);
+
+<kin-select [formField]="orderForm.food">
+  <kin-select-option value="pizza" label="Pizza">Pizza</kin-select-option>
+  <kin-select-option value="taco" label="Taco">Taco</kin-select-option>
+</kin-select>`,
+    signalModel: `// imports: [KinSelectComponent, KinSelectOptionComponent]
+food = signal('pizza');
+
+<kin-select [(value)]="food">
+  <kin-select-option value="pizza" label="Pizza">Pizza</kin-select-option>
+  <kin-select-option value="taco" label="Taco">Taco</kin-select-option>
+</kin-select>`,
+  };
+
+  fullWidthCode = `<kin-form-field label="Favorite Food">
+  <kin-select [(ngModel)]="food" [panelFullWidth]="true">
+    <kin-select-option value="pizza" label="Pizza">Pizza</kin-select-option>
+    <kin-select-option value="burger" label="Burger">Burger</kin-select-option>
+  </kin-select>
+</kin-form-field>`;
 
   basicCode = `<kin-form-field label="Favorite Food">
   <kin-select [(ngModel)]="singleValue">

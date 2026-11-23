@@ -7,8 +7,26 @@
     </div>
   </div>
 
+  <div class="sidebar-filter">
+    <input
+      type="search"
+      class="sidebar-filter-input"
+      placeholder="Filter pages"
+      aria-label="Filter pages"
+      autocomplete="off"
+      [value]="query()"
+      (input)="onFilter($event)"
+      (keydown.enter)="openFirstMatch()"
+    />
+    <p class="sidebar-filter-status" role="status">
+      @if (query().trim()) {
+        {{ resultCount() === 0 ? 'No pages match "' + query().trim() + '".' : resultCount() + (resultCount() === 1 ? ' page' : ' pages') }}
+      }
+    </p>
+  </div>
+
   <nav class="sidebar-nav" aria-label="Documentation navigation">
-    @for (group of navGroups; track group.label) {
+    @for (group of navGroups(); track group.label) {
       <div class="sidebar-group">
         <span class="sidebar-group-label">{{ group.label }}</span>
         <ul class="sidebar-group-list">
@@ -23,7 +41,7 @@
                 @if (item.icon) {
                   <span class="material-symbols-rounded sidebar-link-icon">{{ item.icon }}</span>
                 }
-                <span class="siderbar-link-text">{{ item.label }}</span>
+                <span class="sidebar-link-text">{{ item.label }}</span>
                 @if (item.isNew) {
                   <kin-badge class="sidebar-link-badge" text="New" size="sm" color="primary" [rounded]="false"></kin-badge>
                 }
@@ -36,10 +54,9 @@
   </nav>
 
   <div class="sidebar-footer">
-    <label class="sidebar-theme-label" for="color-theme">Colour theme</label>
     <select
-      id="color-theme"
       class="theme-select"
+      aria-label="Colour theme"
       (change)="changeTheme($event)"
     >
       @for (preset of theme.presets; track preset.value) {
@@ -57,7 +74,6 @@
       [attr.aria-label]="'Switch to ' + (theme.isDark() ? 'light' : 'dark') + ' mode'"
     >
       <span class="material-symbols-rounded" aria-hidden="true">{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</span>
-      {{ theme.isDark() ? 'Light mode' : 'Dark mode' }}
     </button>
   </div>
 </aside>

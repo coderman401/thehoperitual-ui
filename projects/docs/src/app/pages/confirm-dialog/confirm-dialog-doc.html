@@ -1,6 +1,7 @@
 <doc-page
   title="Confirm Dialog"
   description="A specialized component intended to be used with KinDialog to request user confirmation."
+  usage="Use a confirm dialog before an action that is hard to undo, such as deleting. For anything that needs a form, use Dialog."
 >
   <kin-tabs>
     <kin-tab-list [(selectedTab)]="activeTab">
@@ -9,12 +10,6 @@
     </kin-tab-list>
 
     <kin-tab-panel value="overview">
-      <doc-import-block
-        importPath="@kinetic-ui/core/confirm-dialog"
-        importComponent="KinConfirmDialog, KinConfirmDialogData"
-      >
-      </doc-import-block>
-
       <section class="doc-section">
         <h2 class="doc-section-title">Danger Action (Default)</h2>
         <p>By default, if you don't override the <code>iconColor</code>, it defaults to danger, useful for destructive actions.</p>
@@ -45,6 +40,12 @@
     </kin-tab-panel>
 
     <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/confirm-dialog"
+        importComponent="KinConfirmDialog, KinConfirmDialogData"
+      >
+      </doc-import-block>
+
       <section class="doc-section">
         <h2 class="doc-section-title">API Reference</h2>
 

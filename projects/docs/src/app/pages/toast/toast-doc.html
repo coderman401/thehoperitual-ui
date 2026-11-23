@@ -1,4 +1,6 @@
-<doc-page title="Toast" description="A programmatic service for displaying stackable, non-intrusive notifications globally.">
+<doc-page title="Toast" description="A programmatic service for displaying stackable, non-intrusive notifications globally."
+  usage="Use a toast for a short confirmation that disappears by itself, such as saving. For a message people must act on, use Alert."
+>
 
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -14,7 +16,7 @@
         <p>Click the buttons below to trigger toast notifications. Hover the stack to expand, and notice the timer pauses while hovering.</p>
 
         <div class="doc-example">
-          <div class="doc-example-row" style="flex-wrap: wrap;">
+          <div class="doc-example-row doc-wrap">
             <button kinButton color="success" (click)="triggerSuccess()">Success</button>
             <button kinButton color="danger" (click)="triggerError()">Error (Infinite)</button>
             <button kinButton color="secondary" (click)="triggerInfo()">Info</button>
@@ -32,7 +34,7 @@
         <p>Toasts enter with a slide animation based on position: top positions slide from above, bottom positions slide from below.</p>
 
         <div class="doc-example">
-          <div class="doc-example-row" style="flex-wrap: wrap;">
+          <div class="doc-example-row doc-wrap">
             <button kinButton variant="outlined" (click)="triggerTopLeft()">Top Left</button>
             <button kinButton variant="outlined" (click)="triggerTopCenter()">Top Center</button>
             <button kinButton variant="outlined" (click)="triggerSuccess()">Top Right (Default)</button>
@@ -51,7 +53,7 @@
         <p>In <strong>expanded</strong> mode, all toasts are always visible and laid out vertically.</p>
 
         <div class="doc-example">
-          <div class="doc-example-row" style="flex-wrap: wrap;">
+          <div class="doc-example-row doc-wrap">
             <button kinButton color="primary" (click)="triggerStackedBurst()">Burst 5 Stacked (Top Right)</button>
             <button kinButton color="secondary" (click)="triggerExpandedBurst()">Burst 3 Expanded (Bottom Right)</button>
           </div>

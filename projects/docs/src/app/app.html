@@ -1,4 +1,26 @@
-<doc-sidebar></doc-sidebar>
-<main class="doc-main">
+<a class="doc-skip-link" href="#doc-content" (click)="skipToContent($event)">Skip to content</a>
+
+<header class="doc-topbar">
+  <button
+    #menuButton
+    type="button"
+    class="doc-topbar-menu"
+    aria-label="Navigation menu"
+    aria-controls="doc-sidebar"
+    [attr.aria-expanded]="navOpen()"
+    (click)="toggleNav()"
+  >
+    <span class="material-symbols-rounded" aria-hidden="true">{{ navOpen() ? 'close' : 'menu' }}</span>
+  </button>
+  <span class="doc-topbar-title">Kinetic UI</span>
+</header>
+
+<doc-sidebar id="doc-sidebar" [class.doc-sidebar-open]="navOpen()"></doc-sidebar>
+
+@if (navOpen()) {
+  <button type="button" class="doc-backdrop" tabindex="-1" aria-label="Close navigation" (click)="closeNav()"></button>
+}
+
+<main id="doc-content" class="doc-main" tabindex="-1">
   <router-outlet></router-outlet>
 </main>

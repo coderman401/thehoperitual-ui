@@ -1,6 +1,7 @@
 <doc-page
   title="Select"
   description="A form control that allows users to select one or multiple options from a dropdown menu, fully integrated with form-field."
+  usage="Use select to pick from a list of options in a form. For two or three options, Radio shows them all at once."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -11,50 +12,88 @@
     <kin-tab-panel value="overview">
       <section class="doc-section">
         <h2 class="doc-section-title">Basic Usage</h2>
-        <p>Use <code>&lt;kin-select&gt;</code> inside a <code>&lt;kin-form-field&gt;</code> just like an input.</p>
+        <p>
+          Use <code>&lt;kin-select&gt;</code> inside a <code>&lt;kin-form-field&gt;</code> just like
+          an input.
+        </p>
         <div class="doc-example">
-          <div class="doc-example-row doc-example-align-start" style="width: 100%;">
-            <kin-form-field label="Favorite Food" style="width: 250px;">
+          <div class="doc-example-row doc-example-align-start doc-w-full">
+            <kin-form-field class="doc-w-250" label="Favorite Food">
               <kin-select [(ngModel)]="singleValue">
-                <kin-select-option value="pizza" label="Pizza">
-                  🍕 Pizza
-                </kin-select-option>
-                <kin-select-option value="burger" label="Burger">
-                  🍔 Burger
-                </kin-select-option>
-                <kin-select-option value="taco" label="Taco">
-                  🌮 Taco
-                </kin-select-option>
+                <kin-select-option value="pizza" label="Pizza"> 🍕 Pizza </kin-select-option>
+                <kin-select-option value="burger" label="Burger"> 🍔 Burger </kin-select-option>
+                <kin-select-option value="taco" label="Taco"> 🌮 Taco </kin-select-option>
               </kin-select>
             </kin-form-field>
           </div>
-          <p class="doc-value-muted" style="margin-top: 16px;">Value: <strong>{{ singleValue() }}</strong></p>
+          <p class="doc-value-muted doc-mt-4">
+            Value: <strong>{{ singleValue() }}</strong>
+          </p>
         </div>
         <doc-code-block [code]="basicCode" language="html"></doc-code-block>
       </section>
 
       <section class="doc-section">
         <h2 class="doc-section-title">Multi-Select with Search & Groups</h2>
-        <p>Set <code>mode="multi"</code> to allow multiple selections. You can also add a search bar via <code>searchable="true"</code> and group options with <code>&lt;kin-select-option-group&gt;</code>.</p>
+        <p>
+          Set <code>mode="multi"</code> to allow multiple selections. You can also add a search bar
+          via <code>searchable="true"</code> and group options with
+          <code>&lt;kin-select-option-group&gt;</code>.
+        </p>
         <div class="doc-example">
-          <div class="doc-example-row doc-example-align-start" style="width: 100%;">
-            <kin-form-field label="Toppings" style="width: 250px;">
+          <div class="doc-example-row doc-example-align-start doc-w-full">
+            <kin-form-field class="doc-w-250" label="Toppings">
               <span kinPrefix class="material-symbols-rounded">restaurant_menu</span>
               <kin-select mode="multi" [(ngModel)]="multiValue" [searchable]="true">
                 <kin-select-option-group label="Meats">
-                  <kin-select-option value="pepperoni" label="Pepperoni">Pepperoni</kin-select-option>
+                  <kin-select-option value="pepperoni" label="Pepperoni"
+                    >Pepperoni</kin-select-option
+                  >
                   <kin-select-option value="sausage" label="Sausage">Sausage</kin-select-option>
                 </kin-select-option-group>
                 <kin-select-option-group label="Veggies">
-                  <kin-select-option value="mushrooms" label="Mushrooms">Mushrooms</kin-select-option>
+                  <kin-select-option value="mushrooms" label="Mushrooms"
+                    >Mushrooms</kin-select-option
+                  >
                   <kin-select-option value="onions" label="Onions">Onions</kin-select-option>
                 </kin-select-option-group>
               </kin-select>
             </kin-form-field>
           </div>
-          <p class="doc-value-muted" style="margin-top: 16px;">Value: <strong>{{ multiValue() | json }}</strong></p>
+          <p class="doc-value-muted doc-mt-4">
+            Value: <strong>{{ multiValue() | json }}</strong>
+          </p>
         </div>
         <doc-code-block [code]="multiCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Full-Width Panel</h2>
+        <p>
+          By default the options panel sizes to its content. Set
+          <code>[panelFullWidth]="true"</code> to make it match the width of the select.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row doc-example-align-start">
+            <kin-form-field label="Favorite Food" class="doc-select-field">
+              <kin-select [(ngModel)]="fullWidthValue" [panelFullWidth]="true">
+                <kin-select-option value="pizza" label="Pizza">🍕 Pizza</kin-select-option>
+                <kin-select-option value="burger" label="Burger">🍔 Burger</kin-select-option>
+                <kin-select-option value="taco" label="Taco">🌮 Taco</kin-select-option>
+              </kin-select>
+            </kin-form-field>
+          </div>
+        </div>
+        <doc-code-block [code]="fullWidthCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Binding the value</h2>
+        <p>
+          Select works with template-driven forms, reactive forms, signal forms and plain signal
+          binding. Pick the one your form already uses.
+        </p>
+        <doc-binding-code [snippets]="bindingSnippets"></doc-binding-code>
       </section>
     </kin-tab-panel>
 

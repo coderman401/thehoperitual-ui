@@ -67,6 +67,8 @@ export class KinSelectComponent extends KinFormControl<any | any[]> implements K
   readonly placeholder = input<string>('Select an option');
   readonly disabled = input<boolean>(false);
   readonly searchable = input<boolean>(false);
+  /** Stretches the options panel to the width of the select trigger. */
+  readonly panelFullWidth = input<boolean>(false);
   /** Accessible name when the select is not inside a labelled form field. */
   readonly ariaLabel = input<string>('', { alias: 'aria-label' });
 
@@ -229,6 +231,7 @@ export class KinSelectComponent extends KinFormControl<any | any[]> implements K
 
     this.componentRef.setInput('templateRef', this.optionsTemplate());
     this.componentRef.setInput('searchable', this.searchable());
+    this.componentRef.setInput('fullWidth', this.panelFullWidth());
     this.componentRef.instance.startEnterAnimation();
 
     // Listen to search changes if needed (to filter options)

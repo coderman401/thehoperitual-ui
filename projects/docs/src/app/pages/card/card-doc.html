@@ -1,4 +1,6 @@
-<doc-page title="Card" description="Surface container for grouping related content.">
+<doc-page title="Card" description="Surface container for grouping related content."
+  usage="Use a card to group related content and actions about one thing, such as a product or a person."
+>
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
       <button kin-tab value="overview">Overview</button>
@@ -129,10 +131,10 @@
         <div class="doc-example">
           <div class="doc-example-row">
             <kin-card variant="elevated" padding="none" radius="xs" class="doc-card-demo">
-              <p style="margin: 0; padding: 12px">No padding, sharp corners (xs)</p>
+              <p class="doc-m-0 doc-p-3">No padding, sharp corners (xs)</p>
             </kin-card>
             <kin-card variant="elevated" padding="lg" radius="xl" class="doc-card-demo">
-              <p style="margin: 0">Large padding, rounded corners (xl)</p>
+              <p class="doc-m-0">Large padding, rounded corners (xl)</p>
             </kin-card>
           </div>
         </div>

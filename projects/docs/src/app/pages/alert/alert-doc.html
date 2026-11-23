@@ -1,4 +1,6 @@
-<doc-page title="Alert" description="Inline messages for communicating state, feedback, and important information.">
+<doc-page title="Alert" description="Inline messages for communicating state, feedback, and important information."
+  usage="Use an alert for a message that stays on the page until it is dealt with. For a message that disappears by itself, use Toast."
+>
 
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -50,11 +52,11 @@
           @if (showDynamicAlert()) {
           <kin-alert color="primary" title="Dynamic Alert" [dismissible]="true"
             (dismissed)="showDynamicAlert.set(false)">
-            This alert animates elegantly when entering and exiting the view!
+            This alert fades in and out when it is shown or dismissed.
           </kin-alert>
           }
 
-          <div style="margin-top: 10px; display: flex; justify-content: flex-start;">
+          <div class="doc-mt-3 doc-flex doc-justify-start">
             <button kin-button variant="outlined" (click)="showDynamicAlert.set(true)"
               [disabled]="showDynamicAlert()">Show Alert</button>
           </div>

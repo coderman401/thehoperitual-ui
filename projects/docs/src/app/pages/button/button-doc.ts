@@ -34,7 +34,7 @@ export class ButtonDocComponent {
     },
     {
       name: 'color',
-      type: "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'neutral'",
+      type: "'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger' | 'neutral'",
       default: "'primary'",
       description: 'The semantic color palette.',
     },
@@ -76,10 +76,15 @@ export class ButtonDocComponent {
     },
   ];
 
-  basicCode = `<button kinButton color="primary">Primary</button>
+  basicCode = `<!-- variant: raised (default) | filled | outlined | text | link | icon -->
+<!-- color: primary (default) | secondary | info | success | danger | warning | neutral -->
+<button kinButton>Save</button>
 <button kinButton variant="filled" color="secondary">Filled</button>
 <button kinButton variant="outlined" color="success">Outlined</button>
-<button kinButton variant="text" color="danger">Text</button>`;
+<button kinButton variant="text" color="danger">Text</button>
+<button kinButton variant="icon" aria-label="Add">
+  <span class="material-symbols-rounded">add</span>
+</button>`;
 
   customizationCode = `<button kinButton [fullWidth]="true">Full Width</button>
 <button kinButton [roundCorner]="true">Round Corner</button>`;

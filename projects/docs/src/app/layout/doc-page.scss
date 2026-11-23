@@ -1,7 +1,143 @@
 .doc-page {
   display: block;
-  max-width: 56rem;
+  max-width: 74rem;
   padding: var(--space-9) var(--space-7);
+
+  @media (max-width: 56rem) {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+}
+
+.doc-page-header,
+.doc-page-body {
+  max-width: 52rem;
+}
+
+// ── Sticky Overview / API tabs ─────────────────────────────────────────────
+// Only the page-level tab list sticks; tab lists nested in examples scroll normally.
+.doc-page-content > kin-tabs > kin-tab-list {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--kin-color-background);
+}
+
+@media (max-width: 56rem) {
+  .doc-page-content > kin-tabs > kin-tab-list {
+    top: 3.5rem;
+  }
+
+  .doc-section-title {
+    scroll-margin-top: 7rem;
+  }
+}
+
+// ── Previous / next ────────────────────────────────────────────────────────
+.doc-pager {
+  display: flex;
+  max-width: 52rem;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.doc-pager-link {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: var(--kin-border-width) solid var(--kin-color-outline-variant);
+  border-radius: var(--radius-base);
+  color: var(--kin-color-on-surface);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--kin-color-surface-hover);
+    border-color: var(--kin-color-outline);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--kin-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.doc-pager-next {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.doc-pager-direction {
+  font-size: var(--font-size-xs);
+  color: var(--kin-color-on-surface-variant);
+}
+
+.doc-pager-title {
+  font-weight: var(--font-weight-bold);
+}
+
+// ── On this page ───────────────────────────────────────────────────────────
+// Only shown where there is room beside the content.
+.doc-toc {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .doc-page-body {
+    display: grid;
+    grid-template-columns: minmax(0, 52rem) 11rem;
+    column-gap: var(--space-8);
+    max-width: none;
+  }
+
+  .doc-toc {
+    display: block;
+    position: sticky;
+    top: var(--space-9);
+    align-self: start;
+    max-height: calc(100vh - var(--space-9) * 2);
+    overflow-y: auto;
+  }
+}
+
+.doc-toc-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--kin-color-on-surface-variant);
+}
+
+.doc-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-inline-start: var(--kin-hairline) solid var(--kin-color-outline-variant);
+}
+
+.doc-toc-link {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  margin-inline-start: calc(var(--kin-hairline) * -1);
+  border-inline-start: 2px solid transparent;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: var(--kin-color-on-surface-variant);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--kin-color-on-surface);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--kin-color-primary);
+    outline-offset: 2px;
+  }
+
+  &[aria-current='location'] {
+    border-inline-start-color: var(--kin-color-primary);
+    color: var(--kin-color-primary-contrast);
+    font-weight: var(--font-weight-bold);
+  }
 }
 
 
@@ -18,6 +154,13 @@
 .doc-page-description {
   margin: 0 0 var(--space-4, 16px) 0;
   font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+  color: var(--kin-color-on-surface-variant);
+}
+
+.doc-page-usage {
+  margin: 0 0 var(--space-4, 16px) 0;
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-relaxed);
   color: var(--kin-color-on-surface-variant);
 }
@@ -50,6 +193,9 @@
 
 .doc-section-title {
   margin: 0;
+  scroll-margin-top: 4.5rem;
+  padding-top: var(--space-6);
+  border-top: var(--kin-hairline) solid var(--kin-color-outline-variant);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-display);
   line-height: var(--line-height-tight);
@@ -72,6 +218,10 @@
 
   &.no-wrap {
     flex-wrap: nowrap;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
   }
 }
 
@@ -101,7 +251,10 @@
     border-radius: var(--radius-inner);
     background: var(--kin-color-surface-muted);
     color: var(--kin-color-on-surface);
+    font-family: var(--font-family-mono, 'SF Mono', 'Fira Code', ui-monospace, monospace);
     font-size: 0.875em;
+    letter-spacing: 0;
+    word-spacing: 0;
   }
 }
 
@@ -281,12 +434,9 @@
 // ── Product grid (3-column layout for overlay variants) ───────────────────
 .doc-product-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  // Columns fit the room available (the sidebar takes a share of the viewport), so no breakpoint is needed.
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: var(--space-5);
-
-  @media (max-width: 680px) {
-    grid-template-columns: 1fr;
-  }
 
   &__label {
     margin: 0 0 var(--space-2) 0;
@@ -384,4 +534,64 @@
 
 .doc-list-item {
   margin-bottom: var(--space-2);
+}
+
+// ── Layout utilities for doc examples ──────────────────────────────────────
+// Used by example markup in place of inline styles.
+.doc-page {
+  .doc-flex { display: flex; }
+  .doc-dir-col { flex-direction: column; }
+  .doc-wrap { flex-wrap: wrap; }
+  .doc-items-center { align-items: center; }
+  .doc-items-start { align-items: flex-start; }
+  .doc-justify-start { justify-content: flex-start; }
+
+  .doc-gap-2 { gap: var(--space-2); }
+  .doc-gap-4 { gap: var(--space-4); }
+  .doc-gap-7 { gap: var(--space-7); }
+  .doc-gap-8 { gap: var(--space-8); }
+
+  .doc-m-0 { margin: 0; }
+  .doc-m-0-mb-2 { margin: 0 0 var(--space-2); }
+  .doc-mt-0 { margin-top: 0; }
+  .doc-mt-2 { margin-top: var(--space-2); }
+  .doc-mt-3 { margin-top: var(--space-3); }
+  .doc-mt-4 { margin-top: var(--space-4); }
+  .doc-mt-6 { margin-top: var(--space-6); }
+  .doc-mt-7 { margin-top: var(--space-7); }
+  .doc-mb-0 { margin-bottom: 0; }
+  .doc-mb-2 { margin-bottom: var(--space-2); }
+  .doc-mb-3 { margin-bottom: var(--space-3); }
+  .doc-mb-4 { margin-bottom: var(--space-4); }
+  .doc-p-3 { padding: var(--space-3); }
+  .doc-p-4 { padding: var(--space-4); }
+
+  .doc-w-full { width: 100%; }
+  .doc-w-250 { width: 15.625rem; }
+  .doc-w-300 { width: 18.75rem; }
+  .doc-maxw-400 { max-width: 25rem; }
+  .doc-minw-200 { min-width: 12.5rem; }
+  .doc-select-field { width: 20rem; max-width: 100%; }
+
+  .doc-text-sm { font-size: var(--font-size-sm); }
+  .doc-text-md { font-size: var(--font-size-md); }
+  .doc-icon-20 { font-size: 1.25rem; }
+  .doc-icon-28 { font-size: 1.75rem; }
+  .doc-icon-40 { font-size: 2.5rem; }
+  .doc-weight-bold { font-weight: var(--font-weight-bold); }
+  .doc-leading-normal { line-height: var(--line-height-normal); }
+  .doc-mono { font-family: var(--font-family-mono, 'SF Mono', 'Fira Code', monospace); }
+  .doc-text-strong { color: var(--kin-color-on-surface); }
+  .doc-text-muted { color: var(--kin-color-on-surface-variant); }
+  .doc-text-primary { color: var(--kin-color-primary-text); }
+
+  .doc-surface-warning {
+    background: var(--kin-color-warning-container);
+    border-radius: var(--radius-base);
+  }
+  .doc-on-warning { color: var(--kin-color-on-warning-container); }
+  .doc-dashed-border { border: var(--kin-hairline) dashed var(--kin-color-outline-variant); }
+  .doc-border-top-none { border-top: none; }
+  .doc-radius { border-radius: var(--radius-base); }
+  .doc-radius-bottom { border-radius: 0 0 var(--radius-base) var(--radius-base); }
 }

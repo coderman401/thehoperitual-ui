@@ -1,6 +1,7 @@
 <doc-page
   title="BottomSheet"
   description="A panel that slides up from the bottom of the screen."
+  usage="Use a bottom sheet for actions or details that slide up from the bottom edge, mostly on small screens. For a focused task in the middle of the page, use Dialog."
 >
   <kin-tabs>
     <kin-tab-list [(selectedTab)]="activeTab">
@@ -9,12 +10,6 @@
     </kin-tab-list>
 
     <kin-tab-panel value="overview">
-      <doc-import-block
-        importPath="@kinetic-ui/core/bottomsheet"
-        importComponent="KinBottomSheet, KinBottomSheetRef, KIN_BOTTOMSHEET_DATA"
-      >
-      </doc-import-block>
-
       <!-- ── Basic Usage ─────────────────────────────────────────────────── -->
       <section class="doc-section">
         <h2 class="doc-section-title">Basic Usage</h2>
@@ -26,7 +21,7 @@
             <button kin-button (click)="openBasic()">Open Basic BottomSheet</button>
           </div>
           @if (lastResult()) {
-            <p style="margin-top: 16px; font-size: 14px;"><strong>Result:</strong> {{ lastResult() }}</p>
+            <p class="doc-mt-4 doc-text-sm"><strong>Result:</strong> {{ lastResult() }}</p>
           }
         </div>
         <doc-code-block [code]="basicCode" language="typescript"></doc-code-block>
@@ -81,6 +76,12 @@
     </kin-tab-panel>
 
     <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/bottomsheet"
+        importComponent="KinBottomSheet, KinBottomSheetRef, KIN_BOTTOMSHEET_DATA"
+      >
+      </doc-import-block>
+
       <section class="doc-section">
         <h2 class="doc-section-title">API Reference</h2>
 

@@ -14,6 +14,37 @@
   scrollbar-width: thin;
 }
 
+// Drawer mode: the app shell shows a top bar, and the sidebar slides in beneath it.
+// `visibility` keeps the closed drawer out of the tab order and the accessibility tree.
+@media (max-width: 56rem) {
+  .doc-sidebar {
+    top: 3.5rem;
+    height: calc(100dvh - 3.5rem);
+    width: min(16.25rem, 85vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      visibility 0s linear var(--duration-base);
+  }
+
+  .doc-sidebar-open {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .sidebar-brand {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-sidebar {
+    transition: none;
+  }
+}
+
 .sidebar-container {
   display: flex;
   flex-direction: column;
@@ -58,6 +89,37 @@
 }
 
 .sidebar-brand-version {
+  font-size: var(--font-size-xs);
+  color: var(--kin-color-on-surface-variant);
+}
+
+.sidebar-filter {
+  padding: var(--space-3) var(--space-3) 0;
+}
+
+.sidebar-filter-input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-base);
+  border: var(--kin-border-width) solid var(--kin-color-outline);
+  background: var(--kin-color-surface);
+  color: var(--kin-color-on-surface);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+
+  &::placeholder {
+    color: var(--kin-color-on-surface-variant);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--kin-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.sidebar-filter-status {
+  min-height: 1.25rem;
+  margin: var(--space-1) var(--space-3) 0;
   font-size: var(--font-size-xs);
   color: var(--kin-color-on-surface-variant);
 }
@@ -107,6 +169,11 @@
     background: var(--kin-color-surface-hover);
     color: var(--kin-color-on-surface);
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--kin-color-primary);
+    outline-offset: 2px;
+  }
 }
 
 .sidebar-link-badge {
@@ -128,19 +195,13 @@
   padding: var(--space-4) var(--space-3);
   border-top: var(--kin-hairline) solid var(--kin-color-outline-variant);
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: var(--space-2);
 }
 
-.sidebar-theme-label {
-  padding: 0 var(--space-3);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  color: var(--kin-color-on-surface-variant);
-}
-
 .theme-select {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-base);
   border: var(--kin-border-width) solid var(--kin-color-outline);
@@ -156,9 +217,11 @@
 .sidebar-theme-toggle {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-2) var(--space-3);
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
   border: var(--kin-border-width) solid transparent;
   border-radius: var(--radius-base);
   background: none;
@@ -177,4 +240,10 @@
     background: var(--kin-color-surface-hover);
     color: var(--kin-color-on-surface);
   }
+}
+
+.theme-select:focus-visible,
+.sidebar-theme-toggle:focus-visible {
+  outline: 2px solid var(--kin-color-primary);
+  outline-offset: 2px;
 }
