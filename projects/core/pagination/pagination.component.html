@@ -1,11 +1,11 @@
-<nav aria-label="Pagination" class="kin-pagination-nav">
+<nav [attr.aria-label]="ariaLabel()" class="kin-pagination-nav">
   <ul class="kin-pagination-list">
     <li>
       @if (showFirstLastPageArrow()) {
         <button
           type="button"
           [disabled]="currentPage() <= 1"
-          (click)="goToPage(1)"
+          (click)="goToPage(1, $event)"
           aria-label="First page"
           kin-button
           variant="icon"
@@ -19,7 +19,7 @@
       <button
         type="button"
         [disabled]="currentPage() <= 1"
-        (click)="goToPage(currentPage() - 1)"
+        (click)="goToPage(currentPage() - 1, $event)"
         aria-label="Previous page"
         kin-button
         variant="icon"
@@ -29,7 +29,7 @@
       </button>
     </li>
 
-    @for (item of pages(); track $index) {
+    @for (item of pages(); track item === '...' ? 'gap-' + $index : item) {
       <li>
         @if (item === '...') {
           <span class="kin-pagination-ellipsis" aria-hidden="true">...</span>
@@ -40,7 +40,7 @@
             [class.kin-pagination-active]="item === currentPage()"
             [attr.aria-current]="item === currentPage() ? 'page' : null"
             [attr.aria-label]="'Page ' + item"
-            (click)="goToPage(item)"
+            (click)="goToPage(item, $event)"
           >
             {{ item }}
           </button>
@@ -52,7 +52,7 @@
       <button
         type="button"
         [disabled]="currentPage() >= totalPages()"
-        (click)="goToPage(currentPage() + 1)"
+        (click)="goToPage(currentPage() + 1, $event)"
         aria-label="Next page"
         kin-button
         variant="icon"
@@ -66,7 +66,7 @@
         <button
           type="button"
           [disabled]="currentPage() >= totalPages()"
-          (click)="goToPage(totalPages())"
+          (click)="goToPage(totalPages(), $event)"
           aria-label="Last page"
           kin-button
           variant="icon"

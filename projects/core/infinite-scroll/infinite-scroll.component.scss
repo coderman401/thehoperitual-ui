@@ -1,0 +1,74 @@
+@use '../tokens/mixins' as mixins;
+
+:host {
+  display: block;
+  min-inline-size: 0;
+}
+
+.footer,
+.status:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.status {
+  color: var(--kin-color-on-surface-variant);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.footer button {
+  min-block-size: var(--size-3);
+  max-inline-size: 100%;
+  padding: var(--space-1) var(--space-4);
+  border: var(--kin-border-width) solid var(--kin-color-outline);
+  border-radius: var(--radius-base);
+  background: var(--kin-color-surface);
+  color: var(--kin-color-on-surface);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:hover:not([aria-disabled='true']) {
+    background: var(--kin-color-surface-hover);
+  }
+
+  &:active:not([aria-disabled='true']) {
+    background: var(--kin-color-surface-active);
+  }
+
+  &[aria-disabled='true'] {
+    color: var(--kin-color-on-surface-variant);
+    cursor: default;
+  }
+
+  @include mixins.focus-ring;
+}
+
+.spinner {
+  display: inline-flex;
+}
+
+.custom-loader {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.sr-only {
+  @include mixins.sr-only;
+}
+
+.sentinel {
+  block-size: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    display: none;
+  }
+}

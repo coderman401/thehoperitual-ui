@@ -59,8 +59,22 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/dropdown/dropdown-doc').then((m) => m.DropdownDocComponent),
   },
   {
+    path: 'components/table',
+    loadComponent: () => import('./pages/table/table-doc').then((m) => m.TableDocComponent),
+  },
+  {
     path: 'components/list',
     loadComponent: () => import('./pages/list/list-doc').then((m) => m.ListDocComponent),
+  },
+  {
+    path: 'components/virtual-scroll',
+    loadComponent: () =>
+      import('./pages/virtual-scroll/virtual-scroll-doc').then((m) => m.VirtualScrollDocComponent),
+  },
+  {
+    path: 'components/infinite-scroll',
+    loadComponent: () =>
+      import('./pages/infinite-scroll/infinite-scroll-doc').then((m) => m.InfiniteScrollDocComponent),
   },
   {
     path: 'components/select',

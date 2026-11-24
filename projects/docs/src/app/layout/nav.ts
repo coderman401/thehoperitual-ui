@@ -41,6 +41,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       { label: 'Table', route: '/components/table', icon: 'table_chart' },
       { label: 'List', route: '/components/list', icon: 'list', isNew: true },
+      { label: 'Virtual Scroll', route: '/components/virtual-scroll', icon: 'view_list', isNew: true },
       {
         label: 'Infinite Scroll',
         route: '/components/infinite-scroll',

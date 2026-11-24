@@ -36,6 +36,7 @@ export class PaginationDocComponent {
   activeTab = signal('overview');
   currentPage = signal(1);
   inputs: ApiProperty[] = [
+    { name: 'ariaLabel', type: 'string', default: 'Pagination', description: 'Accessible name of the navigation landmark.' },
     { name: 'totalItems', type: 'number', description: 'Total number of items in the dataset.' },
     { name: 'currentPage', type: 'number', default: '1', description: 'Currently active page.' },
     { name: 'pageSize', type: 'number', default: '10', description: 'Items per page.' },

@@ -1,0 +1,32 @@
+@let rowTemplate = row();
+@let items = rowTemplate.kinVirtualScrollItemOf();
+
+<cdk-virtual-scroll-viewport
+  role="region"
+  [attr.aria-label]="label()"
+  [attr.tabindex]="items.length ? 0 : null"
+  [itemSize]="itemSize()"
+  (scrolledIndexChange)="scrolledIndexChange.emit($event)"
+>
+  <div [attr.role]="items.length ? 'list' : null">
+    <ng-template
+      cdkVirtualFor
+      [cdkVirtualForOf]="items"
+      [cdkVirtualForTrackBy]="rowTemplate.kinVirtualScrollItemTrackBy()"
+      let-item
+      let-index="index"
+    >
+      <div
+        role="listitem"
+        [class.default-row]="itemSize() === 48"
+        [attr.aria-posinset]="index + 1"
+        [attr.aria-setsize]="items.length"
+      >
+        <ng-container
+          [ngTemplateOutlet]="rowTemplate.template"
+          [ngTemplateOutletContext]="{ $implicit: item, index }"
+        />
+      </div>
+    </ng-template>
+  </div>
+</cdk-virtual-scroll-viewport>

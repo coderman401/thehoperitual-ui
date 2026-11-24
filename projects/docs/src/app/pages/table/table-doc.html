@@ -1,0 +1,226 @@
+<doc-page
+  title="Table"
+  description="Display structured data with sortable columns, custom cells, and pagination."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <kin-tab value="overview">Overview</kin-tab>
+      <kin-tab value="api">API</kin-tab>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic usage</h2>
+        <p>Import the standalone component and pass a caption, column definitions, and rows.</p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-table caption="Stock check" [rows]="basicRows" [columns]="basicColumns" />
+          </div>
+        </div>
+        <doc-code-block [code]="basicHtml" language="html" />
+        <doc-code-block [code]="basicSetup" language="typescript" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sorting, pagination, and custom cells</h2>
+        <p>
+          Select a column header to cycle through ascending, descending, and the original row order.
+          Pagination uses the sorted rows. The Availability badge uses a cell template, and its sort
+          order comes from a separate value.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-table
+              class="inventory-table"
+              caption="Desk supply inventory"
+              [rows]="inventory"
+              [columns]="columns"
+              [pageSize]="4"
+              [rowKey]="rowKey"
+              [(state)]="state"
+              density="compact"
+              [striped]="true"
+            >
+              <ng-template [kinTableCell]="availabilityColumn" let-row>
+                <kin-badge
+                  role="presentation"
+                  [color]="row.stock > 0 ? 'success' : 'neutral'"
+                  [text]="row.stock > 0 ? 'Available' : 'Out of stock'"
+                />
+              </ng-template>
+            </kin-table>
+          </div>
+        </div>
+        <p>
+          The table manages state automatically. Bind <code>[(state)]</code> to set the initial
+          sort, reset the page after filtering, or keep the current page in the URL.
+        </p>
+        <doc-code-block [code]="interactiveHtml" language="html" />
+        <doc-code-block [code]="interactiveSetup" language="typescript" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Server-side data</h2>
+        <p>
+          In server mode, pass the active page as <code>rows</code> and the full result count as
+          <code>totalItems</code>. Read the page and sort together to request the next result. Keep
+          the last known total while fetching so pagination stays available. This preview simulates
+          a warehouse API.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-table
+              caption="Warehouse inventory"
+              mode="server"
+              [rows]="warehouse.value() ?? []"
+              [totalItems]="warehouseTotal"
+              [loading]="warehouse.isLoading()"
+              loadingText="Fetching warehouse stock…"
+              [columns]="warehouseColumns"
+              [pageSize]="4"
+              [(state)]="warehouseState"
+            />
+          </div>
+        </div>
+        <doc-code-block [code]="serverHtml" language="html" />
+        <doc-code-block [code]="serverSetup" language="typescript" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Empty rows</h2>
+        <p>Use <code>emptyText</code> to explain the empty result in context.</p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-table
+              caption="Backordered items"
+              [rows]="[]"
+              [columns]="warehouseColumns"
+              emptyText="No items are backordered."
+            />
+          </div>
+        </div>
+        <doc-code-block [code]="emptyHtml" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Table variants</h2>
+        <p>
+          Outlined is the default. Elevated uses the same thicker bottom edge as an elevated card.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-table
+              variant="outlined"
+              caption="Outlined stock check"
+              [rows]="basicRows"
+              [columns]="basicColumns"
+            />
+            <kin-table
+              variant="elevated"
+              caption="Elevated stock check"
+              [rows]="basicRows"
+              [columns]="basicColumns"
+            />
+          </div>
+        </div>
+        <doc-code-block [code]="variantsHtml" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Interactive rows</h2>
+        <p>Click a row to check stock. Open Details to find its SKU and shelf.</p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-table
+              caption="Stock lookup"
+              [rows]="lookupRows"
+              [columns]="lookupColumns"
+              [rowKey]="rowKey"
+              [striped]="true"
+              [rowActionLabel]="rowActionLabel"
+              [rowDetailLabel]="rowDetailLabel"
+              (rowActivate)="activeRow.set($event)"
+            >
+              <ng-template [kinTableRowDetails]="lookupRows" let-item>
+                <dl class="stock-details">
+                  <div>
+                    <dt>SKU</dt>
+                    <dd>{{ item.sku }}</dd>
+                  </div>
+                  <div>
+                    <dt>Shelf</dt>
+                    <dd>{{ item.shelf }}</dd>
+                  </div>
+                </dl>
+              </ng-template>
+            </kin-table>
+            <p role="status">
+              @if (activeRow(); as item) {
+                @if (item.stock) {
+                  {{ item.item }} has {{ item.stock }} units in stock.
+                } @else {
+                  {{ item.item }} is out of stock.
+                }
+              }
+            </p>
+          </div>
+        </div>
+        <doc-code-block [code]="interactiveRowsHtml" language="html" />
+        <doc-code-block [code]="interactiveRowsSetup" language="typescript" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Keyboard and screen readers</h2>
+        <p>
+          Give every table a descriptive caption. Use the arrow keys in the focused scroll area.
+          Press Enter or Space on a sort, pagination, or row button. Screen readers can read the
+          active sort direction and whether a row is expanded, and hear updates to the row range.
+        </p>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Import</h2>
+        <doc-import-block importPath="@kinetic-ui/core/table" importComponent="TableComponent" />
+        <doc-import-block
+          importPath="@kinetic-ui/core/table"
+          importComponent="TableCellDirective"
+        />
+        <doc-import-block
+          importPath="@kinetic-ui/core/table"
+          importComponent="TableRowDetailsDirective"
+        />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Table component</h2>
+        <doc-api-table label="Inputs and models" [properties]="inputs" />
+        <doc-api-table label="Outputs" [properties]="outputs" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Column definitions and templates</h2>
+        <doc-api-table label="TableColumn<T>" [properties]="columnOptions" />
+        <p>
+          Bind a column to <code>[kinTableCell]</code> on a direct child
+          <code>&lt;ng-template&gt;</code>. Use <code>let-row</code> for the typed row and
+          <code>let-value="value"</code> for its resolved cell value.
+        </p>
+        <p>
+          Bind <code>[kinTableRowDetails]</code> to the rows on a direct child
+          <code>&lt;ng-template&gt;</code>. Use <code>let-row</code> to read the row inside the
+          panel. The table keeps expanded rows open when sorting or changing pages in client mode.
+        </p>
+        <doc-api-table label="Exported types" [properties]="types" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>The desk supply example styles its header and spacing with these custom properties.</p>
+        <doc-code-block [code]="stylingCss" language="css" />
+        <doc-api-table label="CSS custom properties" [properties]="cssTokens" />
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

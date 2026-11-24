@@ -1,0 +1,149 @@
+@let actionLabel = rowActionLabel();
+@let details = rowDetails();
+@let hasControls = actionLabel || details;
+@let columnCount = displayColumns().length + (hasControls ? 1 : 0) || 1;
+
+<div
+  class="kin-table__viewport"
+  role="region"
+  [attr.aria-label]="caption() + ' scroll area'"
+  tabindex="0"
+>
+  <table [attr.aria-busy]="loading() || null">
+    <caption>
+      {{
+        caption()
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @for (entry of displayColumns(); track entry.column.key) {
+          @let column = entry.column;
+          @let direction = sort()?.column === column.key ? sort()?.direction : null;
+          <th
+            scope="col"
+            [attr.data-align]="column.align"
+            [attr.aria-sort]="
+              direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : null
+            "
+          >
+            @if (column.sortable) {
+              <button class="kin-table__sort" type="button" (click)="toggleSort(column)">
+                {{ column.header }}
+                <span
+                  class="kin-table__sort-mark"
+                  [attr.data-direction]="direction"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            } @else {
+              {{ column.header }}
+            }
+          </th>
+        }
+        @if (hasControls) {
+          <th scope="col" class="kin-table__action-cell">{{ details ? 'Actions' : 'Action' }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visibleRows(); track identifyRow(row)) {
+        @let expanded = details && isExpanded(row);
+        <tr
+          [class.kin-table__striped-row]="$odd"
+          [class.kin-table__actionable-row]="hasControls"
+          [class.kin-table__clickable-row]="actionLabel"
+          (click)="onRowClick($event, row)"
+        >
+          @for (entry of displayColumns(); track entry.column.key) {
+            @let value = cellValue(row, entry.column);
+            <td [attr.data-align]="entry.column.align">
+              @if (entry.template; as template) {
+                <ng-container
+                  [ngTemplateOutlet]="template"
+                  [ngTemplateOutletContext]="{ $implicit: row, value }"
+                />
+              } @else {
+                {{ value }}
+              }
+            </td>
+          }
+          @if (hasControls) {
+            <td class="kin-table__action-cell">
+              <div class="kin-table__row-controls">
+                @if (actionLabel) {
+                  <button
+                    kin-button
+                    type="button"
+                    variant="text"
+                    size="sm"
+                    (click)="rowActivate.emit(row)"
+                  >
+                    {{ actionLabel(row) }}
+                  </button>
+                }
+                @if (details) {
+                  <button
+                    kin-button
+                    type="button"
+                    variant="text"
+                    size="sm"
+                    [attr.aria-expanded]="!!expanded"
+                    [attr.aria-label]="
+                      'Details for ' +
+                      (rowDetailLabel()?.(row) ??
+                        'row ' + ((page() - 1) * itemsPerPage() + $index + 1))
+                    "
+                    (click)="toggleDetails(row)"
+                  >
+                    <span btn-icon-left aria-hidden="true">{{ expanded ? '−' : '+' }}</span>
+                    Details
+                  </button>
+                }
+              </div>
+            </td>
+          }
+        </tr>
+        @if (details && expanded) {
+          <tr class="kin-table__detail-row">
+            <td [attr.colspan]="columnCount">
+              <ng-container
+                [ngTemplateOutlet]="details.template"
+                [ngTemplateOutletContext]="{ $implicit: row }"
+              />
+            </td>
+          </tr>
+        }
+      } @empty {
+        <tr>
+          <td class="kin-table__empty" [attr.colspan]="columnCount">
+            {{ loading() ? loadingText() : emptyText() }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="kin-table__footer" [class.kin-table__footer--status-only]="!itemsPerPage()">
+  <p role="status" aria-atomic="true">
+    @if (loading()) {
+      {{ loadingText() }}
+    } @else if (range().last) {
+      {{ range().first }}–{{ range().last }} of {{ itemCount() }} rows
+    } @else {
+      {{ emptyText() }}
+    }
+  </p>
+
+  @if (itemsPerPage() && itemCount() > itemsPerPage()) {
+    <kin-pagination
+      [ariaLabel]="caption() + ' pagination'"
+      [currentPage]="page()"
+      [totalItems]="itemCount()"
+      [pageSize]="itemsPerPage()"
+      [showEllipsis]="true"
+      (pageChange)="setPage($event)"
+    />
+  }
+</div>

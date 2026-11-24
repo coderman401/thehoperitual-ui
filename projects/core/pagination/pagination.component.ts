@@ -1,11 +1,16 @@
 import {
+  afterNextRender,
   Component,
   ChangeDetectionStrategy,
+  ElementRef,
+  Injector,
+  inject,
   input,
   output,
   computed,
   ViewEncapsulation,
 } from '@angular/core';
+import { FocusMonitor } from '@angular/cdk/a11y';
 import { ButtonComponent } from '@kinetic-ui/core/button';
 import { IconComponent } from '@kinetic-ui/core/icon';
 
@@ -21,6 +26,11 @@ import { IconComponent } from '@kinetic-ui/core/icon';
   imports: [IconComponent, ButtonComponent],
 })
 export class PaginationComponent {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private readonly focusMonitor = inject(FocusMonitor);
+
+  readonly ariaLabel = input('Pagination');
   currentPage = input(1);
   totalItems = input.required<number>();
   pageSize = input(10);
@@ -53,7 +63,6 @@ export class PaginationComponent {
     if (current > Math.ceil(this.maxItemsCount() / 2)) {
       let startIndex = allPages.indexOf(current) - Math.floor(this.maxItemsCount() / 2);
       const lastIndex = Math.min(startIndex + this.maxItemsCount(), total);
-      console.log(lastIndex - startIndex, this.maxItemsCount());
       if (lastIndex - startIndex <= this.maxItemsCount()) {
         startIndex -= this.maxItemsCount() - (lastIndex - startIndex);
       }
@@ -103,14 +112,33 @@ export class PaginationComponent {
     return [1, '...', ...middleRange, '...', total];
   }
 
-  goToPage(page: number | string) {
+  goToPage(page: number | string, event?: MouseEvent) {
     if (
       typeof page === 'number' &&
       page >= 1 &&
       page <= this.totalPages() &&
       page !== this.currentPage()
     ) {
+      const host = this.host.nativeElement;
+      const document = host.ownerDocument;
+      const focused = document.activeElement;
       this.pageChange.emit(page);
+
+      if (focused && event?.currentTarget === focused) {
+        afterNextRender(
+          () => {
+            // A boundary control can become disabled as soon as its page is selected.
+            if (document.activeElement === focused && !focused.matches(':disabled')) return;
+            if (document.activeElement !== document.body && document.activeElement !== focused)
+              return;
+
+            const current = host.querySelector<HTMLButtonElement>('button[aria-current="page"]');
+            if (current)
+              this.focusMonitor.focusVia(current, event.detail === 0 ? 'keyboard' : 'mouse');
+          },
+          { injector: this.injector },
+        );
+      }
     }
   }
 }
