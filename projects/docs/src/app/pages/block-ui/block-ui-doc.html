@@ -1,6 +1,7 @@
 <doc-page
   title="BlockUI"
   description="Blocks interaction with a specific element or the entire viewport. Supports a default lock icon, a status message, or fully custom projected content via the [kinBlockContent] directive."
+  usage="Use BlockUI to stop interaction with one region, or the whole page, while an action runs."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -25,7 +26,7 @@
         <div class="doc-example">
           <kin-card variant="outlined" class="doc-product-card" #basicCard>
             <div card-media class="doc-product-card__image doc-product-card__image--blue" aria-hidden="true">
-              <span class="material-symbols-rounded doc-product-card__image-icon">headphones</span>
+              <kin-icon class="doc-product-card__image-icon">headphones</kin-icon>
             </div>
             <div class="doc-product-card__body">
               <kin-badge text="Electronics" color="primary" [rounded]="true"></kin-badge>
@@ -33,7 +34,7 @@
               <div class="doc-product-card__meta">
                 <span class="doc-product-card__price">$129.00</span>
                 <span class="doc-product-card__rating" aria-label="4.5 out of 5 stars">
-                  <span class="material-symbols-rounded" aria-hidden="true">star</span>
+                  <kin-icon>star</kin-icon>
                   4.5
                 </span>
               </div>
@@ -46,9 +47,9 @@
 
           <br />
           <button kin-button variant="outlined" (click)="toggleBlock()">
-            <span class="material-symbols-rounded" btn-icon-left aria-hidden="true">
+            <kin-icon btn-icon-left>
               {{ isBlocked() ? 'lock_open' : 'lock' }}
-            </span>
+            </kin-icon>
             {{ isBlocked() ? 'Unblock' : 'Block content' }}
           </button>
         </div>
@@ -72,7 +73,7 @@
               <p class="doc-product-grid__label">Out of Stock</p>
               <kin-card variant="outlined" class="doc-product-card">
                 <div card-media class="doc-product-card__image doc-product-card__image--green" aria-hidden="true">
-                  <span class="material-symbols-rounded doc-product-card__image-icon">watch</span>
+                  <kin-icon class="doc-product-card__image-icon">watch</kin-icon>
                 </div>
                 <div class="doc-product-card__body">
                   <kin-badge text="Accessories" color="secondary" [rounded]="true"></kin-badge>
@@ -80,7 +81,7 @@
                   <div class="doc-product-card__meta">
                     <span class="doc-product-card__price">$249.00</span>
                     <span class="doc-product-card__rating" aria-label="4.8 stars">
-                      <span class="material-symbols-rounded" aria-hidden="true">star</span>
+                      <kin-icon>star</kin-icon>
                       4.8
                     </span>
                   </div>
@@ -96,7 +97,7 @@
               <p class="doc-product-grid__label">Coming Soon</p>
               <kin-card variant="outlined" class="doc-product-card">
                 <div card-media class="doc-product-card__image doc-product-card__image--purple" aria-hidden="true">
-                  <span class="material-symbols-rounded doc-product-card__image-icon">camera</span>
+                  <kin-icon class="doc-product-card__image-icon">camera</kin-icon>
                 </div>
                 <div class="doc-product-card__body">
                   <kin-badge text="Photography" color="primary" [rounded]="true"></kin-badge>
@@ -104,7 +105,7 @@
                   <div class="doc-product-card__meta">
                     <span class="doc-product-card__price">$899.00</span>
                     <span class="doc-product-card__rating" aria-label="5 stars">
-                      <span class="material-symbols-rounded" aria-hidden="true">star</span>
+                      <kin-icon>star</kin-icon>
                       5.0
                     </span>
                   </div>
@@ -113,7 +114,7 @@
 
                 <kin-block-ui [blocked]="true">
                   <div kinBlockContent class="doc-status-overlay doc-status-overlay--info">
-                    <span class="material-symbols-rounded doc-status-overlay__icon" aria-hidden="true">schedule</span>
+                    <kin-icon class="doc-status-overlay__icon">schedule</kin-icon>
                     <strong class="doc-status-overlay__title">Coming Soon</strong>
                     <p class="doc-status-overlay__desc">Expected in Q1 2025</p>
                   </div>
@@ -126,7 +127,7 @@
               <p class="doc-product-grid__label">Members Only</p>
               <kin-card variant="outlined" class="doc-product-card">
                 <div card-media class="doc-product-card__image doc-product-card__image--amber" aria-hidden="true">
-                  <span class="material-symbols-rounded doc-product-card__image-icon">diamond</span>
+                  <kin-icon class="doc-product-card__image-icon">diamond</kin-icon>
                 </div>
                 <div class="doc-product-card__body">
                   <kin-badge text="Luxury" color="warning" [rounded]="true"></kin-badge>
@@ -134,7 +135,7 @@
                   <div class="doc-product-card__meta">
                     <span class="doc-product-card__price">$1,499.00</span>
                     <span class="doc-product-card__rating" aria-label="4.9 stars">
-                      <span class="material-symbols-rounded" aria-hidden="true">star</span>
+                      <kin-icon>star</kin-icon>
                       4.9
                     </span>
                   </div>
@@ -143,9 +144,9 @@
 
                 <kin-block-ui [blocked]="true">
                   <div kinBlockContent class="doc-status-overlay doc-status-overlay--premium">
-                    <span class="material-symbols-rounded doc-status-overlay__icon" aria-hidden="true">workspace_premium</span>
+                    <kin-icon class="doc-status-overlay__icon">workspace_premium</kin-icon>
                     <strong class="doc-status-overlay__title">Members Only</strong>
-                    <p class="doc-status-overlay__desc">Upgrade your plan to unlock</p>
+                    <p class="doc-status-overlay__desc">Available on the Pro plan</p>
                     <button kin-button size="sm">Upgrade Plan</button>
                   </div>
                 </kin-block-ui>
@@ -168,7 +169,7 @@
         <div class="doc-example">
           <kin-card variant="outlined" class="doc-product-card doc-product-card--narrow">
             <div card-media class="doc-product-card__image doc-product-card__image--rose" aria-hidden="true">
-              <span class="material-symbols-rounded doc-product-card__image-icon">deployed_code</span>
+              <kin-icon class="doc-product-card__image-icon">deployed_code</kin-icon>
             </div>
             <div class="doc-product-card__body">
               <kin-badge text="Software" color="danger" [rounded]="true"></kin-badge>
@@ -181,7 +182,7 @@
 
             <kin-block-ui [blocked]="true">
               <div kinBlockContent class="doc-status-overlay doc-status-overlay--outlined">
-                <span class="material-symbols-rounded doc-status-overlay__icon" aria-hidden="true">lock</span>
+                <kin-icon class="doc-status-overlay__icon">lock</kin-icon>
                 <strong class="doc-status-overlay__title">Out of Stock</strong>
                 <p class="doc-status-overlay__desc">Join the waitlist to be notified.</p>
                 <button kin-button size="sm" variant="outlined">Notify Me</button>
@@ -203,7 +204,7 @@
           <kin-block-ui [blocked]="isPageBlocked()" [fullPage]="true" icon="cached" message="Loading…">
           </kin-block-ui>
           <button kin-button variant="outlined" (click)="togglePageBlock()">
-            <span class="material-symbols-rounded" btn-icon-left  aria-hidden="true">sync</span>
+            <kin-icon btn-icon-left>sync</kin-icon>
             Trigger full-page block
           </button>
         </div>

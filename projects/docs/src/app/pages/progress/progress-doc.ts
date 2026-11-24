@@ -181,8 +181,14 @@ export class ProgressDocComponent {
 <kin-progress-bar size="md" [value]="70"></kin-progress-bar>
 <kin-progress-bar size="lg" [value]="70"></kin-progress-bar>`;
 
-  indeterminateBarCode = `<kin-progress-bar [indeterminate]="true"></kin-progress-bar>
-<kin-progress-bar [indeterminate]="true" [striped]="true" color="success"></kin-progress-bar>`;
+  indeterminateBarCode = `<!-- Indeterminate only -->
+<kin-progress-bar [indeterminate]="true"></kin-progress-bar>
+
+<!-- Striped only (determinate) -->
+<kin-progress-bar [value]="60" [striped]="true" color="success"></kin-progress-bar>
+
+<!-- Both -->
+<kin-progress-bar [indeterminate]="true" [striped]="true" color="warning"></kin-progress-bar>`;
 
   basicSpinnerCode = `<kin-spinner></kin-spinner>
 

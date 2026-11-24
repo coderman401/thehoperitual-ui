@@ -79,11 +79,6 @@ export class SkeletonDocComponent {
       description: 'Base background color of the skeleton track.',
     },
     {
-      name: '--kin-skeleton-shine',
-      fallback: 'color-mix(in srgb, var(--kin-color-on-surface) 12%, transparent)',
-      description: 'Translucent highlight swept by the shimmer. Works on both light and dark backgrounds.',
-    },
-    {
       name: '--kin-skeleton-radius',
       fallback: 'var(--radius-md)',
       description: 'Border radius. Overridden per-instance by the borderRadius input.',
@@ -131,7 +126,7 @@ export class SkeletonDocComponent {
 
   customTokenCode = `<!-- Override tokens on the host element -->
 <kin-skeleton
-  style="--kin-skeleton-duration: 2.5s; --kin-skeleton-shine: #e0f2fe;"
+  style="--kin-skeleton-duration: 2.5s; --kin-skeleton-base: #e0f2fe;"
   width="100%"
   height="1rem"
 ></kin-skeleton>`;

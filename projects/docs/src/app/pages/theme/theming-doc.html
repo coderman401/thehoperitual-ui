@@ -1,61 +1,78 @@
 <doc-page
-  title="Theming & Customization"
-  description="Kinetic UI is built from the ground up for massive customization. Use pre-built themes, generate your own via our Sass factory, or override individual CSS variables."
+  title="Theming"
+  description="One radius, solid edges instead of shadows, and colour roles that are checked for contrast. Choose a preset, build your own, or override a single token."
 >
   <section class="doc-section">
-    <h2 class="doc-section-title">Option 1: Pre-built Themes</h2>
+    <h2 class="doc-section-title">Install the tokens and a theme</h2>
+    <doc-code-block [code]="installCode" language="bash"></doc-code-block>
     <p>
-      The fastest way to get started is by using one of our 3 pre-built themes.
-      Available themes are <code >indigo-cyan</code>, <code >rose-violet</code>, and <code >amber-blue</code>.
+      Add the token stylesheet and one colour theme. Colours are plain CSS custom properties, so there is no
+      Sass to compile.
     </p>
-    <p>You can import them directly into your <code >angular.json</code> styles array:</p>
-    <doc-code-block [code]="themeAngularJson" language="json"></doc-code-block>
-
-    <p>Or alternatively, import them into your global <code >styles.scss</code>:</p>
-    <doc-code-block [code]="themeScssImport" language="scss"></doc-code-block>
+    <doc-code-block [code]="stylesCode" language="json"></doc-code-block>
+    <doc-code-block [code]="fontCode" language="html"></doc-code-block>
   </section>
 
   <section class="doc-section">
-    <h2 class="doc-section-title">Option 2: Custom Theme Factory</h2>
+    <h2 class="doc-section-title">Make your own colours</h2>
     <p>
-      If you want complete control over the color palette, you can use our Sass math factory to generate an entire suite of colors instantly from just 2 seed colors!
+      The <a routerLink="/theme-builder" class="kin-link">theme builder</a> turns a primary and secondary colour into
+      a complete light and dark palette and lets you download it as <code>theme.css</code>. Text, outlines and focus
+      rings are generated against their backgrounds to meet WCAG AA, so you don't have to pick shades by eye.
     </p>
-    <p>
-      In your global <code >styles.scss</code>, import the tokens library and call the mixins.
-    </p>
-    <doc-code-block [code]="customFactoryCode" language="scss"></doc-code-block>
+    <p>The same generator runs from the command line:</p>
+    <doc-code-block [code]="cliCode" language="bash"></doc-code-block>
+    <p>Or from code:</p>
+    <doc-code-block [code]="apiCode" language="typescript"></doc-code-block>
   </section>
 
   <section class="doc-section">
-    <h2 class="doc-section-title">Light / Dark Mode</h2>
+    <h2 class="doc-section-title">Presets</h2>
     <p>
-      Both pre-built themes and custom factory themes output fully configured dark modes by default!
-      Toggle between them by setting the <code >data-theme</code> attribute on the root
-      <code >&lt;html&gt;</code> element.
+      Four presets ship with the library: <code>meadow</code> (the default, applied at <code>:root</code>),
+      <code>indigo-cyan</code>, <code>rose-violet</code> and <code>teal-amber</code>. The others apply when
+      <code>data-color-theme</code> matches. Try them with the colour theme menu in the sidebar.
     </p>
-    <doc-code-block [code]="darkTheme" language="html"></doc-code-block>
-    <p>Programmatic toggle in an Angular component:</p>
+    <doc-code-block [code]="presetCode" language="html"></doc-code-block>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Light and dark</h2>
+    <p>
+      Every theme includes both modes. Without a <code>data-theme</code> attribute the app follows the operating
+      system; set it to <code>light</code> or <code>dark</code> to force a mode.
+    </p>
+    <doc-code-block [code]="darkCode" language="html"></doc-code-block>
     <doc-code-block [code]="toggleCode" language="typescript"></doc-code-block>
   </section>
 
   <section class="doc-section">
-    <h2 class="doc-section-title">Overriding Tokens</h2>
+    <h2 class="doc-section-title">Shape: radius, outline and edge</h2>
     <p>
-      Because Kinetic UI runs on standard CSS Custom Properties (CSS variables), you can easily override global tokens in your own stylesheets without recompiling Sass.
+      Three tokens set the character of the whole library. <code>--radius-base</code> is the only corner radius;
+      controls under 32px tall use <code>--radius-inner</code>, which is half of it. Raised buttons, cards and the
+      active page carry a solid bottom edge of <code>--kin-edge-width</code> that collapses when pressed.
     </p>
-    <doc-code-block [code]="overrideTokens" language="css"></doc-code-block>
-
-    <p>Override tokens specifically for dark mode:</p>
-    <doc-code-block [code]="darkOverride" language="css"></doc-code-block>
+    <doc-code-block [code]="shapeCode" language="css"></doc-code-block>
+    <p>Override a component token on any element or class to restyle just that part of the page:</p>
+    <doc-code-block [code]="overrideCode" language="css"></doc-code-block>
   </section>
 
   <section class="doc-section">
-    <h2 class="doc-section-title">Token Reference</h2>
+    <h2 class="doc-section-title">Themes inside themes</h2>
+    <p>
+      Component tokens such as <code>--kin-btn-*</code> are built from theme colours. When a theme is applied to a
+      nested element instead of the page, include the <code>derived-tokens</code> mixin there so those tokens pick up
+      the nested theme.
+    </p>
+    <doc-code-block [code]="nestedCode" language="scss"></doc-code-block>
+  </section>
 
-    <h3>Color Ecosystem</h3>
-    <doc-code-block [code]="colorTokens" language="css"></doc-code-block>
-
-    <h3>Spacing</h3>
-    <doc-code-block [code]="spacingTokens" language="css"></doc-code-block>
+  <section class="doc-section">
+    <h2 class="doc-section-title">Token reference</h2>
+    <h3 class="doc-example-heading">Colour roles</h3>
+    <doc-code-block [code]="roleCode" language="css"></doc-code-block>
+    <h3 class="doc-example-heading">Spacing and type</h3>
+    <doc-code-block [code]="spacingCode" language="css"></doc-code-block>
   </section>
 </doc-page>

@@ -4,7 +4,7 @@
       <span class="code-block-lang">{{ language() }}</span>
 
       <kin-chip size="sm" [selectable]="true" [selected]="copied()" (chipSelection)="copyToClipboard()">
-        <span class="material-symbols-rounded" chip-icon-left>content_copy</span>
+        <kin-icon chip-icon-left>content_copy</kin-icon>
         @if (copied()) {
           Copied
         } @else {
@@ -13,5 +13,5 @@
       </kin-chip>
     </div>
   }
-  <pre class="code-block-pre"><code>{{ code() }}</code></pre>
+  <pre class="code-block-pre" tabindex="0"><code>{{ code() }}</code></pre>
 </kin-card>

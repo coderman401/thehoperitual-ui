@@ -20,10 +20,10 @@
   <span class="kin-switch__track" aria-hidden="true">
     <span class="kin-switch__thumb">
       @if (checked() && checkedIcon()) {
-        <span class="material-symbols-rounded kin-switch__icon">{{ checkedIcon() }}</span>
+        <kin-icon class="kin-switch__icon">{{ checkedIcon() }}</kin-icon>
       }
       @if (!checked() && uncheckedIcon()) {
-        <span class="material-symbols-rounded kin-switch__icon">{{ uncheckedIcon() }}</span>
+        <kin-icon class="kin-switch__icon">{{ uncheckedIcon() }}</kin-icon>
       }
     </span>
   </span>

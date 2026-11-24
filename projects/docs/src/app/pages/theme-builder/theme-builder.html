@@ -1,0 +1,260 @@
+<doc-page
+  title="Theme builder"
+  description="Pick two colours and get a light and dark palette where every label, outline and focus ring meets WCAG AA. Download it as one CSS file."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="builder">Builder</button>
+      <button kin-tab value="usage">Usage</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="builder">
+      <div class="builder">
+        <!-- ── Controls ─────────────────────────────────────────────── -->
+        <section class="builder-controls" aria-labelledby="builder-colours">
+          <h2 id="builder-colours" class="doc-section-title">Colours</h2>
+          <doc-color-field label="Primary" [(value)]="primary" />
+          <doc-color-field label="Secondary" [(value)]="secondary" />
+
+          <div class="builder-presets" role="group" aria-label="Start from a preset">
+            @for (preset of presets; track preset.value) {
+              <kin-chip
+                size="sm"
+                color="secondary"
+                [selectable]="true"
+                [selected]="primary() === preset.primary && secondary() === preset.secondary"
+                (chipSelection)="usePreset(preset.primary, preset.secondary)"
+              >{{ preset.label }}</kin-chip>
+            }
+          </div>
+
+          <details class="builder-more">
+            <summary>Feedback and accent colours</summary>
+            <doc-color-field label="Tertiary" [(value)]="tertiary" />
+            <doc-color-field label="Success" [(value)]="success" />
+            <doc-color-field label="Danger" [(value)]="danger" />
+            <doc-color-field label="Warning" [(value)]="warning" />
+            <doc-color-field label="Info" [(value)]="info" />
+          </details>
+
+          <h2 class="doc-section-title builder-shape-title">Shape</h2>
+          <div class="builder-range">
+            <label for="range-radius">Corner radius <output>{{ radius() }}px</output></label>
+            <input id="range-radius" type="range" min="0" max="24" step="2" [value]="radius()" (input)="setNumber('radius', $event)" />
+          </div>
+          <div class="builder-range">
+            <label for="range-depth">Button edge <output>{{ depth() }}px</output></label>
+            <input id="range-depth" type="range" min="0" max="6" step="1" [value]="depth()" (input)="setNumber('depth', $event)" />
+          </div>
+          <div class="builder-range">
+            <label for="range-border">Outline width <output>{{ borderWidth() }}px</output></label>
+            <input id="range-border" type="range" min="1" max="4" step="1" [value]="borderWidth()" (input)="setNumber('borderWidth', $event)" />
+          </div>
+
+          <div class="builder-actions">
+            <button kinButton type="button" (click)="applyToDocs()">Try it on these docs</button>
+            @if (docsHasCustom()) {
+              <button kinButton type="button" variant="outlined" color="neutral" (click)="resetDocs()">Restore docs theme</button>
+            }
+            <button kinButton type="button" variant="text" color="neutral" (click)="reset()">Reset to defaults</button>
+          </div>
+        </section>
+
+        <!-- ── Preview + results ────────────────────────────────────── -->
+        <div class="builder-main">
+          <div class="builder-status">
+            @if (failing().length === 0) {
+              <kin-alert color="success" [dismissible]="false" [hasAnimation]="false" title="Passes WCAG AA">
+                All {{ checkCount() }} contrast checks pass across light and dark.
+              </kin-alert>
+            } @else {
+              <kin-alert color="danger" [dismissible]="false" [hasAnimation]="false" title="Contrast problems">
+                {{ failing().length }} of {{ checkCount() }} checks fail. See the audit below.
+              </kin-alert>
+            }
+            <kin-switch
+              label="Preview dark mode"
+              [checked]="previewMode() === 'dark'"
+              (checkedChange)="previewMode.set($event ? 'dark' : 'light')"
+            />
+          </div>
+
+          <div class="theme-preview" [attr.data-theme]="previewMode()">
+            <h2 class="theme-preview__title">Greetings</h2>
+            <kin-progress-bar [value]="62" size="lg" />
+
+            <p class="theme-preview__prompt">Which one means “thank you”?</p>
+            <div class="theme-preview__row">
+              @for (answer of answers; track answer) {
+                <kin-chip
+                  color="secondary"
+                  [selectable]="true"
+                  [selected]="previewAnswer() === answer"
+                  (chipSelection)="previewAnswer.set(answer)"
+                >{{ answer }}</kin-chip>
+              }
+            </div>
+
+            <div class="theme-preview__row">
+              <button kinButton type="button">Check</button>
+              <button kinButton type="button" color="secondary">Skip</button>
+              <button kinButton type="button" variant="outlined">Outlined</button>
+              <button kinButton type="button" variant="outlined" color="secondary">Outlined</button>
+              <button kinButton type="button" variant="text">Text</button>
+              <button kinButton type="button" color="neutral">Neutral</button>
+              <button kinButton type="button" [disabled]="true">Disabled</button>
+            </div>
+
+            <div class="theme-preview__row theme-preview__row--fields">
+              <kin-form-field label="Your answer" class="theme-preview__field">
+                <kin-input placeholder="Type in French" />
+              </kin-form-field>
+              <div class="theme-preview__toggles">
+                <kin-checkbox label="Show hints" [(checked)]="previewCheck" />
+                <kin-switch label="Sound effects" [(checked)]="previewSwitch" />
+              </div>
+            </div>
+
+            <div class="theme-preview__row">
+              <kin-badge color="primary" text="New" [rounded]="false" />
+              <kin-badge color="secondary" text="12 day streak" [rounded]="false" />
+              <kin-badge color="warning" text="Review" [rounded]="false" />
+              <kin-badge color="danger" text="3" />
+            </div>
+
+            <div class="theme-preview__alerts">
+              <kin-alert color="success" title="Correct!" [dismissible]="false" [hasAnimation]="false">You earned 10 XP.</kin-alert>
+              <kin-alert color="danger" title="Not quite" [dismissible]="false" [hasAnimation]="false">The answer is “Merci”.</kin-alert>
+              <kin-alert color="warning" [dismissible]="false" [hasAnimation]="false">Your streak ends in 2 hours.</kin-alert>
+              <kin-alert color="info" [dismissible]="false" [hasAnimation]="false">Practice reminders are on.</kin-alert>
+            </div>
+
+            <kin-card variant="elevated" [interactive]="true">
+              <div card-header>
+                <h3 class="card-title">Unit 2: Food</h3>
+              </div>
+              <div class="card-content">Interactive cards press down like buttons.</div>
+            </kin-card>
+          </div>
+
+          <section class="builder-section" aria-labelledby="builder-palette">
+            <h2 id="builder-palette" class="doc-section-title">Palette ({{ previewMode() }})</h2>
+            @for (group of swatchGroups(); track group.name) {
+              <h3 class="doc-example-heading">{{ group.name }}</h3>
+              <ul class="swatch-list">
+                @for (swatch of group.swatches; track swatch.token) {
+                  <li class="swatch">
+                    <svg class="swatch__chip" viewBox="0 0 40 40" aria-hidden="true">
+                      <rect width="40" height="40" [attr.fill]="swatch.hex" />
+                    </svg>
+                    <span class="swatch__role">{{ swatch.role }}</span>
+                    <code class="swatch__hex">{{ swatch.hex }}</code>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+
+          <section class="builder-section" aria-labelledby="builder-audit">
+            <h2 id="builder-audit" class="doc-section-title">Contrast audit ({{ previewMode() }})</h2>
+            <p class="doc-value-muted">
+              Text needs 4.5:1. Outlines, focus rings and large UI need 3:1. Both modes are checked; use the
+              switch above to read the other one.
+            </p>
+            <div class="audit-wrapper" tabindex="0">
+              <table class="audit-table">
+                <caption class="audit-caption">Foreground and background pairs used by the components</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Pair</th>
+                    <th scope="col">Sample</th>
+                    <th scope="col">Ratio</th>
+                    <th scope="col">Needs</th>
+                    <th scope="col">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (check of modeChecks(); track check.label) {
+                    <tr>
+                      <th scope="row">{{ check.label }}</th>
+                      <td>
+                        <svg class="audit-sample" viewBox="0 0 48 28" role="img" [attr.aria-label]="check.foreground + ' on ' + check.background">
+                          <rect width="48" height="28" [attr.fill]="check.background" />
+                          <text x="24" y="19" text-anchor="middle" font-weight="800" font-size="13" [attr.fill]="check.foreground">Aa</text>
+                        </svg>
+                      </td>
+                      <td>{{ formatRatio(check.ratio) }}</td>
+                      <td>{{ formatRatio(check.required) }}</td>
+                      <td>
+                        <kin-badge
+                          [text]="check.pass ? check.level : 'Fail'"
+                          [color]="check.pass ? 'success' : 'danger'"
+                          size="sm"
+                          [rounded]="false"
+                        />
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="builder-section" aria-labelledby="builder-css">
+            <h2 id="builder-css" class="doc-section-title">theme.css</h2>
+            <div class="builder-actions">
+              <button kinButton type="button" (click)="download()">Download theme.css</button>
+              <button kinButton type="button" variant="outlined" (click)="copy()">
+                {{ copied() ? 'Copied' : 'Copy CSS' }}
+              </button>
+            </div>
+            <div class="builder-css">
+              <doc-code-block [code]="exportCss()" language="css"></doc-code-block>
+            </div>
+          </section>
+        </div>
+      </div>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="usage">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Add the file to your app</h2>
+        <p>
+          Download <code>theme.css</code> from the builder, save it next to your global styles and list it after the
+          library tokens.
+        </p>
+        <doc-code-block [code]="angularJsonCode" language="json"></doc-code-block>
+        <p>
+          The file defines light, dark and an automatic <code>prefers-color-scheme</code> block. Set
+          <code>data-theme</code> on <code>&lt;html&gt;</code> to override the system choice.
+        </p>
+        <doc-code-block [code]="modeCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Generate it from the command line</h2>
+        <p>Use the same generator in a build step. This command matches the settings in the builder.</p>
+        <doc-code-block [code]="cliCommand()" language="bash"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Generate it from code</h2>
+        <doc-import-block
+          importPath="@kinetic-ui/core/theme"
+          importComponent="generateTheme, themeToCss, auditTheme"
+        ></doc-import-block>
+        <doc-code-block [code]="apiCode" language="typescript"></doc-code-block>
+        <doc-api-table label="ThemeOptions" [properties]="optionProps"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">What each colour role does</h2>
+        <p>
+          Every colour you provide (primary, secondary, and the feedback colours) becomes the same set of roles, so a
+          component can ask for “text in the primary colour” and always get a readable one.
+        </p>
+        <doc-api-table label="Roles" [properties]="roleProps"></doc-api-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

@@ -1,11 +1,7 @@
 // ── Component tokens ────────────────────────────────────────────────────────
 .kin-divider {
-  --kin-divider-color:            var(--kin-color-outline-variant);
-  --kin-divider-thickness:        1px;
-  --kin-divider-style:            solid;
-  --kin-divider-label-color:      var(--kin-color-on-surface-variant);
-  --kin-divider-label-gap:        var(--space-3);
-  --kin-divider-label-font-size:  var(--font-size-sm);
+  // Colour, thickness and label tokens are global (see tokens/_variables.scss).
+  --kin-divider-style: solid;
 
   // ── Host ─────────────────────────────────────────────────────────────────
   display: flex;
@@ -28,7 +24,8 @@
     padding-inline: var(--kin-divider-label-gap);
     color: var(--kin-divider-label-color);
     font-size: var(--kin-divider-label-font-size);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-base);
     white-space: nowrap;
     flex-shrink: 0;
 

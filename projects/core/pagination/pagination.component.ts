@@ -7,6 +7,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { ButtonComponent } from '@kinetic-ui/core/button';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'kin-pagination',
@@ -17,7 +18,7 @@ import { ButtonComponent } from '@kinetic-ui/core/button';
   },
   templateUrl: './pagination.component.html',
   styleUrl: './pagination.component.scss',
-  imports: [ButtonComponent],
+  imports: [IconComponent, ButtonComponent],
 })
 export class PaginationComponent {
   currentPage = input(1);

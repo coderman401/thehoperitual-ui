@@ -9,18 +9,22 @@
   color: var(--kin-select-color);
 
   // Apply standard padding and height everywhere
-  padding: var(--space-3) var(--space-4);
-  min-height: 40px;
-  
+  padding: var(--space-2) var(--space-4);
+  min-height: 2.5625rem;
+  box-sizing: border-box;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-base);
+
   // Base styling for standalone mode
-  border: 1px solid var(--kin-select-border-color);
+  border: var(--kin-border-width) solid var(--kin-select-border-color);
   border-radius: var(--kin-select-border-radius);
-  @include m.transition(border-color, box-shadow, background);
+  @include m.transition(border-color, background-color);
 
   &:not(.kin-select--in-form-field):focus-visible,
   &.kin-select--focused:not(.kin-select--in-form-field) {
     border-color: var(--kin-select-focus-ring-color);
-    box-shadow: 0 0 0 var(--kin-input-focus-ring-width, 3px) color-mix(in srgb, var(--kin-select-focus-ring-color) 14%, transparent);
+    outline: var(--kin-input-focus-ring-width) solid var(--kin-select-focus-ring-color);
+    outline-offset: 1px;
   }
 
   // Inside form-field, it fills the container and strips borders

@@ -25,10 +25,12 @@ import {
   CssToken,
   DocCssTokenTableComponent,
 } from '../../shared/css-token-table/css-token-table.component';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'demo-bottomsheet-basic',
   imports: [
+    IconComponent,
     CommonModule,
     KinBottomSheetHeaderComponent,
     KinBottomSheetContentComponent,
@@ -45,15 +47,15 @@ import {
       <p style="margin-top: 0;">Select an action to perform on this file:</p>
       <ul class="demo-list">
         <li class="demo-list-item" kinRipple (click)="close('share')">
-          <span class="material-symbols-rounded demo-list-icon">share</span>
+          <kin-icon class="demo-list-icon">share</kin-icon>
           <span>Share</span>
         </li>
         <li class="demo-list-item" kinRipple (click)="close('link')">
-          <span class="material-symbols-rounded demo-list-icon">link</span>
+          <kin-icon class="demo-list-icon">link</kin-icon>
           <span>Get link</span>
         </li>
         <li class="demo-list-item" kinRipple (click)="close('edit')">
-          <span class="material-symbols-rounded demo-list-icon">edit</span>
+          <kin-icon class="demo-list-icon">edit</kin-icon>
           <span>Edit name</span>
         </li>
         <li
@@ -62,11 +64,7 @@ import {
           (click)="close('delete')"
           style="color: var(--kin-color-danger)"
         >
-          <span
-            class="material-symbols-rounded demo-list-icon"
-            style="color: var(--kin-color-danger)"
-            >delete</span
-          >
+          <kin-icon class="demo-list-icon" color="danger">delete</kin-icon>
           <span>Delete collection</span>
         </li>
       </ul>
@@ -111,21 +109,6 @@ export class BottomSheetDocComponent {
       name: '--kin-bottomsheet-border-radius',
       fallback: 'var(--radius-2xl)',
       description: 'Top border radius of the bottom sheet panel.',
-    },
-    {
-      name: '--kin-bottomsheet-background',
-      fallback: 'var(--kin-color-surface)',
-      description: 'Background color of the bottom sheet.',
-    },
-    {
-      name: '--kin-bottomsheet-color',
-      fallback: 'var(--kin-color-on-surface)',
-      description: 'Default text color inside the bottom sheet.',
-    },
-    {
-      name: '--kin-bottomsheet-shadow',
-      fallback: 'var(--shadow-xl)',
-      description: 'Box shadow of the bottom sheet panel.',
     },
     {
       name: '--kin-bottomsheet-drag-handle-color',

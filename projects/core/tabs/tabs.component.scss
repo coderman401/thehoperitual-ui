@@ -47,10 +47,10 @@
     flex: 1;
     overflow-x: auto;
     // We add padding and negative margin vertically so that
-    // the focus ring (box-shadow) on tabs does not get clipped
+    // the focus ring on tabs does not get clipped
     // by the block formatting context created by overflow-x.
-    padding: var(--space-1) 0;
-    margin: calc(var(--space-1) * -1) 0;
+    padding: var(--space-1);
+    margin: calc(var(--space-1) * -1);
     scrollbar-width: none; // Firefox
 
     &::-webkit-scrollbar {
@@ -94,6 +94,7 @@
     position: absolute;
     bottom: 0;
     left: 0;
+    border-radius: var(--kin-tabs-indicator-border-radius);
     height: var(--kin-tabs-indicator-height);
     background-color: var(--kin-tabs-indicator-color);
     // Position driven via CSS custom props set from TypeScript signals
@@ -102,7 +103,6 @@
     transition:
       transform var(--duration-base) var(--ease-out),
       width var(--duration-base) var(--ease-out);
-    @include m.transition(transform, width);
     transform-origin: left;
     z-index: 1;
     pointer-events: none;
@@ -112,7 +112,7 @@
 // ── Default Variant ─────────────────────────────────────────────────────────
 .kin-tab-list--default {
   .kin-tab-list__wrapper {
-    border-bottom: 1px solid var(--kin-tabs-border-color);
+    border-bottom: var(--kin-border-width) solid var(--kin-tabs-border-color);
   }
 
   .kin-tab {
@@ -125,6 +125,7 @@
     font-weight: var(--kin-tabs-tab-font-weight);
     font-size: var(--kin-tabs-tab-font-size);
     font-family: inherit;
+    letter-spacing: var(--letter-spacing-base);
     position: relative;
     cursor: pointer;
     display: inline-flex;
@@ -132,7 +133,7 @@
     justify-content: center;
     gap: var(--space-2);
     @include m.transition(color);
-    @include m.focus-inset();
+    @include m.focus-inset(var(--kin-color-primary-ring));
 
     &--selected {
       color: var(--kin-tabs-tab-color-selected);
@@ -164,7 +165,8 @@
     bottom: var(--kin-tabs-seg-padding);
     background: var(--kin-tabs-seg-indicator-background);
     border-radius: var(--kin-tabs-seg-tab-border-radius);
-    box-shadow: var(--kin-tabs-seg-indicator-shadow);
+    border: var(--kin-border-width) solid var(--kin-color-outline-variant);
+    box-sizing: border-box;
     z-index: 0; // Behind the tabs
   }
 
@@ -177,7 +179,7 @@
     cursor: pointer;
     position: relative;
     z-index: 1; // Above the indicator
-    border-radius: var(--radius-md); // DO NOT CHANGE THIS (User rule)
+    border-radius: var(--kin-tabs-seg-tab-border-radius);
     color: var(--kin-tabs-tab-color);
     font-weight: var(--kin-tabs-tab-font-weight);
     font-size: var(--kin-tabs-tab-font-size);
@@ -188,7 +190,7 @@
     gap: var(--space-2);
     flex: 1;
     @include m.transition(color);
-    @include m.focus-inset();
+    @include m.focus-inset(var(--kin-color-primary-ring));
 
     &--selected {
       color: var(--kin-tabs-tab-color-hover);

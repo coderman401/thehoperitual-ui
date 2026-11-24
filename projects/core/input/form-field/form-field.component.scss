@@ -8,9 +8,10 @@
   &__label {
     display: block;
     font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-base);
     color: var(--kin-input-color-label);
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-2);
   }
 
   // ── Container (the bordered box) ────────────────────────────────────────────
@@ -20,7 +21,7 @@
     border: var(--kin-input-border-width) solid var(--kin-input-border-color);
     border-radius: var(--kin-input-border-radius);
     background: var(--kin-input-background);
-    @include m.transition(border-color, box-shadow, background);
+    @include m.transition(border-color, background-color);
   }
 
   // ── Prefix / Suffix slots ───────────────────────────────────────────────────
@@ -33,13 +34,14 @@
     color: var(--kin-input-prefix-suffix-color);
     padding: 0 var(--space-3);
 
+    kin-icon,
     .material-symbols-rounded {
       font-size: var(--font-size-xl);
     }
   }
 
   &__prefix {
-    padding-left: var(--space-3);
+    padding-left: var(--space-4);
     padding-right: 0;
   }
 
@@ -78,7 +80,8 @@
     font-size: var(--font-size-xs);
     line-height: var(--line-height-normal);
     margin: 0;
-    transition: opacity var(--duration-slow) var(--ease-out),
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
       transform var(--duration-slow) var(--ease-out);
     transform: translateY(-4px);
     opacity: 0;
@@ -109,7 +112,8 @@
   // ── Focused state ───────────────────────────────────────────────────────────
   &--focused &__container {
     border-color: var(--kin-input-border-color-focus);
-    box-shadow: 0 0 0 var(--kin-input-focus-ring-width) color-mix(in srgb, var(--kin-input-focus-ring-color) 14%, transparent);
+    outline: var(--kin-input-focus-ring-width) solid var(--kin-input-focus-ring-color);
+    outline-offset: 1px;
   }
 
   // ── Error state ─────────────────────────────────────────────────────────────
@@ -118,25 +122,51 @@
   }
 
   &--error.kin-form-field--focused &__container {
-    box-shadow: 0 0 0 var(--kin-input-focus-ring-width) color-mix(in srgb, var(--kin-input-border-color-error) 14%, transparent);
+    outline-color: var(--kin-input-border-color-error);
   }
 
   // ── Disabled state ──────────────────────────────────────────────────────────
   &--disabled &__container {
     background: var(--kin-input-background-disabled);
-    border-color: var(--kin-input-background-disabled);
+    border-color: var(--kin-color-outline-variant);
     cursor: not-allowed;
   }
 
   &--disabled &__prefix,
   &--disabled &__suffix {
-    color: var(--kin-color-outline);
+    color: var(--kin-color-on-surface-variant);
   }
 
   // ── Size: sm ────────────────────────────────────────────────────────────────
-  &--sm &__prefix .material-symbols-rounded,
-  &--sm &__suffix .material-symbols-rounded {
-    font-size: var(--font-size-md);
+  &--sm &__prefix,
+  &--sm &__suffix {
+    .kin-btn--icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+    kin-icon,
+    .material-symbols-rounded,
+    .btn-label {
+      font-size: 1.125rem;
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+
+  // ── Size: md ────────────────────────────────────────────────────────────────
+  &--md &__prefix,
+  &--md &__suffix {
+    .kin-btn--icon {
+      width: 2rem;
+      height: 2rem;
+    }
+    kin-icon,
+    .material-symbols-rounded,
+    .btn-label {
+      font-size: 1.5rem;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
   }
 
   &--sm &__label {
@@ -144,12 +174,49 @@
   }
 
   // ── Size: lg ────────────────────────────────────────────────────────────────
-  &--lg &__prefix .material-symbols-rounded,
-  &--lg &__suffix .material-symbols-rounded {
-    font-size: var(--font-size-2xl);
+  &--lg &__prefix,
+  &--lg &__suffix {
+    .kin-btn--icon {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    kin-icon,
+    .material-symbols-rounded,
+    .btn-label {
+      font-size: 1.75rem;
+      width: 1.75rem;
+      height: 1.75rem;
+    }
   }
 
   &--lg &__label {
     font-size: var(--font-size-md);
   }
+}
+
+// ── Affix spacing ──────────────────────────────────────────────────────────────
+// The native control keeps its own 16px inline padding; when an icon or button sits
+// beside it, that padding shrinks so icon and text read as one unit.
+.kin-form-field.kin-form-field--has-prefix {
+  .kin-input__native,
+  .kin-textarea__native,
+  .kin-select {
+    padding-inline-start: var(--space-3);
+  }
+}
+
+.kin-form-field.kin-form-field--has-suffix {
+  .kin-input__native,
+  .kin-textarea__native,
+  .kin-select {
+    padding-inline-end: var(--space-2);
+  }
+}
+
+.kin-form-field__suffix:has(.kin-btn--icon) {
+  padding-inline-end: var(--space-1);
+}
+
+.kin-form-field__prefix:has(.kin-btn--icon) {
+  padding-inline-start: var(--space-1);
 }

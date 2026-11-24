@@ -35,12 +35,9 @@ export class ToastDocComponent {
 
   cssTokens: CssToken[] = [
     { name: '--kin-toast-border-radius', fallback: 'var(--radius-xs)',    description: 'Border radius of each toast card.' },
-    { name: '--kin-toast-shadow',        fallback: 'var(--shadow-md)',     description: 'Box shadow of each toast card.' },
     { name: '--kin-toast-width',         fallback: '24rem',                description: 'Width of the toast container column.' },
     { name: '--kin-toast-stack-gap',     fallback: '0.75rem',              description: 'Gap between stacked toasts.' },
     { name: '--kin-toast-z-index',       fallback: 'var(--z-toast)',       description: 'z-index of the toast region.' },
-    { name: '--kin-toast-enter-duration',fallback: 'var(--duration-slow)', description: 'Duration of the entry animation.' },
-    { name: '--kin-toast-exit-duration', fallback: 'var(--duration-slow)', description: 'Duration of the exit animation.' },
   ];
 
   serviceMethods: ApiProperty[] = [

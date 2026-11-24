@@ -2,9 +2,11 @@
 
 .kin-dropdown {
   background: var(--kin-dropdown-background);
-  border: 1px solid var(--kin-dropdown-border-color);
+  border: var(--kin-border-width) solid var(--kin-dropdown-border-color);
+  border-bottom-width: var(--kin-edge);
   border-radius: var(--kin-dropdown-border-radius);
-  box-shadow: var(--kin-dropdown-shadow);
+  box-sizing: border-box;
+  padding: var(--kin-dropdown-padding);
   min-width: var(--kin-dropdown-min-width);
   max-width: 90vw;
   max-height: 80vh;

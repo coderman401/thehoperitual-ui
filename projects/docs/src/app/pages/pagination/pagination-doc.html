@@ -1,4 +1,6 @@
-<doc-page title="Pagination" description="Navigate through pages of data with accessible controls.">
+<doc-page title="Pagination" description="Navigate through pages of data with accessible controls."
+  usage="Use pagination to move through a long list one page at a time."
+>
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
       <kin-tab value="overview">Overview</kin-tab>
@@ -16,7 +18,7 @@
                 (pageChange)="currentPage.set($event)"></kin-pagination>
             </kin-card>
             <br />
-            <kin-card variant="elevated" elevation="sm">
+            <kin-card variant="elevated">
               <kin-pagination [totalItems]="120" [showEllipsis]="true" [currentPage]="currentPage()"
                 (pageChange)="currentPage.set($event)"></kin-pagination>
             </kin-card>

@@ -1,6 +1,7 @@
 <doc-page
   title="Tabs"
   description="Accessible tabbed interfaces with smooth indicator animations and deferrable content."
+  usage="Use tabs to switch between views of the same content, one at a time. For steps that go in order, don't use tabs."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -20,29 +21,29 @@
           <kin-tabs>
             <kin-tab-list [(selectedTab)]="selectedDefaultTab">
               <button kin-tab value="home">
-                <span class="material-symbols-rounded" style="font-size: 20px">home</span> Home
+                <kin-icon class="doc-icon-20">home</kin-icon> Home
               </button>
               <button kin-tab value="profile">Profile</button>
               <button kin-tab value="settings" disabled>Settings</button>
             </kin-tab-list>
 
-            <div style="margin-top: 16px">
+            <div class="doc-mt-4">
               <kin-tab-panel value="home">
-                <p style="margin: 0">
+                <p class="doc-m-0">
                   Welcome to the <strong>home</strong> tab! The indicator smoothly slides underneath
                   as you switch.
                 </p>
               </kin-tab-panel>
 
               <kin-tab-panel value="profile">
-                <p style="margin: 0">
+                <p class="doc-m-0">
                   This is your <strong>profile</strong> content. Notice the subtle fade/slide-in
                   animation.
                 </p>
               </kin-tab-panel>
 
               <kin-tab-panel value="settings">
-                <p style="margin: 0">Settings content.</p>
+                <p class="doc-m-0">Settings content.</p>
               </kin-tab-panel>
             </div>
           </kin-tabs>
@@ -60,20 +61,20 @@
         </p>
 
         <div class="doc-example">
-          <div style="max-width: 400px">
+          <div class="doc-maxw-400">
             <kin-tabs>
               <kin-tab-list variant="segmented" [(selectedTab)]="selectedSegmentedTab">
                 <button kin-tab value="monthly">Monthly billing</button>
                 <button kin-tab value="yearly">Yearly billing (-20%)</button>
               </kin-tab-list>
 
-              <div style="margin-top: 16px">
+              <div class="doc-mt-4">
                 <kin-tab-panel value="monthly">
-                  <p style="margin: 0">You selected monthly billing at $10/mo.</p>
+                  <p class="doc-m-0">You selected monthly billing at $10/mo.</p>
                 </kin-tab-panel>
 
                 <kin-tab-panel value="yearly">
-                  <p style="margin: 0">You selected yearly billing at $96/yr.</p>
+                  <p class="doc-m-0">You selected yearly billing at $96/yr.</p>
                 </kin-tab-panel>
               </div>
             </kin-tabs>
@@ -95,10 +96,10 @@
           >
         </p>
 
-        <div class="doc-example" style="display: flex; flex-direction: column; gap: 32px">
+        <div class="doc-example doc-flex doc-dir-col doc-gap-7">
           <div>
-            <h4 style="margin-top: 0; margin-bottom: 8px">Left Alignment</h4>
-            <div class="doc-example" style="margin-bottom: 16px">
+            <h3 class="doc-mt-0 doc-mb-2">Left Alignment</h3>
+            <div class="doc-example doc-mb-4">
               <kin-tabs>
                 <kin-tab-list align="start" [(selectedTab)]="alignTab">
                   <button kin-tab value="first">First</button>
@@ -107,8 +108,8 @@
                 </kin-tab-list>
               </kin-tabs>
             </div>
-            <h4 style="margin-top: 0; margin-bottom: 8px">Center Alignment</h4>
-            <div class="doc-example" style="margin-bottom: 16px">
+            <h3 class="doc-mt-0 doc-mb-2">Center Alignment</h3>
+            <div class="doc-example doc-mb-4">
               <kin-tabs>
                 <kin-tab-list align="center" [(selectedTab)]="alignTab">
                   <button kin-tab value="first">First</button>
@@ -117,8 +118,8 @@
                 </kin-tab-list>
               </kin-tabs>
             </div>
-            <h4 style="margin-top: 0; margin-bottom: 8px">Right Alignment</h4>
-            <div class="doc-example" style="margin-bottom: 16px">
+            <h3 class="doc-mt-0 doc-mb-2">Right Alignment</h3>
+            <div class="doc-example doc-mb-4">
               <kin-tabs>
                 <kin-tab-list align="end" [(selectedTab)]="alignTab">
                   <button kin-tab value="first">First</button>
@@ -127,8 +128,8 @@
                 </kin-tab-list>
               </kin-tabs>
             </div>
-            <h4 style="margin-top: 0; margin-bottom: 8px">Streched Tabs</h4>
-            <div class="doc-example" style="margin-bottom: 16px">
+            <h3 class="doc-mt-0 doc-mb-2">Streched Tabs</h3>
+            <div class="doc-example doc-mb-4">
               <kin-tabs>
                 <kin-tab-list [stretch]="true" [(selectedTab)]="alignTab">
                   <button kin-tab value="first">First</button>
@@ -140,9 +141,9 @@
             <doc-code-block [code]="alignTabsCode" language="html" />
           </div>
 
-          <div style="margin-top: 32px">
-            <h4 style="margin-top: 0; margin-bottom: 8px">Stretched Segments</h4>
-            <div class="doc-example" style="margin-bottom: 16px">
+          <div class="doc-mt-7">
+            <h3 class="doc-mt-0 doc-mb-2">Stretched Segments</h3>
+            <div class="doc-example doc-mb-4">
               <kin-tabs>
                 <kin-tab-list [stretch]="true" variant="segmented" [(selectedTab)]="stretchTab">
                   <button kin-tab value="yes">Yes</button>
@@ -160,7 +161,7 @@
         <h2 class="doc-section-title">Scrollable Tabs (20+)</h2>
         <p>
           When tabs exceed the container width, they will automatically become horizontally
-          scrollable while hiding the scrollbar. The sliding indicator continues to work seamlessly
+          scrollable while hiding the scrollbar. The sliding indicator follows the active tab
           across the scroll area.
         </p>
 
@@ -192,21 +193,16 @@
               <button kin-tab value="deferred">Deferred Content</button>
             </kin-tab-list>
 
-            <div
-              style="
-                padding: 16px;
-                border: 1px dashed var(--kin-color-outline-variant);
-                border-top: none;
-                border-radius: 0 0 8px 8px;
-              "
+            <div class="doc-p-4 doc-dashed-border doc-border-top-none doc-radius-bottom"
+             
             >
               <kin-tab-panel value="instant">
-                <p style="margin: 0">This text was rendered as soon as the page loaded.</p>
+                <p class="doc-m-0">This text was rendered as soon as the page loaded.</p>
               </kin-tab-panel>
 
               <kin-tab-panel value="deferred">
                 <ng-template kinTabContent>
-                  <p style="margin: 0; color: var(--kin-color-primary); font-weight: bold">
+                  <p class="doc-m-0 doc-text-primary doc-weight-bold">
                     This content didn't exist in the DOM until you clicked the tab!
                   </p>
                 </ng-template>
@@ -246,16 +242,16 @@
       <section class="doc-section">
         <h2 class="doc-section-title">API Reference</h2>
 
-        <h3 style="margin-top: 24px; font-size: var(--font-size-md)">kin-tab-list</h3>
+        <h3 class="doc-mt-6 doc-text-md">kin-tab-list</h3>
         <doc-api-table [properties]="tabListApi" />
 
-        <h3 style="margin-top: 24px; font-size: var(--font-size-md)">kin-tab</h3>
+        <h3 class="doc-mt-6 doc-text-md">kin-tab</h3>
         <doc-api-table [properties]="tabApi" />
 
-        <h3 style="margin-top: 24px; font-size: var(--font-size-md)">kin-tab-panel</h3>
+        <h3 class="doc-mt-6 doc-text-md">kin-tab-panel</h3>
         <doc-api-table [properties]="tabPanelApi" />
 
-        <h3 style="margin-top: 24px; font-size: var(--font-size-md)">kinTabContent</h3>
+        <h3 class="doc-mt-6 doc-text-md">kinTabContent</h3>
         <doc-api-table [properties]="tabContentApi" />
       </section>
 

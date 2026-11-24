@@ -10,11 +10,12 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ButtonComponent } from '@kinetic-ui/core/button';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocCssTokenTableComponent, DocPageComponent,
+  imports: [IconComponent, DocCssTokenTableComponent, DocPageComponent,
     InputComponent,
     FormFieldComponent,
     KinPrefix,
@@ -108,9 +109,9 @@ export class InputDocComponent {
 
   // --- Code Snippets ---
   formFieldCode = `<kin-form-field label="Search">
-  <span kinPrefix class="material-symbols-rounded">search</span>
+  <kin-icon kinPrefix>search</kin-icon>
   <kin-input placeholder="Search..." [(value)]="searchValue" />
-  <span kinSuffix class="material-symbols-rounded">close</span>
+  <kin-icon kinSuffix>close</kin-icon>
   <span kinInputHint>Find your items</span>
 </kin-form-field>`;
 
@@ -121,7 +122,7 @@ export class InputDocComponent {
 
 <form [formGroup]="reactiveForm">
   <kin-form-field label="Email">
-    <span kinPrefix class="material-symbols-rounded">mail</span>
+    <kin-icon kinPrefix>mail</kin-icon>
     <kin-input placeholder="you@example.com" type="email" formControlName="email" />
     @if (emailControl?.invalid && emailControl?.touched) {
       <span kinInputError>Please enter a valid email</span>

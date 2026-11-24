@@ -1,8 +1,10 @@
 import { Component, computed, input, model, output, ViewEncapsulation } from '@angular/core';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 export type ChipColor = 'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'danger';
 export type ChipSize = 'sm' | 'md';
 @Component({
+  imports: [IconComponent],
   selector: 'kin-chip',
   templateUrl: './chip.component.html',
   styleUrl: './chip.component.scss',

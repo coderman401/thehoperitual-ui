@@ -102,34 +102,9 @@ export class DialogDocComponent {
       description: 'Border radius of the dialog panel.',
     },
     {
-      name: '--kin-dialog-background',
-      fallback: 'var(--kin-color-surface)',
-      description: 'Background color of the dialog.',
-    },
-    {
-      name: '--kin-dialog-color',
-      fallback: 'var(--kin-color-on-surface)',
-      description: 'Default text color inside the dialog.',
-    },
-    {
-      name: '--kin-dialog-shadow',
-      fallback: 'var(--shadow-xl)',
-      description: 'Box shadow of the dialog panel.',
-    },
-    {
-      name: '--kin-dialog-padding',
-      fallback: 'var(--space-6)',
-      description: 'Padding of dialog header and content sections.',
-    },
-    {
       name: '--kin-dialog-enter-duration',
       fallback: 'var(--duration-base)',
-      description: 'Duration of the open animation.',
-    },
-    {
-      name: '--kin-dialog-exit-duration',
-      fallback: 'var(--duration-base)',
-      description: 'Duration of the close animation.',
+      description: 'Duration of the open and close animation.',
     },
   ];
   lastResult = signal<string | null>(null);

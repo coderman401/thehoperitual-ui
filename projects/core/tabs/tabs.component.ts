@@ -15,6 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 // ── Tabs Container ────────────────────────────────────────────────────────
 @Component({
@@ -62,6 +63,7 @@ export type TabSize = 'sm' | 'md' | 'lg';
 
 @Component({
   selector: 'kin-tab-list',
+  imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   hostDirectives: [
@@ -87,7 +89,7 @@ export type TabSize = 'sm' | 'md' | 'lg';
     <div class="kin-tab-list__wrapper">
       @if (hasScrollableContent()) {
         <button class="kin-tab-list__pagination kin-tab-list__pagination--left" [disabled]="!canScrollLeft()" (click)="scroll('left')" tabindex="-1" aria-hidden="true">
-          <span class="material-symbols-rounded">chevron_left</span>
+          <kin-icon>chevron_left</kin-icon>
         </button>
       }
       <div class="kin-tab-list__scroll-container" #scrollContainer (scroll)="checkScroll()">
@@ -102,7 +104,7 @@ export type TabSize = 'sm' | 'md' | 'lg';
       </div>
       @if (hasScrollableContent()) {
         <button class="kin-tab-list__pagination kin-tab-list__pagination--right" [disabled]="!canScrollRight()" (click)="scroll('right')" tabindex="-1" aria-hidden="true">
-          <span class="material-symbols-rounded">chevron_right</span>
+          <kin-icon>chevron_right</kin-icon>
         </button>
       }
     </div>

@@ -22,8 +22,10 @@ import { Subscription } from 'rxjs';
 import { KIN_SELECT, KinSelectContext, SelectMode } from './select.token';
 import { KinSelectPanelComponent } from './select-panel.component';
 import { KinSelectOptionComponent } from './select-option.component';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
+  imports: [IconComponent],
   selector: 'kin-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -31,6 +33,9 @@ import { KinSelectOptionComponent } from './select-option.component';
     '[class]': 'hostClasses()',
     '[attr.role]': '"combobox"',
     '[attr.aria-expanded]': 'isOpen()',
+    '[attr.aria-haspopup]': '"listbox"',
+    '[attr.aria-labelledby]': 'labelledBy()',
+    '[attr.aria-label]': 'ariaLabel() || null',
     '[attr.aria-disabled]': 'isDisabled()',
     '[attr.tabindex]': 'isDisabled() ? null : 0',
     '(click)': 'onClick($event)',
@@ -64,6 +69,14 @@ export class KinSelectComponent extends KinFormControl<any | any[]> implements K
   readonly placeholder = input<string>('Select an option');
   readonly disabled = input<boolean>(false);
   readonly searchable = input<boolean>(false);
+  /** Stretches the options panel to the width of the select trigger. */
+  readonly panelFullWidth = input<boolean>(false);
+  /** Accessible name when the select is not inside a labelled form field. */
+  readonly ariaLabel = input<string>('', { alias: 'aria-label' });
+
+  readonly labelledBy = computed(() =>
+    !this.ariaLabel() && this.formField?.hasLabel?.() ? this.formField.labelId() : null,
+  );
   
   readonly value = model<any | any[]>();
 
@@ -220,6 +233,7 @@ export class KinSelectComponent extends KinFormControl<any | any[]> implements K
 
     this.componentRef.setInput('templateRef', this.optionsTemplate());
     this.componentRef.setInput('searchable', this.searchable());
+    this.componentRef.setInput('fullWidth', this.panelFullWidth());
     this.componentRef.instance.startEnterAnimation();
 
     // Listen to search changes if needed (to filter options)

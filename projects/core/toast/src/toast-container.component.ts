@@ -8,6 +8,7 @@ import {
   OnDestroy,
   HostListener,
   ElementRef,
+  ViewEncapsulation,
 } from '@angular/core';
 import { KinAlert } from '@kinetic-ui/core/alert';
 import { KinToastConfig, KinToastPosition } from './toast-config';
@@ -40,6 +41,7 @@ export interface ToastView {
   selector: 'kin-toast-container',
   imports: [KinAlert],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
   styleUrl: './toast-container.component.scss',
   host: {
     'class': 'kin-toast-host',

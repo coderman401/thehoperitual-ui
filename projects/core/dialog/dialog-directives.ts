@@ -2,6 +2,7 @@ import { Directive, Component, ChangeDetectionStrategy, HostListener, Input, Opt
 import { KinDialogRef } from './dialog-ref';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '@kinetic-ui/core/button';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Directive({
   selector: '[kinDialogClose]',
@@ -21,7 +22,7 @@ export class KinDialogCloseDirective {
 
 @Component({
   selector: 'kin-dialog-header, [kin-dialog-header], [kinDialogTitle]',
-  imports: [CommonModule, KinDialogCloseDirective, ButtonComponent],
+  imports: [IconComponent, CommonModule, KinDialogCloseDirective, ButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'kin-dialog-header'
@@ -30,7 +31,7 @@ export class KinDialogCloseDirective {
     <div class="kin-dialog-header-title"><ng-content></ng-content></div>
     @if (showCloseIcon) {
       <button class="kin-dialog-close-btn" kinButton variant="icon" color="neutral" kinDialogClose aria-label="Close dialog">
-        <span class="material-symbols-rounded">close</span>
+        <kin-icon>close</kin-icon>
       </button>
     }
   `

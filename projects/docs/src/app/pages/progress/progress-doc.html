@@ -1,6 +1,7 @@
 <doc-page
   title="Progress"
   description="Progress Bar and Spinner components for communicating loading state — both deterministic and indeterminate variants."
+  usage="Use progress to show how far a task has got, or that something is loading. To hold the shape of content while it loads, use Skeleton."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -101,14 +102,15 @@
       <section class="doc-section">
         <h2 class="doc-section-title">Indeterminate &amp; Striped</h2>
         <p>
-          Set <code>[indeterminate]="true"</code> to show an animated sliding fill. Add
-          <code>[striped]="true"</code> for an additional animated stripe pattern.
+          The two inputs work independently. <code>[indeterminate]="true"</code> shows a sliding fill
+          for work of unknown length. <code>[striped]="true"</code> adds moving stripes to a normal
+          bar that has a <code>value</code>. Use both together for a striped sliding fill.
         </p>
         <div class="doc-example">
           <div class="doc-example-col">
-            <kin-progress-bar [indeterminate]="true"></kin-progress-bar>
-            <kin-progress-bar [indeterminate]="true" [striped]="true" color="success"></kin-progress-bar>
-            <kin-progress-bar [indeterminate]="true" [striped]="true" color="warning"></kin-progress-bar>
+            <kin-progress-bar label="Indeterminate" [indeterminate]="true"></kin-progress-bar>
+            <kin-progress-bar label="Striped" [value]="60" [striped]="true" [showLabel]="true" color="success"></kin-progress-bar>
+            <kin-progress-bar label="Both" [indeterminate]="true" [striped]="true" color="warning"></kin-progress-bar>
           </div>
         </div>
         <doc-code-block [code]="indeterminateBarCode" language="html"></doc-code-block>

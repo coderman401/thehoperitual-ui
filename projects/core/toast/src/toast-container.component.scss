@@ -1,8 +1,10 @@
 /* ================================================================
    KinToastContainer – Styles
+   Encapsulation is None (see component) so the rules below can style the
+   projected <kin-alert>. Every selector is prefixed kin-toast-*.
    ================================================================ */
 
-:host {
+.kin-toast-host {
   display: block;
   position: fixed;
   inset: 0;
@@ -10,48 +12,69 @@
   z-index: var(--z-toast, 1040);
 }
 
-/* ── Region (one per position) ─────────────────────────────── */
+/* ── Region: one per screen position ───────────────────────── */
 
-.kin-toast-container {
+.kin-toast-region {
+  --_gutter: var(--space-4);
   position: fixed;
-  z-index: var(--kin-toast-z-index);
+  z-index: var(--kin-toast-z-index, var(--z-toast));
+  box-sizing: border-box;
+  width: min(var(--toast-width, var(--kin-toast-width)), calc(100vw - 2 * var(--_gutter)));
+  pointer-events: auto;
+
+  /* Inline-start / inline-end anchors */
+  &.kin-toast-region--top-left,
+  &.kin-toast-region--bottom-left {
+    left: var(--_gutter);
+  }
+  &.kin-toast-region--top-right,
+  &.kin-toast-region--bottom-right {
+    right: var(--_gutter);
+  }
+  &.kin-toast-region--top-center,
+  &.kin-toast-region--bottom-center {
+    left: 50%;
+    translate: -50% 0;
+  }
+  &.kin-toast-region--center {
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+
+  /* Block anchors */
+  &.kin-toast-region--top {
+    top: var(--_gutter);
+  }
+  &.kin-toast-region--bottom {
+    bottom: var(--_gutter);
+  }
+}
+
+/* Non-stacked ("expanded" mode): a plain column with a gap. The newest toast sits on the
+   screen edge it enters from: top for top positions, bottom for bottom positions. */
+.kin-toast-region:not(.kin-toast-region--stacked) {
   display: flex;
   flex-direction: column;
-  gap: var(--kin-toast-stack-gap);
-  pointer-events: none;
-  width: var(--kin-toast-width);
-  box-sizing: border-box;
+  gap: var(--stack-gap, var(--kin-toast-stack-gap));
 
-  &--top-right     { top: var(--space-4);    right:  var(--space-4); align-items: flex-end; }
-  &--top-left      { top: var(--space-4);    left:   var(--space-4); align-items: flex-start; }
-  &--bottom-right  { bottom: var(--space-4); right:  var(--space-4); align-items: flex-end; flex-direction: column-reverse; }
-  &--bottom-left   { bottom: var(--space-4); left:   var(--space-4); align-items: flex-start; flex-direction: column-reverse; }
-  &--top-center    { top: var(--space-4);    left: 50%;              transform: translateX(-50%); align-items: center; }
-  &--bottom-center { bottom: var(--space-4); left: 50%;              transform: translateX(-50%); align-items: center; flex-direction: column-reverse; }
-  &--center        { top: 50%;               left: 50%;              transform: translate(-50%, -50%); align-items: center; }
+  &.kin-toast-region--top,
+  &.kin-toast-region--center {
+    flex-direction: column-reverse;
+  }
 }
 
-/* Children receive pointer-events */
-.kin-toast-container > * {
-  pointer-events: auto;
-}
-
-/* ── Toast wrapper ─────────────────────────────────────────── */
-
-.kin-toast {
-  position: relative; /* Needed for ::after bridge */
+/* The alert fills its wrapper and carries the floating edge. */
+.kin-toast-wrapper {
   width: 100%;
-  max-width: calc(100vw - 2rem);
   border-radius: var(--kin-toast-border-radius);
-  box-shadow: var(--kin-toast-shadow);
-  will-change: transform, opacity;
-  box-sizing: border-box;
-  pointer-events: auto;
-}
 
-/* Ensure inner alert inherits radius since we dropped overflow: hidden */
-.kin-toast > * {
-  border-radius: inherit;
+  .kin-alert__layout {
+    border-bottom-width: var(--kin-edge);
+    border-radius: var(--kin-toast-border-radius);
+    // Opaque base so stacked toasts never show through each other.
+    background-clip: padding-box;
+  }
 }
 
 /* ================================================================

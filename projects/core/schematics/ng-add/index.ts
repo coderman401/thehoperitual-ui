@@ -67,6 +67,7 @@ function addThemeImport(projectName: string): Rule {
     if (!styles || styles.length === 0) {
       context.logger.warn(
         'Could not detect a global stylesheet. Add the following import manually:\n' +
+          '  @import "@kinetic-ui/core/tokens/tokens.css";\n' +
           '  @import "@kinetic-ui/core/tokens/theme.css";',
       );
       return tree;
@@ -79,6 +80,7 @@ function addThemeImport(projectName: string): Rule {
     if (!tree.exists(stylePath)) {
       context.logger.warn(
         `Could not find "${stylePath}". Add the theme import manually:\n` +
+          '  @import "@kinetic-ui/core/tokens/tokens.css";\n' +
           '  @import "@kinetic-ui/core/tokens/theme.css";',
       );
       return tree;
@@ -86,8 +88,8 @@ function addThemeImport(projectName: string): Rule {
 
     const existing = tree.read(stylePath)!.toString('utf-8');
     const themeImport = stylePath.endsWith('.scss')
-      ? '@use "@kinetic-ui/core/tokens/theme.css";\n'
-      : '@import "@kinetic-ui/core/tokens/theme.css";\n';
+      ? '@use "@kinetic-ui/core/tokens/tokens.css";\n@use "@kinetic-ui/core/tokens/theme.css";\n'
+      : '@import "@kinetic-ui/core/tokens/tokens.css";\n@import "@kinetic-ui/core/tokens/theme.css";\n';
 
     if (existing.includes('@kinetic-ui/core/tokens/theme')) {
       context.logger.info('Kinetic UI theme import already present — skipping.');

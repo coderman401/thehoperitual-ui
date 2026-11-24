@@ -2,13 +2,8 @@
 
 // ── Component tokens ────────────────────────────────────────────────────────
 .kin-block-ui {
-  --kin-block-ui-backdrop: var(--kin-color-surface-overlay);
-  --kin-block-ui-backdrop-blur: blur(1px);
-  --kin-block-ui-icon-color: #fff;
-  --kin-block-ui-icon-size: 3rem;
-  --kin-block-ui-message-color: #fff;
+  // Backdrop, icon and message tokens are global (see tokens/_variables.scss).
   --kin-block-ui-border-radius: inherit;
-  --kin-block-ui-z-index: var(--z-overlay);
 
   // ── Host ─────────────────────────────────────────────────────────────────
   position: absolute;
@@ -26,8 +21,6 @@
     inset: 0;
     border-radius: var(--kin-block-ui-border-radius);
     background: var(--kin-block-ui-backdrop);
-    backdrop-filter: var(--kin-block-ui-backdrop-blur);
-    -webkit-backdrop-filter: var(--kin-block-ui-backdrop-blur);
     z-index: var(--kin-block-ui-z-index);
 
     @include m.flex-center;
@@ -44,7 +37,7 @@
     gap: var(--space-3);
     padding: var(--space-4);
     text-align: center;
-    color: var(--kin-color-surface);
+    color: var(--kin-block-ui-message-color);
   }
 
   // ── Default icon ─────────────────────────────────────────────────────────
@@ -53,14 +46,15 @@
     color: var(--kin-block-ui-icon-color);
     line-height: 1;
     user-select: none;
-    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48;
+    font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 48;
   }
 
   // ── Default message ───────────────────────────────────────────────────────
   &__message {
     margin: 0;
     font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-base);
     color: var(--kin-block-ui-message-color);
     line-height: var(--line-height-normal);
   }

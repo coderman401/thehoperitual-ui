@@ -1,6 +1,7 @@
 <doc-page
   title="Checkbox"
   description="Accessible animated checkbox with full ControlValueAccessor support for template-driven and reactive forms."
+  usage="Use checkboxes when people can pick any number of options, or for a yes or no that is saved with a form. For a setting that applies straight away, use Switch."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -102,7 +103,7 @@
         <p>
           The checkbox implements <code>ControlValueAccessor</code> so it works natively with
           template-driven (<code>ngModel</code>) and reactive forms (<code>FormControl</code>). It
-          also supports modern Signal-driven forms like <code>@angular/forms/signals</code>.
+          also works with Signal forms like <code>@angular/forms/signals</code>.
         </p>
 
         <h3 class="doc-form-label">Signal-driven (@angular/forms/signals)</h3>
@@ -158,8 +159,8 @@
           </li>
           <li>Indeterminate state sets <code>aria-checked="mixed"</code>.</li>
           <li>
-            Uses an explicit <code>box-shadow</code> and <code>border-color</code> to provide
-            high-contrast visibility on keyboard focus.
+            Keyboard focus shows a 3px solid <code>outline</code> in the colour's ring token, which
+            is at least 3:1 against the surface.
           </li>
         </ul>
       </section>

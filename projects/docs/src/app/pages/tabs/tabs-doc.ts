@@ -5,11 +5,12 @@ import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-tabs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocCssTokenTableComponent, DocPageComponent,
+  imports: [IconComponent, DocCssTokenTableComponent, DocPageComponent,
     KinTabsComponent,
     KinTabListComponent,
     KinTabComponent,
@@ -32,10 +33,13 @@ export class TabsDocComponent {
     { name: '--kin-tabs-tab-font-weight',           fallback: 'var(--font-weight-medium)',         description: 'Font weight of tab labels.' },
     { name: '--kin-tabs-indicator-color',           fallback: 'var(--kin-color-primary)',          description: 'Color of the sliding indicator in the default variant.' },
     { name: '--kin-tabs-indicator-height',          fallback: '2px',                               description: 'Height of the sliding indicator.' },
+    { name: '--kin-tabs-indicator-border-radius', description: 'Border radius of the sliding indicator.' },
     { name: '--kin-tabs-seg-border-radius',         fallback: 'var(--radius-sm)',                  description: 'Border radius of the segmented container.' },
     { name: '--kin-tabs-seg-background',            fallback: 'var(--kin-color-outline-variant)',  description: 'Background of the segmented container.' },
+    { name: '--kin-tabs-seg-padding', description: 'Padding of the segmented container.' },
+    { name: '--kin-tabs-seg-gap', description: 'Gap between segments.' },
+    { name: '--kin-tabs-seg-tab-border-radius', description: 'Border radius of each segment.' },
     { name: '--kin-tabs-seg-indicator-background',  fallback: 'var(--kin-color-surface)',          description: 'Background of the active segment indicator.' },
-    { name: '--kin-tabs-seg-indicator-shadow',      fallback: 'var(--shadow-surface-hover)',       description: 'Shadow of the active segment indicator.' },
   ];
   selectedDefaultTab = signal('home');
   selectedSegmentedTab = signal('monthly');
@@ -73,7 +77,7 @@ export class TabsDocComponent {
   defaultTabsCode = `<kin-tabs>
   <kin-tab-list [(selectedTab)]="activeTab">
     <button kin-tab value="home">
-      <span class="material-symbols-rounded">home</span> Home
+      <kin-icon>home</kin-icon> Home
     </button>
     <button kin-tab value="profile">Profile</button>
     <button kin-tab value="settings" disabled>Settings</button>

@@ -1,7 +1,7 @@
 <div class="kin-list-item__container">
   <!-- Selection Control (Radio/Checkbox) -->
   @if (selectionMode() === 'multi') {
-    <div class="kin-list-item__control">
+    <div class="kin-list-item__control" inert aria-hidden="true">
       <kin-checkbox 
         [checked]="isSelected()" 
         [disabled]="isDisabled()"
@@ -10,7 +10,7 @@
     </div>
   }
   @if (selectionMode() === 'single') {
-    <div class="kin-list-item__control">
+    <div class="kin-list-item__control" inert aria-hidden="true">
       <kin-radio 
         [value]="value()"
         [checked]="isSelected()" 

@@ -11,6 +11,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { ButtonColor, ButtonComponent } from '@kinetic-ui/core/button';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 export type KinAlertColor =
   'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral' | 'contrast';
@@ -25,7 +26,7 @@ export type KinAlertColor =
     '[class]': 'hostClasses()',
     '[attr.role]': 'role()',
   },
-  imports: [ButtonComponent],
+  imports: [IconComponent, ButtonComponent],
 })
 export class KinAlert implements OnInit, OnDestroy {
   title = input<string>();

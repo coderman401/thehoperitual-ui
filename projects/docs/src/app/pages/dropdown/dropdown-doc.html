@@ -1,6 +1,7 @@
 <doc-page
   title="Dropdown"
   description="A generic popover triggered by an element, backed by the CDK Overlay."
+  usage="Use a dropdown to show content in a popover beside its trigger, such as a menu. To choose a value in a form, use Select."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -15,12 +16,12 @@
         <div class="doc-example">
           <div class="doc-example-row">
             <ng-template #myDropdown>
-              <div style="padding: 16px; min-width: 200px;">
-                <h4 style="margin: 0 0 8px 0;">Profile</h4>
-                <p style="margin: 0; color: var(--kin-color-on-surface-variant); font-size: var(--font-size-sm);">View your profile details here.</p>
+              <div class="doc-p-4 doc-minw-200">
+                <h4 class="doc-m-0-mb-2">Profile</h4>
+                <p class="doc-m-0 doc-text-muted doc-text-sm">View your profile details here.</p>
               </div>
             </ng-template>
-            <button kin-btn [kinDropdown]="myDropdown">Open Dropdown</button>
+            <button kinButton [kinDropdown]="myDropdown">Open Dropdown</button>
           </div>
         </div>
         <doc-code-block [code]="basicCode" language="html"></doc-code-block>
@@ -32,12 +33,12 @@
         <div class="doc-example">
           <div class="doc-example-row">
             <ng-template #posMenu>
-              <div style="padding: 16px;">I am a dropdown</div>
+              <div class="doc-p-4">I am a dropdown</div>
             </ng-template>
-            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="top">Top</button>
-            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="bottom">Bottom (default)</button>
-            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="left">Left</button>
-            <button kin-btn variant="outline" [kinDropdown]="posMenu" position="right">Right</button>
+            <button kinButton variant="outlined" [kinDropdown]="posMenu" position="top">Top</button>
+            <button kinButton variant="outlined" [kinDropdown]="posMenu" position="bottom">Bottom (default)</button>
+            <button kinButton variant="outlined" [kinDropdown]="posMenu" position="left">Left</button>
+            <button kinButton variant="outlined" [kinDropdown]="posMenu" position="right">Right</button>
           </div>
         </div>
         <doc-code-block [code]="positionsCode" language="html"></doc-code-block>
@@ -49,9 +50,9 @@
         <div class="doc-example">
           <div class="doc-example-row">
             <ng-template #hoverMenu>
-              <div style="padding: 16px;">Hovered content!</div>
+              <div class="doc-p-4">Hovered content!</div>
             </ng-template>
-            <button kin-btn variant="secondary" [kinDropdown]="hoverMenu" trigger="hover">Hover me</button>
+            <button kinButton color="secondary" [kinDropdown]="hoverMenu" trigger="hover">Hover me</button>
           </div>
         </div>
         <doc-code-block [code]="hoverCode" language="html"></doc-code-block>

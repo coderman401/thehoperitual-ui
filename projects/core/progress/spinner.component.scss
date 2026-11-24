@@ -2,15 +2,15 @@
 
 // ── Component tokens ────────────────────────────────────────────────────────
 .kin-spinner {
-  --kin-spinner-color:    var(--kin-color-primary);
-  --kin-spinner-track:    var(--kin-color-surface-active);
+  --kin-spinner-color:    var(--kin-color-primary-border);
+  --kin-spinner-track:    var(--kin-color-outline-variant);
   --kin-spinner-duration: 1.2s;
 }
 
 // ── Color variants ─────────────────────────────────────────────────────────
 @each $color in s.$semantic-colors {
   .kin-spinner--#{$color} {
-    --kin-spinner-color: var(--kin-color-#{$color});
+    --kin-spinner-color: var(--kin-color-#{$color}-border);
   }
 }
 .kin-spinner--neutral {
@@ -42,13 +42,14 @@
     stroke-linecap: round;
     transform-origin: center;
     transform-box: fill-box;
-    transition: stroke-dashoffset 0.4s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+    transition: stroke-dashoffset var(--duration-slow) var(--ease-out);
   }
 
   .spinner__label {
     font-size: var(--font-size-sm);
     color: var(--kin-color-on-surface-variant);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-base);
   }
 
   // ── Indeterminate animation ───────────────────────────────────────────────

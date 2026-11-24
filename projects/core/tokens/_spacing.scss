@@ -37,7 +37,7 @@ $sides: (
 
 // 2. Loop through sides and then values
 @each $prefix, $property in $sides {
-  @for $i from 0 through 10 {
+  @for $i from 0 through 12 {
     // Margin Utility
     .m#{$prefix}-#{$i} {
       @if $i == 0 {

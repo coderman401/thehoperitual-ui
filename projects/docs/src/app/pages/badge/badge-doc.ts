@@ -7,11 +7,13 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    IconComponent,
     DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
@@ -29,11 +31,8 @@ export class BadgeDocComponent {
     { name: '--kin-badge-background',         fallback: 'var(--kin-color-primary)',     description: 'Background color of the badge.' },
     { name: '--kin-badge-color',              fallback: 'var(--kin-color-on-primary)',  description: 'Text/icon color inside the badge.' },
     { name: '--kin-badge-font-weight',        fallback: 'var(--font-weight-medium)',    description: 'Font weight of the badge label.' },
-    { name: '--kin-badge-font-size',          fallback: 'var(--font-size-sm)',          description: 'Base font size (overridden per size variant).' },
     { name: '--kin-badge-border-radius',      fallback: 'var(--radius-xxs)',            description: 'Border radius for the rectangular mode.' },
     { name: '--kin-badge-border-radius-round',fallback: 'var(--radius-full)',           description: 'Border radius for the pill (rounded) mode.' },
-    { name: '--kin-badge-padding-block',      fallback: 'calc(var(--space-1) / 2)',     description: 'Vertical padding of the badge label.' },
-    { name: '--kin-badge-padding-inline',     fallback: 'var(--space-2)',               description: 'Horizontal padding of the badge label.' },
   ];
 
   componentInputs: ApiProperty[] = [
@@ -127,18 +126,18 @@ export class BadgeDocComponent {
 import { BadgeDirective } from '@kinetic-ui/core/badge';
 
 <!-- Top-right (default) -->
-<span class="material-symbols-rounded" kinBadge text="3" color="danger" size="sm">
-  notifications
+<span kinBadge text="3" color="danger" size="sm">
+  <kin-icon>notifications</kin-icon>
 </span>
 
 <!-- Top-left -->
-<span class="material-symbols-rounded" kinBadge text="5" color="primary" position="top-left">
-  mail
+<span kinBadge text="5" color="primary" position="top-left">
+  <kin-icon>mail</kin-icon>
 </span>
 
 <!-- Bottom-right -->
 <button kinButton variant="icon" color="primary" kinBadge [rounded]="false" text="1" color="success" position="bottom-right">
-  <span class="material-symbols-rounded">shopping_cart</span>
+  <kin-icon>shopping_cart</kin-icon>
 </button>`;
 
   directivePositionCode = `<!-- All four corners -->

@@ -1,0 +1,31 @@
+:where(kin-icon) {
+  display: inline-block;
+  font-family: 'Material Symbols Rounded';
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--space-6, 1.5rem);
+  font-feature-settings: 'liga';
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+:where(kin-icon[data-size='sm']) {
+  font-size: var(--space-5, 1.25rem);
+}
+
+:where(kin-icon[data-size='lg']) {
+  font-size: var(--space-7, 2rem);
+}
+
+:where(kin-icon[data-size='xl']) {
+  font-size: var(--space-9, 3rem);
+}
+
+@each $color in primary, secondary, neutral, success, warning, danger, info {
+  :where(kin-icon[data-color='#{$color}']) {
+    color: var(--kin-color-#{$color}-text, currentColor);
+  }
+}

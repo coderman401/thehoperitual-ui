@@ -11,14 +11,16 @@ import {
 } from '@angular/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { KinFocusTrapDirective } from '@kinetic-ui/core/primitives';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'kin-select-panel',
-  imports: [NgClass, NgTemplateOutlet, KinFocusTrapDirective],
+  imports: [IconComponent, NgClass, NgTemplateOutlet, KinFocusTrapDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['./select-panel.component.scss'],
-  templateUrl: './select-panel.component.html'
+  templateUrl: './select-panel.component.html',
+  host: { '[class.kin-select-panel-host--full]': 'fullWidth()' },
 })
 export class KinSelectPanelComponent {
   private elementRef = inject(ElementRef);
@@ -26,6 +28,7 @@ export class KinSelectPanelComponent {
   templateRef = input.required<TemplateRef<unknown>>();
   position = input<'top' | 'bottom' | 'left' | 'right'>('bottom');
   searchable = input<boolean>(false);
+  fullWidth = input<boolean>(false);
   
   searchQuery = signal<string>('');
   isVisible = signal(false);

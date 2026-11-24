@@ -1,14 +1,11 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Compile Tokens → CSS
 // ─────────────────────────────────────────────────────────────────────────────
-// When compiled with `sass`, this file produces a CSS bundle containing:
-//   • All CSS custom properties from _variables.scss
-//   • All spacing/utility classes from _spacing.scss
-//   • The prefers-reduced-motion rules from _mixins.scss
-//
-// Build command:
-//   sass projects/core/tokens/_compile-tokens.scss dist/core/tokens/tokens.css \
-//        --style=compressed --no-source-map
+// Produces dist/core/tokens/tokens.css containing:
+//   • shape, type, spacing, motion and per-component CSS custom properties
+//   • spacing utility classes
+//   • the prefers-reduced-motion rules
+// Colour themes are separate files — see `npm run build:themes`.
 // ─────────────────────────────────────────────────────────────────────────────
 
 @use 'variables';

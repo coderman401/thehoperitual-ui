@@ -3,5 +3,5 @@
 } @else if (label()) {
   <span class="kin-avatar--label" aria-hidden="true">{{ label() }}</span>
 } @else {
-  <span class="material-symbols-rounded kin-avatar--icon" aria-hidden="true">{{ icon() ?? 'person' }}</span>
+  <kin-icon class="kin-avatar--icon">{{ icon() ?? 'person' }}</kin-icon>
 }

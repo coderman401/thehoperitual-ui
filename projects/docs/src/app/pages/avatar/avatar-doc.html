@@ -1,6 +1,7 @@
 <doc-page
   title="Avatar"
   description="Displays initials, fallback icons, or images for user profiles."
+  usage="Use an avatar to show who someone is, with a photo, initials or an icon."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -16,7 +17,7 @@
           Avatars can render text (labels), Material symbols (icons), or an external image source.
         </p>
         <div class="doc-example">
-          <div class="doc-example-row" style="gap: 32px">
+          <div class="doc-example-row doc-gap-7">
             <kin-avatar label="KH" color="primary"></kin-avatar>
             <kin-avatar icon="person" color="secondary"></kin-avatar>
             <kin-avatar image="https://i.pravatar.cc/150?img=37"></kin-avatar>
@@ -63,7 +64,7 @@
         <h2 class="doc-section-title">Shapes</h2>
         <p>Use <code>shape="square"</code> for sharp, slightly rounded corners.</p>
         <div class="doc-example">
-          <div class="doc-example-row" style="align-items: center; gap: 32px">
+          <div class="doc-example-row doc-items-center doc-gap-7">
             <kin-avatar shape="circle" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
             <kin-avatar shape="square" image="https://i.pravatar.cc/150?img=37"></kin-avatar>
           </div>

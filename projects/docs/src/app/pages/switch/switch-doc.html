@@ -1,5 +1,8 @@
-<doc-page title="Switch">
-  <p class="doc-description">An accessible, animated toggle switch designed for boolean states.</p>
+<doc-page
+  title="Switch"
+  description="An accessible, animated toggle switch designed for boolean states."
+  usage="Use a switch for a setting that takes effect as soon as it is toggled. For a choice that is saved later with a form, use Checkbox."
+>
 
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -86,7 +89,7 @@
       <section class="doc-section">
         <h2 class="doc-section-title">Label Position</h2>
         <div class="doc-example">
-          <div class="doc-example-row" style="gap: 32px">
+          <div class="doc-example-row doc-gap-7">
             <kin-switch labelPosition="after" [checked]="true" label="Label After"></kin-switch>
             <kin-switch labelPosition="before" [checked]="true" label="Label Before"></kin-switch>
           </div>
@@ -98,14 +101,14 @@
         <h2 class="doc-section-title">Signal-driven Forms</h2>
         <p>Fully supports <code>@angular/forms/signals</code> integration.</p>
         <div class="doc-example">
-          <div style="display: flex; flex-direction: column; gap: 16px">
+          <div class="doc-flex doc-dir-col doc-gap-4">
             <kin-switch [formField]="prefsForm.wifi" label="Wi-Fi"></kin-switch>
             <kin-switch [formField]="prefsForm.bluetooth" label="Bluetooth"></kin-switch>
             <kin-switch [formField]="prefsForm.airplane" label="Airplane Mode"></kin-switch>
-            <h3 style="margin-top: 16px; margin-bottom: 0; font-size: 16px; font-weight: 600">
+            <h3 class="doc-mt-4 doc-mb-0 doc-text-md doc-weight-bold">
               You chose:
             </h3>
-            <p style="margin: 0; font-family: monospace">{{ prefsForm().value() | json }}</p>
+            <p class="doc-m-0 doc-mono">{{ prefsForm().value() | json }}</p>
           </div>
         </div>
         <doc-code-block [code]="signalCode" language="html"></doc-code-block>
@@ -116,12 +119,12 @@
         <ul>
           <li>
             Employs a visually hidden native
-            <code>&lt;input type="checkbox" role="switch"&gt;</code> allowing robust native keyboard
-            arrow-key navigation.
+            <code>&lt;input type="checkbox" role="switch"&gt;</code> so keyboard navigation is
+            handled natively by the browser.
           </li>
           <li>
-            Focus visibility achieved strictly through contrasting <code>outline</code> and
-            <code>box-shadow</code>.
+            Focus is shown with a 3px solid <code>outline</code> in the colour's ring token, which is
+            at least 3:1 against the surface.
           </li>
         </ul>
       </section>

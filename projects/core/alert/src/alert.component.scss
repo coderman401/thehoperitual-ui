@@ -14,6 +14,7 @@
     gap: var(--kin-alert-gap);
     padding: var(--kin-alert-padding);
     font-family: var(--font-family-primary);
+    letter-spacing: var(--letter-spacing-base);
     font-size: var(--kin-alert-font-size);
     font-weight: var(--kin-alert-font-weight);
     box-sizing: border-box;
@@ -41,7 +42,7 @@
       grid-template-rows: 1fr;
       opacity: 1;
       .kin-alert__layout {
-        border-width: 1px;
+        border-width: var(--kin-alert-border-width);
         padding: var(--space-3) var(--space-4);
       }
     }
@@ -63,8 +64,8 @@
     flex-shrink: 0;
 
     .kin-icon {
-      width: 1.25rem;
-      height: 1.25rem;
+      width: var(--space-5);
+      height: var(--space-5);
     }
   }
 
@@ -74,7 +75,7 @@
     /* Allows text truncation if needed */
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-0);
   }
 
   &__title {
@@ -84,7 +85,6 @@
 
   &__message {
     font-weight: var(--font-weight-regular);
-    opacity: 0.9;
   }
 
   // Semantic Colors — override component tokens, not properties directly
@@ -92,7 +92,7 @@
     &.kin-alert--#{$color} {
       --kin-alert-background:    var(--kin-color-#{$color}-subtle);
       --kin-alert-color:         var(--kin-color-#{$color}-contrast);
-      --kin-alert-border-color:  var(--kin-color-#{$color}-active);
+      --kin-alert-border-color:  var(--kin-color-#{$color}-border);
       --kin-alert-icon-color:    var(--kin-color-#{$color}-contrast);
 
       .kin-alert__icon-container {
