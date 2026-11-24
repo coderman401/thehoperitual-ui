@@ -25,12 +25,16 @@
   },
   "schematics": "./schematics/collection.json",
   "peerDependencies": {
+    "@angular/aria": "^21.2.0",
     "@angular/cdk": "^21.2.0",
     "@angular/common": "^21.2.0",
     "@angular/core": "^21.2.0",
     "@angular/forms": "^21.2.0"
   },
   "peerDependenciesMeta": {
+    "@angular/aria": {
+      "optional": true
+    },
     "@angular/cdk": {
       "optional": false
     },

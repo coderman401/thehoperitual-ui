@@ -1,0 +1,207 @@
+<doc-page
+  title="Accordion"
+  description="Group related content into sections that readers can expand as needed."
+  usage="Use an accordion for topics such as delivery and returns, where readers may need only one section at a time."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic usage</h2>
+        <p>Set <code>multiExpandable</code> to false to keep one panel open at a time.</p>
+        <div class="doc-example">
+          <kin-accordion [multiExpandable]="false">
+            <h3>
+              <button kin-accordion-trigger [panel]="delivery">Delivery options</button>
+            </h3>
+            <kin-accordion-panel #delivery="ngAccordionPanel">
+              <p class="doc-m-0">Standard and express delivery are available at checkout.</p>
+            </kin-accordion-panel>
+
+            <h3>
+              <button kin-accordion-trigger [panel]="returns">Returns</button>
+            </h3>
+            <kin-accordion-panel #returns="ngAccordionPanel">
+              <p class="doc-m-0">
+                Start a return from your order history within 30 days of delivery.
+              </p>
+            </kin-accordion-panel>
+          </kin-accordion>
+        </div>
+        <doc-code-block [code]="singleCode" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Variants</h2>
+        <p>
+          Choose <code>variant="outlined"</code> for a flat border or
+          <code>variant="elevated"</code> for Card's thicker bottom edge.
+        </p>
+        <div class="doc-example doc-flex doc-dir-col doc-gap-4">
+          @for (variant of variants; track variant) {
+            <div>
+              <h3 class="doc-mt-0 doc-text-md">
+                {{ variant === 'outlined' ? 'Outlined' : 'Elevated' }}
+              </h3>
+              <kin-accordion [variant]="variant">
+                <h4>
+                  <button kin-accordion-trigger [panel]="tracking">Order tracking</button>
+                </h4>
+                <kin-accordion-panel #tracking="ngAccordionPanel">
+                  <p class="doc-m-0">Find the tracking link in your shipping confirmation.</p>
+                </kin-accordion-panel>
+              </kin-accordion>
+            </div>
+          }
+        </div>
+        <doc-code-block [code]="variantsCode" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom header</h2>
+        <p>
+          Pass an <code>ng-template</code> to <code>headerTemplate</code> to add an icon, a
+          secondary line, or both. Read <code>let-expanded="expanded"</code> to update the header
+          when it opens or closes. Use text and decorative icons inside the trigger, and place
+          separate actions in the panel.
+        </p>
+
+        <ng-template #trackingHeader let-expanded="expanded">
+          <span class="tracking-header">
+            <kin-icon>local_shipping</kin-icon>
+            <span>
+              <strong>Track your delivery</strong>
+              <span class="tracking-hint" aria-hidden="true">
+                {{ expanded ? 'Hide tracking details' : 'Show tracking details' }}
+              </span>
+            </span>
+          </span>
+        </ng-template>
+
+        <div class="doc-example">
+          <kin-accordion class="tracking-accordion" variant="outlined">
+            <h3>
+              <button
+                kin-accordion-trigger
+                [panel]="customTracking"
+                [headerTemplate]="trackingHeader"
+              ></button>
+            </h3>
+            <kin-accordion-panel #customTracking="ngAccordionPanel">
+              <p class="doc-m-0">Find the tracking link in your shipping confirmation.</p>
+            </kin-accordion-panel>
+          </kin-accordion>
+        </div>
+        <doc-code-block [code]="headerCode" language="html" />
+        <doc-code-block [code]="stylingCode" language="css" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Multiple open panels</h2>
+        <p>
+          Panels open independently by default. Bind <code>[(expanded)]</code> to open a panel
+          initially and track its state. With <code>wrap</code>, the arrow keys cycle through the
+          triggers.
+        </p>
+        <div class="doc-example">
+          <kin-accordion wrap>
+            <h3>
+              <button
+                kin-accordion-trigger
+                [panel]="shipping"
+                id="shipping-trigger"
+                [(expanded)]="shippingExpanded"
+              >
+                Shipping address
+              </button>
+            </h3>
+            <kin-accordion-panel #shipping="ngAccordionPanel" id="shipping-panel">
+              <p class="doc-m-0">Update your shipping address before your order ships.</p>
+            </kin-accordion-panel>
+
+            <h3>
+              <button kin-accordion-trigger [panel]="billing">Billing address</button>
+            </h3>
+            <kin-accordion-panel #billing="ngAccordionPanel">
+              <p class="doc-m-0">Use the address associated with your payment method.</p>
+            </kin-accordion-panel>
+          </kin-accordion>
+        </div>
+        <doc-code-block [code]="multipleCode" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Disabled triggers</h2>
+        <p>
+          Set <code>disabled</code> on one trigger or on the accordion to disable every trigger. Set
+          <code>softDisabled</code> to false to skip disabled triggers during keyboard navigation.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <button kinButton variant="outlined" (click)="groupDisabled.set(!groupDisabled())">
+              {{ groupDisabled() ? 'Enable group' : 'Disable group' }}
+            </button>
+            <kin-accordion [disabled]="groupDisabled()" [softDisabled]="false">
+              <h3>
+                <button kin-accordion-trigger [panel]="receipts">Receipts</button>
+              </h3>
+              <kin-accordion-panel #receipts="ngAccordionPanel">
+                <p class="doc-m-0">Find receipts in your order history.</p>
+              </kin-accordion-panel>
+
+              <h3>
+                <button kin-accordion-trigger [panel]="invoices" disabled>Invoices</button>
+              </h3>
+              <kin-accordion-panel #invoices="ngAccordionPanel">
+                <p class="doc-m-0">Invoices are available for business accounts.</p>
+              </kin-accordion-panel>
+            </kin-accordion>
+          </div>
+        </div>
+        <doc-code-block [code]="disabledCode" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Keyboard and accessibility</h2>
+        <ul class="doc-list">
+          <li>Wrap each trigger in a heading that fits the page hierarchy.</li>
+          <li>Use Enter or Space to toggle the focused trigger.</li>
+          <li>Use Up and Down to move between triggers. Home and End jump to either end.</li>
+          <li>Tab follows the page order and skips controls inside closed panels.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/accordion"
+        importComponent="KinAccordionComponent, KinAccordionTriggerComponent, KinAccordionPanelComponent"
+      />
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API reference</h2>
+        <h3>kin-accordion</h3>
+        <doc-api-table [properties]="groupApi" />
+        <h3>button[kin-accordion-trigger]</h3>
+        <doc-api-table [properties]="triggerApi" />
+        <h3>kin-accordion-panel</h3>
+        <doc-api-table [properties]="panelApi" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Apply Card tokens to a class on <code>kin-accordion</code> to customize one group. The
+          custom header example uses local styles for its icon and secondary line.
+        </p>
+        <h3>Scoped style overrides</h3>
+        <doc-code-block [code]="stylingCode" language="css" />
+        <doc-css-token-table label="Accordion CSS custom properties" [tokens]="stylingTokens" />
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

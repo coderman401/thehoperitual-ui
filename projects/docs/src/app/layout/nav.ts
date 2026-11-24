@@ -39,7 +39,13 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {
     label: 'Data',
     items: [
+      { label: 'Table', route: '/components/table', icon: 'table_chart' },
       { label: 'List', route: '/components/list', icon: 'list', isNew: true },
+      {
+        label: 'Infinite Scroll',
+        route: '/components/infinite-scroll',
+        icon: 'view_stream',
+      },
     ],
   },
   {
@@ -67,7 +73,10 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     label: 'Navigation',
     items: [
       { label: 'Tabs', route: '/components/tabs', icon: 'tab' },
+      { label: 'Accordion', route: '/components/accordion', icon: 'expand_more' },
+      { label: 'Breadcrumb', route: '/components/breadcrumb', icon: 'chevron_right' },
       { label: 'Pagination', route: '/components/pagination', icon: 'last_page' },
+      { label: 'Carousel', route: '/components/carousel', icon: 'view_carousel' },
     ],
   },
 ];
