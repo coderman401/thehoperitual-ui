@@ -18,7 +18,7 @@ We will expose the following components and directives:
   <!-- Segmented or Default variant -->
   <kin-tab-list variant="segmented" [(selectedTab)]="activeTab">
     <button kin-tab value="profile">
-      <span class="material-symbols-rounded">person</span> Profile
+      <kin-icon>person</kin-icon> Profile
     </button>
     <button kin-tab value="settings">Settings</button>
   </kin-tab-list>

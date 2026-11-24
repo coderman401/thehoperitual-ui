@@ -12,11 +12,13 @@ import {
 
 import { ButtonComponent } from '@kinetic-ui/core/button';
 import { KinConfirmDialogData } from './confirm-dialog.interface';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 
 @Component({
   selector: 'kin-confirm-dialog',
   imports: [
+    IconComponent,
     CommonModule,
     KinDialogHeaderComponent,
     KinDialogContentComponent,
@@ -30,9 +32,9 @@ import { KinConfirmDialogData } from './confirm-dialog.interface';
     <kin-dialog-header>
       <div class="kin-confirm-header">
         @if (data.icon) {
-          <span class="material-symbols-rounded kin-confirm-icon" [style.color]="iconColor()">
+          <kin-icon class="kin-confirm-icon" [color]="data.iconColor ?? 'danger'">
             {{ data.icon }}
-          </span>
+          </kin-icon>
         }
         <span>{{ data.title }}</span>
       </div>
@@ -70,9 +72,4 @@ export class KinConfirmDialogComponent {
     public dialogRef: KinDialogRef<boolean>,
     @Inject(KIN_DIALOG_DATA) public data: KinConfirmDialogData,
   ) { }
-
-  iconColor() {
-    const color = this.data.iconColor || 'danger';
-    return `var(--kin-color-${color})`;
-  }
 }

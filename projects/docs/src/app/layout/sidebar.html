@@ -39,7 +39,7 @@
                 [routerLinkActiveOptions]="{ exact: item.route === '/' }"
               >
                 @if (item.icon) {
-                  <span class="material-symbols-rounded sidebar-link-icon">{{ item.icon }}</span>
+                  <kin-icon class="sidebar-link-icon">{{ item.icon }}</kin-icon>
                 }
                 <span class="sidebar-link-text">{{ item.label }}</span>
                 @if (item.isNew) {
@@ -73,7 +73,7 @@
       (click)="theme.toggleMode()"
       [attr.aria-label]="'Switch to ' + (theme.isDark() ? 'light' : 'dark') + ' mode'"
     >
-      <span class="material-symbols-rounded" aria-hidden="true">{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</span>
+      <kin-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</kin-icon>
     </button>
   </div>
 </aside>

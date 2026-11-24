@@ -2,6 +2,7 @@ import { Directive, Component, ChangeDetectionStrategy, HostListener, Input, Opt
 import { KinBottomSheetRef } from './bottomsheet-ref';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '@kinetic-ui/core/button';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Directive({
   selector: '[kinBottomSheetClose]',
@@ -21,7 +22,7 @@ export class KinBottomSheetCloseDirective {
 
 @Component({
   selector: 'kin-bottomsheet-header, [kin-bottomsheet-header], [kinBottomSheetTitle]',
-  imports: [CommonModule, KinBottomSheetCloseDirective, ButtonComponent],
+  imports: [IconComponent, CommonModule, KinBottomSheetCloseDirective, ButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     'class': 'kin-bottomsheet-header'
@@ -30,7 +31,7 @@ export class KinBottomSheetCloseDirective {
     <div class="kin-bottomsheet-header-title"><ng-content></ng-content></div>
     @if (showCloseIcon) {
       <button class="kin-bottomsheet-close-btn" kinButton variant="icon" color="neutral" kinBottomSheetClose aria-label="Close bottom sheet">
-        <span class="material-symbols-rounded">close</span>
+        <kin-icon>close</kin-icon>
       </button>
     }
   `

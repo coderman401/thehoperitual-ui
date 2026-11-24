@@ -11,11 +11,13 @@ import { FormFieldComponent } from '@kinetic-ui/core/input';
 import { FormsModule } from '@angular/forms';
 import { BindingCodeComponent, BindingSnippets } from '../../shared/binding-code/binding-code';
 import { KinPrefix } from '@kinetic-ui/core/input';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    IconComponent,
     DocPageComponent, KinTabsComponent, KinTabListComponent, KinTabComponent,
     KinTabPanelComponent, CodeBlockComponent, ApiTableComponent, ImportBlockComponent,
     DocCssTokenTableComponent, KinSelectComponent, KinSelectOptionComponent, KinSelectOptionGroupComponent,
@@ -152,7 +154,7 @@ food = signal('pizza');
 </kin-form-field>`;
 
   multiCode = `<kin-form-field label="Toppings">
-  <span kinPrefix class="material-symbols-rounded">restaurant_menu</span>
+  <kin-icon kinPrefix>restaurant_menu</kin-icon>
   <kin-select mode="multi" [(ngModel)]="multiValue" searchable="true">
     <kin-select-option-group label="Meats">
       <kin-select-option value="pepperoni" label="Pepperoni">Pepperoni</kin-select-option>

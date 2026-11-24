@@ -14,11 +14,13 @@ import { BlockUIComponent, KinBlockContentDirective } from '@kinetic-ui/core/blo
 import { ButtonComponent } from '@kinetic-ui/core/button';
 import { BadgeComponent } from '@kinetic-ui/core/badge';
 import { CardComponent } from '@kinetic-ui/core/card';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-block-ui',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    IconComponent,
     DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
@@ -142,7 +144,7 @@ export class BlockUIDocComponent {
   …card content…
   <kin-block-ui [blocked]="true">
     <div kinBlockContent class="status-overlay status-overlay--info">
-      <span class="material-symbols-rounded status-overlay__icon" aria-hidden="true">schedule</span>
+      <kin-icon class="status-overlay__icon">schedule</kin-icon>
       <strong class="status-overlay__title">Coming Soon</strong>
       <p class="status-overlay__desc">Expected in Q1 2025</p>
     </div>
@@ -154,7 +156,7 @@ export class BlockUIDocComponent {
   …card content…
   <kin-block-ui [blocked]="true">
     <div kinBlockContent class="status-overlay status-overlay--premium">
-      <span class="material-symbols-rounded status-overlay__icon" aria-hidden="true">workspace_premium</span>
+      <kin-icon class="status-overlay__icon">workspace_premium</kin-icon>
       <strong class="status-overlay__title">Members Only</strong>
       <p class="status-overlay__desc">Available on the Pro plan</p>
       <button kin-button size="sm">Upgrade Plan</button>
@@ -168,7 +170,7 @@ export class BlockUIDocComponent {
   <!-- Fully custom overlay via kinBlockContent -->
   <kin-block-ui [blocked]="true">
     <div kinBlockContent class="status-overlay">
-      <span class="material-symbols-rounded" aria-hidden="true">lock</span>
+      <kin-icon>lock</kin-icon>
       <strong>Out of Stock</strong>
       <p>Join the waitlist to be notified.</p>
       <button kin-button size="sm" variant="outlined">Notify Me</button>

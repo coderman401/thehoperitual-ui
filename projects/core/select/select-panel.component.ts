@@ -11,10 +11,11 @@ import {
 } from '@angular/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { KinFocusTrapDirective } from '@kinetic-ui/core/primitives';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'kin-select-panel',
-  imports: [NgClass, NgTemplateOutlet, KinFocusTrapDirective],
+  imports: [IconComponent, NgClass, NgTemplateOutlet, KinFocusTrapDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['./select-panel.component.scss'],

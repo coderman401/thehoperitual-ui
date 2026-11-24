@@ -57,7 +57,7 @@ $sizes: (
       .badge-label {
         padding-inline: map.get($map, padding-inline);
         padding-block: var(--space-0);
-        span.material-symbols-rounded {
+        kin-icon {
           line-height: 1;
           font-size: map.get($map, icon-size);
           width: map.get($map, icon-size);

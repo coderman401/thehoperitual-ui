@@ -50,7 +50,7 @@ export class DocPageComponent {
 
   private readonly document = inject(DOCUMENT);
   private readonly content = viewChild.required<ElementRef<HTMLElement>>('content');
-  private headingObserver?: IntersectionObserver;
+  private detachScrollSpy?: () => void;
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -62,7 +62,7 @@ export class DocPageComponent {
       this.refresh(root);
       destroyRef.onDestroy(() => {
         mutations.disconnect();
-        this.headingObserver?.disconnect();
+        this.detachScrollSpy?.();
       });
     });
   }
@@ -101,16 +101,36 @@ export class DocPageComponent {
     this.observeHeadings(headings);
   }
 
-  /** Marks the section nearest the top of the viewport as the current one. */
+  /**
+   * Marks the last heading that has scrolled past the sticky header as current.
+   * At the very bottom of the page the last heading wins, even if it cannot reach the top.
+   */
   private observeHeadings(headings: HTMLElement[]): void {
-    this.headingObserver?.disconnect();
-    this.headingObserver = new IntersectionObserver(
-      (observed) => {
-        const visible = observed.find((entry) => entry.isIntersecting);
-        if (visible) this.activeId.set(visible.target.id);
-      },
-      { rootMargin: '0px 0px -70% 0px' },
-    );
-    headings.forEach((heading) => this.headingObserver?.observe(heading));
+    this.detachScrollSpy?.();
+    const offset = 128;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const doc = this.document.documentElement;
+      const atBottom = doc.scrollTop + doc.clientHeight >= doc.scrollHeight - 2;
+      let current = headings[0];
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= offset) current = heading;
+      }
+      if (atBottom && doc.scrollTop > 0) current = headings[headings.length - 1];
+      if (current) this.activeId.set(current.id);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    // Capture catches scrolling in any container, not just the window.
+    this.document.addEventListener('scroll', schedule, { capture: true, passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    this.detachScrollSpy = () => {
+      cancelAnimationFrame(frame);
+      this.document.removeEventListener('scroll', schedule, { capture: true });
+      window.removeEventListener('resize', schedule);
+    };
+    update();
   }
 }

@@ -11,11 +11,13 @@ import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { DividerComponent } from '@kinetic-ui/core/divider';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-divider',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    IconComponent,
     DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
@@ -120,7 +122,7 @@ export class DividerDocComponent {
 
   customContentCode = `<!-- Project any content between the lines -->
 <kin-divider>
-  <span class="material-symbols-rounded" aria-hidden="true">lock</span>
+  <kin-icon>lock</kin-icon>
   <span>Secure Section</span>
 </kin-divider>`;
 }

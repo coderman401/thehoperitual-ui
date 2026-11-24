@@ -1,9 +1,11 @@
 import { Component, computed, input, ViewEncapsulation } from '@angular/core';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 export type BadgeColor = 'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'danger';
 export type BadgeSize = 'sm' | 'md' | 'lg' | 'xl';
 
 @Component({
+  imports: [IconComponent],
   selector: 'kin-badge',
   templateUrl: './badge.component.html',
   styleUrl: './badge.component.scss',

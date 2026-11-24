@@ -240,23 +240,34 @@
   &.kin-btn--sm {
     width: 2rem;
     height: 2rem;
-
-    .material-symbols-rounded {
+    kin-icon,
+    .material-symbols-rounded, .btn-label {
       font-size: 1.125rem;
+      width: 1.125rem;
+      height: 1.125rem;
     }
   }
 
   &.kin-btn--md {
     width: 2.5rem;
     height: 2.5rem;
+    kin-icon,
+    .material-symbols-rounded, .btn-label {
+      font-size: 1.5rem;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
   }
 
   &.kin-btn--lg {
     width: 3rem;
     height: 3rem;
 
-    .material-symbols-rounded {
+    kin-icon,
+    .material-symbols-rounded, .btn-label {
       font-size: 1.75rem;
+      width: 1.75rem;
+      height: 1.75rem;
     }
   }
 }

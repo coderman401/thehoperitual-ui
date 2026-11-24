@@ -12,7 +12,7 @@
         <h2 class="doc-section-title">Variants</h2>
         <div class="doc-example">
           <div class="doc-example-row">
-            <kin-card variant="elevated" padding="md" class="doc-card-demo">
+            <kin-card variant="elevated" class="doc-card-demo">
               <div card-header>
                 <h3 class="card-title">Elevated</h3>
                 <p class="card-subtitle">Default style</p>
@@ -20,7 +20,7 @@
               <p>Outline with a solid bottom edge.</p>
             </kin-card>
 
-            <kin-card variant="outlined" padding="md" class="doc-card-demo">
+            <kin-card variant="outlined" class="doc-card-demo">
               <div card-header>
                 <h3 class="card-title">Outlined</h3>
                 <p class="card-subtitle">Border style</p>
@@ -32,19 +32,37 @@
       </section>
 
       <section class="doc-section">
-        <h2 class="doc-section-title">Tinted panel</h2>
+        <h2 class="doc-section-title">Tinted</h2>
         <p>
-          The <code>glass</code> variant keeps its name for compatibility but is now a flat, tinted
-          panel with no blur or transparency. Use it for secondary content that should sit quietly
-          on the page.
+          A flat, muted fill with no border or edge. Use it for secondary content that should sit
+          quietly on the page.
         </p>
         <div class="doc-example">
-          <kin-card variant="glass" padding="lg" class="doc-card-demo doc-card-demo--wide">
+          <kin-card variant="tinted" class="doc-card-demo doc-card-demo--wide">
             <div card-header>
-              <h3 class="card-title">Tinted panel</h3>
-              <p class="card-subtitle">Flat, no blur</p>
+              <h3 class="card-title">Tinted</h3>
+              <p class="card-subtitle">Flat, no border</p>
             </div>
             <p class="doc-card-text">A muted fill separates it from the page without a border or shadow.</p>
+          </kin-card>
+        </div>
+        <doc-code-block [code]="tintedCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Glass</h2>
+        <p>
+          A translucent surface that blurs whatever sits behind it. It only reads as glass over
+          imagery, color or other content, so place it on a busy background and keep the text on it
+          short.
+        </p>
+        <div class="doc-example doc-glass-stage">
+          <kin-card variant="glass" class="doc-card-demo doc-card-demo--wide">
+            <div card-header>
+              <h3 class="card-title">Glass</h3>
+              <p class="card-subtitle">Translucent, blurred</p>
+            </div>
+            <p class="doc-card-text">The shapes behind this card stay visible but softened.</p>
           </kin-card>
         </div>
         <doc-code-block [code]="glassCode" language="html"></doc-code-block>
@@ -59,12 +77,12 @@
         </p>
         <div class="doc-example">
           <div class="doc-example-row">
-            <kin-card variant="elevated" [interactive]="true" padding="md" class="doc-card-demo">
+            <kin-card variant="elevated" [interactive]="true" class="doc-card-demo">
               <strong>Elevated</strong>
               <p>Press me</p>
             </kin-card>
 
-            <kin-card variant="outlined" [interactive]="true" padding="md" class="doc-card-demo">
+            <kin-card variant="outlined" [interactive]="true" class="doc-card-demo">
               <strong>Outlined</strong>
               <p>Hover me</p>
             </kin-card>
@@ -82,9 +100,7 @@
         </p>
         <ul>
           <li class="doc-list-item">
-            <code>[card-media]</code>: Designed for imagery or video. (Tip: Use
-            <code>padding="none"</code> on the card if you want the media completely flush with the
-            edges).
+            <code>[card-media]</code>: Designed for imagery or video. Media sits flush with the card edges; header and body content get the card's padding.
           </li>
           <li class="doc-list-item">
             <code>[card-header]</code>: Automatically spaces header content. Includes predefined
@@ -100,7 +116,7 @@
           </li>
         </ul>
         <div class="doc-example">
-          <kin-card variant="elevated" padding="md" class="example-card">
+          <kin-card variant="elevated" class="example-card">
             <div card-media>
               <img src="https://picsum.photos/seed/kinetic/400/200" alt="Placeholder image" />
             </div>
@@ -123,25 +139,6 @@
       </section>
 
       <section class="doc-section">
-        <h2 class="doc-section-title">Padding & Radius</h2>
-        <p>
-          Control the internal spacing and corner roundness using the <code>padding</code> and
-          <code>radius</code> inputs.
-        </p>
-        <div class="doc-example">
-          <div class="doc-example-row">
-            <kin-card variant="elevated" padding="none" radius="xs" class="doc-card-demo">
-              <p class="doc-m-0 doc-p-3">No padding, sharp corners (xs)</p>
-            </kin-card>
-            <kin-card variant="elevated" padding="lg" radius="xl" class="doc-card-demo">
-              <p class="doc-m-0">Large padding, rounded corners (xl)</p>
-            </kin-card>
-          </div>
-        </div>
-        <doc-code-block [code]="customizationCode" language="html"></doc-code-block>
-      </section>
-
-      <section class="doc-section">
         <h2 class="doc-section-title">Full Height</h2>
         <p>
           Use <code>[fullHeight]="true"</code> to force a card to stretch to the height of its
@@ -149,15 +146,15 @@
         </p>
         <div class="doc-example">
           <div class="doc-example-row">
-            <kin-card variant="elevated" padding="md" class="doc-card-demo">
+            <kin-card variant="elevated" class="doc-card-demo">
               <p>
                 This card has<br />multiple<br />lines<br />of<br />content<br />to make it tall.
               </p>
             </kin-card>
-            <kin-card variant="elevated" [fullHeight]="false" padding="md" class="doc-card-demo">
+            <kin-card variant="elevated" [fullHeight]="false" class="doc-card-demo">
               <p>This card will not stretches to match the row's height.</p>
             </kin-card>
-            <kin-card variant="elevated" [fullHeight]="true" padding="md" class="doc-card-demo">
+            <kin-card variant="elevated" [fullHeight]="true" class="doc-card-demo">
               <p>This card stretches to match the row's height.</p>
             </kin-card>
           </div>

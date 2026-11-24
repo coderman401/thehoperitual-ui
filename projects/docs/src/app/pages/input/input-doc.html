@@ -21,10 +21,10 @@
         <div class="doc-example">
           <div class="doc-example-row">
             <kin-form-field label="Search">
-              <span kinPrefix class="material-symbols-rounded">search</span>
+              <kin-icon kinPrefix>search</kin-icon>
               <kin-input placeholder="Search..." [(value)]="signalValue" />
-              <button kin-button variant="icon" color="neutral" (click)="clearValue()" kinSuffix>
-                <span class="material-symbols-rounded">close</span>
+              <button kin-button variant="icon" color="neutral" (click)="clearValue()" kinSuffix aria-label="Clear search">
+                <kin-icon>close</kin-icon>
               </button>
               <span kinInputHint>Find your items</span>
             </kin-form-field>
@@ -61,7 +61,7 @@
              
             >
               <kin-form-field label="Email">
-                <span kinPrefix class="material-symbols-rounded">mail</span>
+                <kin-icon kinPrefix>mail</kin-icon>
                 <kin-input placeholder="you@example.com" type="email" formControlName="email" />
                 @if (emailControl?.invalid && emailControl?.touched) {
                   <span kinInputError>Please enter a valid email</span>
@@ -69,7 +69,7 @@
               </kin-form-field>
 
               <kin-form-field label="Password">
-                <span kinPrefix class="material-symbols-rounded">lock</span>
+                <kin-icon kinPrefix>lock</kin-icon>
                 <kin-input
                   placeholder="Enter password"
                   [type]="showPassword ? 'text' : 'password'"
@@ -85,9 +85,9 @@
                   (click)="togglePassword()"
                   kinSuffix
                 >
-                  <span class="material-symbols-rounded">{{
+                  <kin-icon>{{
                     showPassword ? 'visibility_off' : 'visibility'
-                  }}</span>
+                  }}</kin-icon>
                 </button>
               </kin-form-field>
             </form>

@@ -3,12 +3,13 @@ import { RouterLink } from '@angular/router';
 import { ButtonComponent } from '@kinetic-ui/core/button';
 import { ChipComponent } from '@kinetic-ui/core/chip';
 import { ProgressBarComponent } from '@kinetic-ui/core/progress';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [RouterLink, ButtonComponent, ChipComponent, ProgressBarComponent],
+  imports: [IconComponent, RouterLink, ButtonComponent, ChipComponent, ProgressBarComponent],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

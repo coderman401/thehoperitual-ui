@@ -34,6 +34,7 @@
     color: var(--kin-input-prefix-suffix-color);
     padding: 0 var(--space-3);
 
+    kin-icon,
     .material-symbols-rounded {
       font-size: var(--font-size-xl);
     }
@@ -48,7 +49,6 @@
     padding-right: var(--space-3);
     padding-left: 0;
   }
-
 
   // ── Control slot (wraps the projected kin-input or kin-textarea) ─────────────
   &__control {
@@ -80,7 +80,8 @@
     font-size: var(--font-size-xs);
     line-height: var(--line-height-normal);
     margin: 0;
-    transition: opacity var(--duration-slow) var(--ease-out),
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
       transform var(--duration-slow) var(--ease-out);
     transform: translateY(-4px);
     opacity: 0;
@@ -137,9 +138,35 @@
   }
 
   // ── Size: sm ────────────────────────────────────────────────────────────────
-  &--sm &__prefix .material-symbols-rounded,
-  &--sm &__suffix .material-symbols-rounded {
-    font-size: var(--font-size-md);
+  &--sm &__prefix,
+  &--sm &__suffix {
+    .kin-btn--icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+    kin-icon,
+    .material-symbols-rounded,
+    .btn-label {
+      font-size: 1.125rem;
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+
+  // ── Size: md ────────────────────────────────────────────────────────────────
+  &--md &__prefix,
+  &--md &__suffix {
+    .kin-btn--icon {
+      width: 2rem;
+      height: 2rem;
+    }
+    kin-icon,
+    .material-symbols-rounded,
+    .btn-label {
+      font-size: 1.5rem;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
   }
 
   &--sm &__label {
@@ -147,9 +174,19 @@
   }
 
   // ── Size: lg ────────────────────────────────────────────────────────────────
-  &--lg &__prefix .material-symbols-rounded,
-  &--lg &__suffix .material-symbols-rounded {
-    font-size: var(--font-size-xl);
+  &--lg &__prefix,
+  &--lg &__suffix {
+    .kin-btn--icon {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    kin-icon,
+    .material-symbols-rounded,
+    .btn-label {
+      font-size: 1.75rem;
+      width: 1.75rem;
+      height: 1.75rem;
+    }
   }
 
   &--lg &__label {
@@ -174,4 +211,12 @@
   .kin-select {
     padding-inline-end: var(--space-2);
   }
+}
+
+.kin-form-field__suffix:has(.kin-btn--icon) {
+  padding-inline-end: var(--space-1);
+}
+
+.kin-form-field__prefix:has(.kin-btn--icon) {
+  padding-inline-start: var(--space-1);
 }

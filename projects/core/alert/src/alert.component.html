@@ -1,7 +1,7 @@
 <div class="kin-alert__layout">
   <div class="kin-alert__icon-container" aria-hidden="true">
     @if (displayIcon()) {
-    <span class="material-symbols-rounded">{{displayIcon()}}</span>
+    <kin-icon>{{displayIcon()}}</kin-icon>
     } @else {
     <ng-content select="[kin-alert-icon]">
     </ng-content>
@@ -20,7 +20,7 @@
   @if (dismissible()) {
   <button [color]="closeIconColor()" variant="icon" kin-button (click)="dismiss()" class="kin-alert__close"
     aria-label="Dismiss alert">
-    <span class="material-symbols-rounded">{{closeIcon()}}</span>
+    <kin-icon>{{closeIcon()}}</kin-icon>
   </button>
   }
 </div>

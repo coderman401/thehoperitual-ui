@@ -6,11 +6,12 @@ import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocCssTokenTableComponent, DocPageComponent, CodeBlockComponent, ApiTableComponent, ButtonComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
+  imports: [IconComponent, DocCssTokenTableComponent, DocPageComponent, CodeBlockComponent, ApiTableComponent, ButtonComponent, KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent, ImportBlockComponent],
   templateUrl: './button-doc.html',
 })
 export class ButtonDocComponent {
@@ -83,7 +84,7 @@ export class ButtonDocComponent {
 <button kinButton variant="outlined" color="success">Outlined</button>
 <button kinButton variant="text" color="danger">Text</button>
 <button kinButton variant="icon" aria-label="Add">
-  <span class="material-symbols-rounded">add</span>
+  <kin-icon>add</kin-icon>
 </button>`;
 
   customizationCode = `<button kinButton [fullWidth]="true">Full Width</button>

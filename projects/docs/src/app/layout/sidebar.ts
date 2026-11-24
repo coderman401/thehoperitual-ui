@@ -3,12 +3,13 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { BadgeComponent } from '@kinetic-ui/core/badge';
 import { NAV_GROUPS, NavGroup } from './nav';
 import { ThemeService } from './theme.service';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-sidebar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [RouterLink, RouterLinkActive, BadgeComponent],
+  imports: [IconComponent, RouterLink, RouterLinkActive, BadgeComponent],
   host: { class: 'doc-sidebar' },
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',

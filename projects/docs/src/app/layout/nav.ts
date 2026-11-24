@@ -23,6 +23,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {
     label: 'Foundation',
     items: [
+      { label: 'Icon', route: '/components/icon', icon: 'interests' },
       { label: 'Button', route: '/components/button', icon: 'smart_button' },
       { label: 'Badge', route: '/components/badge', icon: 'label' },
       { label: 'Card', route: '/components/card', icon: 'dashboard' },

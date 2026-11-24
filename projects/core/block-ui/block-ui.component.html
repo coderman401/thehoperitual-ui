@@ -11,9 +11,9 @@
       <!-- Default fallbacks -->
       @if (!hasCustomContent()) {
         @if (icon()) {
-          <span class="material-symbols-rounded kin-block-ui__icon" aria-hidden="true">
+          <kin-icon class="kin-block-ui__icon">
             {{ icon() }}
-          </span>
+          </kin-icon>
         }
         @if (message()) {
           <p class="kin-block-ui__message">{{ message() }}</p>

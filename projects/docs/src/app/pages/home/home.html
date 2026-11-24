@@ -59,7 +59,7 @@
     <div class="home-grid">
       @for (item of components; track item.route) {
         <a [routerLink]="item.route" class="home-grid-item">
-          <span class="material-symbols-rounded" aria-hidden="true">{{ item.icon }}</span>
+          <kin-icon>{{ item.icon }}</kin-icon>
           {{ item.label }}
         </a>
       }

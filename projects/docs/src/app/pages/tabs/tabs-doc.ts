@@ -5,11 +5,12 @@ import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-tabs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DocCssTokenTableComponent, DocPageComponent,
+  imports: [IconComponent, DocCssTokenTableComponent, DocPageComponent,
     KinTabsComponent,
     KinTabListComponent,
     KinTabComponent,
@@ -76,7 +77,7 @@ export class TabsDocComponent {
   defaultTabsCode = `<kin-tabs>
   <kin-tab-list [(selectedTab)]="activeTab">
     <button kin-tab value="home">
-      <span class="material-symbols-rounded">home</span> Home
+      <kin-icon>home</kin-icon> Home
     </button>
     <button kin-tab value="profile">Profile</button>
     <button kin-tab value="settings" disabled>Settings</button>

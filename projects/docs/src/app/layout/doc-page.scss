@@ -424,7 +424,7 @@
     font-weight: var(--font-weight-bold);
     color: var(--kin-color-warning-text);
 
-    .material-symbols-rounded {
+    kin-icon {
       font-size: 1rem;
       font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
     }
@@ -520,12 +520,22 @@
 
 // ── Card doc helpers ───────────────────────────────────────────────────────
 .doc-card-demo {
-  width: 14rem;
+  width: 18rem;
+  align-self: flex-start;
 
   &--wide {
     width: 100%;
     max-width: 25rem;
   }
+}
+
+// Colorful backdrop so the glass card has something to blur.
+.doc-glass-stage {
+  background:
+    radial-gradient(circle at 18% 30%, var(--kin-color-primary-border) 0 3.5rem, transparent 3.6rem),
+    radial-gradient(circle at 78% 70%, var(--kin-color-success-border) 0 4.5rem, transparent 4.6rem),
+    radial-gradient(circle at 60% 20%, var(--kin-color-warning-border) 0 2.5rem, transparent 2.6rem),
+    var(--kin-color-surface-muted);
 }
 
 .doc-card-text {

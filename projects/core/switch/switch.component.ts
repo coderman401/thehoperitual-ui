@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy, input, computed, model, signal, ViewEncapsulation } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { KinFormControl } from '@kinetic-ui/core/core';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 let nextUniqueId = 0;
 
@@ -9,6 +10,7 @@ export type SwitchSize = 'sm' | 'md' | 'lg';
 export type SwitchLabelPosition = 'before' | 'after';
 
 @Component({
+  imports: [IconComponent],
   selector: 'kin-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,

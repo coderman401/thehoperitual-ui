@@ -84,39 +84,48 @@
 
   // ── Indeterminate slide ──────────────────────────────────────────────────
   &--indeterminate .progress-bar__fill--slide {
-    width: 60%;
-    animation: kin-progress-slide var(--kin-progress-duration)
-      cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+    width: 45%;
+    animation: kin-progress-slide 5.6s var(--ease-in-out) infinite;
   }
 
-  // ── Striped (legacy name) — a soft pulse; the system has no gradients ───────
+  // ── Striped — diagonal stripes that drift along the fill ───────────────────
   &--striped .progress-bar__fill {
-    animation: kin-progress-pulse 1.2s var(--ease-in-out) infinite;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, #fff 28%, transparent) 0 0.5rem,
+      transparent 0.5rem 1rem
+    );
+    background-size: 1.4142rem 1.4142rem;
+    animation: kin-progress-stripes 0.8s linear infinite;
+  }
+
+  &--striped.kin-progress-bar--indeterminate .progress-bar__fill--slide {
+    animation:
+      kin-progress-slide 1.6s var(--ease-in-out) infinite,
+      kin-progress-stripes 0.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-bar__fill,
+    &--striped .progress-bar__fill,
+    &--striped.kin-progress-bar--indeterminate .progress-bar__fill--slide {
+      animation: none;
+    }
   }
 }
 
 // ── Keyframes ──────────────────────────────────────────────────────────────
 @keyframes kin-progress-slide {
-  // 0%   { inset-inline-start: -50%; width: 45%; }
-  // 60%  { inset-inline-start: 100%; width: 45%; }
-  // 100% { inset-inline-start: 100%; width: 45%; }
-
-  0% {
-    inset-inline-start: -35%;
-    inset-inline-end: 100%;
+  from {
+    inset-inline-start: -45%;
   }
-  60% {
+  to {
     inset-inline-start: 100%;
-    inset-inline-end: -90%;
-  }
-  100% {
-    inset-inline-start: 100%;
-    inset-inline-end: -90%;
   }
 }
 
-@keyframes kin-progress-pulse {
-  50% {
-    opacity: 0.75;
+@keyframes kin-progress-stripes {
+  to {
+    background-position: 1.4142rem 0;
   }
 }

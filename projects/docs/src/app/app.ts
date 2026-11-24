@@ -13,10 +13,11 @@ import {
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { SidebarComponent } from './layout/sidebar';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SidebarComponent],
+  imports: [IconComponent, RouterOutlet, SidebarComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'closeNav()' },
   templateUrl: './app.html',

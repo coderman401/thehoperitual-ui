@@ -10,7 +10,7 @@
     [attr.aria-expanded]="navOpen()"
     (click)="toggleNav()"
   >
-    <span class="material-symbols-rounded" aria-hidden="true">{{ navOpen() ? 'close' : 'menu' }}</span>
+    <kin-icon>{{ navOpen() ? 'close' : 'menu' }}</kin-icon>
   </button>
   <span class="doc-topbar-title">Kinetic UI</span>
 </header>

@@ -70,24 +70,26 @@ export class MyComponent {}
 
 ## `BadgeDirective`
 
+Import `IconComponent` from `@kinetic-ui/core/icon` for the icon examples below.
+
 Apply `kinBadge` to any element to attach a corner-positioned badge without writing any CSS. The directive sets `position: relative` on the host, dynamically creates a `BadgeComponent`, and positions it at the chosen corner using a CSS `transform`.
 
 ### Usage
 
 ```html
 <!-- Default: top-right, danger, sm -->
-<span class="material-symbols-rounded" kinBadge text="3" color="danger" size="sm">
-  notifications
+<span kinBadge text="3" color="danger" size="sm">
+  <kin-icon>notifications</kin-icon>
 </span>
 
 <!-- Top-left -->
-<span class="material-symbols-rounded" kinBadge text="7" color="primary" position="top-left">
-  mail
+<span kinBadge text="7" color="primary" position="top-left">
+  <kin-icon>mail</kin-icon>
 </span>
 
 <!-- Bottom-right (e.g. online status indicator) -->
-<span class="material-symbols-rounded" kinBadge text="15" color="success" position="bottom-right">
-  account_circle
+<span kinBadge text="15" color="success" position="bottom-right">
+  <kin-icon>account_circle</kin-icon>
 </span>
 ```
 

@@ -15,6 +15,7 @@ import {
   OnInit,
   PLATFORM_ID,
 } from '@angular/core';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 /**
  * Marker directive for custom BlockUI content.
@@ -26,6 +27,7 @@ import {
 export class KinBlockContentDirective {}
 
 @Component({
+  imports: [IconComponent],
   selector: 'kin-block-ui',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,

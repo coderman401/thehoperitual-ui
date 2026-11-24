@@ -124,6 +124,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/divider/divider-doc').then((m) => m.DividerDocComponent),
   },
   {
+    path: 'components/icon',
+    loadComponent: () => import('./pages/icon/icon-doc').then((m) => m.IconDocComponent),
+  },
+  {
     path: '**',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundComponent),
   },

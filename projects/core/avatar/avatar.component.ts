@@ -7,12 +7,14 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 type AvatarSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 export type AvatarShape = 'square' | 'circle';
 export type AvatarColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
 
 @Component({
+  imports: [IconComponent],
   selector: 'kin-avatar',
   templateUrl: './avatar.component.html',
   styleUrls: ['./avatar.component.scss'],

@@ -31,27 +31,15 @@ export class CardDocComponent {
   inputs: ApiProperty[] = [
     {
       name: 'variant',
-      type: "'elevated' | 'outlined' | 'glass'",
+      type: "'elevated' | 'outlined' | 'tinted' | 'glass'",
       default: "'elevated'",
-      description: 'elevated: outline with a solid bottom edge. outlined: flat outline. glass: flat tinted panel.',
-    },
-    {
-      name: 'padding',
-      type: "'none' | 'sm' | 'md' | 'lg'",
-      default: "'md'",
-      description: 'Pre-defined padding scales.',
+      description: 'elevated: outline with a solid bottom edge. outlined: flat outline. tinted: flat muted panel. glass: translucent, blurred surface.',
     },
     {
       name: 'elevation',
       type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
       default: "'md'",
       description: 'Deprecated. Cards have no shadows; depth comes from the bottom edge of the elevated variant.',
-    },
-    {
-      name: 'radius',
-      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-      default: "'md'",
-      description: 'Border radius level.',
     },
     {
       name: 'interactive',
@@ -68,11 +56,11 @@ export class CardDocComponent {
   ];
 
   basicCode = `<!-- Basic Elevated Card -->
-<kin-card variant="elevated" [interactive]="true" padding="lg">
+<kin-card variant="elevated" [interactive]="true">
   Content...
 </kin-card>`;
 
-  slotsCode = `<kin-card variant="elevated" padding="md" class="example-card">
+  slotsCode = `<kin-card variant="elevated" class="example-card">
   <!-- Media Slot -->
   <div card-media>
     <img ... />
@@ -96,14 +84,6 @@ export class CardDocComponent {
   </div>
 </kin-card>`;
 
-  customizationCode = `<kin-card variant="outlined" padding="none" radius="xs">
-  No padding, sharp corners
-</kin-card>
-
-<kin-card variant="outlined" padding="lg" radius="xl">
-  Large padding, very rounded corners
-</kin-card>`;
-
   fullHeightCode = `<div style="display: flex; align-items: stretch; gap: 16px;">
   <!-- Tall card dictating the row height -->
   <kin-card>
@@ -116,7 +96,11 @@ export class CardDocComponent {
   </kin-card>
 </div>`;
 
-  glassCode = `<kin-card variant="glass" padding="lg">
+  tintedCode = `<kin-card variant="tinted">
+  ...
+</kin-card>`;
+
+  glassCode = `<kin-card variant="glass">
   ...
 </kin-card>`;
 

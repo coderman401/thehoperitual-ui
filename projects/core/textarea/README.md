@@ -34,7 +34,7 @@ import { TextareaComponent } from '@kinetic-ui/core/textarea';
   imports: [InputGroupComponent, TextareaComponent, KinPrefix],
   template: `
     <kin-input-group label="Message">
-      <span kinPrefix class="material-symbols-rounded">edit_note</span>
+      <kin-icon kinPrefix>edit_note</kin-icon>
       <kin-textarea placeholder="Type your message..." [(value)]="message" />
     </kin-input-group>
   `

@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { CardComponent } from '@kinetic-ui/core/card';
 import { ChipComponent } from '@kinetic-ui/core/chip';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-code-block',
@@ -15,7 +16,7 @@ import { ChipComponent } from '@kinetic-ui/core/chip';
   host: { class: 'doc-code-block' },
   templateUrl: './code-block.html',
   styleUrl: './code-block.scss',
-  imports: [CardComponent, ChipComponent],
+  imports: [IconComponent, CardComponent, ChipComponent],
 })
 export class CodeBlockComponent {
   code = input.required<string>();

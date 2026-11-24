@@ -22,8 +22,10 @@ import { Subscription } from 'rxjs';
 import { KIN_SELECT, KinSelectContext, SelectMode } from './select.token';
 import { KinSelectPanelComponent } from './select-panel.component';
 import { KinSelectOptionComponent } from './select-option.component';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
+  imports: [IconComponent],
   selector: 'kin-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
