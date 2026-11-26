@@ -64,6 +64,6 @@
     }
   },
   "bin": {
-    "thehoperitual-theme": "./bin/thehoperitual-theme.mjs"
+    "thehoperitual-theme": "bin/thehoperitual-theme.mjs"
   }
 }
