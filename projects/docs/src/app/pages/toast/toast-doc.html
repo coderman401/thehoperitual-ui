@@ -1,0 +1,96 @@
+<doc-page title="Toast" description="A programmatic service for displaying stackable, non-intrusive notifications globally."
+  usage="Use a toast for a short confirmation that disappears by itself, such as saving. For a message people must act on, use Alert."
+>
+
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+
+      <!-- ── Basic Showcase ───────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Showcase</h2>
+        <p>Click the buttons below to trigger toast notifications. Hover the stack to expand, and notice the timer pauses while hovering.</p>
+
+        <div class="doc-example">
+          <div class="doc-example-row doc-wrap">
+            <button kinButton color="success" (click)="triggerSuccess()">Success</button>
+            <button kinButton color="danger" (click)="triggerError()">Error (Infinite)</button>
+            <button kinButton color="secondary" (click)="triggerInfo()">Info</button>
+            <button kinButton color="warning" (click)="triggerWarning()">Warning</button>
+            <button kinButton color="neutral" (click)="triggerNeutral()">Neutral</button>
+            <button kinButton (click)="triggerContrast()">Contrast (Bottom)</button>
+          </div>
+        </div>
+        <doc-code-block [code]="usageCode"></doc-code-block>
+      </section>
+
+      <!-- ── Positions ────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Positions</h2>
+        <p>Toasts enter with a slide animation based on position: top positions slide from above, bottom positions slide from below.</p>
+
+        <div class="doc-example">
+          <div class="doc-example-row doc-wrap">
+            <button kinButton variant="outlined" (click)="triggerTopLeft()">Top Left</button>
+            <button kinButton variant="outlined" (click)="triggerTopCenter()">Top Center</button>
+            <button kinButton variant="outlined" (click)="triggerSuccess()">Top Right (Default)</button>
+            <button kinButton variant="outlined" (click)="triggerBottomLeft()">Bottom Left</button>
+            <button kinButton variant="outlined" (click)="triggerBottomCenter()">Bottom Center</button>
+            <button kinButton variant="outlined" (click)="triggerBottomRight()">Bottom Right</button>
+          </div>
+        </div>
+        <doc-code-block [code]="positionCode"></doc-code-block>
+      </section>
+
+      <!-- ── Stacked vs Expanded ──────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Stacked vs Expanded</h2>
+        <p>In <strong>stacked</strong> mode (default), toasts collapse into a deck. Hover or focus to expand with the configured <code>stackGap</code>. The <code>stackVisibleLimit</code> controls how many toasts are visible (default 3).</p>
+        <p>In <strong>expanded</strong> mode, all toasts are always visible and laid out vertically.</p>
+
+        <div class="doc-example">
+          <div class="doc-example-row doc-wrap">
+            <button kinButton color="primary" (click)="triggerStackedBurst()">Burst 5 Stacked (Top Right)</button>
+            <button kinButton color="secondary" (click)="triggerExpandedBurst()">Burst 3 Expanded (Bottom Right)</button>
+          </div>
+        </div>
+        <doc-code-block [code]="stackedCode"></doc-code-block>
+      </section>
+
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block packageName="@kinetic-ui/core/toast" importComponent="KinToastService"></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">KinToastService</h2>
+        <doc-api-table [properties]="serviceMethods" title="Methods"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">KinToastConfig</h2>
+        <doc-api-table [properties]="configProperties" title="Properties"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">KinToastRef</h2>
+        <doc-api-table [properties]="refProperties" title="Members"></doc-api-table>
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Toast CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

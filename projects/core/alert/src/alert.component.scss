@@ -1,0 +1,117 @@
+@use '../../tokens/shared' as s;
+
+.kin-alert {
+  display: grid;
+  opacity: 1;
+  grid-template-rows: 1fr;
+  width: 100%;
+
+  &__layout {
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: var(--kin-alert-gap);
+    padding: var(--kin-alert-padding);
+    font-family: var(--font-family-primary);
+    letter-spacing: var(--letter-spacing-base);
+    font-size: var(--kin-alert-font-size);
+    font-weight: var(--kin-alert-font-weight);
+    box-sizing: border-box;
+    border: var(--kin-alert-border-width) solid var(--kin-alert-border-color);
+    border-radius: var(--kin-alert-border-radius);
+    background: var(--kin-alert-background);
+    color: var(--kin-alert-color);
+  }
+
+  &--animate {
+    grid-template-rows: 0fr;
+    opacity: 0.6;
+    transition-property: grid-template-rows, opacity;
+    transition-duration: var(--duration-base);
+    transition-timing-function: linear;
+
+    .kin-alert__layout {
+      border-width: 0;
+      padding: 0 var(--space-4);
+      transition-property: padding, border-width;
+      transition-duration: inherit;
+      transition-timing-function: inherit;
+    }
+    &.kin-alert--open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      @starting-style {
+        grid-template-rows: 0fr;
+        opacity: 0.6;
+      }
+      .kin-alert__layout {
+        border-width: var(--kin-alert-border-width);
+        padding: var(--space-3) var(--space-4);
+        @starting-style {
+          border-width: 0;
+          padding: 0 var(--space-4);
+        }
+      }
+    }
+
+    &.kin-alert--removing {
+      grid-template-rows: 0fr;
+      opacity: 0.5;
+      pointer-events: none;
+      .kin-alert__layout {
+        padding: 0 var(--space-4);
+      }
+    }
+  }
+
+  &__icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    .kin-icon {
+      width: var(--space-5);
+      height: var(--space-5);
+    }
+  }
+
+  &__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    /* Allows text truncation if needed */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-0);
+  }
+
+  &__title {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-md);
+  }
+
+  &__message {
+    font-weight: var(--font-weight-regular);
+  }
+
+  // Semantic Colors — override component tokens, not properties directly
+  @each $color in s.$all-colors-with-neutral {
+    &.kin-alert--#{$color} {
+      --kin-alert-background:    var(--kin-color-#{$color}-subtle);
+      --kin-alert-color:         var(--kin-color-#{$color}-contrast);
+      --kin-alert-border-color:  var(--kin-color-#{$color}-border);
+      --kin-alert-icon-color:    var(--kin-color-#{$color}-contrast);
+
+      .kin-alert__icon-container {
+        color: var(--kin-alert-icon-color);
+      }
+    }
+  }
+
+  &.kin-alert--contrast .kin-alert__layout {
+    background: var(--kin-color-on-background);
+    color: var(--kin-color-background);
+    border-color: transparent;
+  }
+}

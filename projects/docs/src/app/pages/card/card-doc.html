@@ -1,200 +1,199 @@
-<doc-page
-  title="Card"
-  description="Surface container for grouping related content."
-  importPath="@kinetic-ui/core/card"
-  importComponent="CardComponent"
+<doc-page title="Card" description="Surface container for grouping related content."
+  usage="Use a card to group related content and actions about one thing, such as a product or a person."
 >
-  <section class="doc-section">
-    <h2 class="doc-section-title">API</h2>
-    <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
-  </section>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
 
-  <section class="doc-section">
-    <h2 class="doc-section-title">Variants</h2>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-card variant="elevated" padding="md" style="width: 220px">
-          <div card-header>
-            <h3 class="card-title">Elevated</h3>
-            <p class="card-subtitle">Default style</p>
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Variants</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-card variant="elevated" class="doc-card-demo">
+              <div card-header>
+                <h3 class="card-title">Elevated</h3>
+                <p class="card-subtitle">Default style</p>
+              </div>
+              <p>Outline with a solid bottom edge.</p>
+            </kin-card>
+
+            <kin-card variant="outlined" class="doc-card-demo">
+              <div card-header>
+                <h3 class="card-title">Outlined</h3>
+                <p class="card-subtitle">Border style</p>
+              </div>
+              <p>Flat outline, no edge.</p>
+            </kin-card>
           </div>
-          <p>Standard drop shadow surface.</p>
-        </kin-card>
-
-        <kin-card variant="outlined" padding="md" style="width: 220px">
-          <div card-header>
-            <h3 class="card-title">Outlined</h3>
-            <p class="card-subtitle">Border style</p>
-          </div>
-          <p>Subtle border with no shadow.</p>
-        </kin-card>
-
-        <!-- <kin-card variant="glass" padding="md" style="width: 220px;">
-          <div card-header>
-            <h3 class="card-title">Glass</h3>
-            <p class="card-subtitle">Blur style</p>
-          </div>
-          <p>Translucent blurred background.</p>
-        </kin-card> -->
-      </div>
-    </div>
-  </section>
-
-  <section class="doc-section">
-    <h2 class="doc-section-title">Glassmorphism</h2>
-    <p>
-      The <code>glass</code> variant creates a beautiful frosted glass effect using CSS
-      <code>backdrop-filter</code> and semi-transparent backgrounds. It looks best when placed over
-      colorful backgrounds, gradients, or imagery.
-    </p>
-    <div class="doc-example" style="padding: 0">
-      <div
-        class="gradient-bg"
-        style="
-          padding: 48px;
-          border-radius: var(--radius-lg);
-          display: flex;
-          justify-content: center;
-          background: linear-gradient(135deg, #fada61 0%, #ff9188 50%, #ff5acd 100%);
-        "
-      >
-        <kin-card variant="glass" padding="lg" style="width: 100%; max-width: 400px">
-          <div card-header>
-            <h3 class="card-title">Glassmorphism</h3>
-            <p class="card-subtitle">Frosted glass effect</p>
-          </div>
-          <p style="margin-bottom: 0">
-            The glass variant uses backdrop-filter to blur the background behind the card, creating
-            a beautiful frosted effect.
-          </p>
-        </kin-card>
-      </div>
-    </div>
-    <doc-code-block [code]="glassCode" language="html"></doc-code-block>
-  </section>
-
-  <section class="doc-section">
-    <h2 class="doc-section-title">Elevation & Interactivity</h2>
-    <p>
-      Set <code>elevation</code> (xs to xl) to control shadow depth. Set
-      <code>[interactive]="true"</code> for hover/active effects.
-    </p>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-card
-          variant="elevated"
-          elevation="sm"
-          [interactive]="true"
-          padding="md"
-          style="width: 220px"
-        >
-          <strong>Small Elevation</strong>
-          <p>Hover me</p>
-        </kin-card>
-
-        <kin-card
-          variant="elevated"
-          elevation="xl"
-          [interactive]="true"
-          padding="md"
-          style="width: 220px"
-        >
-          <strong>X-Large Elevation</strong>
-          <p>Hover me</p>
-        </kin-card>
-
-        <kin-card variant="outlined" [interactive]="true" padding="md" style="width: 220px">
-          <strong>Outlined Interactive</strong>
-          <p>Hover me</p>
-        </kin-card>
-      </div>
-    </div>
-
-    <doc-code-block [code]="basicCode" language="html"></doc-code-block>
-  </section>
-
-  <section class="doc-section">
-    <h2 class="doc-section-title">Card Anatomy (Slots)</h2>
-    <p>
-      Cards provide semantic slots to structure your content consistently. Add the following
-      attributes to your structural tags:
-    </p>
-    <ul>
-      <li style="margin-bottom: 8px">
-        <code>[card-media]</code>: Designed for imagery or video. (Tip: Use
-        <code>padding="none"</code> on the card if you want the media completely flush with the
-        edges).
-      </li>
-      <li style="margin-bottom: 8px">
-        <code>[card-header]</code>: Automatically spaces header content. Includes predefined styling
-        for nested <code>.card-title</code> and <code>.card-subtitle</code> elements.
-      </li>
-      <li style="margin-bottom: 8px">
-        <strong>Default Content</strong>: Any content without a slot attribute acts as the main
-        body. It will automatically inherit the card's base padding.
-      </li>
-      <li style="margin-bottom: 8px">
-        <code>[card-footer]</code>: Standardizes spacing for actions (like buttons) and adds a
-        subtle top border separator.
-      </li>
-    </ul>
-    <div class="doc-example">
-      <kin-card variant="elevated" padding="md" class="example-card">
-        <div card-media>
-          <img src="https://picsum.photos/seed/kinetic/400/200" alt="Placeholder image" />
         </div>
-        <div card-header>
-          <h3 class="card-title">Card Anatomy</h3>
-          <p class="card-subtitle">Using predefined slots</p>
-        </div>
-        <div>This is the main content area of the card. It inherits the card's base padding.</div>
-        <div card-footer>
-          <button kinButton variant="text" size="sm">Action 1</button>
-          <button kinButton variant="text" size="sm">Action 2</button>
-        </div>
-      </kin-card>
-    </div>
-    <doc-code-block [code]="slotsCode" language="html"></doc-code-block>
-  </section>
+      </section>
 
-  <section class="doc-section">
-    <h2 class="doc-section-title">Padding & Radius</h2>
-    <p>
-      Control the internal spacing and corner roundness using the <code>padding</code> and
-      <code>radius</code> inputs.
-    </p>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-card variant="elevated" padding="none" radius="xs" style="width: 220px">
-          <p style="margin: 0; padding: 12px">No padding, sharp corners (xs)</p>
-        </kin-card>
-        <kin-card variant="elevated" padding="lg" radius="xl" style="width: 220px">
-          <p style="margin: 0">Large padding, rounded corners (xl)</p>
-        </kin-card>
-      </div>
-    </div>
-    <doc-code-block [code]="customizationCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Tinted</h2>
+        <p>
+          A flat, muted fill with no border or edge. Use it for secondary content that should sit
+          quietly on the page.
+        </p>
+        <div class="doc-example">
+          <kin-card variant="tinted" class="doc-card-demo doc-card-demo--wide">
+            <div card-header>
+              <h3 class="card-title">Tinted</h3>
+              <p class="card-subtitle">Flat, no border</p>
+            </div>
+            <p class="doc-card-text">A muted fill separates it from the page without a border or shadow.</p>
+          </kin-card>
+        </div>
+        <doc-code-block [code]="tintedCode" language="html"></doc-code-block>
+      </section>
 
-  <section class="doc-section">
-    <h2 class="doc-section-title">Full Height</h2>
-    <p>
-      Use <code>[fullHeight]="true"</code> to force a card to stretch to the height of its
-      container, which is especially useful in flex rows or CSS grids.
-    </p>
-    <div class="doc-example">
-      <div class="doc-example-row">
-        <kin-card variant="elevated" padding="md" style="width: 220px">
-          <p>This card has<br />multiple<br />lines<br />of<br />content<br />to make it tall.</p>
-        </kin-card>
-        <kin-card variant="elevated" [fullHeight]="false" padding="md" style="width: 220px">
-          <p>This card will not stretches to match the row's height.</p>
-        </kin-card>
-        <kin-card variant="elevated" [fullHeight]="true" padding="md" style="width: 220px">
-          <p>This card stretches to match the row's height.</p>
-        </kin-card>
-      </div>
-    </div>
-    <doc-code-block [code]="fullHeightCode" language="html"></doc-code-block>
-  </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Glass</h2>
+        <p>
+          A translucent surface that blurs whatever sits behind it. It only reads as glass over
+          imagery, color or other content, so place it on a busy background and keep the text on it
+          short.
+        </p>
+        <div class="doc-example doc-glass-stage">
+          <kin-card variant="glass" class="doc-card-demo doc-card-demo--wide">
+            <div card-header>
+              <h3 class="card-title">Glass</h3>
+              <p class="card-subtitle">Translucent, blurred</p>
+            </div>
+            <p class="doc-card-text">The shapes behind this card stay visible but softened.</p>
+          </kin-card>
+        </div>
+        <doc-code-block [code]="glassCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Depth & interactivity</h2>
+        <p>
+          Cards have no shadows. <code>elevated</code> cards carry a solid bottom edge, and with
+          <code>[interactive]="true"</code> they press down like a button. The <code>elevation</code>
+          input is kept for compatibility and no longer changes the appearance.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-card variant="elevated" [interactive]="true" class="doc-card-demo">
+              <strong>Elevated</strong>
+              <p>Press me</p>
+            </kin-card>
+
+            <kin-card variant="outlined" [interactive]="true" class="doc-card-demo">
+              <strong>Outlined</strong>
+              <p>Hover me</p>
+            </kin-card>
+          </div>
+        </div>
+
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Card Anatomy (Slots)</h2>
+        <p>
+          Cards provide semantic slots to structure your content consistently. Add the following
+          attributes to your structural tags:
+        </p>
+        <ul>
+          <li class="doc-list-item">
+            <code>[card-media]</code>: Designed for imagery or video. Media sits flush with the card edges; header and body content get the card's padding.
+          </li>
+          <li class="doc-list-item">
+            <code>[card-header]</code>: Automatically spaces header content. Includes predefined
+            styling for nested <code>.card-title</code> and <code>.card-subtitle</code> elements.
+          </li>
+          <li class="doc-list-item">
+            <strong>Default Content</strong>: Any content without a slot attribute acts as the main
+            body. It will automatically inherit the card's base padding.
+          </li>
+          <li class="doc-list-item">
+            <code>[card-footer]</code>: Standardizes spacing for actions (like buttons) and adds a
+            subtle top border separator.
+          </li>
+        </ul>
+        <div class="doc-example">
+          <kin-card variant="elevated" class="example-card">
+            <div card-media>
+              <img src="https://picsum.photos/seed/kinetic/400/200" alt="Placeholder image" />
+            </div>
+            <div card-header>
+              <div>
+                <h3 class="card-title">Card Anatomy</h3>
+                <p class="card-subtitle">Using predefined slots</p>
+              </div>
+            </div>
+            <div>
+              This is the main content area of the card. It inherits the card's base padding.
+            </div>
+            <div card-footer>
+              <button kinButton variant="text" size="sm">Action 1</button>
+              <button kinButton variant="text" size="sm">Action 2</button>
+            </div>
+          </kin-card>
+        </div>
+        <doc-code-block [code]="slotsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Full Height</h2>
+        <p>
+          Use <code>[fullHeight]="true"</code> to force a card to stretch to the height of its
+          container, which is especially useful in flex rows or CSS grids.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-card variant="elevated" class="doc-card-demo">
+              <p>
+                This card has<br />multiple<br />lines<br />of<br />content<br />to make it tall.
+              </p>
+            </kin-card>
+            <kin-card variant="elevated" [fullHeight]="false" class="doc-card-demo">
+              <p>This card will not stretches to match the row's height.</p>
+            </kin-card>
+            <kin-card variant="elevated" [fullHeight]="true" class="doc-card-demo">
+              <p>This card stretches to match the row's height.</p>
+            </kin-card>
+          </div>
+        </div>
+        <doc-code-block [code]="fullHeightCode" language="html"></doc-code-block>
+      </section>
+      <!-- ── Accessibility ─────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Uses semantic DOM structure and groups related visual information into a single element.
+          </li>
+          <li>Provides a logical tab order for interactive child elements.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/card"
+        importComponent="CardComponent"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API</h2>
+        <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Card CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
 </doc-page>

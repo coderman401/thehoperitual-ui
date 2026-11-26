@@ -1,0 +1,108 @@
+@use '../tokens/mixins' as m;
+
+kin-accordion {
+  display: block;
+  box-sizing: border-box;
+  background: var(--kin-card-background);
+  color: var(--kin-card-color);
+  border: var(--kin-card-border-width) solid var(--kin-card-border-color);
+  border-radius: var(--kin-card-border-radius);
+
+  &[data-variant='elevated'] {
+    border-block-end-width: var(--kin-edge);
+  }
+
+  > :is(h1, h2, h3, h4, h5, h6):has(> button[kin-accordion-trigger]) {
+    margin: 0;
+  }
+
+  > kin-accordion-panel:not(:last-child) {
+    border-block-end: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  }
+
+  > :first-child > button[kin-accordion-trigger] {
+    border-start-start-radius: var(--kin-card-border-radius);
+    border-start-end-radius: var(--kin-card-border-radius);
+  }
+
+  > :nth-last-child(2) > button[kin-accordion-trigger][aria-expanded='false'] {
+    border-end-start-radius: var(--kin-card-border-radius);
+    border-end-end-radius: var(--kin-card-border-radius);
+  }
+}
+
+button[kin-accordion-trigger] {
+  @include m.flex-row(var(--space-3));
+  @include m.focus-inset($radius: var(--kin-card-border-radius));
+  @include m.transition(background-color);
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--size-3);
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  text-align: start;
+  cursor: pointer;
+
+  &:not(:disabled, [aria-disabled='true']) {
+    &:hover {
+      background: var(--kin-card-background-hover);
+    }
+
+    &:active {
+      background: var(--kin-color-surface-container-highest);
+    }
+  }
+
+  &:is(:disabled, [aria-disabled='true']) {
+    background: var(--kin-color-surface-muted);
+    color: var(--kin-color-on-surface-variant);
+    cursor: not-allowed;
+  }
+
+  .kin-accordion-label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .kin-accordion-chevron {
+    flex: none;
+    @include m.transition(transform);
+  }
+
+  &[aria-expanded='true'] .kin-accordion-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+kin-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--kin-color-on-surface-variant);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  @include m.transition(grid-template-rows);
+
+  &.kin-accordion-panel-open {
+    grid-template-rows: 1fr;
+  }
+}
+
+.kin-accordion-panel-clip {
+  min-block-size: 0;
+  overflow: clip;
+}
+
+.kin-accordion-panel-content {
+  display: flow-root;
+  padding: 0 var(--space-4) var(--space-4);
+  overflow-wrap: anywhere;
+}

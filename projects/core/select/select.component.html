@@ -1,0 +1,14 @@
+<!-- This represents the trigger when used inside form-field, or standalone -->
+<div class="kin-select__trigger">
+  @if (displayValue()) {
+    <span class="kin-select__value">{{ displayValue() }}</span>
+  } @else {
+    <span class="kin-select__placeholder">{{ placeholder() }}</span>
+  }
+  <kin-icon class="kin-select__arrow">expand_more</kin-icon>
+</div>
+
+<!-- This template is passed to the select panel overlay -->
+<ng-template #optionsTemplate>
+  <ng-content></ng-content>
+</ng-template>

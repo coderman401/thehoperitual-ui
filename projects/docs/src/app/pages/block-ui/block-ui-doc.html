@@ -1,0 +1,262 @@
+<doc-page
+  title="BlockUI"
+  description="Blocks interaction with a specific element or the entire viewport. Supports a default lock icon, a status message, or fully custom projected content via the [kinBlockContent] directive."
+  usage="Use BlockUI to stop interaction with one region, or the whole page, while an action runs."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- OVERVIEW TAB                                                       -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <kin-tab-panel value="overview">
+
+      <!-- ── Basic Usage ─────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          Place <code>&lt;kin-block-ui&gt;</code> <em>inside</em> the container you want
+          to block, and ensure the container has <code>position: relative</code> (and
+          optionally <code>overflow: hidden</code> to clip the overlay to rounded corners).
+        </p>
+
+        <div class="doc-example">
+          <kin-card variant="outlined" class="doc-product-card" #basicCard>
+            <div card-media class="doc-product-card__image doc-product-card__image--blue" aria-hidden="true">
+              <kin-icon class="doc-product-card__image-icon">headphones</kin-icon>
+            </div>
+            <div class="doc-product-card__body">
+              <kin-badge text="Electronics" color="primary" [rounded]="true"></kin-badge>
+              <h3 class="doc-product-card__name">Wireless Headphones</h3>
+              <div class="doc-product-card__meta">
+                <span class="doc-product-card__price">$129.00</span>
+                <span class="doc-product-card__rating" aria-label="4.5 out of 5 stars">
+                  <kin-icon>star</kin-icon>
+                  4.5
+                </span>
+              </div>
+              <button kin-button [fullWidth]="true">Add to Cart</button>
+            </div>
+          </kin-card>
+
+          <!-- BlockUI overlay targets the card dynamically -->
+          <kin-block-ui [blocked]="isBlocked()" [target]="basicCard"></kin-block-ui>
+
+          <br />
+          <button kin-button variant="outlined" (click)="toggleBlock()">
+            <kin-icon btn-icon-left>
+              {{ isBlocked() ? 'lock_open' : 'lock' }}
+            </kin-icon>
+            {{ isBlocked() ? 'Unblock' : 'Block content' }}
+          </button>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Overlay Variants ─────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Overlay Variants</h2>
+        <p>
+          Use the <code>icon</code> + <code>message</code> inputs for simple states,
+          or project a custom template via <code>[kinBlockContent]</code> for richer
+          overlays with action buttons, outlined cards, and more.
+        </p>
+
+        <div class="doc-example">
+          <div class="doc-product-grid">
+
+            <!-- ① Out of Stock — icon + message inputs -->
+            <div class="doc-product-grid__item">
+              <p class="doc-product-grid__label">Out of Stock</p>
+              <kin-card variant="outlined" class="doc-product-card">
+                <div card-media class="doc-product-card__image doc-product-card__image--green" aria-hidden="true">
+                  <kin-icon class="doc-product-card__image-icon">watch</kin-icon>
+                </div>
+                <div class="doc-product-card__body">
+                  <kin-badge text="Accessories" color="secondary" [rounded]="true"></kin-badge>
+                  <h3 class="doc-product-card__name">Smart Watch Pro</h3>
+                  <div class="doc-product-card__meta">
+                    <span class="doc-product-card__price">$249.00</span>
+                    <span class="doc-product-card__rating" aria-label="4.8 stars">
+                      <kin-icon>star</kin-icon>
+                      4.8
+                    </span>
+                  </div>
+                  <button kin-button [fullWidth]="true" [disabled]="true">Add to Cart</button>
+                </div>
+
+                <kin-block-ui [blocked]="true" icon="inventory_2" message="Out of Stock"></kin-block-ui>
+              </kin-card>
+            </div>
+
+            <!-- ② Coming Soon — custom kinBlockContent -->
+            <div class="doc-product-grid__item">
+              <p class="doc-product-grid__label">Coming Soon</p>
+              <kin-card variant="outlined" class="doc-product-card">
+                <div card-media class="doc-product-card__image doc-product-card__image--purple" aria-hidden="true">
+                  <kin-icon class="doc-product-card__image-icon">camera</kin-icon>
+                </div>
+                <div class="doc-product-card__body">
+                  <kin-badge text="Photography" color="primary" [rounded]="true"></kin-badge>
+                  <h3 class="doc-product-card__name">Mirrorless Camera X</h3>
+                  <div class="doc-product-card__meta">
+                    <span class="doc-product-card__price">$899.00</span>
+                    <span class="doc-product-card__rating" aria-label="5 stars">
+                      <kin-icon>star</kin-icon>
+                      5.0
+                    </span>
+                  </div>
+                  <button kin-button [fullWidth]="true" [disabled]="true">Add to Cart</button>
+                </div>
+
+                <kin-block-ui [blocked]="true">
+                  <div kinBlockContent class="doc-status-overlay doc-status-overlay--info">
+                    <kin-icon class="doc-status-overlay__icon">schedule</kin-icon>
+                    <strong class="doc-status-overlay__title">Coming Soon</strong>
+                    <p class="doc-status-overlay__desc">Expected in Q1 2025</p>
+                  </div>
+                </kin-block-ui>
+              </kin-card>
+            </div>
+
+            <!-- ③ Members Only — custom overlay with CTA -->
+            <div class="doc-product-grid__item">
+              <p class="doc-product-grid__label">Members Only</p>
+              <kin-card variant="outlined" class="doc-product-card">
+                <div card-media class="doc-product-card__image doc-product-card__image--amber" aria-hidden="true">
+                  <kin-icon class="doc-product-card__image-icon">diamond</kin-icon>
+                </div>
+                <div class="doc-product-card__body">
+                  <kin-badge text="Luxury" color="warning" [rounded]="true"></kin-badge>
+                  <h3 class="doc-product-card__name">Gold Edition Watch</h3>
+                  <div class="doc-product-card__meta">
+                    <span class="doc-product-card__price">$1,499.00</span>
+                    <span class="doc-product-card__rating" aria-label="4.9 stars">
+                      <kin-icon>star</kin-icon>
+                      4.9
+                    </span>
+                  </div>
+                  <button kin-button [fullWidth]="true" [disabled]="true">Add to Cart</button>
+                </div>
+
+                <kin-block-ui [blocked]="true">
+                  <div kinBlockContent class="doc-status-overlay doc-status-overlay--premium">
+                    <kin-icon class="doc-status-overlay__icon">workspace_premium</kin-icon>
+                    <strong class="doc-status-overlay__title">Members Only</strong>
+                    <p class="doc-status-overlay__desc">Available on the Pro plan</p>
+                    <button kin-button size="sm">Upgrade Plan</button>
+                  </div>
+                </kin-block-ui>
+              </kin-card>
+            </div>
+
+          </div>
+        </div>
+        <doc-code-block [code]="variantsCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Custom Content Detail ────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom Overlay Content</h2>
+        <p>
+          The <code>[kinBlockContent]</code> directive gives you full control over what
+          appears inside the overlay. When used, the <code>icon</code> and <code>message</code>
+          inputs are suppressed.
+        </p>
+        <div class="doc-example">
+          <kin-card variant="outlined" class="doc-product-card doc-product-card--narrow">
+            <div card-media class="doc-product-card__image doc-product-card__image--rose" aria-hidden="true">
+              <kin-icon class="doc-product-card__image-icon">deployed_code</kin-icon>
+            </div>
+            <div class="doc-product-card__body">
+              <kin-badge text="Software" color="danger" [rounded]="true"></kin-badge>
+              <h3 class="doc-product-card__name">Premium Plugin Pack</h3>
+              <div class="doc-product-card__meta">
+                <span class="doc-product-card__price">$49.00 / mo</span>
+              </div>
+              <button kin-button [fullWidth]="true" [disabled]="true">Subscribe</button>
+            </div>
+
+            <kin-block-ui [blocked]="true">
+              <div kinBlockContent class="doc-status-overlay doc-status-overlay--outlined">
+                <kin-icon class="doc-status-overlay__icon">lock</kin-icon>
+                <strong class="doc-status-overlay__title">Out of Stock</strong>
+                <p class="doc-status-overlay__desc">Join the waitlist to be notified.</p>
+                <button kin-button size="sm" variant="outlined">Notify Me</button>
+              </div>
+            </kin-block-ui>
+          </kin-card>
+        </div>
+        <doc-code-block [code]="customContentCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Full Page ───────────────────────────────────────────────── -->
+      <!-- <section class="doc-section">
+        <h2 class="doc-section-title">Full Page</h2>
+        <p>
+          Set <code>[fullPage]="true"</code> to cover the entire viewport with
+          <code>position: fixed</code>. The demo auto-releases after 2.5&nbsp;s.
+        </p>
+        <div class="doc-example">
+          <kin-block-ui [blocked]="isPageBlocked()" [fullPage]="true" icon="cached" message="Loading…">
+          </kin-block-ui>
+          <button kin-button variant="outlined" (click)="togglePageBlock()">
+            <kin-icon btn-icon-left>sync</kin-icon>
+            Trigger full-page block
+          </button>
+        </div>
+        <doc-code-block [code]="fullPageCode" language="html"></doc-code-block>
+      </section> -->
+
+      <!-- ── Accessibility ──────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>The host element carries <code>aria-busy="true"</code> when blocked.</li>
+          <li>
+            The backdrop has <code>role="status"</code> and an
+            <code>aria-label</code> derived from the <code>message</code> input
+            (defaults to <em>"Content is blocked"</em>).
+          </li>
+          <li>
+            Disable interactive elements inside the blocked area with
+            <code>[disabled]="true"</code> to prevent pointer and keyboard access.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- API TAB                                                            -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/block-ui"
+        importComponent="BlockUIComponent"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <doc-api-table label="BlockUIComponent Inputs" [properties]="inputs"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Content Projection</h2>
+        <ul>
+          <li>
+            <strong><code>[kinBlockContent]</code></strong> — custom attribute directive to render
+            inside the overlay. When projected, <code>icon</code> and <code>message</code> inputs are suppressed.
+          </li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">CSS Tokens</h2>
+        <p>Override on the host element or a wrapper to customise the overlay.</p>
+        <doc-css-token-table label="BlockUI CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

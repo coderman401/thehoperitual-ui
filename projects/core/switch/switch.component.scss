@@ -1,0 +1,162 @@
+@use 'sass:map';
+@use '../tokens/mixins' as m;
+@use '../tokens/shared' as s;
+
+$sizes: (
+  'sm': (
+    track-w: 28px,
+    track-h: 18px,
+    thumb: 10px,
+    gap: var(--space-0),
+    label: var(--font-size-sm),
+    icon: 8px,
+  ),
+  'md': (
+    track-w: 36px,
+    track-h: 22px,
+    thumb: 14px,
+    gap: var(--space-0),
+    label: var(--font-size-md),
+    icon: 12px,
+  ),
+  'lg': (
+    track-w: 44px,
+    track-h: 26px,
+    thumb: 18px,
+    gap: var(--space-0),
+    label: var(--font-size-lg),
+    icon: 16px,
+  ),
+);
+
+.kin-switch {
+  display: inline-flex;
+
+  &__label-wrap {
+    @include m.control-label-wrap;
+    color: var(--kin-color-on-surface);
+    &--disabled {
+      @include m.disabled;
+      color: var(--kin-color-on-surface-variant);
+    }
+    &--before {
+      flex-direction: row-reverse;
+    }
+  }
+
+  &__native {
+    @include m.sr-only;
+
+    &:focus-visible ~ .kin-switch__track {
+      @include m.control-focus-ring(var(--kin-switch-focus-ring-color));
+    }
+  }
+
+  &__track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    background: var(--kin-switch-track-background);
+    border: var(--kin-border-width) solid var(--kin-switch-track-border-color);
+    border-radius: var(--kin-switch-track-border-radius);
+    flex-shrink: 0;
+    direction: ltr;
+    @include m.transition(background-color, border-color);
+  }
+
+  &__thumb {
+    @include m.flex-center;
+    background: var(--kin-switch-thumb-background);
+    border-radius: var(--kin-switch-thumb-border-radius);
+    @include m.transition(transform, background-color);
+    transition-timing-function: var(--ease-pop);
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // Icon sits on the thumb (outline colour): the surface colour keeps it >= 3:1.
+    color: var(--kin-color-surface);
+    @include m.transition(color);
+  }
+
+  &__label-text {
+    line-height: var(--line-height-normal);
+    font-weight: var(--font-weight-medium);
+    @include m.transition(color);
+  }
+
+  // Rectangular variants
+  &--rectangular {
+    .kin-switch__track {
+      border-radius: var(--kin-switch-track-border-radius-rect);
+    }
+    .kin-switch__thumb {
+      border-radius: var(--kin-switch-thumb-border-radius-rect);
+    }
+  }
+
+  // Sizes
+  @each $size, $map in $sizes {
+    &--#{$size} {
+      .kin-switch__track {
+        width: map.get($map, track-w);
+        height: map.get($map, track-h);
+      }
+      .kin-switch__thumb {
+        width: map.get($map, thumb);
+        height: map.get($map, thumb);
+        transform: translateX(map.get($map, gap));
+      }
+      .kin-switch__icon {
+        font-size: map.get($map, icon);
+        width: map.get($map, icon);
+        height: map.get($map, icon);
+      }
+      .kin-switch__label-text {
+        font-size: map.get($map, label);
+      }
+
+      &.kin-switch--checked .kin-switch__thumb {
+        transform: translateX(
+          calc(map.get($map, track-w) - 2 * var(--kin-border-width) - map.get($map, thumb) - map.get($map, gap))
+        );
+      }
+    }
+  }
+
+  // Hover state
+  &:not(.kin-switch--disabled) {
+    .kin-switch__label-wrap:hover .kin-switch__track {
+      border-color: var(--kin-color-on-surface-variant);
+    }
+  }
+
+  // Color variants and Checked state
+  @each $color in s.$semantic-colors {
+    &--#{$color} {
+      --kin-switch-track-background-checked: var(--kin-color-#{$color});
+      --kin-switch-thumb-background-checked: var(--kin-color-on-#{$color});
+      --kin-switch-focus-ring-color:         var(--kin-color-#{$color}-ring);
+
+      &.kin-switch--checked {
+        .kin-switch__track {
+          background: var(--kin-switch-track-background-checked);
+          border-color: var(--kin-switch-track-background-checked);
+        }
+        .kin-switch__thumb {
+          background: var(--kin-switch-thumb-background-checked);
+        }
+        .kin-switch__icon {
+          color: var(--kin-switch-track-background-checked);
+        }
+        &:not(.kin-switch--disabled) .kin-switch__label-wrap:hover .kin-switch__track {
+          background: var(--kin-color-#{$color}-hover);
+          border-color: var(--kin-color-#{$color}-hover);
+        }
+      }
+    }
+  }
+}

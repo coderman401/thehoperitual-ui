@@ -1,0 +1,11 @@
+<!-- Label slot rendered between two flex-grow lines -->
+<span class="kin-divider__line" aria-hidden="true"></span>
+<span class="kin-divider__label">
+  <!-- Rich content projection (icons, badges, custom markup) -->
+  <ng-content></ng-content>
+  <!-- Convenience plain-text label -->
+  @if (label()) {
+    {{ label() }}
+  }
+</span>
+<span class="kin-divider__line" aria-hidden="true"></span>

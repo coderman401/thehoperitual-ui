@@ -1,100 +1,90 @@
 <div class="home-container">
-  <div class="home-hero">
-    <span class="home-hero-badge">Angular 21+</span>
-    <h1 class="home-hero-title">Kinetic UI</h1>
-    <p class="home-hero-subtitle">
-      A lightweight, animation-forward Angular component library. Built with signals, standalone
-      components, and native CSS motion — no
-      <code >&#64;angular/animations</code> needed.
+  <section class="home-hero">
+    <div class="home-hero-copy">
+      <h1 class="home-hero-title">Kinetic UI</h1>
+      <p class="home-hero-subtitle">
+        Standalone UI components for Angular 21.2. Build with signal-based controls, import the
+        components you use, and generate light and dark themes from two colors.
+      </p>
+      <div class="home-hero-actions">
+        <a href="#install" kinButton size="lg" [fullWidth]="true">Install Kinetic UI</a>
+        <a routerLink="/components/button" kinButton size="lg" variant="outlined" [fullWidth]="true">
+          Browse components
+        </a>
+        <a routerLink="/theme-builder" kinButton size="lg" variant="outlined" color="secondary" [fullWidth]="true">
+          Build your theme
+        </a>
+      </div>
+    </div>
+
+    <div class="home-lesson">
+      <kin-progress-bar [value]="62" size="lg" aria-hidden="true"></kin-progress-bar>
+      <p class="home-lesson-prompt">Which one means “thank you”?</p>
+      <div class="home-lesson-answers">
+        @for (answer of answers; track answer) {
+          <kin-chip
+            color="secondary"
+            size="md"
+            [selectable]="true"
+            [selected]="picked() === answer"
+            (chipSelection)="picked.set(answer)"
+          >{{ answer }}</kin-chip>
+        }
+      </div>
+      <button kinButton color="primary" size="lg" [fullWidth]="true" type="button">Check</button>
+    </div>
+  </section>
+
+  <section class="doc-section" aria-labelledby="install">
+    <h2 id="install" class="home-section-title">Install Kinetic UI</h2>
+    <p>
+      Kinetic UI supports Angular 21.2.26 and later Angular 21 patches. In an Angular CLI app, run
+      this command to install the package and configure the default theme.
     </p>
-    <div class="home-hero-actions">
-      <a routerLink="/components/button" kinButton variant="filled">Get Started</a>
-      <a routerLink="/theming" kinButton variant="outlined">Theming Guide</a>
-    </div>
-  </div>
+    <doc-code-block [code]="schematicCode" language="bash" />
+    <p>
+      Use <code>--project &lt;name&gt;</code> to select an app in a multi-app workspace. Add
+      <code>--add-theme-toggle</code> to generate a theme service.
+    </p>
 
-  <div class="home-features">
-    <div class="home-feature-card">
-      <span class="material-symbols-rounded home-feature-icon">bolt</span>
-      <h3>Signal-Based</h3>
-      <p>
-        Built entirely on Angular Signals — <code >input()</code>, <code >output()</code>,
-        <code >computed()</code>. No zone.js required.
-      </p>
-    </div>
-    <div class="home-feature-card">
-      <span class="material-symbols-rounded home-feature-icon">accessibility_new</span>
-      <h3>Accessible</h3>
-      <p>
-        Every component passes axe-core checks and follows WAI-ARIA patterns via
-        <code >&#64;angular/aria</code>.
-      </p>
-    </div>
-    <div class="home-feature-card">
-      <span class="material-symbols-rounded home-feature-icon">palette</span>
-      <h3>Themeable</h3>
-      <p>
-        CSS custom properties power light/dark themes. Override any token without touching SCSS.
-      </p>
-    </div>
-    <div class="home-feature-card">
-      <span class="material-symbols-rounded home-feature-icon">inventory_2</span>
-      <h3>Tree-Shakeable</h3>
-      <p>Each component is its own entry point. Import only what you use — nothing else ships.</p>
-    </div>
-  </div>
+    <h3 class="doc-api-heading">Manual installation</h3>
+    <doc-code-block [code]="installCode" language="bash" />
+    <p>
+      See <a href="/theming#stylesheets" class="kin-link">Theming</a> to configure the build styles.
+    </p>
+  </section>
 
-  <div class="home-components-grid">
-    <h2>Components</h2>
+  <section class="home-principles" aria-labelledby="principles-title">
+    <h2 id="principles-title" class="home-section-title">One system, four rules</h2>
+    <dl class="home-principle-list">
+      <div class="home-principle">
+        <dt>One corner radius</dt>
+        <dd>Every control uses <code>--radius-base</code>. Change it once and the whole library follows.</dd>
+      </div>
+      <div class="home-principle">
+        <dt>Depth is a border</dt>
+        <dd>Things you press carry a solid bottom edge that springs back on release. Static surfaces get a hairline. No shadows, no gradients.</dd>
+      </div>
+      <div class="home-principle">
+        <dt>Accessible by construction</dt>
+        <dd>Each colour role is generated against its background to meet 4.5:1 for text and 3:1 for outlines and focus rings.</dd>
+      </div>
+      <div class="home-principle">
+        <dt>Import only what you use</dt>
+        <dd>Every component is its own entry point, built on signals and ready for zoneless apps.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="home-components" aria-labelledby="components-title">
+    <h2 id="components-title" class="home-section-title">Components</h2>
     <div class="home-grid">
-      <a routerLink="/components/button" class="home-grid-item">
-        <span class="material-symbols-rounded">smart_button</span>Button
-      </a>
-      <a routerLink="/components/card" class="home-grid-item">
-        <span class="material-symbols-rounded">dashboard</span>Card
-      </a>
-      <a routerLink="/components/chip" class="home-grid-item">
-        <span class="material-symbols-rounded">label</span>Chip
-      </a>
-      <a routerLink="/components/input" class="home-grid-item">
-        <span class="material-symbols-rounded">text_fields</span>Input
-      </a>
-      <a routerLink="/components/checkbox" class="home-grid-item">
-        <span class="material-symbols-rounded">check_box</span>Checkbox
-      </a>
-      <a routerLink="/components/switch" class="home-grid-item">
-        <span class="material-symbols-rounded">toggle_on</span>Switch
-      </a>
-      <a routerLink="/components/radio" class="home-grid-item">
-        <span class="material-symbols-rounded">radio_button_checked</span>Radio
-      </a>
-      <a routerLink="/components/modal" class="home-grid-item">
-        <span class="material-symbols-rounded">open_in_new</span>Modal
-      </a>
-      <a routerLink="/components/toast" class="home-grid-item">
-        <span class="material-symbols-rounded">notifications</span>Toast
-      </a>
-      <a routerLink="/components/tooltip" class="home-grid-item">
-        <span class="material-symbols-rounded">info</span>Tooltip
-      </a>
-      <a routerLink="/components/select" class="home-grid-item">
-        <span class="material-symbols-rounded">arrow_drop_down</span>Select
-      </a>
-      <a routerLink="/components/tabs" class="home-grid-item">
-        <span class="material-symbols-rounded">tab</span>Tabs
-      </a>
-      <a routerLink="/components/accordion" class="home-grid-item">
-        <span class="material-symbols-rounded">expand_more</span>Accordion
-      </a>
-      <a routerLink="/components/breadcrumb" class="home-grid-item">
-        <span class="material-symbols-rounded">chevron_right</span>Breadcrumb
-      </a>
-      <a routerLink="/components/pagination" class="home-grid-item">
-        <span class="material-symbols-rounded">last_page</span>Pagination
-      </a>
-      <a routerLink="/components/carousel" class="home-grid-item">
-        <span class="material-symbols-rounded">view_carousel</span>Carousel
-      </a>
+      @for (item of components; track item.route) {
+        <a [routerLink]="item.route" class="home-grid-item">
+          <kin-icon>{{ item.icon }}</kin-icon>
+          {{ item.label }}
+        </a>
+      }
     </div>
-  </div>
+  </section>
 </div>

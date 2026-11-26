@@ -1,0 +1,76 @@
+@use '../tokens/mixins' as m;
+
+// The host is an inline custom element; opt in to filling the overlay pane (the trigger width).
+.kin-select-panel-host--full {
+  display: block;
+  width: 100%;
+}
+
+.kin-select-panel {
+  background: var(--kin-select-panel-background);
+  border: var(--kin-floating-border);
+  border-bottom: var(--kin-floating-edge);
+  border-radius: var(--kin-select-panel-border-radius);
+  box-sizing: border-box;
+  min-width: 100%; // Will be set explicitly by JS if we want to match trigger width
+  max-width: 90vw;
+  max-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  
+  &__search {
+    display: flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--kin-border-width) solid var(--kin-color-outline-variant);
+    flex-shrink: 0;
+  }
+
+  &__search-icon {
+    font-size: var(--font-size-lg);
+    color: var(--kin-color-on-surface-variant);
+    margin-right: var(--space-2);
+  }
+
+  &__search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--kin-color-on-surface);
+    font-size: var(--font-size-sm);
+    &:focus-visible {
+      outline: var(--kin-input-focus-ring-width) solid var(--kin-select-focus-ring-color);
+      outline-offset: 2px;
+    }
+
+    &::placeholder {
+      color: var(--kin-color-on-surface-variant);
+    }
+  }
+
+  &__content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
+
+
+.kin-select-panel-enter {
+  transform-origin: top center;
+  animation: kin-select-panel-in var(--duration-fast) var(--ease-out) both;
+}
+
+@keyframes kin-select-panel-in {
+  from { opacity: 0; transform: scaleY(0.8); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-select-panel-enter { animation: none; }
+}

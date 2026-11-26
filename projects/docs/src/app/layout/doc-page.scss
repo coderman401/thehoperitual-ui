@@ -1,35 +1,175 @@
 .doc-page {
   display: block;
-  max-width: 860px;
-  padding: var(--space-8, 32px) var(--space-6, 24px);
+  max-width: 74rem;
+  padding: var(--space-9) var(--space-7);
+
+  @media (max-width: 56rem) {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
 }
 
-.doc-page-header {
-  margin-bottom: var(--space-4, 16px);
-  padding-bottom: var(--space-2, 8px);
-  border-bottom: 1px solid var(--kin-color-outline-variant, #e2e8f0);
+.doc-page-header,
+.doc-page-body {
+  max-width: 52rem;
 }
+
+// ── Sticky Overview / API tabs ─────────────────────────────────────────────
+// Only the page-level tab list sticks; tab lists nested in examples scroll normally.
+.doc-page-content > kin-tabs > kin-tab-list {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--kin-color-background);
+}
+
+@media (max-width: 56rem) {
+  .doc-page-content > kin-tabs > kin-tab-list {
+    top: 3.5rem;
+  }
+
+  .doc-section-title {
+    scroll-margin-top: 7rem;
+  }
+}
+
+// ── Previous / next ────────────────────────────────────────────────────────
+.doc-pager {
+  display: flex;
+  max-width: 52rem;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.doc-pager-link {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: var(--kin-border-width) solid var(--kin-color-outline-variant);
+  border-radius: var(--radius-base);
+  color: var(--kin-color-on-surface);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--kin-color-surface-hover);
+    border-color: var(--kin-color-outline);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--kin-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.doc-pager-next {
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.doc-pager-direction {
+  font-size: var(--font-size-xs);
+  color: var(--kin-color-on-surface-variant);
+}
+
+.doc-pager-title {
+  font-weight: var(--font-weight-bold);
+}
+
+// ── On this page ───────────────────────────────────────────────────────────
+// Only shown where there is room beside the content.
+.doc-toc {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .doc-page-body {
+    display: grid;
+    grid-template-columns: minmax(0, 52rem) 11rem;
+    column-gap: var(--space-8);
+    max-width: none;
+  }
+
+  .doc-toc {
+    display: block;
+    position: sticky;
+    top: var(--space-9);
+    align-self: start;
+    max-height: calc(100vh - var(--space-9) * 2);
+    overflow-y: auto;
+  }
+}
+
+.doc-toc-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--kin-color-on-surface-variant);
+}
+
+.doc-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-inline-start: var(--kin-hairline) solid var(--kin-color-outline-variant);
+}
+
+.doc-toc-link {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  margin-inline-start: calc(var(--kin-hairline) * -1);
+  border-inline-start: 2px solid transparent;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: var(--kin-color-on-surface-variant);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--kin-color-on-surface);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--kin-color-primary);
+    outline-offset: 2px;
+  }
+
+  &[aria-current='location'] {
+    border-inline-start-color: var(--kin-color-primary);
+    color: var(--kin-color-primary-contrast);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
 
 .doc-page-title {
-  margin: 0 0 var(--space-2, 8px) 0;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--kin-color-on-surface, #0f172a);
-  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-3) 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
+  color: var(--kin-color-primary-text);
+  letter-spacing: var(--letter-spacing-display);
 }
 
 .doc-page-description {
   margin: 0 0 var(--space-4, 16px) 0;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--kin-color-on-surface-variant, #64748b);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+  color: var(--kin-color-on-surface-variant);
+}
+
+.doc-page-usage {
+  margin: 0 0 var(--space-4, 16px) 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  color: var(--kin-color-on-surface-variant);
 }
 
 .doc-page-import {
   code {
-    font-family: 'SF Mono', 'Fira Code', monospace;
-    font-size: 0.8125rem;
-    color: var(--kin-color-primary, #6366f1);
+    font-family: var(--font-family-mono, 'SF Mono', 'Fira Code', monospace);
+    font-size: var(--font-size-xs);
+    color: var(--kin-color-primary-text);
   }
 }
 
@@ -44,20 +184,29 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4, 16px);
+  margin-bottom: var(--space-6);
+
+  p {
+    margin: 0;
+  }
 }
 
 .doc-section-title {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--kin-color-on-surface, #0f172a);
+  scroll-margin-top: 4.5rem;
+  padding-top: var(--space-6);
+  border-top: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
+  color: var(--kin-color-on-surface);
 }
 
 .doc-example {
-  padding: var(--space-6, 24px);
-  border-radius: var(--radius-lg, 12px);
-  border: 1px solid var(--kin-color-outline-variant, #e2e8f0);
-  background: var(--kin-color-surface, #ffffff);
+  padding: var(--space-6);
+  border-radius: var(--radius-base);
+  border: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  background: var(--kin-color-surface);
 }
 
 .doc-example-row {
@@ -66,10 +215,23 @@
   gap: var(--space-3, 12px);
   align-items: center;
   margin-bottom: var(--space-4, 16px);
+
+  &.no-wrap {
+    flex-wrap: nowrap;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .doc-example-label {
   min-width: 120px;
+}
+
+// Narrow label variant for size rows (e.g., "xs", "sm")
+.doc-example-label--narrow {
+  min-width: 28px;
 }
 
 .doc-example-col {
@@ -78,14 +240,368 @@
   gap: var(--space-3, 12px);
 }
 
+
 .example-card {
   max-width: 340px;
 }
+
 .doc-section {
-  :not(.code-block-pre) > code {
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--kin-color-on-surface) 6%, transparent);
+  :not(.code-block-pre)>code {
+    padding: var(--space-0) var(--space-2);
+    border-radius: var(--radius-inner);
+    background: var(--kin-color-surface-muted);
+    color: var(--kin-color-on-surface);
+    font-family: var(--font-family-mono, 'SF Mono', 'Fira Code', ui-monospace, monospace);
     font-size: 0.875em;
+    letter-spacing: 0;
+    word-spacing: 0;
   }
+}
+
+.doc-api-heading {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--kin-color-on-surface);
+}
+
+.doc-api-subheading {
+  font-size: var(--font-size-sm);
+  color: var(--kin-color-on-surface-variant);
+  margin-bottom: var(--space-3);
+  line-height: var(--line-height-normal);
+}
+
+.doc-api-list {
+  font-size: var(--font-size-sm);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+// Inline flex column (for stacked demos inside a doc-example)
+.doc-example-col-inline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+
+// Left-align children inside a doc-example-row
+.doc-example-align-start {
+  align-items: flex-start;
+}
+
+// Indent child content (e.g. sub-task list under a parent checkbox)
+.doc-indent {
+  margin-inline-start: var(--space-8, 32px);
+  margin-top: var(--space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4, 16px);
+}
+
+// Monospace value display
+.doc-monospace {
+  margin: 0;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: var(--font-size-sm);
+}
+
+// Muted value text
+.doc-value-muted {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--kin-color-on-surface-variant);
+}
+
+// Sub-heading inside examples (h3 level)
+.doc-example-heading {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--kin-color-on-surface);
+}
+
+// Small section label (form binding type label)
+.doc-form-label {
+  margin-top: var(--space-6, 24px);
+  margin-bottom: var(--space-2, 8px);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--kin-color-on-surface);
+}
+
+// ── Skeleton doc helpers ───────────────────────────────────────────────────
+// Card-row: avatar + text lines side-by-side
+.doc-skeleton-card-row {
+  align-items: flex-start;
+  gap: var(--space-3);
+  flex-wrap: nowrap;
+}
+
+.doc-skeleton-card-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+// ── Product card (BlockUI demo) ───────────────────────────────────────────
+.doc-product-card {
+  width: 100%;
+
+  &--narrow {
+    max-width: 320px;
+  }
+
+  &__image {
+    height: 160px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__image--blue {
+    background: var(--kin-color-secondary-container);
+  }
+
+  &__image--green {
+    background: var(--kin-color-success-container);
+  }
+
+  &__image--purple {
+    background: var(--kin-color-tertiary-container);
+  }
+
+  &__image--amber {
+    background: var(--kin-color-warning-container);
+  }
+
+  &__image--rose {
+    background: var(--kin-color-danger-container);
+  }
+
+  &__image-icon {
+    font-size: 4rem;
+    opacity: 0.45;
+    color: var(--kin-color-on-surface);
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 48;
+  }
+
+  &__body {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  &__name {
+    margin: 0;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    color: var(--kin-color-on-surface);
+    line-height: var(--line-height-tight);
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  &__price {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--kin-color-on-surface);
+  }
+
+  &__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-0);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--kin-color-warning-text);
+
+    kin-icon {
+      font-size: 1rem;
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  }
+}
+
+// ── Product grid (3-column layout for overlay variants) ───────────────────
+.doc-product-grid {
+  display: grid;
+  // Columns fit the room available (the sidebar takes a share of the viewport), so no breakpoint is needed.
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-5);
+
+  &__label {
+    margin: 0 0 var(--space-2) 0;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--kin-color-on-surface-variant);
+  }
+}
+
+// ── Status overlay (projected via [kinBlockContent]) ──────────────────────
+.doc-status-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-base);
+  background: var(--kin-color-surface);
+  text-align: center;
+  max-width: 16rem;
+  width: 100%;
+  border: var(--kin-border-width) solid var(--kin-color-outline);
+  border-bottom-width: var(--kin-edge);
+
+  &__icon {
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--kin-color-on-surface-variant);
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 40;
+  }
+
+  &__title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    color: var(--kin-color-on-surface);
+    margin: 0;
+  }
+
+  &__desc {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--kin-color-on-surface-variant);
+    line-height: var(--line-height-normal);
+  }
+
+  // Variant: info / Coming Soon — blue border + icon tint
+  &--info {
+    border-color: var(--kin-color-info-border);
+
+    .doc-status-overlay__icon {
+      color: var(--kin-color-info-text);
+    }
+  }
+
+  // Variant: premium / Members Only — amber border + icon tint
+  &--premium {
+    border-color: var(--kin-color-warning-border);
+
+    .doc-status-overlay__icon {
+      color: var(--kin-color-warning-text);
+    }
+  }
+
+  // Variant: outlined — default lock / Out of Stock
+  &--outlined {
+    border-color: var(--kin-color-outline);
+  }
+}
+
+// ── Divider doc helpers ────────────────────────────────────────────────────
+.doc-divider-vertical-demo {
+  height: 3rem;
+  align-items: center;
+  flex-wrap: nowrap;
+
+  span:not(.doc-example-label--narrow) {
+    font-size: var(--font-size-sm);
+    color: var(--kin-color-on-surface-variant);
+  }
+}
+
+// ── Card doc helpers ───────────────────────────────────────────────────────
+.doc-card-demo {
+  width: 18rem;
+  align-self: flex-start;
+
+  &--wide {
+    width: 100%;
+    max-width: 25rem;
+  }
+}
+
+// Colorful backdrop so the glass card has something to blur.
+.doc-glass-stage {
+  background:
+    radial-gradient(circle at 18% 30%, var(--kin-color-primary-border) 0 3.5rem, transparent 3.6rem),
+    radial-gradient(circle at 78% 70%, var(--kin-color-success-border) 0 4.5rem, transparent 4.6rem),
+    radial-gradient(circle at 60% 20%, var(--kin-color-warning-border) 0 2.5rem, transparent 2.6rem),
+    var(--kin-color-surface-muted);
+}
+
+.doc-card-text {
+  margin: 0;
+}
+
+.doc-list-item {
+  margin-bottom: var(--space-2);
+}
+
+// ── Layout utilities for doc examples ──────────────────────────────────────
+// Used by example markup in place of inline styles.
+.doc-page {
+  .doc-flex { display: flex; }
+  .doc-dir-col { flex-direction: column; }
+  .doc-wrap { flex-wrap: wrap; }
+  .doc-items-center { align-items: center; }
+  .doc-items-start { align-items: flex-start; }
+  .doc-justify-start { justify-content: flex-start; }
+
+  .doc-gap-2 { gap: var(--space-2); }
+  .doc-gap-4 { gap: var(--space-4); }
+  .doc-gap-7 { gap: var(--space-7); }
+  .doc-gap-8 { gap: var(--space-8); }
+
+  .doc-m-0 { margin: 0; }
+  .doc-m-0-mb-2 { margin: 0 0 var(--space-2); }
+  .doc-mt-0 { margin-top: 0; }
+  .doc-mt-2 { margin-top: var(--space-2); }
+  .doc-mt-3 { margin-top: var(--space-3); }
+  .doc-mt-4 { margin-top: var(--space-4); }
+  .doc-mt-6 { margin-top: var(--space-6); }
+  .doc-mt-7 { margin-top: var(--space-7); }
+  .doc-mb-0 { margin-bottom: 0; }
+  .doc-mb-2 { margin-bottom: var(--space-2); }
+  .doc-mb-3 { margin-bottom: var(--space-3); }
+  .doc-mb-4 { margin-bottom: var(--space-4); }
+  .doc-p-3 { padding: var(--space-3); }
+  .doc-p-4 { padding: var(--space-4); }
+
+  .doc-w-full { width: 100%; }
+  .doc-w-250 { width: 15.625rem; }
+  .doc-w-300 { width: 18.75rem; }
+  .doc-maxw-400 { max-width: 25rem; }
+  .doc-minw-200 { min-width: 12.5rem; }
+  .doc-select-field { width: 20rem; max-width: 100%; }
+
+  .doc-text-sm { font-size: var(--font-size-sm); }
+  .doc-text-md { font-size: var(--font-size-md); }
+  .doc-icon-20 { font-size: 1.25rem; }
+  .doc-icon-28 { font-size: 1.75rem; }
+  .doc-icon-40 { font-size: 2.5rem; }
+  .doc-weight-bold { font-weight: var(--font-weight-bold); }
+  .doc-leading-normal { line-height: var(--line-height-normal); }
+  .doc-mono { font-family: var(--font-family-mono, 'SF Mono', 'Fira Code', monospace); }
+  .doc-text-strong { color: var(--kin-color-on-surface); }
+  .doc-text-muted { color: var(--kin-color-on-surface-variant); }
+  .doc-text-primary { color: var(--kin-color-primary-text); }
+
+  .doc-surface-warning {
+    background: var(--kin-color-warning-container);
+    border-radius: var(--radius-base);
+  }
+  .doc-on-warning { color: var(--kin-color-on-warning-container); }
+  .doc-dashed-border { border: var(--kin-hairline) dashed var(--kin-color-outline-variant); }
+  .doc-border-top-none { border-top: none; }
+  .doc-radius { border-radius: var(--radius-base); }
+  .doc-radius-bottom { border-radius: 0 0 var(--radius-base) var(--radius-base); }
 }

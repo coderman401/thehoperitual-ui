@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "projects": {
+    "consumer": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.json",
+            "index": "src/index.html",
+            "styles": ["src/styles.scss"],
+            "outputPath": "dist"
+          },
+          "configurations": {
+            "production": {
+              "styles": [
+                "node_modules/@kinetic-ui/core/tokens/tokens.css",
+                "src/styles.scss"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

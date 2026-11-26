@@ -1,0 +1,84 @@
+@use '../tokens/mixins' as m;
+
+.kin-textarea {
+  display: flex;
+  flex-direction: column;
+
+  // ── Native textarea ───────────────────────────────────────────────────────
+  &__native {
+    @include m.input-native-base;
+    min-height: 5rem;
+  }
+
+  // ── Footer (hint/error + counter) ─────────────────────────────────────────
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+
+
+  // ── Character counter ───────────────────────────────────────────────────────
+  &__counter {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-xs);
+    color: var(--kin-color-on-surface-variant);
+    flex-shrink: 0;
+  }
+
+  // ── Error state ─────────────────────────────────────────────────────────────
+  &--error &__native,
+  &.ng-invalid.ng-touched &__native,
+  &.ng-invalid.ng-dirty &__native {
+    @include m.input-error-state;
+  }
+
+  // ── Disabled host ───────────────────────────────────────────────────────────
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  // ── Resize modes ────────────────────────────────────────────────────────────
+  &--resize-none &__native {
+    resize: none;
+  }
+
+  &--resize-vertical &__native {
+    resize: vertical;
+  }
+
+  &--resize-horizontal &__native {
+    resize: horizontal;
+  }
+
+  &--resize-both &__native {
+    resize: both;
+  }
+
+  &--resize-auto &__native {
+    resize: none;
+    overflow-y: hidden;
+  }
+
+  // ── Size: sm ────────────────────────────────────────────────────────────────
+  &--sm &__native {
+    @include m.input-size('sm');
+  }
+
+  // ── Size: md (default) ──────────────────────────────────────────────────────
+  &--md &__native {
+    @include m.input-size('md');
+  }
+
+  // ── Size: lg ────────────────────────────────────────────────────────────────
+  &--lg &__native {
+    @include m.input-size('lg');
+  }
+}
+
+// ── Inside input-group: strip own border (group provides the container) ──────
+.kin-form-field .kin-textarea__native {
+  @include m.input-form-field-strip;
+}

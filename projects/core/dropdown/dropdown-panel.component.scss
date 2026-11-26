@@ -1,0 +1,28 @@
+@use '../tokens/mixins' as m;
+
+.kin-dropdown {
+  background: var(--kin-dropdown-background);
+  border: var(--kin-border-width) solid var(--kin-dropdown-border-color);
+  border-bottom-width: var(--kin-edge);
+  border-radius: var(--kin-dropdown-border-radius);
+  box-sizing: border-box;
+  padding: var(--kin-dropdown-padding);
+  min-width: var(--kin-dropdown-min-width);
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  opacity: 0;
+  transform: scale(0.95);
+  transform-origin: top center;
+  transition: opacity var(--duration-fast) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+
+  &--top { transform-origin: bottom center; }
+  &--left { transform-origin: center right; }
+  &--right { transform-origin: center left; }
+
+  &--visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

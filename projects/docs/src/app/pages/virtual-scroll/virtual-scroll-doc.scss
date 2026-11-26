@@ -1,0 +1,25 @@
+.virtual-scroll-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.virtual-scroll-record {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  block-size: 100%;
+  padding-inline: var(--space-3);
+  border-block-end: var(--kin-hairline) solid var(--kin-color-outline-variant);
+}
+
+.compact-viewport {
+  block-size: 12rem;
+}
+
+.compact-row {
+  block-size: 36px;
+}

@@ -1,0 +1,276 @@
+@use '@kinetic-ui/core/tokens/derived' as tokens;
+
+// ── Page layout ──────────────────────────────────────────────────────────────
+// The builder needs more room than prose pages.
+doc-theme-builder .doc-page {
+  max-width: 82rem;
+}
+
+.builder {
+  display: grid;
+  grid-template-columns: 20rem minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  padding-top: var(--space-6);
+}
+
+.builder-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: sticky;
+  top: var(--space-6);
+  max-height: calc(100vh - var(--space-9));
+  overflow-y: auto;
+  padding: var(--space-1);
+}
+
+.builder-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.builder-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  summary {
+    cursor: pointer;
+    font-weight: var(--font-weight-bold);
+    color: var(--kin-color-secondary-text);
+    padding: var(--space-1) 0;
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-inner);
+  }
+}
+
+.builder-shape-title {
+  margin-top: var(--space-4);
+}
+
+.builder-range {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: var(--font-weight-bold);
+    color: var(--kin-color-on-surface);
+  }
+
+  output {
+    font-variant-numeric: tabular-nums;
+    color: var(--kin-color-on-surface-variant);
+  }
+
+  input[type='range'] {
+    width: 100%;
+    accent-color: var(--kin-color-primary-border);
+  }
+}
+
+.builder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.builder-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  min-width: 0;
+}
+
+.builder-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.builder-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.builder-css {
+  max-height: 24rem;
+  overflow: auto;
+  border-radius: var(--radius-base);
+}
+
+// ── Live preview: tokens are redefined on this element by the generated CSS ───
+.theme-preview {
+  // Component tokens reference theme colours; re-declare them inside this nested theme scope.
+  @include tokens.derived-tokens;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  box-sizing: border-box;
+  border: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  border-radius: var(--radius-base);
+  background: var(--kin-color-background);
+  color: var(--kin-color-on-background);
+  font-family: var(--font-family-primary);
+}
+
+.theme-preview__title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-display);
+  color: var(--kin-color-primary-text);
+}
+
+.theme-preview__prompt {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--kin-color-on-surface);
+}
+
+.theme-preview__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+
+  &--fields {
+    align-items: flex-start;
+  }
+}
+
+.theme-preview__field {
+  flex: 1 1 14rem;
+}
+
+.theme-preview__toggles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+}
+
+.theme-preview__alerts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-3);
+}
+
+// ── Palette swatches ─────────────────────────────────────────────────────────
+.swatch-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.swatch {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-3);
+  align-items: center;
+}
+
+.swatch__chip {
+  grid-row: 1 / span 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-base);
+  border: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.swatch__role {
+  font-weight: var(--font-weight-bold);
+  color: var(--kin-color-on-surface);
+}
+
+.swatch__hex {
+  font-family: ui-monospace, 'SF Mono', 'Fira Code', monospace;
+  font-size: var(--font-size-xs);
+  letter-spacing: 0;
+  color: var(--kin-color-on-surface-variant);
+}
+
+// ── Audit table ──────────────────────────────────────────────────────────────
+.audit-wrapper {
+  max-height: 28rem;
+  overflow: auto;
+  border-radius: var(--radius-base);
+  border: var(--kin-hairline) solid var(--kin-color-outline-variant);
+}
+
+.audit-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.audit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-xs);
+
+  th,
+  td {
+    padding: var(--space-2) var(--space-4);
+    text-align: left;
+    border-bottom: var(--kin-hairline) solid var(--kin-color-outline-variant);
+    white-space: nowrap;
+  }
+
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--kin-color-surface-muted);
+    color: var(--kin-color-on-surface-variant);
+  }
+
+  tbody th {
+    font-weight: var(--font-weight-bold);
+    color: var(--kin-color-on-surface);
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.audit-sample {
+  display: block;
+  width: 3rem;
+  height: 1.75rem;
+  border-radius: var(--radius-inner);
+  border: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+@media (max-width: 64rem) {
+  .builder {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-controls {
+    position: static;
+    max-height: none;
+  }
+}

@@ -1,0 +1,80 @@
+<nav [attr.aria-label]="ariaLabel()" class="kin-pagination-nav">
+  <ul class="kin-pagination-list">
+    <li>
+      @if (showFirstLastPageArrow()) {
+        <button
+          type="button"
+          [disabled]="currentPage() <= 1"
+          (click)="goToPage(1, $event)"
+          aria-label="First page"
+          kin-button
+          variant="icon"
+          color="neutral"
+        >
+          <kin-icon>first_page</kin-icon>
+        </button>
+      }
+    </li>
+    <li>
+      <button
+        type="button"
+        [disabled]="currentPage() <= 1"
+        (click)="goToPage(currentPage() - 1, $event)"
+        aria-label="Previous page"
+        kin-button
+        variant="icon"
+        color="neutral"
+      >
+        <kin-icon>chevron_left</kin-icon>
+      </button>
+    </li>
+
+    @for (item of pages(); track item === '...' ? 'gap-' + $index : item) {
+      <li>
+        @if (item === '...') {
+          <span class="kin-pagination-ellipsis" aria-hidden="true">...</span>
+        } @else {
+          <button
+            type="button"
+            class="kin-pagination-button kin-pagination-page"
+            [class.kin-pagination-active]="item === currentPage()"
+            [attr.aria-current]="item === currentPage() ? 'page' : null"
+            [attr.aria-label]="'Page ' + item"
+            (click)="goToPage(item, $event)"
+          >
+            {{ item }}
+          </button>
+        }
+      </li>
+    }
+
+    <li>
+      <button
+        type="button"
+        [disabled]="currentPage() >= totalPages()"
+        (click)="goToPage(currentPage() + 1, $event)"
+        aria-label="Next page"
+        kin-button
+        variant="icon"
+        color="neutral"
+      >
+        <kin-icon>chevron_right</kin-icon>
+      </button>
+    </li>
+    <li>
+      @if (showFirstLastPageArrow()) {
+        <button
+          type="button"
+          [disabled]="currentPage() >= totalPages()"
+          (click)="goToPage(totalPages(), $event)"
+          aria-label="Last page"
+          kin-button
+          variant="icon"
+          color="neutral"
+        >
+          <kin-icon>last_page</kin-icon>
+        </button>
+      }
+    </li>
+  </ul>
+</nav>

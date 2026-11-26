@@ -1,0 +1,171 @@
+<doc-page
+  title="Radio"
+  description="Accessible, animated radio buttons designed to strictly adhere to form model binding architecture."
+  usage="Use radios when people must pick exactly one option and should see every option at once. For a long list, use Select."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <div class="doc-example">
+          <kin-radio-group [value]="'apple'">
+            <kin-radio value="apple" label="Apple"></kin-radio>
+            <kin-radio value="banana" label="Banana"></kin-radio>
+            <kin-radio value="orange" label="Orange"></kin-radio>
+            <kin-radio value="disabled" label="Disabled" [disabled]="true"></kin-radio>
+          </kin-radio-group>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors</h2>
+        <div class="doc-example">
+          <div class="doc-example-row doc-flex doc-gap-7">
+            <kin-radio-group color="primary" [value]="'opt1'">
+              <kin-radio value="opt1" label="Primary"></kin-radio>
+            </kin-radio-group>
+            <kin-radio-group color="secondary" [value]="'opt1'">
+              <kin-radio value="opt1" label="Secondary"></kin-radio>
+            </kin-radio-group>
+            <kin-radio-group color="success" [value]="'opt1'">
+              <kin-radio value="opt1" label="Success"></kin-radio>
+            </kin-radio-group>
+            <kin-radio-group color="danger" [value]="'opt1'">
+              <kin-radio value="opt1" label="Danger"></kin-radio>
+            </kin-radio-group>
+          </div>
+        </div>
+        <doc-code-block [code]="colorsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <div class="doc-example">
+          <div class="doc-example-row doc-items-center doc-gap-7">
+            <kin-radio-group size="sm" [value]="'opt'">
+              <kin-radio value="opt" label="Small"></kin-radio>
+            </kin-radio-group>
+            <kin-radio-group size="md" [value]="'opt'">
+              <kin-radio value="opt" label="Medium (default)"></kin-radio>
+            </kin-radio-group>
+            <kin-radio-group size="lg" [value]="'opt'">
+              <kin-radio value="opt" label="Large"></kin-radio>
+            </kin-radio-group>
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Label Position</h2>
+        <div class="doc-example">
+          <div class="doc-example-row doc-gap-7">
+            <kin-radio-group labelPosition="after" [value]="'opt'">
+              <kin-radio value="opt" label="Label After"></kin-radio>
+            </kin-radio-group>
+            <kin-radio-group labelPosition="before" [value]="'opt'">
+              <kin-radio value="opt" label="Label Before"></kin-radio>
+            </kin-radio-group>
+          </div>
+        </div>
+        <doc-code-block [code]="labelPosCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Direction</h2>
+        <p>Radio groups can layout their items vertically (default) or horizontally.</p>
+        <div class="doc-example">
+          <kin-radio-group direction="horizontal" [value]="'yes'">
+            <kin-radio value="yes" label="Yes"></kin-radio>
+            <kin-radio value="no" label="No"></kin-radio>
+            <kin-radio value="maybe" label="Maybe"></kin-radio>
+          </kin-radio-group>
+        </div>
+        <doc-code-block [code]="directionCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Reactive Forms</h2>
+        <p>Works natively with Angular Reactive Forms.</p>
+        <div class="doc-example">
+          <kin-radio-group [formControl]="formCtrl">
+            <kin-radio value="apple" label="Apple"></kin-radio>
+            <kin-radio value="banana" label="Banana"></kin-radio>
+          </kin-radio-group>
+          <p class="doc-mt-4">
+            Current Value: <strong>{{ formCtrl.value }}</strong>
+          </p>
+        </div>
+        <doc-code-block [code]="reactiveCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Signal-driven</h2>
+        <p>Fully supports <code>@angular/forms/signals</code> integration.</p>
+        <div class="doc-example">
+          <h3 class="doc-mb-4">Select your crust:</h3>
+          <kin-radio-group [formField]="pizzaForm.crust">
+            <kin-radio value="thin" label="Thin Crust"></kin-radio>
+            <kin-radio value="stuffed" label="Stuffed Crust"></kin-radio>
+            <kin-radio value="deep" label="Deep Dish"></kin-radio>
+          </kin-radio-group>
+          <h3 class="doc-mt-4 doc-mb-0 doc-text-md doc-weight-bold">
+            Output:
+          </h3>
+          <p class="doc-m-0 doc-mono">{{ pizzaForm().value() | json }}</p>
+        </div>
+        <doc-code-block [code]="signalCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Employs a visually hidden native <code>&lt;input type="radio"&gt;</code> so arrow-key navigation is
+            handled natively by the browser.
+          </li>
+          <li>
+            Focus is shown with a 3px solid <code>outline</code> in the colour's ring token, which is
+            at least 3:1 against the surface.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/radio"
+        importComponent="RadioGroupComponent, RadioButtonComponent"
+      ></doc-import-block>
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <h3 class="doc-mb-3">
+          RadioGroupComponent <code>&lt;kin-radio-group&gt;</code>
+        </h3>
+        <doc-api-table [properties]="groupInputs"></doc-api-table>
+
+        <h3 class="doc-mt-7 doc-mb-3">
+          RadioButtonComponent <code>&lt;kin-radio&gt;</code>
+        </h3>
+        <doc-api-table [properties]="radioInputs"></doc-api-table>
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Radio CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

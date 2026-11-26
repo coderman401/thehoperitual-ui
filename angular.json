@@ -9,7 +9,7 @@
     "core": {
       "projectType": "library",
       "root": "projects/core",
-      "sourceRoot": "projects/core/src",
+      "sourceRoot": "projects/core",
       "prefix": "lib",
       "architect": {
         "build": {
@@ -55,10 +55,18 @@
                 "input": "projects/docs/public"
               }
             ],
-            "styles": ["projects/docs/src/styles.scss"]
+            "styles": [
+              "projects/docs/src/styles.scss",
+              "dist/core/tokens/tokens.css",
+              "dist/core/tokens/themes/meadow.css",
+              "dist/core/tokens/themes/indigo-cyan.css",
+              "dist/core/tokens/themes/rose-violet.css",
+              "dist/core/tokens/themes/teal-amber.css"
+            ]
           },
           "configurations": {
             "production": {
+              "sourceMap": false,
               "budgets": [
                 {
                   "type": "initial",
@@ -67,11 +75,18 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "50kB",
+                  "maximumError": "100kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "server": "projects/docs/src/main.server.ts",
+              "outputMode": "static",
+              "optimization": {
+                "scripts": true,
+                "styles": true,
+                "fonts": false
+              }
             },
             "development": {
               "optimization": false,

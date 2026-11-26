@@ -1,64 +1,71 @@
-# MyUiLib
+# Kinetic UI for Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+Kinetic UI provides standalone, signal-based UI components for Angular 21.2, along with CSS design tokens and light and dark themes. Import each component from its own entry point.
 
-## Code scaffolding
+## Install
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+For a local build, run `npm run pack:local` in the Kinetic UI checkout. In your Angular app, install the resulting tarball with `npm install /path/to/kinetic-ui-core-1.0.0.tgz`, then run `npx ng add @kinetic-ui/core`. The tarball includes the compiled token and theme CSS.
 
-```bash
-ng generate component component-name
+After publication, install and configure the package directly from npm.
+
+```sh
+ng add @kinetic-ui/core
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Use `--project <name>` to select an application in a multi-app workspace. The schematic adds global token and theme styles and supports `--add-theme-toggle` for an optional browser-persisted theme service.
 
-```bash
-ng generate --help
+For manual setup, install the tarball or run `npm install @kinetic-ui/core` after publication. Add the base tokens and a theme before your app stylesheet in `angular.json`.
+
+```json
+[
+  "node_modules/@kinetic-ui/core/tokens/tokens.css",
+  "node_modules/@kinetic-ui/core/tokens/theme.css",
+  "src/styles.scss"
+]
 ```
 
-## Building
+The package supports Angular framework versions starting at 21.2.26 within Angular 21. Use matching Angular framework packages and satisfy the CDK, Angular Aria, Angular Forms, and RxJS peer ranges in the package manifest. Load Material Symbols Rounded if you use `kin-icon` or components that include it.
 
-To build the library, run:
+## Generate a custom theme
 
-```bash
-ng build core
+```sh
+npx --no-install kinetic-theme --primary "#58cc02" --secondary "#1cb0f6" --out src/theme.css
 ```
 
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
+In your app's build styles, replace the default `theme.css` entry with `src/theme.css` and keep the base tokens entry.
 
-### Publishing the Library
+## Use a component
 
-Once the project is built, you can publish your library by following these steps:
+```ts
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ButtonComponent } from '@kinetic-ui/core/button';
 
-1. Navigate to the `dist` directory:
-
-   ```bash
-   cd dist/core
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+@Component({
+  selector: 'app-save-button',
+  imports: [ButtonComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<button kinButton type="button">Save</button>',
+})
+export class SaveButton {}
 ```
 
-## Running end-to-end tests
+- [Installation guide](https://kinetic-ui-ang.web.app/#install)
+- [Customize themes](https://kinetic-ui-ang.web.app/theming)
+- [Browse Angular components](https://kinetic-ui-ang.web.app/#components-title)
+- [Build a palette](https://kinetic-ui-ang.web.app/theme-builder)
+- [Read the machine-readable docs index](https://kinetic-ui-ang.web.app/llms.txt)
 
-For end-to-end (e2e) testing, run:
+## Add the developer skill
 
-```bash
-ng e2e
+Copy the packaged skill into your application's project skills folder. Codex discovers skills under `.agents/skills`. For another agent, use its project skill location.
+
+```sh
+mkdir -p .agents/skills
+cp -R node_modules/@kinetic-ui/core/skills/kinetic-ui .agents/skills/
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Then ask your agent to use the `kinetic-ui` skill. It includes setup, component imports, form bindings, theming, and accessibility checks.
 
-## Additional Resources
+## License
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[MIT](./LICENSE)

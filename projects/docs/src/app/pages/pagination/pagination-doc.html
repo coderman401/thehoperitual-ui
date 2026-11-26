@@ -1,0 +1,71 @@
+<doc-page title="Pagination" description="Navigate through pages of data with accessible controls."
+  usage="Use pagination to move through a long list one page at a time."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <kin-tab value="overview">Overview</kin-tab>
+      <kin-tab value="api">API</kin-tab>
+    </kin-tab-list>
+
+    <!-- ── OVERVIEW TAB ─────────────────────────────────────────────── -->
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Live Example</h2>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-card variant="outlined">
+              <kin-pagination [totalItems]="120" [showFirstLastPageArrow]="true" [currentPage]="currentPage()"
+                (pageChange)="currentPage.set($event)"></kin-pagination>
+            </kin-card>
+            <br />
+            <kin-card variant="elevated">
+              <kin-pagination [totalItems]="120" [showEllipsis]="true" [currentPage]="currentPage()"
+                (pageChange)="currentPage.set($event)"></kin-pagination>
+            </kin-card>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>The component uses a native <code>&lt;nav&gt;</code> element with <code>aria-label="Pagination"</code> to
+            provide a landmark for screen readers.</li>
+          <li>Each pagination button uses a native <code>&lt;button&gt;</code> with clear <code>aria-label</code>s
+            (e.g., "Page 1", "Next page").</li>
+          <li>The currently active page uses <code>aria-current="page"</code> to inform assistive technology of the
+            active state.</li>
+          <li>Decorative icons are hidden with <code>aria-hidden="true"</code> to prevent redundant screen reader
+            announcements.</li>
+          <li>Keyboard navigation is supported natively via standard tab order and prominent focus rings.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <!-- ── API TAB ──────────────────────────────────────────────────── -->
+    <kin-tab-panel value="api">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Import</h2>
+        <doc-import-block importPath="@kinetic-ui/core/pagination"
+          importComponent="PaginationComponent"></doc-import-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Pagination</h2>
+        <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
+        <doc-api-table label="Outputs" [properties]="outputs"></doc-api-table>
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Pagination CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

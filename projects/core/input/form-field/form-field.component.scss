@@ -1,0 +1,222 @@
+@use '../../tokens/mixins' as m;
+
+.kin-form-field {
+  display: flex;
+  flex-direction: column;
+
+  // ── Label ───────────────────────────────────────────────────────────────────
+  &__label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-base);
+    color: var(--kin-input-color-label);
+    margin-bottom: var(--space-2);
+  }
+
+  // ── Container (the bordered box) ────────────────────────────────────────────
+  &__container {
+    display: flex;
+    align-items: center;
+    border: var(--kin-input-border-width) solid var(--kin-input-border-color);
+    border-radius: var(--kin-input-border-radius);
+    background: var(--kin-input-background);
+    @include m.transition(border-color, background-color);
+  }
+
+  // ── Prefix / Suffix slots ───────────────────────────────────────────────────
+  &__prefix,
+  &__suffix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--kin-input-prefix-suffix-color);
+    padding: 0 var(--space-3);
+
+    kin-icon,
+    .material-symbols-rounded {
+      font-size: var(--font-size-xl);
+    }
+  }
+
+  &__prefix {
+    padding-left: var(--space-4);
+    padding-right: 0;
+  }
+
+  &__suffix {
+    padding-right: var(--space-3);
+    padding-left: 0;
+  }
+
+  // ── Control slot (wraps the projected kin-input or kin-textarea) ─────────────
+  &__control {
+    flex: 1;
+    min-width: 0;
+  }
+
+  // ── Subscript (Error / Hint container) ──────────────────────────────────────
+  &__subscript {
+    display: grid;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity var(--duration-slow) var(--ease-out);
+
+    &--visible {
+      opacity: 1;
+    }
+  }
+
+  &__subscript-inner {
+    min-height: 20px;
+    overflow: hidden;
+    padding-top: var(--space-1);
+    position: relative;
+  }
+
+  &__hint,
+  &__error {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-normal);
+    margin: 0;
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+    transform: translateY(-4px);
+    opacity: 0;
+    position: absolute;
+    top: var(--space-1);
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  &__hint {
+    color: var(--kin-input-color-hint);
+  }
+
+  &__error {
+    color: var(--kin-input-color-error);
+  }
+
+  &__hint--visible,
+  &__error--visible {
+    opacity: 1;
+    transform: translateY(0);
+    position: relative;
+    top: auto;
+    pointer-events: auto;
+  }
+
+  // ── Focused state ───────────────────────────────────────────────────────────
+  &--focused &__container {
+    border-color: var(--kin-input-border-color-focus);
+    outline: var(--kin-input-focus-ring-width) solid var(--kin-input-focus-ring-color);
+    outline-offset: 1px;
+  }
+
+  // ── Error state ─────────────────────────────────────────────────────────────
+  &--error &__container {
+    border-color: var(--kin-input-border-color-error);
+  }
+
+  &--error.kin-form-field--focused &__container {
+    outline-color: var(--kin-input-border-color-error);
+  }
+
+  // ── Disabled state ──────────────────────────────────────────────────────────
+  &--disabled &__container {
+    background: var(--kin-input-background-disabled);
+    border-color: var(--kin-color-outline-variant);
+    cursor: not-allowed;
+  }
+
+  &--disabled &__prefix,
+  &--disabled &__suffix {
+    color: var(--kin-color-on-surface-variant);
+  }
+
+  // ── Size: sm ────────────────────────────────────────────────────────────────
+  &--sm &__prefix,
+  &--sm &__suffix {
+    .kin-btn--icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+    kin-icon,
+    .material-symbols-rounded,
+    .btn-label {
+      font-size: 1.125rem;
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+
+  // ── Size: md ────────────────────────────────────────────────────────────────
+  &--md &__prefix,
+  &--md &__suffix {
+    .kin-btn--icon {
+      width: 2rem;
+      height: 2rem;
+    }
+    kin-icon,
+    .material-symbols-rounded,
+    .btn-label {
+      font-size: 1.5rem;
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  &--sm &__label {
+    font-size: var(--font-size-xs);
+  }
+
+  // ── Size: lg ────────────────────────────────────────────────────────────────
+  &--lg &__prefix,
+  &--lg &__suffix {
+    .kin-btn--icon {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    kin-icon,
+    .material-symbols-rounded,
+    .btn-label {
+      font-size: 1.75rem;
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  &--lg &__label {
+    font-size: var(--font-size-md);
+  }
+}
+
+// ── Affix spacing ──────────────────────────────────────────────────────────────
+// The native control keeps its own 16px inline padding; when an icon or button sits
+// beside it, that padding shrinks so icon and text read as one unit.
+.kin-form-field.kin-form-field--has-prefix {
+  .kin-input__native,
+  .kin-textarea__native,
+  .kin-select {
+    padding-inline-start: var(--space-3);
+  }
+}
+
+.kin-form-field.kin-form-field--has-suffix {
+  .kin-input__native,
+  .kin-textarea__native,
+  .kin-select {
+    padding-inline-end: var(--space-2);
+  }
+}
+
+.kin-form-field__suffix:has(.kin-btn--icon) {
+  padding-inline-end: var(--space-1);
+}
+
+.kin-form-field__prefix:has(.kin-btn--icon) {
+  padding-inline-start: var(--space-1);
+}

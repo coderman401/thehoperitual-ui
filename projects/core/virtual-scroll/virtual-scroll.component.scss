@@ -1,0 +1,21 @@
+@use '../tokens/mixins' as mixins;
+
+:host {
+  display: block;
+  block-size: 20rem;
+  min-inline-size: 0;
+}
+
+cdk-virtual-scroll-viewport {
+  block-size: 100%;
+
+  @include mixins.focus-ring(var(--kin-color-primary-ring, Highlight));
+}
+
+[role='listitem'] {
+  display: flow-root;
+}
+
+.default-row {
+  block-size: 48px;
+}

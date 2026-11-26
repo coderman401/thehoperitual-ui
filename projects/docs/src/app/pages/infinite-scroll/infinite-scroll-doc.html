@@ -1,0 +1,118 @@
+<doc-page
+  title="Infinite Scroll"
+  description="Load the next page as readers approach the bottom of a list. Show the built-in spinner or pass your own loader template."
+  usage="Use it for feeds and search results that arrive in pages."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic usage</h2>
+        <p>
+          Scroll to the bottom of the activity list or select <strong>Load more</strong>. Each
+          request appends eight items.
+        </p>
+
+        <div class="doc-example">
+          <section #activityPane class="infinite-scroll-demo" aria-label="Activity" tabindex="0">
+            <kin-infinite-scroll
+              [scrollRoot]="activityPane"
+              [loadDistance]="24"
+              [loading]="standardDemo.loading()"
+              [hasMore]="standardDemo.hasMore()"
+              (loadMore)="standardDemo.loadMore()"
+            >
+              <ul class="infinite-scroll-list" role="list">
+                @for (record of standardDemo.records(); track record) {
+                  <li>Activity {{ record }}</li>
+                }
+              </ul>
+            </kin-infinite-scroll>
+          </section>
+        </div>
+
+        <p>
+          Import <code>InfiniteScrollComponent</code> from
+          <code>&#64;kinetic-ui/core/infinite-scroll</code> and add it to your standalone
+          component’s imports. The component observes the browser viewport by default.
+        </p>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom loader</h2>
+        <p>
+          Pass an <code>ng-template</code> to <code>loader</code>. Use <code>loadingLabel</code> to
+          announce its message to screen readers. Keep buttons and links outside the loader
+          template.
+        </p>
+
+        <div class="doc-example">
+          <ng-template #shipmentLoader>
+            <span class="infinite-scroll-loader"
+              ><kin-icon>local_shipping</kin-icon> Fetching more shipments…</span
+            >
+          </ng-template>
+
+          <section #shipmentPane class="infinite-scroll-demo" aria-label="Shipments" tabindex="0">
+            <kin-infinite-scroll
+              [scrollRoot]="shipmentPane"
+              [loadDistance]="0"
+              [loader]="shipmentLoader"
+              loadingLabel="Fetching more shipments…"
+              loadMoreLabel="Load more shipments"
+              endLabel="All shipments loaded"
+              [loading]="customDemo.loading()"
+              [hasMore]="customDemo.hasMore()"
+              (loadMore)="customDemo.loadMore()"
+            >
+              <ul class="infinite-scroll-list" role="list">
+                @for (record of customDemo.records(); track record) {
+                  <li>Shipment {{ 1000 + record }}</li>
+                }
+              </ul>
+            </kin-infinite-scroll>
+          </section>
+        </div>
+
+        <p>
+          For a nested scroll container, pass its element to <code>scrollRoot</code> and keep the
+          component inside it. Set <code>loadDistance</code> to <code>0</code> to wait until the
+          bottom comes into view.
+        </p>
+        <doc-code-block [code]="customCode" language="html"></doc-code-block>
+        <doc-code-block [code]="paneStyles" language="css"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Requests and retries</h2>
+        <p>
+          Set <code>loading</code> before awaiting the next page, then clear it in
+          <code>finally</code>. Append results and update <code>hasMore</code> when the request
+          succeeds.
+        </p>
+        <p>
+          Show fetch errors near the list and bind <code>[autoLoad]="!error()"</code> to pause
+          automatic requests after a failure. The button can retry the same cursor. Use
+          <code>[autoLoad]="false"</code> for a list that always loads by button.
+        </p>
+        <doc-code-block [code]="requestCode" language="typescript"></doc-code-block>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/infinite-scroll"
+        importComponent="InfiniteScrollComponent"
+      ></doc-import-block>
+      <section class="doc-section">
+        <doc-api-table [properties]="inputs"></doc-api-table>
+        <doc-api-table label="Outputs" [properties]="outputs"></doc-api-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

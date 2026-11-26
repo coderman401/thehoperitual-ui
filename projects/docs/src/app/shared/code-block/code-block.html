@@ -1,15 +1,17 @@
-<div class="code-block-container">
+<kin-card variant="outlined">
   @if (language()) {
-    <div class="code-block-header">
+    <div card-header class="code-block-header">
       <span class="code-block-lang">{{ language() }}</span>
-      <button type="button" class="code-block-copy" (click)="copyToClipboard()">
-        @if (copied) {
-          <span class="material-symbols-rounded">check</span> Copied
+
+      <kin-chip size="sm" [selectable]="true" [selected]="copied()" (chipSelection)="copyToClipboard()">
+        <kin-icon chip-icon-left>content_copy</kin-icon>
+        @if (copied()) {
+          Copied
         } @else {
-          <span class="material-symbols-rounded">content_copy</span> Copy
+          Copy
         }
-      </button>
+      </kin-chip>
     </div>
   }
-  <pre class="code-block-pre"><code>{{ code() }}</code></pre>
-</div>
+  <pre class="code-block-pre" tabindex="0"><code>{{ code() }}</code></pre>
+</kin-card>

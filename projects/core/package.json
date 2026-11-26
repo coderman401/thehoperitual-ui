@@ -1,7 +1,7 @@
 {
   "name": "@kinetic-ui/core",
   "version": "1.0.0",
-  "description": "Lightweight, animation-forward Angular 21+ component library. Standalone, signals-first, zoneless-ready.",
+  "description": "Standalone, signals-first UI components and theme tools for Angular 21.2.",
   "keywords": [
     "angular",
     "angular-components",
@@ -14,32 +14,56 @@
     "design-system",
     "accessibility"
   ],
+  "author": {
+    "name": "Kishan Panchal",
+    "url": "https://kishanpanchal.in/"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/kinetic-ui"
+    "url": "git+https://github.com/coderman401/kinetic-ui.git",
+    "directory": "projects/core"
   },
-  "homepage": "https://kinetic-ui.dev",
+  "homepage": "https://kinetic-ui-ang.web.app",
   "bugs": {
-    "url": "https://github.com/your-org/kinetic-ui/issues"
+    "url": "https://github.com/coderman401/kinetic-ui/issues"
   },
   "schematics": "./schematics/collection.json",
   "peerDependencies": {
+    "@angular/aria": "^21.2.0",
     "@angular/cdk": "^21.2.0",
-    "@angular/common": "^21.2.0",
-    "@angular/core": "^21.2.0",
-    "@angular/forms": "^21.2.0"
-  },
-  "peerDependenciesMeta": {
-    "@angular/cdk": {
-      "optional": false
-    },
-    "@angular/forms": {
-      "optional": true
-    }
+    "@angular/common": "^21.2.26",
+    "@angular/core": "^21.2.26",
+    "@angular/forms": "^21.2.26",
+    "rxjs": "^7.8.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"
   },
-  "sideEffects": false
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./tokens/tokens.css": {
+      "style": "./tokens/tokens.css",
+      "default": "./tokens/tokens.css"
+    },
+    "./tokens/theme.css": {
+      "style": "./tokens/theme.css",
+      "default": "./tokens/theme.css"
+    },
+    "./tokens/themes/*.css": {
+      "style": "./tokens/themes/*.css",
+      "default": "./tokens/themes/*.css"
+    },
+    "./tokens/derived": {
+      "sass": "./tokens/_derived.scss"
+    }
+  },
+  "bin": {
+    "kinetic-theme": "./bin/kinetic-theme.mjs"
+  }
 }

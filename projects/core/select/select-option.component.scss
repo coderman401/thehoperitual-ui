@@ -1,0 +1,65 @@
+@use '../tokens/mixins' as m;
+
+.kin-select-option {
+  display: block;
+  cursor: pointer;
+  background: transparent;
+  color: var(--kin-select-color);
+  outline: none;
+  border-radius: var(--radius-base);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-base);
+  @include m.transition(background-color);
+
+  &[hidden] { display: none; }
+
+  &:hover,
+  &:focus-visible,
+  &--active {
+    background: var(--kin-select-option-hover-background);
+  }
+
+  &:focus-visible,
+  &--active {
+    outline: 3px solid var(--kin-color-primary-ring);
+    outline-offset: -3px;
+  }
+
+  &--selected {
+    background: var(--kin-select-option-selected-background);
+    font-weight: var(--font-weight-bold);
+    
+    &:hover,
+    &:focus-visible {
+      background: var(--kin-select-option-selected-background);
+    }
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    min-height: 2.5rem;
+    gap: var(--space-3);
+  }
+
+  &__control {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    inline-size: var(--space-5);
+    pointer-events: none; // Let option handle clicks
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--font-size-sm);
+    @include m.truncate;
+  }
+}

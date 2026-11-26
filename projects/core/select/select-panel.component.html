@@ -1,0 +1,32 @@
+<div class="kin-select-panel" animate.enter="kin-select-panel-enter">
+  @if (searchable()) {
+    <div class="kin-select-panel__search">
+      <kin-icon class="kin-select-panel__search-icon">search</kin-icon>
+      <input
+        #search
+        class="kin-select-panel__search-input"
+        type="text"
+        role="combobox"
+        aria-label="Search options"
+        aria-autocomplete="list"
+        aria-expanded="true"
+        [attr.aria-controls]="listboxId()"
+        [attr.aria-activedescendant]="activeId()"
+        tabindex="-1"
+        placeholder="Search…"
+        (input)="onSearch($event)"
+        (keydown)="keyPressed.emit($event)"
+      />
+    </div>
+  }
+  <div
+    class="kin-select-panel__content"
+    role="listbox"
+    [id]="listboxId()"
+    [attr.aria-labelledby]="labelledBy()"
+    [attr.aria-label]="labelledBy() ? null : label()"
+    [attr.aria-multiselectable]="multi() || null"
+  >
+    <ng-container *ngTemplateOutlet="templateRef()" />
+  </div>
+</div>

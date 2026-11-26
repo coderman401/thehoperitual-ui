@@ -1,0 +1,92 @@
+@use 'sass:map';
+@use '../tokens/shared' as s;
+
+$sizes: (
+  'sm': (
+    size: var(--size-1),
+    font-size: var(--font-size-xxs),
+    icon-size: 1.125rem,
+  ),
+  'md': (
+    size: var(--size-3),
+    font-size: var(--font-size-lg),
+    icon-size: 1.5rem,
+  ),
+  'lg': (
+    size: var(--size-5),
+    font-size: var(--font-size-2xl),
+    icon-size: 2.5rem,
+  ),
+  'xl': (
+    size: var(--size-7),
+    font-size: var(--font-size-3xl),
+    icon-size: 4rem,
+  ),
+  '2xl': (
+    size: var(--size-9),
+    font-size: var(--font-size-4xl),
+    icon-size: 5rem,
+  ),
+);
+
+.kin-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--kin-avatar-background);
+  color: var(--kin-avatar-color);
+  border: var(--kin-avatar-border-width) solid var(--kin-avatar-border-color);
+  box-sizing: border-box;
+  font-weight: var(--font-weight-bold);
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &--label {
+    line-height: 1;
+  }
+
+  &--circle {
+    border-radius: var(--kin-avatar-border-radius);
+    img {
+      border-radius: var(--kin-avatar-border-radius);
+    }
+  }
+
+  &--square {
+    border-radius: var(--kin-avatar-border-radius-square);
+    img {
+      border-radius: var(--kin-avatar-border-radius-square);
+    }
+  }
+
+  &--rounded {
+    border-radius: var(--kin-avatar-border-radius-rounded);
+    img {
+      border-radius: var(--kin-avatar-border-radius-rounded);
+    }
+  }
+
+  @each $size, $map in $sizes {
+    &--#{$size} {
+      width: map.get($map, size);
+      height: map.get($map, size);
+      font-size: map.get($map, font-size);
+      .kin-avatar--icon {
+        font-size: map.get($map, icon-size);
+      }
+    }
+  }
+
+  @each $color in s.$semantic-colors {
+    &--#{$color} {
+      --kin-avatar-color:        var(--kin-color-#{$color}-contrast);
+      --kin-avatar-background:   var(--kin-color-#{$color}-container);
+      --kin-avatar-border-color: var(--kin-color-#{$color}-border);
+    }
+  }
+}

@@ -1,0 +1,111 @@
+<doc-page
+  title="Tooltip"
+  description="Provide brief, contextual information when users hover or focus on an element."
+  usage="Use a tooltip to name an icon button or add a short hint on hover and focus. Don't put essential information or links in one."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton kinTooltip="This is a basic tooltip">Hover me</button>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Positions</h2>
+        <p>Tooltips can be positioned around the trigger element using the <code>position</code> property.</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" kinTooltip="Top tooltip" position="top">Top</button>
+            <button kinButton variant="outlined" kinTooltip="Bottom tooltip" position="bottom">Bottom</button>
+            <button kinButton variant="outlined" kinTooltip="Left tooltip" position="left">Left</button>
+            <button kinButton variant="outlined" kinTooltip="Right tooltip" position="right">Right</button>
+          </div>
+        </div>
+        <doc-code-block [code]="positionCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <p>Use the <code>size</code> property to adjust the tooltip size.</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton kinTooltip="Small tooltip" size="sm">Small</button>
+            <button kinButton kinTooltip="Medium tooltip" size="md">Medium</button>
+            <button kinButton kinTooltip="Large tooltip" size="lg">Large</button>
+          </div>
+        </div>
+        <doc-code-block [code]="sizeCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Events</h2>
+        <p>You can customize the trigger event using the <code>tooltipEvent</code> property. By default, it's <code>both</code> (Hover & Focus).</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="text" kinTooltip="Triggers on Hover" tooltipEvent="hover">Hover Only</button>
+            <button kinButton variant="text" kinTooltip="Triggers on Focus" tooltipEvent="focus">Focus Only</button>
+            <button kinButton variant="text" kinTooltip="Triggers on Both" tooltipEvent="both">Hover & Focus</button>
+          </div>
+        </div>
+        <doc-code-block [code]="eventCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Delays</h2>
+        <p>You can add a delay before showing or hiding the tooltip using <code>showDelay</code> and <code>hideDelay</code> (in milliseconds).</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="filled" color="secondary" kinTooltip="Slow to appear" [showDelay]="1000">1s Show Delay</button>
+            <button kinButton variant="filled" color="secondary" kinTooltip="Slow to disappear" [hideDelay]="1000">1s Hide Delay</button>
+          </div>
+        </div>
+        <doc-code-block [code]="delayCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            The <code>kinTooltip</code> directive automatically binds <code>aria-describedby</code>
+            to the trigger element when the tooltip is open, ensuring screen readers announce the tooltip content.
+          </li>
+          <li>Tooltips appear on both mouse hover and keyboard focus by default.</li>
+          <li>Users can dismiss the tooltip by pressing the <code>Escape</code> key.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/tooltip"
+        importComponent="KinTooltipDirective"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API</h2>
+        <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Tooltip CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

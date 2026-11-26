@@ -1,0 +1,25 @@
+<textarea
+  #nativeTextarea
+  class="kin-textarea__native"
+  [id]="'kin-textarea-' + label()"
+  [placeholder]="placeholder() || label()"
+  [disabled]="isDisabled()"
+  [readOnly]="readonly()"
+  [value]="value()"
+  [rows]="rows()"
+  [attr.maxlength]="maxLength()"
+  (input)="onInput($event)"
+  (focus)="onFocus($event)"
+  (blur)="onBlur($event)"
+  [attr.aria-label]="label()"
+  [attr.aria-describedby]="ariaDescribedBy()"
+  [attr.aria-invalid]="isInvalid() ? true : null"
+></textarea>
+
+@if (maxLength()) {
+  <div class="kin-textarea__footer">
+    <span class="kin-textarea__counter" aria-live="polite">
+      {{ charCount() }} / {{ maxLength() }}
+    </span>
+  </div>
+}

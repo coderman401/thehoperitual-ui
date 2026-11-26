@@ -1,0 +1,7 @@
+@if (image() && !imageFailed()) {
+  <img [src]="image()" [attr.alt]="alt()" (error)="handleImageError($event)" />
+} @else if (label()) {
+  <span class="kin-avatar--label" aria-hidden="true">{{ label() }}</span>
+} @else {
+  <kin-icon class="kin-avatar--icon">{{ icon() ?? 'person' }}</kin-icon>
+}

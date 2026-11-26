@@ -1,0 +1,9 @@
+<div
+  class="kin-dropdown"
+  [class]="'kin-dropdown--' + position()"
+  [class.kin-dropdown--visible]="isVisible()"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="true"
+>
+  <ng-container *ngTemplateOutlet="templateRef()"></ng-container>
+</div>

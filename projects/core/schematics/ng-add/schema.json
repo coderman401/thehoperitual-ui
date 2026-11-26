@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "title": "Kinetic UI ng-add options",
+  "type": "object",
+  "description": "Options for the Kinetic UI ng-add schematic.",
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "Angular application to configure. Required when the workspace contains multiple applications and has no default.",
+      "$default": {
+        "$source": "projectName"
+      }
+    },
+    "addThemeToggle": {
+      "type": "boolean",
+      "description": "Scaffold a theme service with an optional browser-persisted light or dark preference.",
+      "default": false
+    }
+  },
+  "required": [],
+  "$id": "KineticUiNgAdd"
+}

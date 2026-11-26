@@ -2,25 +2,17 @@
 
 .kin-card {
   display: block;
-  color: var(--kin-color-on-surface);
+  color: var(--kin-card-color);
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
-  @include m.transition(box-shadow, transform, background-color, border-color);
+  @include m.transition(background-color, border-color);
+  border-radius: var(--kin-card-border-radius);
 
-  /* ── Padding scale ────────────────────────────────────────────────────────── */
-  $paddings: (
-    'sm': var(--space-3),
-    'md': var(--space-4) var(--space-6),
-    'lg': var(--space-8)
-  );
-
-  @each $size, $val in $paddings {
-    &--pad-#{$size} {
-      .kin-card--content, [card-header] {
-        padding: #{$val};
-      }
-    }
+  /* ── Padding — one consistent scale for every card ───────────────────────── */
+  .kin-card--content,
+  [card-header] {
+    padding: var(--space-4) var(--space-6);
   }
 
   /* ── Height ────────────────────────────────────────────────────────── */
@@ -28,69 +20,78 @@
     height: stretch;
   }
 
-  /* ── Radius ────────────────────────────────────────────────────────── */
-  @each $size in (xs, sm, md, lg, xl) {
-    &--radius-#{$size} {
-      border-radius: var(--radius-#{$size});
-    }
-  }
-
-  /* ── Elevated ─────────────────────────────────────────────────────────────── */
+  /* ── Elevated — outline with a solid bottom edge (the system's only "depth") ── */
   &--elevated {
-    background: var(--kin-color-surface);
-
-    @each $size in (xs, sm, md, lg, xl) {
-      &.kin-card--elvation-#{$size} {
-        box-shadow: var(--shadow-#{$size});
-      }
-    }
+    background: var(--kin-card-background);
+    border: var(--kin-card-border-width) solid var(--kin-card-border-color);
+    border-bottom-width: var(--kin-edge);
 
     &.kin-card--interactive {
       cursor: pointer;
+      @include m.pressable(
+        var(--kin-card-border-width),
+        var(--kin-edge),
+        calc(var(--kin-edge) - var(--kin-card-border-width))
+      );
+      @include m.focus-ring(var(--kin-color-primary-ring));
+
       &:hover {
-        box-shadow: var(--shadow-lg);
-        background: var(--kin-color-surface-hover);
-        transform: translateY(-2px);
-      }
-      &:active {
-        transform: translateY(0);
-        box-shadow: var(--shadow-sm);
+        border-color: var(--kin-card-border-color-hover);
+        background: var(--kin-card-background-hover);
       }
     }
   }
 
-  /* ── Outlined ─────────────────────────────────────────────────────────────── */
+  /* ── Outlined — flat outline ─────────────────────────────────────────────── */
   &--outlined {
-    background: var(--kin-color-surface);
-    border: 1px solid var(--kin-color-outline-variant);
+    background: var(--kin-card-background);
+    border: var(--kin-card-border-width) solid var(--kin-card-border-color);
 
     &.kin-card--interactive {
       cursor: pointer;
+      @include m.focus-ring(var(--kin-color-primary-ring));
+
       &:hover {
-        border-color: var(--kin-color-outline);
-        background: var(--kin-color-surface-hover);
+        border-color: var(--kin-card-border-color-hover);
+        background: var(--kin-card-background-hover);
       }
       &:active {
-        background: var(--kin-color-surface);
-        border-color: var(--kin-color-primary);
+        border-color: var(--kin-color-primary-border);
       }
     }
   }
 
-  /* ── Glass ────────────────────────────────────────────────────────────────── */
-  &--glass {
-    @include m.glass;
+  /* ── Tinted — flat muted panel, no border or edge ───────────────────────── */
+  &--tinted {
+    background: var(--kin-color-surface-muted);
+    border: var(--kin-card-border-width) solid transparent;
 
     &.kin-card--interactive {
       cursor: pointer;
+      @include m.focus-ring(var(--kin-color-primary-ring));
+
       &:hover {
-        background: color-mix(in srgb, var(--kin-color-surface) 55%, transparent);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-        transform: translateY(-2px);
+        background: var(--kin-color-surface-active);
       }
-      &:active {
-        transform: translateY(0);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  /* ── Glass — translucent, blurred surface. Needs content behind it to show. ── */
+  &--glass {
+    background: color-mix(in srgb, var(--kin-color-surface) 55%, transparent);
+    border: 0;
+    box-shadow:
+      0 8px 32px color-mix(in srgb, #000 14%, transparent),
+      0 1px 2px color-mix(in srgb, #000 8%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+
+    &.kin-card--interactive {
+      cursor: pointer;
+      @include m.focus-ring(var(--kin-color-primary-ring));
+
+      &:hover {
+        background: color-mix(in srgb, var(--kin-color-surface) 70%, transparent);
       }
     }
   }
@@ -110,14 +111,15 @@
 
   [card-header] {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
     padding-bottom: 0;
 
     .card-title {
       font-size: var(--font-size-lg);
-      font-weight: var(--font-weight-semibold);
-      color: var(--kin-color-on-surface);
+      font-weight: var(--font-weight-bold);
+      color: var(--kin-card-color);
       margin: 0;
       line-height: var(--line-height-tight);
     }
@@ -132,8 +134,8 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-4) var(--space-6);
-    border-top: 1px solid var(--kin-color-outline-variant);
+    padding: var(--kin-card-footer-padding);
+    border-top: var(--kin-card-border-width) solid var(--kin-card-footer-border-color);
 
     &[action-end] {
       justify-content: flex-end;

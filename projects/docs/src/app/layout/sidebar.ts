@@ -1,99 +1,48 @@
-import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { DOCUMENT } from '@angular/common';
-import { inject } from '@angular/core';
-
-interface NavGroup {
-  label: string;
-  items: NavItem[];
-}
-
-interface NavItem {
-  label: string;
-  route: string;
-  icon?: string;
-}
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { BadgeComponent } from '@kinetic-ui/core/badge';
+import { NAV_GROUPS, NavGroup } from './nav';
+import { ThemeService } from './theme.service';
+import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'doc-sidebar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [IconComponent, RouterLink, RouterLinkActive, BadgeComponent],
   host: { class: 'doc-sidebar' },
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
 })
 export class SidebarComponent {
-  private readonly document = inject(DOCUMENT);
-  readonly isDark = signal(false);
-  readonly activeTheme = signal('indigo-cyan');
-  readonly availableThemes = [
-    { value: 'indigo-cyan', label: 'Indigo / Cyan' },
-    { value: 'rose-violet', label: 'Rose / Violet' },
-    { value: 'teal-blue', label: 'Teal / Blue' }
-  ];
+  protected readonly theme = inject(ThemeService);
+  private readonly router = inject(Router);
 
-  readonly navGroups: NavGroup[] = [
-    {
-      label: 'Getting Started',
-      items: [
-        { label: 'Overview', route: '/', icon: 'home' },
-        { label: 'Theming', route: '/theming', icon: 'palette' },
-      ],
-    },
-    {
-      label: 'Foundation',
-      items: [
-        { label: 'Button', route: '/components/button', icon: 'smart_button' },
-        { label: 'Card', route: '/components/card', icon: 'dashboard' },
-        { label: 'Chip', route: '/components/chip', icon: 'label' },
-      ],
-    },
-    {
-      label: 'Forms',
-      items: [
-        { label: 'Input', route: '/components/input', icon: 'text_fields' },
-        { label: 'Checkbox', route: '/components/checkbox', icon: 'check_box' },
-        { label: 'Switch', route: '/components/switch', icon: 'toggle_on' },
-        { label: 'Radio', route: '/components/radio', icon: 'radio_button_checked' },
-      ],
-    },
-    {
-      label: 'Overlays',
-      items: [
-        { label: 'Modal', route: '/components/modal', icon: 'open_in_new' },
-        { label: 'Bottom Sheet', route: '/components/bottom-sheet', icon: 'drag_handle' },
-        { label: 'Toast', route: '/components/toast', icon: 'notifications' },
-        { label: 'Tooltip', route: '/components/tooltip', icon: 'info' },
-        { label: 'Select', route: '/components/select', icon: 'arrow_drop_down' },
-      ],
-    },
-    {
-      label: 'Navigation',
-      items: [
-        { label: 'Tabs', route: '/components/tabs', icon: 'tab' },
-        { label: 'Accordion', route: '/components/accordion', icon: 'expand_more' },
-        { label: 'Breadcrumb', route: '/components/breadcrumb', icon: 'chevron_right' },
-        { label: 'Pagination', route: '/components/pagination', icon: 'last_page' },
-        { label: 'Carousel', route: '/components/carousel', icon: 'view_carousel' },
-      ],
-    },
-  ];
+  protected readonly query = signal('');
 
-  toggleTheme(): void {
-    const next = !this.isDark();
-    this.isDark.set(next);
-    this.document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light');
+  /** Nav groups narrowed to the items whose label contains the filter text. */
+  protected readonly navGroups = computed<NavGroup[]>(() => {
+    const text = this.query().trim().toLowerCase();
+    if (!text) return [...NAV_GROUPS];
+    return NAV_GROUPS.map((group) => ({
+      ...group,
+      items: group.items.filter((item) => item.label.toLowerCase().includes(text)),
+    })).filter((group) => group.items.length > 0);
+  });
+
+  protected readonly resultCount = computed(() => this.navGroups().reduce((total, group) => total + group.items.length, 0));
+
+  protected onFilter(event: Event): void {
+    this.query.set((event.target as HTMLInputElement).value);
   }
 
-  changeTheme(event: Event): void {
-    const select = event.target as HTMLSelectElement;
-    this.activeTheme.set(select.value);
-    
-    if (select.value === 'indigo-cyan') {
-      this.document.documentElement.removeAttribute('data-color-theme');
-    } else {
-      this.document.documentElement.setAttribute('data-color-theme', select.value);
-    }
+  /** Enter opens the first match. */
+  protected openFirstMatch(): void {
+    const first = this.navGroups()[0]?.items[0];
+    if (first) void this.router.navigateByUrl(first.route);
+  }
+
+  protected changeTheme(event: Event): void {
+    this.theme.setPreset((event.target as HTMLSelectElement).value);
   }
 }

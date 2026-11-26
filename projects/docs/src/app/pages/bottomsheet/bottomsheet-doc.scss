@@ -1,0 +1,40 @@
+.demo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.demo-intro { margin-top: 0; }
+
+.demo-list-item {
+  width: 100%;
+  text-align: start;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  cursor: pointer;
+  border-bottom: 1px solid var(--kin-color-outline-variant);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.demo-list li:last-child .demo-list-item {
+  border-bottom: none;
+}
+
+.demo-list-item:focus-visible {
+  outline: var(--kin-input-focus-ring-width) solid var(--kin-color-primary-ring);
+  outline-offset: -2px;
+}
+
+.demo-list-item:hover {
+  background-color: var(--kin-color-surface-variant);
+}
+
+.demo-list-icon {
+  color: var(--kin-color-on-surface-variant);
+}

@@ -1,76 +1,114 @@
-// Core Design Tokens
+// ─────────────────────────────────────────────────────────────────────────────
+// Core design tokens — "playful classroom" system
+//
+// Principles (every component follows them):
+//   1. One corner radius.   --radius-base for anything you touch; --radius-inner (half)
+//                           for controls under 32px tall; --radius-full only for circles.
+//   2. Depth is a border.   Pressable things carry a solid bottom edge (--kin-edge) that
+//                           collapses when pressed. Static surfaces are flat outlines.
+//                           There are no drop shadows and no gradients.
+//   3. One rhythm.          Spacing sits on a 4px grid (--space-*).
+//   4. Open tracking.       Text uses --letter-spacing-base; only display type tightens.
+//
+// Colours live in the generated theme (see @kinetic-ui/core/theme); everything here is
+// theme-independent.
+// ─────────────────────────────────────────────────────────────────────────────
+@use 'sass:list';
+@use 'derived';
+
 :root {
+  /* =========================================================
+     TYPOGRAPHY
+     ========================================================= */
+  --font-family-primary:
+    'Nunito', 'DIN Round Pro', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+  --font-family-display: var(--font-family-primary);
 
-  --font-family-primary: 'Plus Jakarta Sans', sans-serif;
+  --font-size-xxs: 0.6875rem; // 11
+  --font-size-xs: 0.8125rem; // 13  caption
+  --font-size-sm: 0.9375rem; // 15  body
+  --font-size-md: 1.0625rem; // 17
+  --font-size-lg: 1.1875rem; // 19  heading-sm
+  --font-size-xl: 1.5rem; // 24
+  --font-size-2xl: 2rem; // 32  heading
+  --font-size-3xl: 3rem; // 48  display
+  --font-size-4xl: 4rem; // 64  display-xl
 
-  --font-size-xxs: 0.625rem;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.25rem;
-  --font-size-2xl: 1.5rem;
-  --font-size-3xl: 2rem;
-  --font-size-4xl: 2.5rem;
-
-  --font-weight-regular: 400;
+  --font-weight-regular: 500;
   --font-weight-medium: 500;
-  --font-weight-semibold: 600;
+  --font-weight-semibold: 700;
   --font-weight-bold: 700;
+  --font-weight-display: 800;
 
   --line-height-tight: 1.2;
-  --line-height-normal: 1.5;
-  --line-height-relaxed: 1.8;
+  --line-height-normal: 1.47;
+  --line-height-relaxed: 1.65;
+
+  --letter-spacing-base: 0.053em;
+  --letter-spacing-display: -0.02em;
 
   /* =========================================================
-     SPACING SYSTEM
+     SPACING — 4px grid
      ========================================================= */
+  --space-0: 0.125rem; // 2
+  --space-1: 0.25rem; // 4
+  --space-2: 0.5rem; // 8
+  --space-3: 0.75rem; // 12
+  --space-4: 1rem; // 16
+  --space-5: 1.25rem; // 20
+  --space-6: 1.5rem; // 24
+  --space-7: 2rem; // 32
+  --space-8: 2.5rem; // 40
+  --space-9: 3rem; // 48
+  --space-10: 4rem; // 64
+  --space-11: 5rem; // 80
+  --space-12: 6rem; // 96
 
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-7: 2rem;
-  --space-8: 2.5rem;
-  --space-9: 3rem;
-  --space-10: 4rem;
+  --size-0: 0.75rem;
+  --size-1: 1.5rem;
+  --size-2: 2.25rem;
+  --size-3: 3rem;
+  --size-4: 3.75rem;
+  --size-5: 4.5rem;
+  --size-6: 5.25rem;
+  --size-7: 6rem;
+  --size-8: 6.75rem;
+  --size-9: 7.5rem;
 
   /* =========================================================
-     BORDER RADIUS
+     SHAPE — one radius, one border, one edge
+     The theme builder overrides --radius-base, --kin-border-width and --kin-edge-width.
      ========================================================= */
-
-  --radius-xxs: 0.25rem;
-  --radius-xs: 0.5rem;
-  --radius-sm: 0.75rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 2rem;
-  --radius-3xl: 2.5rem;
+  --radius-base: 12px;
   --radius-full: 9999px;
 
+  /* Controls: 2px. Static surfaces use --kin-hairline (also 2px; set 1px for a finer look). */
+  --kin-border-width: 2px;
+  --kin-hairline: 2px;
+  --kin-edge-width: 4px;
+
   /* =========================================================
-     TRANSITIONS
+     MOTION
      ========================================================= */
-
-  --transition-fast: 0.15s ease;
-  --transition-normal: 0.25s ease;
-  --transition-slow: 0.4s ease;
-  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
+  --duration-press: 80ms;
+  --duration-release: 280ms;
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
 
+  --transition-fast: var(--duration-fast) var(--ease-out);
+  --transition-normal: var(--duration-base) var(--ease-out);
+  --transition-slow: var(--duration-slow) var(--ease-out);
+  --transition: all var(--duration-base) var(--ease-out);
+
   /* =========================================================
      Z-INDEX
      ========================================================= */
-
   --z-dropdown: 1000;
   --z-sticky: 1010;
   --z-overlay: 1020;
@@ -81,20 +119,79 @@
   /* =========================================================
      LAYOUT
      ========================================================= */
-
-  --container-width: 80rem;
+  --container-width: 75rem; // 1200
   --sidebar-width: 17.5rem;
-  --navbar-height: 3.5rem;
+  --navbar-height: 4rem;
+  --section-gap: 6.25rem; // 100
 
   /* =========================================================
-     BLUR EFFECTS
+     ELEVATION — borders, not shadows.
+     Legacy --shadow-* names are kept (as `none`) so existing overrides keep working.
      ========================================================= */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-surface-hover: none;
+  --shadow-glass: none;
 
-  --blur-backdrop: blur(1rem);
+  --sys-elevation-level0: none;
+  --sys-elevation-level1: none;
+  --sys-elevation-level2: none;
+  --sys-elevation-level3: none;
+  --sys-elevation-level4: none;
+  --sys-elevation-level5: none;
 
-  // General Shadows
-  --shadow-surface-hover: 0 4px 12px rgba(0, 0, 0, 0.05);
+  /* =========================================================
+     TYPE ROLES
+     ========================================================= */
+  $roles: (
+    'display-large': (4xl, display, tight),
+    'display-medium': (3xl, display, tight),
+    'display-small': (2xl, display, tight),
+    'headline-large': (2xl, bold, tight),
+    'headline-medium': (xl, bold, tight),
+    'headline-small': (lg, bold, tight),
+    'title-large': (lg, bold, normal),
+    'title-medium': (md, bold, normal),
+    'title-small': (sm, bold, normal),
+    'body-large': (md, regular, normal),
+    'body-medium': (sm, regular, normal),
+    'body-small': (xs, regular, normal),
+    'label-large': (sm, bold, normal),
+    'label-medium': (xs, bold, normal),
+    'label-small': (xxs, bold, normal),
+  );
 
+  @each $role, $spec in $roles {
+    $size: list.nth($spec, 1);
+    $weight: list.nth($spec, 2);
+    $leading: list.nth($spec, 3);
+    $font: '--font-family-primary';
+    $tracking: '--letter-spacing-base';
+    @if $weight == display {
+      $font: '--font-family-display';
+      $tracking: '--letter-spacing-display';
+    }
+    --sys-typescale-#{$role}-font: var(#{$font});
+    --sys-typescale-#{$role}-size: var(--font-size-#{$size});
+    --sys-typescale-#{$role}-weight: var(--font-weight-#{$weight});
+    --sys-typescale-#{$role}-line-height: var(--line-height-#{$leading});
+    --sys-typescale-#{$role}-tracking: var(#{$tracking});
+  }
+}
 
-  --shadow-glass: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+:root {
+  @include derived.derived-tokens;
+
+  --kin-table-border-color: var(--kin-color-outline-variant);
+  --kin-table-border-radius: var(--radius-base);
+  --kin-table-header-background: var(--kin-color-surface-muted);
+  --kin-table-stripe-background: var(--kin-color-surface-muted);
+  --kin-table-row-hover-background: var(--kin-color-surface-active);
+  --kin-table-cell-padding-inline: var(--space-4);
+  --kin-table-cell-padding-block: var(--space-3);
+  --kin-table-font-size: var(--font-size-sm);
+  --kin-table-min-width: 0;
 }

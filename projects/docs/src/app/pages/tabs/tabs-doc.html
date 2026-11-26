@@ -1,0 +1,270 @@
+<doc-page
+  title="Tabs"
+  description="Accessible tabbed interfaces with smooth indicator animations and deferrable content."
+  usage="Use tabs to switch between views of the same content, one at a time. For steps that go in order, don't use tabs."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          A standard tabbed interface uses the default material-inspired style with a sliding bottom
+          border indicator.
+        </p>
+
+        <div class="doc-example">
+          <kin-tabs>
+            <kin-tab-list [(selectedTab)]="selectedDefaultTab">
+              <button kin-tab value="home">
+                <kin-icon class="doc-icon-20">home</kin-icon> Home
+              </button>
+              <button kin-tab value="profile">Profile</button>
+              <button kin-tab value="settings" disabled>Settings</button>
+            </kin-tab-list>
+
+            <div class="doc-mt-4">
+              <kin-tab-panel value="home">
+                <p class="doc-m-0">
+                  Welcome to the <strong>home</strong> tab! The indicator smoothly slides underneath
+                  as you switch.
+                </p>
+              </kin-tab-panel>
+
+              <kin-tab-panel value="profile">
+                <p class="doc-m-0">
+                  This is your <strong>profile</strong> content. Notice the subtle fade/slide-in
+                  animation.
+                </p>
+              </kin-tab-panel>
+
+              <kin-tab-panel value="settings">
+                <p class="doc-m-0">Settings content.</p>
+              </kin-tab-panel>
+            </div>
+          </kin-tabs>
+        </div>
+
+        <doc-code-block [code]="defaultTabsCode" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Segmented Variant</h2>
+        <p>
+          Set <code>variant="segmented"</code> on the <code>kin-tab-list</code> to create a
+          pill-shaped segmented control layout. The background indicator animates smoothly behind
+          the active tab.
+        </p>
+
+        <div class="doc-example">
+          <div class="doc-maxw-400">
+            <kin-tabs>
+              <kin-tab-list variant="segmented" [(selectedTab)]="selectedSegmentedTab">
+                <button kin-tab value="monthly">Monthly billing</button>
+                <button kin-tab value="yearly">Yearly billing (-20%)</button>
+              </kin-tab-list>
+
+              <div class="doc-mt-4">
+                <kin-tab-panel value="monthly">
+                  <p class="doc-m-0">You selected monthly billing at $10/mo.</p>
+                </kin-tab-panel>
+
+                <kin-tab-panel value="yearly">
+                  <p class="doc-m-0">You selected yearly billing at $96/yr.</p>
+                </kin-tab-panel>
+              </div>
+            </kin-tabs>
+          </div>
+        </div>
+
+        <doc-code-block [code]="segmentedTabsCode" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Alignment & Stretch</h2>
+        <p>
+          Use the <code>align</code> input (<code>start</code>, <code>center</code>,
+          <code>end</code>) to align tabs within the container. Use the <code>stretch</code> input
+          to force all tabs to equally share the available width.
+          <em
+            >Note: The <code>segmented</code> variant automatically stretches to fill its container
+            width.</em
+          >
+        </p>
+
+        <div class="doc-example doc-flex doc-dir-col doc-gap-7">
+          <div>
+            <h3 class="doc-mt-0 doc-mb-2">Left Alignment</h3>
+            <div class="doc-example doc-mb-4">
+              <kin-tabs>
+                <kin-tab-list align="start" [(selectedTab)]="alignTab">
+                  <button kin-tab value="first">First</button>
+                  <button kin-tab value="second">Second</button>
+                  <button kin-tab value="third">Third</button>
+                </kin-tab-list>
+              </kin-tabs>
+            </div>
+            <h3 class="doc-mt-0 doc-mb-2">Center Alignment</h3>
+            <div class="doc-example doc-mb-4">
+              <kin-tabs>
+                <kin-tab-list align="center" [(selectedTab)]="alignTab">
+                  <button kin-tab value="first">First</button>
+                  <button kin-tab value="second">Second</button>
+                  <button kin-tab value="third">Third</button>
+                </kin-tab-list>
+              </kin-tabs>
+            </div>
+            <h3 class="doc-mt-0 doc-mb-2">Right Alignment</h3>
+            <div class="doc-example doc-mb-4">
+              <kin-tabs>
+                <kin-tab-list align="end" [(selectedTab)]="alignTab">
+                  <button kin-tab value="first">First</button>
+                  <button kin-tab value="second">Second</button>
+                  <button kin-tab value="third">Third</button>
+                </kin-tab-list>
+              </kin-tabs>
+            </div>
+            <h3 class="doc-mt-0 doc-mb-2">Streched Tabs</h3>
+            <div class="doc-example doc-mb-4">
+              <kin-tabs>
+                <kin-tab-list [stretch]="true" [(selectedTab)]="alignTab">
+                  <button kin-tab value="first">First</button>
+                  <button kin-tab value="second">Second</button>
+                  <button kin-tab value="third">Third</button>
+                </kin-tab-list>
+              </kin-tabs>
+            </div>
+            <doc-code-block [code]="alignTabsCode" language="html" />
+          </div>
+
+          <div class="doc-mt-7">
+            <h3 class="doc-mt-0 doc-mb-2">Stretched Segments</h3>
+            <div class="doc-example doc-mb-4">
+              <kin-tabs>
+                <kin-tab-list [stretch]="true" variant="segmented" [(selectedTab)]="stretchTab">
+                  <button kin-tab value="yes">Yes</button>
+                  <button kin-tab value="no">No</button>
+                  <button kin-tab value="maybe">Maybe</button>
+                </kin-tab-list>
+              </kin-tabs>
+            </div>
+            <doc-code-block [code]="stretchTabsCode" language="html" />
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Scrollable Tabs (20+)</h2>
+        <p>
+          When tabs exceed the container width, they will automatically become horizontally
+          scrollable while hiding the scrollbar. The sliding indicator follows the active tab
+          across the scroll area.
+        </p>
+
+        <div class="doc-example">
+          <kin-tabs>
+            <kin-tab-list [(selectedTab)]="scrollTab">
+              @for (tab of manyTabs; track tab) {
+                <button kin-tab [value]="tab">Item {{ $index + 1 }}</button>
+              }
+            </kin-tab-list>
+          </kin-tabs>
+        </div>
+
+        <doc-code-block [code]="scrollTabsCode" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Deferrable Content (Lazy Loading)</h2>
+        <p>
+          By default, tab contents are eagerly rendered. If a tab contains heavy components, you can
+          defer rendering until the tab is actually activated by wrapping the content in an
+          <code>&lt;ng-template kinTabContent&gt;</code>.
+        </p>
+
+        <div class="doc-example">
+          <kin-tabs>
+            <kin-tab-list [(selectedTab)]="lazyTab">
+              <button kin-tab value="instant">Instant Content</button>
+              <button kin-tab value="deferred">Deferred Content</button>
+            </kin-tab-list>
+
+            <div class="doc-p-4 doc-dashed-border doc-border-top-none doc-radius-bottom"
+             
+            >
+              <kin-tab-panel value="instant">
+                <p class="doc-m-0">This text was rendered as soon as the page loaded.</p>
+              </kin-tab-panel>
+
+              <kin-tab-panel value="deferred">
+                <ng-template kinTabContent>
+                  <p class="doc-m-0 doc-text-primary doc-weight-bold">
+                    This content didn't exist in the DOM until you clicked the tab!
+                  </p>
+                </ng-template>
+              </kin-tab-panel>
+            </div>
+          </kin-tabs>
+        </div>
+
+        <doc-code-block [code]="lazyTabsCode" language="html" />
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul class="doc-list">
+          <li>
+            Uses <code>@angular/aria/tabs</code> under the hood for certified WCAG compliance.
+          </li>
+          <li>
+            Automatic mapping of <code>role="tablist"</code>, <code>role="tab"</code>, and
+            <code>role="tabpanel"</code>.
+          </li>
+          <li>Full keyboard navigation using Arrow keys to switch between tabs.</li>
+          <li>
+            Automatic handling of <code>aria-controls</code> and
+            <code>aria-selected</code> attributes.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/tabs"
+        importComponent="KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+
+        <h3 class="doc-mt-6 doc-text-md">kin-tab-list</h3>
+        <doc-api-table [properties]="tabListApi" />
+
+        <h3 class="doc-mt-6 doc-text-md">kin-tab</h3>
+        <doc-api-table [properties]="tabApi" />
+
+        <h3 class="doc-mt-6 doc-text-md">kin-tab-panel</h3>
+        <doc-api-table [properties]="tabPanelApi" />
+
+        <h3 class="doc-mt-6 doc-text-md">kinTabContent</h3>
+        <doc-api-table [properties]="tabContentApi" />
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Tabs CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

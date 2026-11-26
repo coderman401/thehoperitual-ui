@@ -1,0 +1,41 @@
+.doc-color-field {
+  display: block;
+}
+
+.color-field__prefix {
+  padding-inline-start: var(--space-3);
+}
+
+// Native colour input reduced to a clean round chip that lives inside the field.
+.color-field__swatch {
+  appearance: none;
+  display: block;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: var(--kin-hairline) solid var(--kin-color-outline);
+  border-radius: var(--radius-full);
+  background: none;
+  cursor: pointer;
+  overflow: hidden;
+
+  &::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+
+  &::-webkit-color-swatch {
+    border: none;
+    border-radius: var(--radius-full);
+  }
+
+  &::-moz-color-swatch {
+    border: none;
+    border-radius: var(--radius-full);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--kin-color-primary-ring);
+    outline-offset: 2px;
+  }
+}

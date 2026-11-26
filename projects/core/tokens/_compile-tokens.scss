@@ -1,0 +1,14 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Compile Tokens → CSS
+// ─────────────────────────────────────────────────────────────────────────────
+// Generates tokens.css, which ng-packagr copies to dist/core/tokens.
+// It contains:
+//   • shape, type, spacing, motion and per-component CSS custom properties
+//   • spacing utility classes
+//   • the prefers-reduced-motion rules
+// Colour themes are separate files — see `npm run build:themes`.
+// ─────────────────────────────────────────────────────────────────────────────
+
+@use 'variables';
+@use 'spacing';
+@use 'mixins';

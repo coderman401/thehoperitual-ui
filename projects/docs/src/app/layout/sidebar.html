@@ -7,8 +7,26 @@
     </div>
   </div>
 
+  <div class="sidebar-filter">
+    <input
+      type="search"
+      class="sidebar-filter-input"
+      placeholder="Filter pages"
+      aria-label="Filter pages"
+      autocomplete="off"
+      [value]="query()"
+      (input)="onFilter($event)"
+      (keydown.enter)="openFirstMatch()"
+    />
+    <p class="sidebar-filter-status" role="status">
+      @if (query().trim()) {
+        {{ resultCount() === 0 ? 'No pages match "' + query().trim() + '".' : resultCount() + (resultCount() === 1 ? ' page' : ' pages') }}
+      }
+    </p>
+  </div>
+
   <nav class="sidebar-nav" aria-label="Documentation navigation">
-    @for (group of navGroups; track group.label) {
+    @for (group of navGroups(); track group.label) {
       <div class="sidebar-group">
         <span class="sidebar-group-label">{{ group.label }}</span>
         <ul class="sidebar-group-list">
@@ -21,9 +39,12 @@
                 [routerLinkActiveOptions]="{ exact: item.route === '/' }"
               >
                 @if (item.icon) {
-                  <span class="material-symbols-rounded sidebar-link-icon">{{ item.icon }}</span>
+                  <kin-icon class="sidebar-link-icon">{{ item.icon }}</kin-icon>
                 }
-                {{ item.label }}
+                <span class="sidebar-link-text">{{ item.label }}</span>
+                @if (item.isNew) {
+                  <kin-badge class="sidebar-link-badge" text="New" size="sm" color="primary" [rounded]="false"></kin-badge>
+                }
               </a>
             </li>
           }
@@ -33,27 +54,26 @@
   </nav>
 
   <div class="sidebar-footer">
-    <div class="sidebar-theme-selector">
-      <select 
-        class="theme-select" 
-        [value]="activeTheme()" 
-        (change)="changeTheme($event)"
-        aria-label="Select color theme"
-      >
-        @for (theme of availableThemes; track theme.value) {
-          <option [value]="theme.value">{{ theme.label }}</option>
-        }
-      </select>
-    </div>
+    <select
+      class="theme-select"
+      aria-label="Colour theme"
+      (change)="changeTheme($event)"
+    >
+      @for (preset of theme.presets; track preset.value) {
+        <option [value]="preset.value" [selected]="theme.preset() === preset.value">{{ preset.label }}</option>
+      }
+      @if (theme.hasCustom()) {
+        <option value="custom" [selected]="theme.preset() === 'custom'">Custom (from builder)</option>
+      }
+    </select>
 
     <button
       type="button"
       class="sidebar-theme-toggle"
-      (click)="toggleTheme()"
-      [attr.aria-label]="'Switch to ' + (isDark() ? 'light' : 'dark') + ' theme'"
+      (click)="theme.toggleMode()"
+      [attr.aria-label]="'Switch to ' + (theme.isDark() ? 'light' : 'dark') + ' mode'"
     >
-      <span class="material-symbols-rounded">{{ isDark() ? 'light_mode' : 'dark_mode' }}</span>
-      {{ isDark() ? 'Light Mode' : 'Dark Mode' }}
+      <kin-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</kin-icon>
     </button>
   </div>
 </aside>

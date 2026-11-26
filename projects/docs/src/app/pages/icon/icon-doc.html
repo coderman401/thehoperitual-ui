@@ -1,0 +1,83 @@
+<doc-page
+  title="Icon"
+  description="Display a Material Symbols Rounded glyph with a size and theme color."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic usage</h2>
+        <p>
+          Search the <a class="kin-link" [href]="catalogUrl">Material Symbols Rounded catalog</a>,
+          select an icon, then copy its ligature name from the icon font panel into
+          <code>kin-icon</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-icon>clear</kin-icon>
+            <kin-icon size="sm" color="secondary">arrow_forward</kin-icon>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Font setup</h2>
+        <p>Load Material Symbols Rounded once in your app's HTML head.</p>
+        <doc-code-block [code]="fontCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            @for (size of sizes; track size) {
+              <kin-icon [size]="size">star</kin-icon>
+            }
+          </div>
+        </div>
+        <doc-code-block [code]="sizeCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            @for (color of colors; track color) {
+              <kin-icon [color]="color">palette</kin-icon>
+            }
+          </div>
+        </div>
+        <doc-code-block [code]="colorCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessible names</h2>
+        <p>
+          Icons are decorative by default. Use <code>label</code> for a standalone icon that conveys
+          meaning. Give icon-only buttons and links an accessible name on the control itself.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-icon color="success" label="Verified">verified</kin-icon>
+          </div>
+        </div>
+        <doc-code-block [code]="labelCode" language="html"></doc-code-block>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/icon"
+        importComponent="IconComponent"
+      ></doc-import-block>
+      <section class="doc-section">
+        <doc-api-table label="IconComponent inputs" [properties]="inputs"></doc-api-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

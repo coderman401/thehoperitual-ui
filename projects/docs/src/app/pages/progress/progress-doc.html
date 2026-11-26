@@ -1,0 +1,255 @@
+<doc-page
+  title="Progress"
+  description="Progress Bar and Spinner components for communicating loading state — both deterministic and indeterminate variants."
+  usage="Use progress to show how far a task has got, or that something is loading. To hold the shape of content while it loads, use Skeleton."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- OVERVIEW TAB                                                       -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <kin-tab-panel value="overview">
+
+      <!-- ── Progress Bar ──────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Progress Bar</h2>
+        <p>
+          A horizontal track that fills to communicate progress. Supports
+          <strong>determinate</strong> (known progress) and
+          <strong>indeterminate</strong> (unknown duration) modes.
+        </p>
+      </section>
+
+      <!-- Basic Usage -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-progress-bar [value]="65" label="Uploading…" [showLabel]="true"></kin-progress-bar>
+          </div>
+          <div class="doc-example-row">
+            <button
+              kin-button
+              variant="filled"
+              (click)="startUploadProgress()"
+              [loading]="isUploading()"
+            >
+              {{ uploadProgress() >= 100 ? 'Reset' : 'Upload' }}
+            </button>
+            @if (uploadProgress()) {
+              <kin-progress-bar
+                [value]="uploadProgress()"
+                [label]="uploadProgress() >= 100 ? 'Uploaded' : 'Uploading…'"
+                [showLabel]="true"
+              ></kin-progress-bar>
+            }
+          </div>
+        </div>
+        <doc-code-block [code]="basicBarCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- Colors -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors</h2>
+        <p>Five semantic colors map to your theme palette.</p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-progress-bar color="primary"   [value]="80" label="Primary"   [showLabel]="true"></kin-progress-bar>
+            <kin-progress-bar color="secondary" [value]="60" label="Secondary" [showLabel]="true"></kin-progress-bar>
+            <kin-progress-bar color="success"   [value]="90" label="Success"   [showLabel]="true"></kin-progress-bar>
+            <kin-progress-bar color="warning"   [value]="45" label="Warning"   [showLabel]="true"></kin-progress-bar>
+            <kin-progress-bar color="danger"    [value]="30" label="Danger"    [showLabel]="true"></kin-progress-bar>
+          </div>
+        </div>
+        <doc-code-block [code]="colorsBarCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- Sizes -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <p>
+          Four track heights: <code>xs</code>, <code>sm</code>, <code>md</code> (default),
+          <code>lg</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">xs</span>
+              <kin-progress-bar size="xs" [value]="70"></kin-progress-bar>
+            </div>
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">sm</span>
+              <kin-progress-bar size="sm" [value]="70"></kin-progress-bar>
+            </div>
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">md</span>
+              <kin-progress-bar size="md" [value]="70"></kin-progress-bar>
+            </div>
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">lg</span>
+              <kin-progress-bar size="lg" [value]="70"></kin-progress-bar>
+            </div>
+          </div>
+        </div>
+        <doc-code-block [code]="sizesBarCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- Indeterminate & Striped -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Indeterminate &amp; Striped</h2>
+        <p>
+          The two inputs work independently. <code>[indeterminate]="true"</code> shows a sliding fill
+          for work of unknown length. <code>[striped]="true"</code> adds moving stripes to a normal
+          bar that has a <code>value</code>. Use both together for a striped sliding fill.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <kin-progress-bar label="Indeterminate" [indeterminate]="true"></kin-progress-bar>
+            <kin-progress-bar label="Striped" [value]="60" [striped]="true" [showLabel]="true" color="success"></kin-progress-bar>
+            <kin-progress-bar label="Both" [indeterminate]="true" [striped]="true" color="warning"></kin-progress-bar>
+          </div>
+        </div>
+        <doc-code-block [code]="indeterminateBarCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Spinner ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Spinner</h2>
+        <p>
+          An SVG circular spinner. Defaults to <strong>indeterminate</strong> mode with a smooth
+          elastic-tail rotation animation. Pass <code>[indeterminate]="false"</code> with a
+          <code>value</code> to show a determinate arc.
+        </p>
+      </section>
+
+      <!-- Spinner Basic -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-spinner></kin-spinner>
+            <kin-spinner label="Processing…" [showLabel]="true"></kin-spinner>
+          </div>
+        </div>
+        <doc-code-block [code]="basicSpinnerCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- Spinner Colors -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-spinner color="primary"></kin-spinner>
+            <kin-spinner color="secondary"></kin-spinner>
+            <kin-spinner color="success"></kin-spinner>
+            <kin-spinner color="warning"></kin-spinner>
+            <kin-spinner color="danger"></kin-spinner>
+            <kin-spinner color="neutral"></kin-spinner>
+          </div>
+        </div>
+        <doc-code-block [code]="spinnerColorsCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- Spinner Sizes -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <p>
+          Five sizes: <code>xs</code> (16 px), <code>sm</code> (24 px), <code>md</code> (36 px),
+          <code>lg</code> (48 px), <code>xl</code> (64 px).
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-spinner size="xs"></kin-spinner>
+            <kin-spinner size="sm"></kin-spinner>
+            <kin-spinner size="md"></kin-spinner>
+            <kin-spinner size="lg"></kin-spinner>
+            <kin-spinner size="xl"></kin-spinner>
+          </div>
+        </div>
+        <doc-code-block [code]="spinnerSizesCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- Spinner Determinate -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Determinate</h2>
+        <p>
+          Set <code>[indeterminate]="false"</code> with a <code>value</code> to display a fixed arc
+          representing known progress.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-spinner [indeterminate]="false" [value]="25"  label="25%"  [showLabel]="true"></kin-spinner>
+            <kin-spinner [indeterminate]="false" [value]="50"  label="50%"  [showLabel]="true"></kin-spinner>
+            <kin-spinner [indeterminate]="false" [value]="75"  label="75%"  [showLabel]="true"></kin-spinner>
+            <kin-spinner [indeterminate]="false" [value]="100" color="success" label="Done" [showLabel]="true"></kin-spinner>
+          </div>
+        </div>
+        <doc-code-block [code]="spinnerDeterminateCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- Accessibility -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>Both components render with <code>role="progressbar"</code>.</li>
+          <li>
+            Determinate mode sets <code>aria-valuenow</code>, <code>aria-valuemin</code>,
+            <code>aria-valuemax</code>.
+          </li>
+          <li>Indeterminate mode sets <code>aria-busy="true"</code> and omits value attributes.</li>
+          <li>
+            Pass a descriptive <code>label</code> to set <code>aria-label</code> for screen readers.
+          </li>
+          <li>
+            The SVG in the spinner is marked <code>aria-hidden="true"</code>; the host element
+            carries the ARIA role.
+          </li>
+        </ul>
+      </section>
+
+    </kin-tab-panel>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- API TAB                                                            -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/progress"
+        importComponent="ProgressBarComponent, SpinnerComponent"
+      ></doc-import-block>
+
+      <!-- Progress Bar API -->
+      <section class="doc-section">
+        <doc-api-table
+          label="ProgressBarComponent Inputs"
+          [properties]="progressBarInputs"
+        ></doc-api-table>
+      </section>
+
+      <!-- Progress Bar CSS Tokens -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Progress Bar — CSS Tokens</h2>
+        <doc-css-token-table
+          label="CSS Tokens"
+          [tokens]="progressBarCssTokens"
+        ></doc-css-token-table>
+      </section>
+
+      <!-- Spinner API -->
+      <section class="doc-section">
+        <doc-api-table label="SpinnerComponent Inputs" [properties]="spinnerInputs"></doc-api-table>
+      </section>
+
+      <!-- Spinner CSS Tokens -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Spinner — CSS Tokens</h2>
+        <doc-css-token-table label="CSS Tokens" [tokens]="spinnerCssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+
+  </kin-tabs>
+</doc-page>

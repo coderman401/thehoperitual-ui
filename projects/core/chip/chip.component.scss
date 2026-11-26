@@ -1,74 +1,63 @@
 @use '../tokens/mixins' as m;
-
-$colors: (
-  'primary': 'primary',
-  'secondary': 'secondary',
-  'success': 'success',
-  'danger': 'error',
-  'warning': 'warning',
-);
+@use '../tokens/shared' as s;
 
 .kin-chip {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  border-radius: var(--radius-xs);
-  &--sm {
-    border-radius: var(--radius-xxs);
-    padding: var(--space-1) var(--space-3);
-  }
-  &--md {
-    padding: var(--space-2) var(--space-5);
-  }
-  &--rounded {
-    border-radius: var(--radius-full);
-  }
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
+  box-sizing: border-box;
+  border: var(--kin-chip-border-width) solid var(--kin-chip-border-color);
+  border-radius: var(--kin-chip-border-radius);
+  background: var(--kin-chip-background);
+  color: var(--kin-chip-color);
+  font-size: var(--kin-chip-font-size);
+  font-weight: var(--kin-chip-font-weight);
+  letter-spacing: var(--letter-spacing-base);
   line-height: 1;
   white-space: nowrap;
-  @include m.transition(background-color, border-color, color, box-shadow, transform);
+  @include m.transition(background-color, border-color, color);
+
+  &--sm {
+    border-radius: var(--kin-chip-border-radius-sm);
+    padding: var(--kin-chip-padding-sm);
+  }
+  &--md {
+    padding: var(--kin-chip-padding-md);
+  }
+  &--rounded {
+    border-radius: var(--kin-chip-border-radius-round);
+  }
 
   &--selectable {
     cursor: pointer;
-    &:active {
-      transform: scale(0.96);
-    }
-    &:focus-visible {
-      outline: none;
+    @include m.focus-ring(var(--kin-chip-focus-ring-color), var(--kin-chip-border-radius));
+
+    &:hover {
+      background: var(--kin-chip-background-hover);
     }
   }
 
-  // Default / Neutral
+  // Neutral
   &.kin-chip--neutral {
-    border: 1px solid var(--kin-color-surface-active);
-    color: var(--kin-color-on-surface);
-
-    &.kin-chip--selectable:hover,
-    &.kin-chip--selectable:focus-visible {
-      background: color-mix(in srgb, var(--kin-color-surface-active) 40%, transparent);
-      color: var(--kin-color-on-surface);
-    }
     &.kin-chip--selected {
-      background: var(--kin-color-surface-active, #e2e8f0);
+      background: var(--kin-color-surface-active);
+      border-color: var(--kin-color-on-surface);
     }
   }
 
-  // Semantic Colors (including secondary)
-  @each $variant, $css-var in $colors {
-    &.kin-chip--#{$variant} {
-      border: 1px solid var(--kin-color-#{$css-var});
-      color: var(--kin-color-#{$css-var});
+  // Semantic colours — only component tokens change, never properties directly.
+  @each $color in s.$semantic-colors {
+    &.kin-chip--#{$color} {
+      --kin-chip-border-color: var(--kin-color-#{$color}-border);
+      --kin-chip-color: var(--kin-color-#{$color}-text);
+      --kin-chip-background-hover: var(--kin-color-#{$color}-subtle);
+      --kin-chip-background-selected: var(--kin-color-#{$color}-container);
+      --kin-chip-color-selected: var(--kin-color-#{$color}-contrast);
+      --kin-chip-focus-ring-color: var(--kin-color-#{$color}-ring);
 
-      &.kin-chip--selectable:hover,
-      &.kin-chip--selectable:focus-visible {
-        background: var(--kin-color-#{$css-var}-container);
-        color: var(--kin-color-#{$css-var});
-      }
       &.kin-chip--selected {
-        background: var(--kin-color-#{$css-var});
-        color: var(--kin-color-on-#{$css-var});
-        border-color: var(--kin-color-#{$css-var});
+        background: var(--kin-chip-background-selected);
+        color: var(--kin-chip-color-selected);
       }
     }
   }
@@ -77,12 +66,19 @@ $colors: (
   .chip-check {
     @include m.flex-center;
     flex-shrink: 0;
-    span {
-      color: inherit;
-      width: var(--space-4);
-      height: var(--space-4);
-      font-size: var(--font-size-md);
+    kin-icon {
+      @extend .chip-icon;
     }
+  }
+  [chip-icon-left] {
+    @extend .chip-icon;
+  }
+
+  .chip-icon {
+    color: inherit;
+    width: var(--space-4);
+    height: var(--space-4);
+    font-size: var(--font-size-md);
   }
 
   .chip-label {
@@ -91,6 +87,7 @@ $colors: (
     align-items: center;
     gap: var(--space-1);
 
+    kin-icon,
     .material-symbols-rounded,
     .material-symbols-outlined {
       width: var(--space-5);
@@ -105,11 +102,13 @@ $colors: (
     border: none;
     cursor: pointer;
     padding: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline: var(--space-0) calc(var(--space-1) * -1);
     color: inherit;
     opacity: 0.8;
     border-radius: 50%;
-    margin-inline-start: var(--space-1);
-    span {
+    kin-icon {
       color: inherit;
       width: var(--space-4);
       height: var(--space-4);

@@ -1,0 +1,15 @@
+<kin-form-field [label]="label()">
+  <span kinPrefix class="color-field__prefix">
+    <input
+      class="color-field__swatch"
+      type="color"
+      [value]="value()"
+      [attr.aria-label]="label() + ' colour picker'"
+      (input)="onPick($event)"
+    />
+  </span>
+  <kin-input [formControl]="text" />
+  @if (text.invalid) {
+    <span kinInputError>Use a hex colour such as #58cc02</span>
+  }
+</kin-form-field>

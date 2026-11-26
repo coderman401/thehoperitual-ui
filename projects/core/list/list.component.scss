@@ -1,0 +1,17 @@
+.kin-list {
+  display: block;
+  margin: 0;
+  padding: var(--space-2) 0;
+  list-style: none;
+  background: var(--kin-list-background);
+
+  &--bordered {
+    border: var(--kin-border-width) solid var(--kin-list-border-color);
+    border-radius: var(--kin-list-border-radius);
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

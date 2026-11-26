@@ -47,9 +47,8 @@ A versatile, accessible button component supporting multiple variants, colors, s
 - `<ng-content select="[btn-icon-left]">`: Slot for left-aligned icon.
 - `<ng-content select="[btn-icon-right]">`: Slot for right-aligned icon.
 
-## Accessibility Notes
 
-- Follows native `<button>` and `<a>` behavior.
-- Uses Signals (`input()`) under the hood.
+## Accessibility
+- The `kinButton` selector binds directly to native `<button>` and `<a>` elements. So keyboard focusable by default.
 - Loading state sets `aria-busy="true"` and disables interaction.
-- Disabled state applies the native `disabled` attribute.
+- Disabled state applies native `disabled` attribute and automatically sets `aria-disabled="true"`.

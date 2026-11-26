@@ -1,0 +1,167 @@
+<doc-page
+  title="Skeleton"
+  description="Animated shimmer placeholders that communicate loading state. Fully theme-aware — the shimmer adapts to both light and dark modes automatically."
+  usage="Use a skeleton to hold the shape of content while it loads. When you can show how much is done, use Progress."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- OVERVIEW TAB                                                       -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <kin-tab-panel value="overview">
+      <!-- ── Shapes ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Shapes</h2>
+        <p>
+          Three shapes: <code>rectangle</code> (default), <code>square</code>, and
+          <code>circle</code>. Use <code>size</code> for uniform dimensions on circle and square, or
+          <code>width</code> / <code>height</code> for rectangles.
+        </p>
+        <div class="doc-example">
+
+            <div class="doc-example-row no-wrap">
+              <span class="doc-example-label">rectangle</span>
+              <kin-skeleton width="100%" height="1rem"></kin-skeleton>
+            </div>
+            <div class="doc-example-row">
+              <span class="doc-example-label">square</span>
+              <kin-skeleton size="48px"></kin-skeleton>
+            </div>
+            <div class="doc-example-row">
+              <span class="doc-example-label">circle</span>
+              <kin-skeleton shape="circle" size="48px"></kin-skeleton>
+            </div>
+          </div>
+        <doc-code-block [code]="shapesCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Sizing ─────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizing</h2>
+        <p>
+          Pass <code>size</code> (e.g. <code>"64px"</code>, <code>"3rem"</code>) to set both
+          dimensions at once — ideal for circle and square. For rectangles use the separate
+          <code>width</code> (default <code>100%</code>) and <code>height</code> (default
+          <code>1rem</code>) inputs.
+        </p>
+        <div class="doc-example">
+            <div class="doc-example-row">
+              <kin-skeleton shape="circle" size="2rem"></kin-skeleton>
+              <kin-skeleton shape="circle" size="3rem"></kin-skeleton>
+              <kin-skeleton shape="circle" size="4rem"></kin-skeleton>
+              <kin-skeleton shape="circle" size="6rem"></kin-skeleton>
+            </div>
+            <div class="doc-example-row">
+              <kin-skeleton width="100%" height="0.75rem"></kin-skeleton>
+              </div>
+            <div class="doc-example-row">
+              <kin-skeleton width="75%" height="0.75rem"></kin-skeleton>
+              </div>
+            <div class="doc-example-row">
+              <kin-skeleton width="50%" height="0.75rem"></kin-skeleton>
+              </div>
+          </div>
+        <doc-code-block [code]="sizingCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Border Radius ──────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Border Radius</h2>
+        <p>
+          Pass a token key (<code>xxs</code> → <code>full</code>) or any raw CSS value. The
+          <code>circle</code> shape always overrides this to <code>full</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-col">
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">xxs</span>
+              <kin-skeleton width="100%" height="2rem" borderRadius="xxs"></kin-skeleton>
+            </div>
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">sm</span>
+              <kin-skeleton width="100%" height="3rem" borderRadius="sm"></kin-skeleton>
+            </div>
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">md</span>
+              <kin-skeleton width="100%" height="3rem" borderRadius="md"></kin-skeleton>
+            </div>
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">lg</span>
+              <kin-skeleton width="100%" height="4rem" borderRadius="lg"></kin-skeleton>
+            </div>
+            <div class="doc-example-row">
+              <span class="doc-example-label--narrow">full</span>
+              <kin-skeleton width="100%" height="5rem" borderRadius="full"></kin-skeleton>
+            </div>
+          </div>
+        </div>
+        <doc-code-block [code]="borderRadiusCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Card pattern ───────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Composition — Card Pattern</h2>
+        <p>Compose skeletons to match your content layout.</p>
+        <div class="doc-example">
+          <kin-card>
+            <div card-header>
+              <kin-skeleton shape="circle" size="48px"></kin-skeleton>
+              <div class="doc-skeleton-card-lines">
+                <kin-skeleton width="60%" height="0.875rem"></kin-skeleton>
+                <kin-skeleton width="40%" height="0.75rem"></kin-skeleton>
+              </div>
+            </div>
+            <div card-content>
+              <kin-skeleton class="doc-example-row" width="100%" height="120px" borderRadius="md"></kin-skeleton>
+              <kin-skeleton class="doc-example-row" width="80%" height="0.75rem"></kin-skeleton>
+              <kin-skeleton class="doc-example-row" width="65%" height="0.75rem"></kin-skeleton>
+            </div>
+          </kin-card>
+        </div>
+        <doc-code-block [code]="cardCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Accessibility ──────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            The host element carries <code>aria-hidden="true"</code> so screen readers skip the
+            decorative shimmer.
+          </li>
+          <li>
+            Set <code>aria-busy="true"</code> and <code>aria-live="polite"</code> on the
+            <em>container</em> that will be replaced by real content, not on the skeleton itself.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <!-- API TAB                                                            -->
+    <!-- ══════════════════════════════════════════════════════════════════ -->
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/skeleton"
+        importComponent="SkeletonComponent"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <doc-api-table label="SkeletonComponent Inputs" [properties]="inputs"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">CSS Tokens</h2>
+        <p>
+          Override these on the host element or a wrapper to customize the animation without
+          touching the theme.
+        </p>
+        <doc-css-token-table label="Skeleton CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

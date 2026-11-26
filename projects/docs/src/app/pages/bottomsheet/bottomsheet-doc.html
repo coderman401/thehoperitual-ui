@@ -1,0 +1,119 @@
+<doc-page
+  title="BottomSheet"
+  description="A panel that slides up from the bottom of the screen."
+  usage="Use a bottom sheet for actions or details that slide up from the bottom edge, mostly on small screens. For a focused task in the middle of the page, use Dialog."
+>
+  <kin-tabs>
+    <kin-tab-list [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <!-- ── Basic Usage ─────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          Inject the <code>KinBottomSheet</code> service and call <code>open()</code>, passing the component you want to render. You can pass data via the <code>data</code> property in the config, and listen for the result via <code>afterClosed()</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button (click)="openBasic()">Open Basic BottomSheet</button>
+          </div>
+          @if (lastResult()) {
+            <p class="doc-mt-4 doc-text-sm"><strong>Result:</strong> {{ lastResult() }}</p>
+          }
+        </div>
+        <doc-code-block [code]="basicCode" language="typescript"></doc-code-block>
+      </section>
+
+      <!-- ── Sizes ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes & Widths</h2>
+        <p>
+          Pass the <code>size</code> configuration property for standard widths, or use <code>customWidth</code> for explicit sizing.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button variant="outlined" (click)="openSize('sm')">Small</button>
+            <button kin-button variant="outlined" (click)="openSize('md')">Medium</button>
+            <button kin-button variant="outlined" (click)="openSize('lg')">Large</button>
+            <button kin-button variant="outlined" (click)="openSize('fullscreen')">Fullscreen</button>
+            <button kin-button variant="outlined" (click)="openCustomWidth()">Custom Width (75%)</button>
+            <button kin-button variant="outlined" (click)="openCustomHeight()">Custom Height (50vh)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Behavior Configurations ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Behaviors & Configurations</h2>
+        <p>
+          Customize the backdrop, prevent closing on ESC/clicks, or change animation durations.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button variant="outlined" (click)="openConfig({ disableClose: true })">Disable Close</button>
+            <button kin-button variant="outlined" (click)="openConfig({ hasBackdrop: false })">No Backdrop</button>
+            <button kin-button variant="outlined" (click)="openConfig({ enterAnimationDuration: 2000, exitAnimationDuration: 4000 })">Slow Animations (1s)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Custom Classes ────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom Styling</h2>
+        <p>
+          Use <code>panelClass</code> and <code>backdropClass</code> to style the bottomsheet and its backdrop via standard CSS classes.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button color="primary" (click)="openConfig({ panelClass: 'my-custom-bottomsheet', backdropClass: 'my-custom-backdrop' })">Open Custom BottomSheet</button>
+          </div>
+        </div>
+      </section>
+
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/bottomsheet"
+        importComponent="KinBottomSheet, KinBottomSheetRef, KIN_BOTTOMSHEET_DATA"
+      >
+      </doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+
+        <h3 class="doc-api-heading">KinBottomSheetConfig</h3>
+        <doc-api-table [properties]="api"></doc-api-table>
+
+        <h3 class="doc-api-heading">KinBottomSheetRef</h3>
+        <ul class="doc-api-list">
+          <li><code>close(result?: any)</code>: Closes the bottom sheet with an optional result.</li>
+          <li><code>afterClosed(): Observable&lt;any&gt;</code>: Emits the result when closed.</li>
+        </ul>
+
+        <h3 class="doc-api-heading">Directives</h3>
+        <ul class="doc-api-list">
+          <li><code>kin-bottomsheet-header</code> / <code>[kinBottomSheetTitle]</code>: Header wrapper. Supports <code>[showCloseIcon]="true"</code>.</li>
+          <li><code>kin-bottomsheet-drag-handle</code>: A purely visual drag indicator (pill) commonly placed inside the header.</li>
+          <li><code>kin-bottomsheet-content</code> / <code>[kinBottomSheetContent]</code>: Content wrapper with auto-scrolling.</li>
+          <li><code>kin-bottomsheet-actions</code> / <code>[kinBottomSheetActions]</code>: Action buttons wrapper.</li>
+          <li><code>[kinBottomSheetClose]="result"</code>: Automatically closes the bottom sheet on click with the provided result.</li>
+        </ul>
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Bottom Sheet CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

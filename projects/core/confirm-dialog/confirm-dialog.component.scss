@@ -1,0 +1,13 @@
+.kin-confirm-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.kin-confirm-icon {
+  font-size: 28px;
+}
+.kin-confirm-message {
+  margin: 0;
+  color: var(--kin-color-on-surface-variant);
+  line-height: 1.5;
+}

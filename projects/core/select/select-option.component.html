@@ -1,0 +1,10 @@
+<div class="kin-select-option__container">
+  @if (isMulti()) {
+    <span class="kin-select-option__control" aria-hidden="true">
+      @if (isSelected()) {
+        <kin-icon size="sm">check</kin-icon>
+      }
+    </span>
+  }
+  <div class="kin-select-option__content"><ng-content /></div>
+</div>

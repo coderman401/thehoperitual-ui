@@ -1,0 +1,63 @@
+@use '../tokens/mixins' as m;
+
+// ── Wrapper ───────────────────────────────────────────────────────────────────
+.kin-input {
+  display: flex;
+  flex-direction: column;
+
+  // ── Native input ──────────────────────────────────────────────────────────
+  &__native {
+    @include m.input-native-base;
+    flex: 1;
+    min-width: 0;
+
+    // Remove browser autofill yellow background
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 100px var(--kin-color-surface) inset;
+      -webkit-text-fill-color: var(--kin-color-on-surface);
+      border-radius: var(--radius-xs);
+    }
+
+    // Remove spinners from number inputs
+    &[type='number']::-webkit-inner-spin-button,
+    &[type='number']::-webkit-outer-spin-button {
+      appearance: none;
+    }
+  }
+
+
+
+  // ── Error state ─────────────────────────────────────────────────────────────
+  &--error &__native,
+  &.ng-invalid.ng-touched &__native,
+  &.ng-invalid.ng-dirty &__native {
+    @include m.input-error-state;
+  }
+
+  // ── Disabled host ───────────────────────────────────────────────────────────
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  // ── Size: sm ────────────────────────────────────────────────────────────────
+  &--sm &__native {
+    @include m.input-size('sm');
+  }
+
+  // ── Size: md ────────────────────────────────────────────────────────────────
+  &--md &__native {
+    @include m.input-size('md');
+  }
+
+  // ── Size: lg ────────────────────────────────────────────────────────────────
+  &--lg &__native {
+    @include m.input-size('lg');
+  }
+}
+
+// ── Inside input-group: strip own border (group provides the container) ──────
+.kin-form-field .kin-input__native {
+  @include m.input-form-field-strip;
+}

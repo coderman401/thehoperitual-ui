@@ -1,0 +1,30 @@
+<svg
+  class="spinner__svg"
+  [attr.width]="svgSize()"
+  [attr.height]="svgSize()"
+  [attr.viewBox]="'0 0 ' + svgSize() + ' ' + svgSize()"
+  fill="none"
+  aria-hidden="true"
+>
+  <!-- Track ring -->
+  <circle
+    class="spinner__track"
+    [attr.cx]="svgSize() / 2"
+    [attr.cy]="svgSize() / 2"
+    [attr.r]="radius()"
+    [attr.stroke-width]="strokeWidth()"
+  />
+  <!-- Fill ring -->
+  <circle
+    class="spinner__arc"
+    [attr.cx]="svgSize() / 2"
+    [attr.cy]="svgSize() / 2"
+    [attr.r]="radius()"
+    [attr.stroke-width]="strokeWidth()"
+    [attr.stroke-dasharray]="circumference()"
+    [attr.stroke-dashoffset]="indeterminate() ? circumference() * 0.75 : dashOffset()"
+  />
+</svg>
+@if (showLabel()) {
+  <span class="spinner__label">{{ label() || 'Loading…' }}</span>
+}

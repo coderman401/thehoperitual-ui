@@ -1,0 +1,44 @@
+@use '../tokens/mixins' as m;
+
+// Shared overlay structure
+@include m.overlay-backdrop('dialog');
+@include m.overlay-panel('dialog');
+@include m.overlay-container('dialog');
+
+// Dialog-specific: outlet styling (border-radius + animation)
+.kin-dialog-container .kin-dialog-outlet {
+  border-radius: var(--kin-dialog-border-radius);
+
+  // Animation
+  opacity: 0;
+  transform: scale(0.94) translateY(var(--space-2));
+  transition-duration: var(--enter-duration, var(--kin-dialog-enter-duration, 200ms));
+  transition-property: opacity, transform;
+  transition-timing-function: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.kin-dialog--open .kin-dialog-outlet {
+  opacity: 1;
+  transform: none;
+}
+
+.kin-dialog--closing .kin-dialog-outlet {
+  opacity: 0;
+  transform: scale(0.94) translateY(var(--space-2));
+  transition-duration: var(--exit-duration, var(--duration-base, 200ms));
+}
+
+@include m.overlay-reduced-motion('dialog');
+@include m.overlay-sizing('dialog');
+@include m.overlay-sub-components('dialog');
+
+// Dialog-specific: actions border-radius
+.kin-dialog-actions {
+  border-bottom-left-radius: var(--kin-dialog-border-radius);
+  border-bottom-right-radius: var(--kin-dialog-border-radius);
+}
+
+.kin-dialog--fullscreen .kin-dialog-actions {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}

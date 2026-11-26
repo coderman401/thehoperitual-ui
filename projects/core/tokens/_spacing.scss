@@ -1,4 +1,5 @@
 @use 'sass:meta';
+@use 'mixins' as m;
 
 .content-divider {
   margin-top: var(--space-4) !important;
@@ -36,7 +37,7 @@ $sides: (
 
 // 2. Loop through sides and then values
 @each $prefix, $property in $sides {
-  @for $i from 0 through 10 {
+  @for $i from 0 through 12 {
     // Margin Utility
     .m#{$prefix}-#{$i} {
       @if $i == 0 {
@@ -159,27 +160,8 @@ $sides: (
   }
 }
 
-.line-clamp-2 {
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  box-orient: vertical;
-  display: -webkit-box;
-  overflow: hidden;
-}
-.line-clamp-1 {
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
-  -webkit-box-orient: vertical;
-  box-orient: vertical;
-  display: -webkit-box;
-  overflow: hidden;
-}
-.line-clamp-3 {
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  box-orient: vertical;
-  display: -webkit-box;
-  overflow: hidden;
+@each $n in (1, 2, 3) {
+  .line-clamp-#{$n} {
+    @include m.line-clamp($n);
+  }
 }

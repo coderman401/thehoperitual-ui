@@ -1,0 +1,22 @@
+// ── Component tokens ────────────────────────────────────────────────────────
+.kin-skeleton {
+  --kin-skeleton-base:     var(--kin-color-surface-active);
+  --kin-skeleton-radius:   var(--radius-base);
+  --kin-skeleton-duration: 1.5s;
+
+  display: block;
+  border-radius: var(--kin-skeleton-radius);
+  background-color: var(--kin-skeleton-base);
+  // A flat pulse: the system has no gradients, so loading is signalled by opacity alone.
+  animation: kin-skeleton-pulse var(--kin-skeleton-duration) var(--ease-in-out) infinite;
+
+  &--circle {
+    border-radius: var(--radius-full);
+  }
+}
+
+@keyframes kin-skeleton-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}

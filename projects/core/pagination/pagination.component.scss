@@ -1,0 +1,74 @@
+@use '../tokens/mixins' as m;
+
+.kin-pagination {
+  display: block;
+}
+
+.kin-pagination-nav {
+  display: block;
+}
+
+.kin-pagination-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kin-pagination-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kin-pagination-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kin-pagination-item-size);
+  height: var(--kin-pagination-item-size);
+  box-sizing: border-box;
+  padding: 0 var(--kin-pagination-item-padding);
+  border: var(--kin-border-width) solid transparent;
+  border-bottom-width: var(--kin-edge);
+  border-radius: var(--kin-pagination-item-border-radius);
+  background: transparent;
+  color: var(--kin-pagination-item-color);
+  font-family: inherit;
+  font-size: var(--kin-pagination-font-size);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-base);
+  font-weight: var(--kin-pagination-font-weight);
+  cursor: pointer;
+  @include m.transition(background-color, border-color, color);
+
+  &:hover:not(:disabled) {
+    background-color: var(--kin-pagination-item-bg-hover);
+    border-color: var(--kin-color-outline-variant);
+    color: var(--kin-pagination-item-color-hover);
+  }
+
+  @include m.focus-ring(var(--kin-pagination-focus-ring-color), var(--kin-pagination-item-border-radius));
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.kin-pagination-active,
+  &.kin-pagination-active:hover:not(:disabled) {
+    background-color: var(--kin-pagination-item-bg-active);
+    border-color: var(--kin-pagination-item-bg-active);
+    border-bottom-color: var(--kin-color-primary-edge);
+    color: var(--kin-pagination-item-color-active);
+    @include m.focus-ring(var(--kin-pagination-focus-ring-color), var(--kin-pagination-item-border-radius));
+  }
+}
+
+.kin-pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kin-pagination-item-size);
+  height: var(--kin-pagination-item-size);
+  color: var(--kin-pagination-item-color);
+  font-size: var(--kin-pagination-font-size);
+  letter-spacing: var(--space-0);
+}

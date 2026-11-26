@@ -1,20 +1,50 @@
 <article class="doc-page-article">
   <header class="doc-page-header">
-    <h1 class="doc-page-title">{{ title() }}</h1>
+    <h1 class="doc-page-title">{{ pageTitle() }}</h1>
     @if (description()) {
       <p class="doc-page-description">{{ description() }}</p>
     }
+    @if (usage()) {
+      <p class="doc-page-usage">{{ usage() }}</p>
+    }
   </header>
-  <div class="doc-page-content">
-    <section class="doc-import-section">
-      <h2 class="doc-section-title">Import</h2>
-      @if (importPath()) {
-        <div class="doc-page-import">
-          @let code = 'import { ' + importComponent() + ' } from ' + importPath();
-          <doc-code-block [code]="code" ></doc-code-block>
-        </div>
-      }
-    </section>
-    <ng-content></ng-content>
+  <div class="doc-page-body">
+    <div #content class="doc-page-content">
+      <ng-content></ng-content>
+    </div>
+    @if (entries().length > 1) {
+      <nav class="doc-toc" aria-label="On this page">
+        <p class="doc-toc-title">On this page</p>
+        <ul class="doc-toc-list">
+          @for (entry of entries(); track entry.id) {
+            <li>
+              <a
+                class="doc-toc-link"
+                [attr.href]="'#' + entry.id"
+                [attr.aria-current]="entry.id === activeId() ? 'location' : null"
+                (click)="jumpTo($event, entry.id)"
+                >{{ entry.text }}</a
+              >
+            </li>
+          }
+        </ul>
+      </nav>
+    }
   </div>
+  @if (previous || next) {
+    <nav class="doc-pager" aria-label="Previous and next page">
+      @if (previous; as page) {
+        <a class="doc-pager-link doc-pager-previous" [routerLink]="page.route">
+          <span class="doc-pager-direction">Previous</span>
+          <span class="doc-pager-title">{{ page.label }}</span>
+        </a>
+      }
+      @if (next; as page) {
+        <a class="doc-pager-link doc-pager-next" [routerLink]="page.route">
+          <span class="doc-pager-direction">Next</span>
+          <span class="doc-pager-title">{{ page.label }}</span>
+        </a>
+      }
+    </nav>
+  }
 </article>

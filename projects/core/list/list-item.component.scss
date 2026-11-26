@@ -1,0 +1,104 @@
+@use '../tokens/mixins' as m;
+
+.kin-list-item {
+  display: block;
+  text-decoration: none;
+  background: var(--kin-list-item-background);
+  color: var(--kin-list-item-color);
+  min-height: var(--kin-list-item-min-height);
+  position: relative;
+  outline: none;
+  @include m.transition(background-color);
+
+  // Focus ring
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: var(--space-0);
+    border-radius: var(--kin-list-border-radius);
+    outline: 3px solid var(--kin-color-primary-ring);
+    pointer-events: none;
+  }
+
+  // Interactive states
+  &--interactive {
+    cursor: pointer;
+
+    &:hover {
+      background: var(--kin-list-item-background-hover);
+    }
+  }
+
+  &--selected {
+    background: var(--kin-list-item-background-selected);
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  // Dividers via sibling selector
+  :host-context(.kin-list--dividers) + & {
+    border-top: var(--kin-border-width) solid var(--kin-list-item-divider-color);
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    padding: var(--space-2) var(--space-4);
+    min-height: inherit;
+    gap: var(--space-4);
+  }
+
+  &__control {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    // Remove pointer events so the whole item catches the click
+    pointer-events: none;
+  }
+
+  &__start {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  &__end {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  &__line1 {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    @include m.truncate;
+  }
+
+  &__line2, &__line3 {
+    font-size: var(--font-size-sm);
+    color: var(--kin-list-item-color-secondary);
+    @include m.truncate;
+    margin-top: var(--space-0);
+  }
+
+  // Line modifiers
+  &--lines-2 {
+    min-height: 4rem;
+  }
+  &--lines-3 {
+    min-height: 5.5rem;
+  }
+}

@@ -1,0 +1,83 @@
+@use '../tokens/shared' as s;
+
+// ── Component tokens ────────────────────────────────────────────────────────
+.kin-spinner {
+  --kin-spinner-color:    var(--kin-color-primary-border);
+  --kin-spinner-track:    var(--kin-color-outline-variant);
+  --kin-spinner-duration: 1.2s;
+}
+
+// ── Color variants ─────────────────────────────────────────────────────────
+@each $color in s.$semantic-colors {
+  .kin-spinner--#{$color} {
+    --kin-spinner-color: var(--kin-color-#{$color}-border);
+  }
+}
+.kin-spinner--neutral {
+  --kin-spinner-color: var(--kin-color-on-surface-variant);
+}
+
+// ── Structure ──────────────────────────────────────────────────────────────
+.kin-spinner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+
+  .spinner__svg {
+    display: block;
+    overflow: visible;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+
+  .spinner__track {
+    stroke: var(--kin-spinner-track);
+    fill: none;
+  }
+
+  .spinner__arc {
+    stroke: var(--kin-spinner-color);
+    fill: none;
+    stroke-linecap: round;
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: stroke-dashoffset var(--duration-slow) var(--ease-out);
+  }
+
+  .spinner__label {
+    font-size: var(--font-size-sm);
+    color: var(--kin-color-on-surface-variant);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-base);
+  }
+
+  // ── Indeterminate animation ───────────────────────────────────────────────
+  &--indeterminate .spinner__svg {
+    animation: kin-spinner-rotate var(--kin-spinner-duration) linear infinite;
+  }
+
+  &--indeterminate .spinner__arc {
+    // stroke-dasharray is set inline by the component to the full circumference.
+    // Animate dashoffset from 90% to 20% of dasharray for the growing/shrinking arc look.
+    animation: kin-spinner-dash calc(var(--kin-spinner-duration) * 1.75) ease-in-out infinite;
+    transform-origin: center;
+    transition: none;
+  }
+}
+
+// ── Keyframes ──────────────────────────────────────────────────────────────
+@keyframes kin-spinner-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// The arc element gets stroke-dasharray set inline by the component.
+// This keyframe morphs its visible portion between ~10% and ~80% of the circumference.
+// Works regardless of radius because percentages are relative to the dasharray.
+@keyframes kin-spinner-dash {
+  0%   { stroke-dashoffset: 90%;  }
+  50%  { stroke-dashoffset: 10%; }
+  100% { stroke-dashoffset: 90%; }
+}
+

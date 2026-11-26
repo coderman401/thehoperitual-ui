@@ -1,0 +1,33 @@
+<ng-content />
+
+<div class="status" role="status">
+  @if (loading()) {
+    @if (loader(); as customLoader) {
+      <div aria-hidden="true" class="custom-loader">
+        <ng-container [ngTemplateOutlet]="customLoader" />
+      </div>
+      <span class="sr-only">{{ loadingLabel() }}</span>
+    } @else {
+      <span class="spinner" aria-hidden="true"><kin-spinner size="xs" /></span>
+      <span>{{ loadingLabel() }}</span>
+    }
+  } @else if (!hasMore()) {
+    <span [class.sr-only]="buttonFocused()">{{ endLabel() }}</span>
+  }
+</div>
+
+@if (hasMore() || buttonFocused()) {
+  <div class="footer">
+    <button
+      type="button"
+      [attr.aria-disabled]="canLoad() ? null : 'true'"
+      (focus)="buttonFocused.set(true)"
+      (blur)="buttonFocused.set(false)"
+      (click)="requestMore()"
+    >
+      {{ hasMore() ? loadMoreLabel() : endLabel() }}
+    </button>
+  </div>
+}
+
+<div #sentinel class="sentinel" aria-hidden="true"></div>

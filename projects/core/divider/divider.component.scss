@@ -1,0 +1,96 @@
+// ── Component tokens ────────────────────────────────────────────────────────
+.kin-divider {
+  // Colour, thickness and label tokens are global (see tokens/_variables.scss).
+  --kin-divider-style: solid;
+
+  // ── Host ─────────────────────────────────────────────────────────────────
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  // ── Lines ─────────────────────────────────────────────────────────────────
+  .kin-divider__line {
+    flex: 1;
+    border: none;
+    border-top: var(--kin-divider-thickness) var(--kin-divider-style) var(--kin-divider-color);
+    min-width: 0;
+  }
+
+  // ── Label ────────────────────────────────────────────────────────────────
+  .kin-divider__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-inline: var(--kin-divider-label-gap);
+    color: var(--kin-divider-label-color);
+    font-size: var(--kin-divider-label-font-size);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-base);
+    white-space: nowrap;
+    flex-shrink: 0;
+
+    // Empty label collapses — lines appear as one seamless line
+    &:empty {
+      padding: 0;
+    }
+  }
+
+  // ── Type modifiers ────────────────────────────────────────────────────────
+  &--dashed { --kin-divider-style: dashed; }
+  &--dotted { --kin-divider-style: dotted; }
+
+  // ── Alignment modifiers ───────────────────────────────────────────────────
+  &--align-start {
+    .kin-divider__line:first-child {
+      flex: 0 0 var(--space-7);
+    }
+  }
+
+  &--align-end {
+    .kin-divider__line:last-child {
+      flex: 0 0 var(--space-7);
+    }
+  }
+
+  // ── Vertical ─────────────────────────────────────────────────────────────
+  &--vertical {
+    flex-direction: column;
+    align-self: stretch;
+    width: fit-content;
+    min-height: 0;
+
+    .kin-divider__line {
+      border-top: none;
+      border-left: var(--kin-divider-thickness) var(--kin-divider-style) var(--kin-divider-color);
+      flex: 1;
+      width: 0;
+      min-height: var(--space-4);
+    }
+
+    .kin-divider__label {
+      padding-block: var(--kin-divider-label-gap);
+      padding-inline: 0;
+      flex-direction: column;
+      writing-mode: vertical-lr;
+      text-orientation: mixed;
+
+      &:empty {
+        padding: 0;
+      }
+    }
+
+    &.kin-divider--align-start {
+      .kin-divider__line:first-child {
+        flex: 0 0 var(--space-7);
+        min-height: var(--space-7);
+      }
+    }
+
+    &.kin-divider--align-end {
+      .kin-divider__line:last-child {
+        flex: 0 0 var(--space-7);
+        min-height: var(--space-7);
+      }
+    }
+  }
+}

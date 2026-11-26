@@ -1,8 +1,10 @@
 <!-- Checkmark shown when selected + selectable -->
 @if (selectable() && selected()) {
   <span class="chip-check" aria-hidden="true">
-    <span class="material-symbols-rounded"> {{ checkIcon() }} </span>
+    <kin-icon> {{ checkIcon() }} </kin-icon>
   </span>
+} @else {
+  <ng-content select="[chip-icon-left]" />
 }
 
 <span class="chip-label"><ng-content /></span>
@@ -10,6 +12,6 @@
 <!-- Remove button -->
 @if (removable()) {
   <button class="chip-remove" type="button" aria-label="Remove" (click)="onRemove($event)">
-    <span class="material-symbols-rounded"> {{ removeIcon() }} </span>
+    <kin-icon> {{ removeIcon() }} </kin-icon>
   </button>
 }

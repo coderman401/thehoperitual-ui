@@ -1,42 +1,42 @@
 .doc-api-table {
   display: block;
-  margin: var(--kin-space-2) 0;
+  margin: var(--space-2) 0;
 }
 
 .api-table-title {
-  margin: 0 0 var(--kin-space-3, 12px) 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--kin-color-on-surface, #1e293b);
+  margin: 0 0 var(--space-3) 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--kin-color-on-surface);
 }
 
 .api-table-wrapper {
-  border-radius: var(--kin-radius-md, 8px);
-  border: 1px solid var(--kin-color-outline-variant, #e2e8f0);
+  border-radius: var(--radius-base);
+  border: var(--kin-hairline) solid var(--kin-color-outline-variant);
   overflow-x: auto;
 }
 
 .api-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8125rem;
+  font-size: var(--font-size-xs);
 
   th,
   td {
-    padding: var(--kin-space-3, 12px) var(--kin-space-4, 16px);
+    padding: var(--space-3) var(--space-4);
     text-align: left;
-    border-bottom: 1px solid var(--kin-color-outline-variant, #e2e8f0);
+    border-bottom: var(--kin-hairline) solid var(--kin-color-outline-variant);
   }
 
   th {
-    font-weight: 600;
-    color: var(--kin-color-on-surface-variant, #64748b);
-    background: color-mix(in srgb, var(--kin-color-surface-hover, #f1f5f9) 60%, transparent);
+    font-weight: var(--font-weight-bold);
+    color: var(--kin-color-on-surface-variant);
+    background: var(--kin-color-surface-muted);
     white-space: nowrap;
   }
 
   td {
-    color: var(--kin-color-on-surface, #1e293b);
+    color: var(--kin-color-on-surface);
   }
 
   tbody tr:last-child td {
@@ -44,16 +44,17 @@
   }
 
   tbody tr:hover {
-    background: color-mix(in srgb, var(--kin-color-on-surface) 2%, transparent);
+    background: var(--kin-color-surface-hover);
   }
 
   code {
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: color-mix(in srgb, var(--kin-color-primary, #6366f1) 8%, transparent);
-    color: var(--kin-color-primary, #6366f1);
-    font-family: 'SF Mono', 'Fira Code', monospace;
-    font-size: 0.75rem;
+    padding: var(--space-0) var(--space-2);
+    border-radius: var(--radius-inner);
+    background: var(--kin-color-primary-subtle);
+    color: var(--kin-color-primary-contrast);
+    font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    font-size: var(--font-size-xs);
+    letter-spacing: 0;
     white-space: pre-wrap;
   }
 }

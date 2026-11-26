@@ -1,0 +1,180 @@
+<doc-page
+  title="Badge"
+  description="Small non-interactive labels for status, counts, and categories. Includes a directive for auto-positioned notification badges."
+  usage="Use a badge for a short status or count attached to something else. For a choice people can select, use Chip."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <!-- ── Colors & Shapes ───────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors & Shapes</h2>
+        <p>
+          Six semantic colors with two shape modes:
+          <strong>rectangular</strong> (<code>[rounded]="false"</code>) and
+          <strong>pill</strong> (default).
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <span class="doc-example-label">Rectangular</span>
+            <kin-badge [rounded]="false" color="neutral" text="Neutral"></kin-badge>
+            <kin-badge [rounded]="false" color="primary" text="Primary"></kin-badge>
+            <kin-badge [rounded]="false" color="secondary" text="Secondary"></kin-badge>
+            <kin-badge [rounded]="false" color="success" text="Success"></kin-badge>
+            <kin-badge [rounded]="false" color="warning" text="Warning"></kin-badge>
+            <kin-badge [rounded]="false" color="danger" text="Danger"></kin-badge>
+          </div>
+          <div
+            class="doc-example-row doc-wrap doc-items-center doc-mt-3"
+           
+          >
+            <span class="doc-example-label">Pill</span>
+            <kin-badge color="neutral" text="Neutral"></kin-badge>
+            <kin-badge color="primary" text="Primary"></kin-badge>
+            <kin-badge color="secondary" text="Secondary"></kin-badge>
+            <kin-badge color="success" text="Success"></kin-badge>
+            <kin-badge color="warning" text="Warning"></kin-badge>
+            <kin-badge color="danger" text="Danger"></kin-badge>
+          </div>
+        </div>
+        <doc-code-block [code]="colorsCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Sizes ─────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <p>
+          Four sizes: <code>sm</code>, <code>md</code> (default), <code>lg</code>, <code>xl</code>.
+          Use <code>sm</code> for compact notification counts and larger sizes for status labels.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row doc-items-center doc-wrap">
+            <kin-badge [notification]="true" color="danger" size="sm" text="2"></kin-badge>
+            <kin-badge [notification]="true" color="primary" size="md" text="4"></kin-badge>
+            <kin-badge [notification]="true" color="success" size="lg" text="10"></kin-badge>
+            <kin-badge [notification]="true" color="secondary" size="xl" text="99+"></kin-badge>
+          </div>
+          <div class="doc-example-row doc-items-center doc-wrap">
+            <kin-badge color="danger" size="sm" text="small"></kin-badge>
+            <kin-badge color="primary" size="md" text="medium"></kin-badge>
+            <kin-badge color="success" size="lg" text="large"></kin-badge>
+            <kin-badge color="secondary" size="xl" text="extra large"></kin-badge>
+          </div>
+          <div class="doc-example-row doc-items-center doc-wrap">
+            <kin-badge [rounded]="false" color="danger" size="sm" text="small"></kin-badge>
+            <kin-badge [rounded]="false" color="primary" size="md" text="medium"></kin-badge>
+            <kin-badge [rounded]="false" color="success" size="lg" text="large"></kin-badge>
+            <kin-badge [rounded]="false" color="secondary" size="xl" text="extra large"></kin-badge>
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Directive ─────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">BadgeDirective</h2>
+        <p>
+          Instead of manually wiring up <code>position: relative / absolute</code>, use
+          <code>kinBadge</code> on any element. The directive automatically:
+        </p>
+        <ul>
+          <li>Sets <code>notification: true</code>.</li>
+          <li>
+            Sets <code>position: relative</code> and <code>display: inline-flex</code> on the host.
+          </li>
+          <li>Dynamically creates a <code>BadgeComponent</code> and appends it inside the host.</li>
+          <li>
+            Positions it at the chosen corner using a CSS <code>transform</code> — so it always
+            straddles the edge cleanly regardless of badge size.
+          </li>
+          <li>Reacts to all input changes via Angular signals.</li>
+        </ul>
+
+        <div class="doc-example doc-mt-6">
+          <div class="doc-example-row doc-items-center doc-gap-8 doc-wrap">
+            <!-- Notification icon top-right -->
+            <span
+              kinBadge
+              text="3"
+              color="danger"
+              size="sm">
+              <kin-icon class="doc-icon-28 doc-text-strong">notifications</kin-icon>
+            </span>
+
+            <!-- Mail icon top-left -->
+            <span
+              kinBadge
+              text="7"
+              color="primary"
+              size="sm"
+              position="top-left">
+              <kin-icon class="doc-icon-28 doc-text-strong">mail</kin-icon>
+            </span>
+
+            <!-- Cart with bottom-right -->
+            <span
+              kinBadge
+              [rounded]="false"
+              text="1"
+              color="success"
+              size="sm"
+              position="bottom-right">
+              <kin-icon class="doc-icon-28 doc-text-strong">shopping_cart</kin-icon>
+            </span>
+
+            <!-- Avatar with bottom-left -->
+            <span
+              kinBadge
+              text="15"
+              color="success"
+              size="sm"
+              position="bottom-right">
+              <kin-icon class="doc-icon-40 doc-text-muted">account_circle</kin-icon>
+            </span>
+          </div>
+        </div>
+        <doc-code-block [code]="directiveCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Accessibility ─────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>Applies <code>role="status"</code> to the badge host.</li>
+          <li>
+            Acts as an <code>aria-live="polite"</code> region, ensuring that screen readers gently
+            announce changes in badge text.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/badge"
+        importComponent="BadgeComponent, BadgeDirective"
+      ></doc-import-block>
+      <!-- ── Component API ──────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <doc-api-table label="BadgeComponent Inputs" [properties]="componentInputs"></doc-api-table>
+        <doc-api-table label="BadgeDirective Inputs" [properties]="directiveInputs"></doc-api-table>
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize the badge by setting CSS custom properties on a host element or a class.
+          Color variants override <code>--kin-badge-background</code> and <code>--kin-badge-color</code>
+          internally — you can further override these per-instance.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Badge CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

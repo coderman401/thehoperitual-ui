@@ -1,0 +1,24 @@
+@if (blocked()) {
+  <div
+    class="kin-block-ui__backdrop"
+    role="status"
+    [attr.aria-label]="message() || 'Content is blocked'"
+  >
+    <div class="kin-block-ui__center">
+      <!-- Custom projected content via [kinBlockContent] marker -->
+      <ng-content select="[kinBlockContent]"></ng-content>
+
+      <!-- Default fallbacks -->
+      @if (!hasCustomContent()) {
+        @if (icon()) {
+          <kin-icon class="kin-block-ui__icon">
+            {{ icon() }}
+          </kin-icon>
+        }
+        @if (message()) {
+          <p class="kin-block-ui__message">{{ message() }}</p>
+        }
+      }
+    </div>
+  </div>
+}

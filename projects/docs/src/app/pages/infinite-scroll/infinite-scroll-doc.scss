@@ -1,0 +1,28 @@
+@use '../../../../../core/tokens/mixins' as mixins;
+
+.infinite-scroll-demo {
+  max-block-size: 16rem;
+  overflow: auto;
+  border: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  border-radius: var(--radius-base);
+
+  @include mixins.focus-ring;
+}
+
+.infinite-scroll-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: var(--space-3) var(--space-4);
+    border-block-end: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  }
+}
+
+.infinite-scroll-loader {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}

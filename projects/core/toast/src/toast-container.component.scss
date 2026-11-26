@@ -1,0 +1,298 @@
+/* ================================================================
+   KinToastContainer – Styles
+   Encapsulation is None (see component) so the rules below can style the
+   projected <kin-alert>. Every selector is prefixed kin-toast-*.
+   ================================================================ */
+
+.kin-toast-host {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-toast, 1040);
+}
+
+/* ── Region: one per screen position ───────────────────────── */
+
+.kin-toast-region {
+  --_gutter: var(--space-4);
+  position: fixed;
+  z-index: var(--kin-toast-z-index, var(--z-toast));
+  box-sizing: border-box;
+  width: min(var(--toast-width, var(--kin-toast-width)), calc(100vw - 2 * var(--_gutter)));
+  pointer-events: auto;
+
+  /* Inline-start / inline-end anchors */
+  &.kin-toast-region--top-left,
+  &.kin-toast-region--bottom-left {
+    left: var(--_gutter);
+  }
+  &.kin-toast-region--top-right,
+  &.kin-toast-region--bottom-right {
+    right: var(--_gutter);
+  }
+  &.kin-toast-region--top-center,
+  &.kin-toast-region--bottom-center {
+    left: 50%;
+    translate: -50% 0;
+  }
+  &.kin-toast-region--center {
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+
+  /* Block anchors */
+  &.kin-toast-region--top {
+    top: var(--_gutter);
+  }
+  &.kin-toast-region--bottom {
+    bottom: var(--_gutter);
+  }
+}
+
+/* Non-stacked ("expanded" mode): a plain column with a gap. The newest toast sits on the
+   screen edge it enters from: top for top positions, bottom for bottom positions. */
+.kin-toast-region:not(.kin-toast-region--stacked) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--kin-toast-stack-gap));
+
+  &.kin-toast-region--top,
+  &.kin-toast-region--center {
+    flex-direction: column-reverse;
+  }
+}
+
+/* The alert fills its wrapper and carries the floating edge. */
+.kin-toast-wrapper {
+  width: 100%;
+  border-radius: var(--kin-toast-border-radius);
+
+  .kin-alert__layout {
+    border-bottom-width: var(--kin-edge);
+    border-radius: var(--kin-toast-border-radius);
+    // Opaque base so stacked toasts never show through each other.
+    background-clip: padding-box;
+  }
+}
+
+/* ================================================================
+   ENTER / EXIT ANIMATIONS  (position-aware)
+   ================================================================ */
+
+/* -- Top: slide from above ----------------------------------- */
+.kin-toast-region--top .kin-toast-wrapper {
+  animation: toast-slide-down var(--duration-slow) var(--ease-out) both;
+}
+.kin-toast-region--top .kin-toast-wrapper--removing {
+  animation: toast-slide-up var(--duration-slow) var(--ease-out) both;
+}
+
+/* -- Bottom: slide from below -------------------------------- */
+.kin-toast-region--bottom .kin-toast-wrapper {
+  animation: toast-slide-up-enter var(--duration-slow) var(--ease-out) both;
+}
+.kin-toast-region--bottom .kin-toast-wrapper--removing {
+  animation: toast-slide-down-exit var(--duration-slow) var(--ease-out) both;
+}
+
+/* -- Center: fade and scale ---------------------------------- */
+.kin-toast-region--center .kin-toast-wrapper {
+  animation: toast-fade-in var(--duration-slow) var(--ease-out) both;
+}
+.kin-toast-region--center .kin-toast-wrapper--removing {
+  animation: toast-fade-out var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes toast-slide-down {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes toast-slide-up {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0.7;
+    translate: 0 -100%;
+  }
+}
+@keyframes toast-slide-up-enter {
+  from {
+    opacity: 0;
+    translate: 0 100%;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes toast-slide-down-exit {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0.7;
+    translate: 0 100%;
+  }
+}
+@keyframes toast-fade-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes toast-fade-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0.7;
+    scale: 0.9;
+  }
+}
+
+/* ================================================================
+   STACKED MODE
+   ================================================================
+   Uses CSS Grid to overlap all items in a single cell.
+
+   Convention:
+     --toast-index : 0 = oldest visible, increases toward newest
+     --toast-count : total visible items
+     --depth       : distance from front (newest). depth 0 = front.
+   ================================================================ */
+
+.kin-toast-region--stacked {
+  /* Switch from flex to grid so grid-area works */
+  display: grid;
+  gap: 0;
+}
+
+.kin-toast-region--stacked .kin-toast-wrapper {
+  /* All items share one grid cell → they overlap */
+  grid-row: 1;
+  grid-column: 1;
+
+  /* Smooth transitions for expand/collapse */
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    opacity var(--duration-slow) var(--ease-out);
+
+  /* Depth is provided via inline style [style.--depth] */
+
+  /* Scale decreases for items further back */
+  --scale: calc(1 - var(--depth) * 0.04);
+
+  /* Slight peek offset so cards show behind the front one */
+  --peek: calc(var(--depth) * 10px);
+
+  z-index: calc(100 - var(--depth)); /* Newest on top */
+  opacity: calc(1 - var(--depth) * 0.15);
+
+  /* Allow entrance keyframe animations to run concurrently with depth transforms */
+}
+
+/* Hidden items (beyond the visible limit) fade out and stop receiving clicks */
+.kin-toast-wrapper--hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* -- Collapsed: top → peek downward -------------------------- */
+.kin-toast-region--stacked.kin-toast-region--top .kin-toast-wrapper {
+  transform: translateY(var(--peek)) scale(var(--scale));
+  transform-origin: top center;
+}
+
+/* -- Collapsed: bottom → peek upward ------------------------- */
+.kin-toast-region--stacked.kin-toast-region--bottom .kin-toast-wrapper {
+  transform: translateY(calc(var(--peek) * -1)) scale(var(--scale));
+  transform-origin: bottom center;
+}
+
+/* -- Collapsed: center → peek downward ----------------------- */
+.kin-toast-region--stacked.kin-toast-region--center .kin-toast-wrapper {
+  transform: translateY(var(--peek)) scale(var(--scale));
+  transform-origin: center;
+}
+
+/* Only the front toast (last-child = newest) is interactive
+   when the stack is collapsed */
+.kin-toast-region--stacked:not(.kin-toast-region--expanded) .kin-toast-wrapper {
+  pointer-events: none;
+}
+.kin-toast-region--stacked:not(.kin-toast-region--expanded) .kin-toast-wrapper:last-child {
+  pointer-events: auto;
+}
+
+/* ── Expanded (hover / focus) ──────────────────────────────── */
+
+.kin-toast-region--stacked.kin-toast-region--expanded .kin-toast-wrapper {
+  --scale: 1;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Top-anchored expanded: newest at top (depth 0 → translateY 0),
+   older items slide DOWN */
+.kin-toast-region--stacked.kin-toast-region--expanded.kin-toast-region--top .kin-toast-wrapper {
+  --expand-offset: calc(var(--depth) * (100% + var(--stack-gap, 0.75rem)));
+  transform: translateY(var(--expand-offset)) scale(1);
+}
+
+/* Bottom-anchored expanded: newest at bottom, older items slide UP */
+.kin-toast-region--stacked.kin-toast-region--expanded.kin-toast-region--bottom .kin-toast-wrapper {
+  --expand-offset: calc(var(--depth) * (-100% - var(--stack-gap, 0.75rem)));
+  transform: translateY(var(--expand-offset)) scale(1);
+}
+
+/* Center expanded: slide down */
+.kin-toast-region--stacked.kin-toast-region--expanded.kin-toast-region--center .kin-toast-wrapper {
+  --expand-offset: calc(var(--depth) * (100% + var(--stack-gap, 0.75rem)));
+  transform: translateY(var(--expand-offset)) scale(1);
+}
+
+/* ── Exit animations run via keyframes in all modes ───────────────── */
+
+/* ── Solid Hit Area (prevents mouseleave when internal items animate) ── */
+/*
+   By attaching a single ::before pseudo-element to the expanded region,
+   we guarantee a perfectly stable rectangular hit area that covers the entire
+   height of the stack, regardless of internal animations or gaps!
+*/
+.kin-toast-region--stacked.kin-toast-region--expanded::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* 100% is the height of the region (1 toast). Multiply by visible toasts and add gaps. */
+  height: calc(
+    var(--visible-count, 1) * 100% + (var(--visible-count, 1) - 1) * var(--stack-gap, 0.75rem)
+  );
+  pointer-events: auto;
+  z-index: -1;
+}
+
+.kin-toast-region--stacked.kin-toast-region--expanded.kin-toast-region--top::before,
+.kin-toast-region--stacked.kin-toast-region--expanded.kin-toast-region--center::before {
+  top: 0;
+}
+
+.kin-toast-region--stacked.kin-toast-region--expanded.kin-toast-region--bottom::before {
+  bottom: 0;
+}

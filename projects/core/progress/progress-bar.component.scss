@@ -1,0 +1,131 @@
+@use 'sass:map';
+@use '../tokens/shared' as s;
+
+// ── Component tokens ────────────────────────────────────────────────────────
+.kin-progress-bar {
+  --kin-progress-track: var(--kin-color-surface-active);
+  --kin-progress-fill: var(--kin-color-primary-border);
+  --kin-progress-radius: var(--radius-base);
+  --kin-progress-height: var(--space-3);
+  --kin-progress-duration: 3s;
+}
+
+// ── Sizes ──────────────────────────────────────────────────────────────────
+.kin-progress-bar--xs {
+  --kin-progress-height: var(--space-1);
+}
+.kin-progress-bar--sm {
+  --kin-progress-height: var(--space-2);
+}
+.kin-progress-bar--md {
+  --kin-progress-height: var(--space-3);
+}
+.kin-progress-bar--lg {
+  --kin-progress-height: var(--space-4);
+}
+
+// ── Color variants ─────────────────────────────────────────────────────────
+@each $color in s.$semantic-colors {
+  .kin-progress-bar--#{$color} {
+    --kin-progress-fill: var(--kin-color-#{$color}-border);
+  }
+}
+
+// ── Structure ──────────────────────────────────────────────────────────────
+.kin-progress-bar {
+  display: block;
+  width: 100%;
+
+  .progress-bar__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-block-end: var(--space-1);
+    font-size: var(--font-size-sm);
+    color: var(--kin-color-on-surface-variant);
+  }
+
+  .progress-bar__label {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .progress-bar__value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-bar__track {
+    position: relative;
+    height: var(--kin-progress-height);
+    background: var(--kin-progress-track);
+    border-radius: var(--kin-progress-radius);
+    overflow: hidden;
+  }
+
+  .progress-bar__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    height: 100%;
+    background: var(--kin-progress-fill);
+    border-radius: var(--kin-progress-radius);
+    transition: width var(--duration-slow) var(--ease-out);
+
+    // Flat highlight bar across the top third of the fill (no gradient).
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: var(--space-2);
+      top: 20%;
+      height: 25%;
+      border-radius: var(--radius-full);
+      background: color-mix(in srgb, #fff 35%, transparent);
+    }
+  }
+
+  // ── Indeterminate slide ──────────────────────────────────────────────────
+  &--indeterminate .progress-bar__fill--slide {
+    width: 45%;
+    animation: kin-progress-slide 5.6s var(--ease-in-out) infinite;
+  }
+
+  // ── Striped — diagonal stripes that drift along the fill ───────────────────
+  &--striped .progress-bar__fill {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, #fff 28%, transparent) 0 0.5rem,
+      transparent 0.5rem 1rem
+    );
+    background-size: 1.4142rem 1.4142rem;
+    animation: kin-progress-stripes 0.8s linear infinite;
+  }
+
+  &--striped.kin-progress-bar--indeterminate .progress-bar__fill--slide {
+    animation:
+      kin-progress-slide 1.6s var(--ease-in-out) infinite,
+      kin-progress-stripes 0.8s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-bar__fill,
+    &--striped .progress-bar__fill,
+    &--striped.kin-progress-bar--indeterminate .progress-bar__fill--slide {
+      animation: none;
+    }
+  }
+}
+
+// ── Keyframes ──────────────────────────────────────────────────────────────
+@keyframes kin-progress-slide {
+  from {
+    inset-inline-start: -45%;
+  }
+  to {
+    inset-inline-start: 100%;
+  }
+}
+
+@keyframes kin-progress-stripes {
+  to {
+    background-position: 1.4142rem 0;
+  }
+}

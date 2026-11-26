@@ -1,0 +1,38 @@
+<label
+  class="kin-switch__label-wrap"
+  [for]="inputId()"
+  [class.kin-switch__label-wrap--disabled]="isDisabled()"
+  [class.kin-switch__label-wrap--before]="labelPosition() === 'before'"
+>
+  <input
+    class="kin-switch__native"
+    type="checkbox"
+    role="switch"
+    [id]="inputId()"
+    [name]="name()"
+    [checked]="checked()"
+    [disabled]="isDisabled()"
+    [required]="required()"
+    (change)="toggle()"
+    (blur)="markTouched()"
+  />
+
+  <span class="kin-switch__track" aria-hidden="true">
+    <span class="kin-switch__thumb">
+      @if (checked() && checkedIcon()) {
+        <kin-icon class="kin-switch__icon">{{ checkedIcon() }}</kin-icon>
+      }
+      @if (!checked() && uncheckedIcon()) {
+        <kin-icon class="kin-switch__icon">{{ uncheckedIcon() }}</kin-icon>
+      }
+    </span>
+  </span>
+
+  <span class="kin-switch__label-text">
+    @if (label()) {
+      {{ label() }}
+    } @else {
+      <ng-content></ng-content>
+    }
+  </span>
+</label>

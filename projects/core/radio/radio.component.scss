@@ -1,0 +1,124 @@
+@use 'sass:map';
+@use '../tokens/mixins' as m;
+@use '../tokens/shared' as s;
+
+$sizes: (
+  'sm': (
+    box: 16px,
+    label: var(--font-size-xs),
+  ),
+  'md': (
+    box: 20px,
+    label: var(--font-size-sm),
+  ),
+  'lg': (
+    box: 24px,
+    label: var(--font-size-md),
+  ),
+);
+
+.kin-radio {
+  display: inline-flex;
+
+  &__label-wrap {
+    @include m.control-label-wrap;
+    &--disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    &--before {
+      flex-direction: row-reverse;
+    }
+  }
+
+  &__native {
+    @include m.sr-only;
+
+    &:focus-visible ~ .kin-radio__box {
+      @include m.control-focus-ring(var(--kin-radio-focus-ring-color));
+    }
+  }
+
+  &__box {
+    @include m.flex-center;
+    flex-shrink: 0;
+    border: var(--kin-radio-border-width) solid var(--kin-radio-border-color);
+    border-radius: 50%;
+    background: var(--kin-radio-background);
+    @include m.transition(border-color, background-color);
+  }
+
+  &__inner {
+    border-radius: 50%;
+    width: 50%;
+    height: 50%;
+    transform: scale3d(0, 0, 0);
+    transition: transform var(--duration-base) var(--ease-pop);
+    background: var(--kin-radio-dot-color);
+  }
+
+  &__label-text {
+    color: var(--kin-radio-label-color);
+    line-height: var(--line-height-normal);
+    font-weight: var(--font-weight-medium);
+    @include m.transition(color);
+  }
+
+  // Sizes
+  @each $size, $map in $sizes {
+    &--#{$size} {
+      .kin-radio__box {
+        width: map.get($map, box);
+        height: map.get($map, box);
+      }
+      .kin-radio__label-text {
+        font-size: map.get($map, label);
+      }
+    }
+  }
+
+  // Hover state for box
+  &:not(.kin-radio--disabled) {
+    .kin-radio__label-wrap:hover .kin-radio__box {
+      border-color: var(--kin-radio-border-color-hover);
+    }
+  }
+
+  // Checked states
+  &--checked {
+    .kin-radio__box {
+      border-color: var(--kin-radio-border-color-checked);
+    }
+    .kin-radio__inner {
+      transform: scale3d(1, 1, 1);
+    }
+  }
+
+  // Color variants
+  @each $color in s.$semantic-colors {
+    &--#{$color} {
+      --kin-radio-border-color-hover:   var(--kin-color-#{$color}-border);
+      --kin-radio-border-color-checked: var(--kin-color-#{$color}-border);
+      --kin-radio-dot-color:            var(--kin-color-#{$color});
+      --kin-radio-focus-ring-color:     var(--kin-color-#{$color}-ring);
+
+      .kin-radio__native:focus-visible ~ .kin-radio__box {
+        @include m.control-focus-ring(var(--kin-radio-focus-ring-color));
+      }
+
+      &:not(.kin-radio--disabled) .kin-radio__label-wrap:hover .kin-radio__box {
+        border-color: var(--kin-radio-border-color-hover);
+      }
+
+      .kin-radio__inner {
+        background: var(--kin-radio-dot-color);
+      }
+
+      &.kin-radio--checked {
+        .kin-radio__box {
+          border-color: var(--kin-radio-border-color-checked);
+        }
+      }
+    }
+  }
+}

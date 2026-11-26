@@ -1,0 +1,16 @@
+.tracking-accordion {
+  --kin-card-background: var(--kin-color-surface-container-low);
+  --kin-card-background-hover: var(--kin-color-surface-container-high);
+}
+
+.tracking-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tracking-hint {
+  display: block;
+  color: var(--kin-color-on-surface-variant);
+  font-size: var(--font-size-xs);
+}

@@ -1,0 +1,123 @@
+<doc-page
+  title="Dialog"
+  description="A service-based dialog component for presenting custom content on top of the application."
+  usage="Use a dialog for a task that needs focused input on top of the page. For a quick yes or no, use Confirm Dialog."
+>
+  <kin-tabs>
+    <kin-tab-list [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <!-- ── Basic Usage ─────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          Inject the <code>KinDialog</code> service and call <code>open()</code>, passing the component you want to render. You can pass data via the <code>data</code> property in the config, and listen for the result via <code>afterClosed()</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button (click)="openBasic()">Open Basic Dialog</button>
+          </div>
+          @if (lastResult()) {
+            <p class="doc-mt-4 doc-text-sm"><strong>Result:</strong> {{ lastResult() }}</p>
+          }
+        </div>
+        <doc-code-block [code]="basicCode" language="typescript"></doc-code-block>
+      </section>
+
+      <!-- ── Sizes ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes & Widths</h2>
+        <p>
+          Pass the <code>size</code> configuration property for standard widths, or use <code>customWidth</code> for explicit sizing.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button variant="outlined" size="sm" (click)="openSize('sm')">Small</button>
+            <button kin-button variant="outlined" size="sm" (click)="openSize('md')">Medium</button>
+            <button kin-button variant="outlined" size="sm" (click)="openSize('lg')">Large</button>
+            <button kin-button variant="outlined" size="sm" (click)="openSize('fullscreen')">Fullscreen</button>
+            <button kin-button variant="outlined" size="sm" (click)="openCustomWidth()">Custom Width (900px)</button>
+            <button kin-button variant="outlined" size="sm" (click)="openCustomHeight()">Custom Height (400px)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Behavior Configurations ───────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Behaviors & Configurations</h2>
+        <p>
+          Customize the backdrop, prevent closing on ESC/clicks, change animation durations, or position the dialog on the screen.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button variant="outlined" (click)="openConfig({ disableClose: true })">Disable Close</button>
+            <button kin-button variant="outlined" (click)="openConfig({ hasBackdrop: false })">No Backdrop</button>
+            <button kin-button variant="outlined" (click)="openConfig({ enterAnimationDuration: 2000, exitAnimationDuration: 2000 })">Slow Animations (2s)</button>
+            <button kin-button variant="outlined" (click)="openConfig({ position: 'top-left' })">Top Left</button>
+            <button kin-button variant="outlined" (click)="openConfig({ position: 'top-right' })">Top Right</button>
+            <button kin-button variant="outlined" (click)="openConfig({ position: 'bottom' })">Bottom</button>
+            <button kin-button variant="outlined" (click)="openConfig({ position: 'bottom-left' })">Bottom Left</button>
+            <button kin-button variant="outlined" (click)="openConfig({ position: 'bottom-right' })">Bottom Right</button>
+          </div>
+        </div>
+        <doc-code-block [code]="configCode" language="typescript"></doc-code-block>
+      </section>
+
+      <!-- ── Custom Classes ────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom Styling</h2>
+        <p>
+          Use <code>panelClass</code> and <code>backdropClass</code> to style the dialog and its backdrop via standard CSS classes.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kin-button color="primary" (click)="openConfig({ panelClass: 'my-custom-dialog', backdropClass: 'my-custom-backdrop' })">Open Custom Dialog</button>
+          </div>
+        </div>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/dialog"
+        importComponent="KinDialog, KinDialogRef, KIN_DIALOG_DATA"
+      >
+      </doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+
+        <h3 class="doc-api-heading">KinDialogConfig</h3>
+        <doc-api-table [properties]="api"></doc-api-table>
+
+        <h3 class="doc-api-heading">KinDialogRef</h3>
+        <ul class="doc-api-list">
+          <li><code>close(result?: any)</code>: Closes the dialog with an optional result.</li>
+          <li><code>afterClosed(): Observable&lt;any&gt;</code>: Emits the result when closed.</li>
+        </ul>
+
+        <h3 class="doc-api-heading">Directives</h3>
+        <ul class="doc-api-list">
+          <li><code>kin-dialog-header</code> / <code>[kinDialogTitle]</code>: Header wrapper. Supports <code>[showCloseIcon]="true"</code>.</li>
+          <li><code>kin-dialog-content</code> / <code>[kinDialogContent]</code>: Content wrapper with auto-scrolling.</li>
+          <li><code>kin-dialog-actions</code> / <code>[kinDialogActions]</code>: Action buttons wrapper.</li>
+          <li><code>[kinDialogClose]="result"</code>: Automatically closes the dialog on click with the provided result.</li>
+        </ul>
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Dialog CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

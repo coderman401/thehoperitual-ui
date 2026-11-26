@@ -1,0 +1,22 @@
+.inventory-table {
+  --kin-table-header-background: var(--kin-color-primary-subtle);
+  --kin-table-cell-padding-inline: var(--space-3);
+  --kin-table-min-width: 30rem;
+}
+
+.stock-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-7);
+  margin: 0;
+
+  dt {
+    color: var(--kin-color-on-surface-variant);
+    font-size: var(--font-size-xs);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: var(--font-weight-bold);
+  }
+}

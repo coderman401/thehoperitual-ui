@@ -1,0 +1,155 @@
+<doc-page
+  title="Switch"
+  description="An accessible, animated toggle switch designed for boolean states."
+  usage="Use a switch for a setting that takes effect as soon as it is toggled. For a choice that is saved later with a form, use Checkbox."
+>
+
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-switch
+              [checked]="checked1()"
+              (checkedChange)="checked1.set($event)"
+              label="Enable Wi-Fi"
+            ></kin-switch>
+            <kin-switch [disabled]="true" label="Disabled"></kin-switch>
+            <kin-switch [disabled]="true" [checked]="true" label="Disabled"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-switch color="primary" [checked]="true" label="Primary"></kin-switch>
+            <kin-switch color="secondary" [checked]="true" label="Secondary"></kin-switch>
+            <kin-switch color="success" [checked]="true" label="Success"></kin-switch>
+            <kin-switch color="warning" [checked]="true" label="Warning"></kin-switch>
+            <kin-switch color="danger" [checked]="true" label="Danger"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="colorsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-switch size="sm" [checked]="true" label="Small"></kin-switch>
+            <kin-switch size="md" [checked]="true" label="Medium (default)"></kin-switch>
+            <kin-switch size="lg" [checked]="true" label="Large"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Shapes</h2>
+        <p>
+          By default, switches are fully rounded pills. Use <code>rectangular</code> for sharp
+          corners.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-switch [checked]="true" label="Pill (Default)"></kin-switch>
+            <kin-switch [rectangular]="true" [checked]="true" label="Rectangular"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="shapesCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom Icons</h2>
+        <p>
+          You can embed Material Symbols inside the thumb using <code>checkedIcon</code> and
+          <code>uncheckedIcon</code>.
+        </p>
+        <div class="doc-example">
+          <kin-switch
+            [checked]="checked3()"
+            (checkedChange)="checked3.set($event)"
+            checkedIcon="check"
+            uncheckedIcon="close"
+            label="Accept Terms"
+          ></kin-switch>
+        </div>
+        <doc-code-block [code]="iconsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Label Position</h2>
+        <div class="doc-example">
+          <div class="doc-example-row doc-gap-7">
+            <kin-switch labelPosition="after" [checked]="true" label="Label After"></kin-switch>
+            <kin-switch labelPosition="before" [checked]="true" label="Label Before"></kin-switch>
+          </div>
+        </div>
+        <doc-code-block [code]="labelPosCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Signal-driven Forms</h2>
+        <p>Fully supports <code>@angular/forms/signals</code> integration.</p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4">
+            <kin-switch [formField]="prefsForm.wifi" label="Wi-Fi"></kin-switch>
+            <kin-switch [formField]="prefsForm.bluetooth" label="Bluetooth"></kin-switch>
+            <kin-switch [formField]="prefsForm.airplane" label="Airplane Mode"></kin-switch>
+            <h3 class="doc-mt-4 doc-mb-0 doc-text-md doc-weight-bold">
+              You chose:
+            </h3>
+            <p class="doc-m-0 doc-mono">{{ prefsForm().value() | json }}</p>
+          </div>
+        </div>
+        <doc-code-block [code]="signalCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Employs a visually hidden native
+            <code>&lt;input type="checkbox" role="switch"&gt;</code> so keyboard navigation is
+            handled natively by the browser.
+          </li>
+          <li>
+            Focus is shown with a 3px solid <code>outline</code> in the colour's ring token, which is
+            at least 3:1 against the surface.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/switch"
+        importComponent="SwitchComponent"
+      ></doc-import-block>
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table [properties]="inputs"></doc-api-table>
+      </section>
+
+      <!-- ── Styling ────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Customize this component by overriding CSS custom properties on the host element or a wrapper class.
+          Each token falls back to the appropriate global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Switch CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

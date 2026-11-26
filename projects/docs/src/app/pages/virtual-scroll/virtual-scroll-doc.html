@@ -1,0 +1,121 @@
+<doc-page
+  title="Virtual Scroll"
+  description="Render large lists with Angular CDK Virtual Scroll. Only rows near the viewport are mounted as you scroll."
+  usage="Use it when you already have a large array and every row can use the same height."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic usage</h2>
+        <p>
+          Import the component and its row directive, then pass your array to
+          <code>*kinVirtualScrollItem</code>.
+        </p>
+
+        <div class="doc-example doc-example-col">
+          <div class="virtual-scroll-toolbar">
+            <p>
+              First visible row <strong>{{ firstVisibleIndex() + 1 }}</strong> of 10,000
+            </p>
+            <div class="doc-example-row">
+              <button kinButton type="button" (click)="recordsViewport.scrollToIndex(0)">
+                Back to top
+              </button>
+              <button kinButton type="button" (click)="recordsViewport.scrollToIndex(4999)">
+                Go to row 5,000
+              </button>
+            </div>
+          </div>
+          <kin-virtual-scroll
+            #recordsViewport
+            label="Records"
+            (scrolledIndexChange)="firstVisibleIndex.set($event)"
+          >
+            <div
+              class="virtual-scroll-record"
+              *kinVirtualScrollItem="let record of records; trackBy: trackRecord"
+            >
+              {{ record.name }}
+            </div>
+          </kin-virtual-scroll>
+        </div>
+
+        <doc-code-block [code]="setupCode" language="typescript"></doc-code-block>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Scroll to a row</h2>
+        <p>
+          Use <code>scrollToIndex()</code> to jump to a zero-based index. Use
+          <code>scrolledIndexChange</code> to show the first visible row and <code>trackBy</code>
+          to identify records by a stable ID.
+        </p>
+        <doc-code-block [code]="navigationCode" language="html"></doc-code-block>
+        <doc-code-block [code]="trackingCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Viewport and row sizes</h2>
+        <p>
+          The viewport is <code>20rem</code> tall and rows are <code>48px</code> by default. Set the
+          viewport’s <code>block-size</code> in CSS. If you change <code>itemSize</code>, match it
+          to the row’s outer height in pixels, including padding and borders. Keep vertical margins
+          at zero.
+        </p>
+        <div class="doc-example">
+          <kin-virtual-scroll class="compact-viewport" label="Compact records" [itemSize]="36">
+            <div
+              class="virtual-scroll-record compact-row"
+              *kinVirtualScrollItem="let record of records"
+            >
+              {{ record.name }}
+            </div>
+          </kin-virtual-scroll>
+        </div>
+        <doc-code-block [code]="compactCode" language="html"></doc-code-block>
+        <doc-code-block [code]="compactStyles" language="css"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Data and accessibility</h2>
+        <ul>
+          <li>
+            Pass a new array reference when inserting, removing, or reordering records. Use
+            <code>&#64;if</code> to show your empty state when the array has no records.
+          </li>
+          <li>
+            Give each viewport a descriptive label. Tab to it and use the browser’s scroll keys,
+            including Page Up and Page Down.
+          </li>
+          <li>
+            Keep persistent controls outside the viewport. Focusable controls inside rows need focus
+            handling when their views are recycled.
+          </li>
+          <li>
+            Browser Find can only match mounted rows. Provide search over your data when readers
+            need to find an arbitrary record.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@kinetic-ui/core/virtual-scroll"
+        [importComponent]="['VirtualScrollComponent', 'VirtualScrollItemDirective']"
+      ></doc-import-block>
+      <section class="doc-section">
+        <doc-api-table label="Viewport inputs" [properties]="viewportInputs"></doc-api-table>
+        <doc-api-table label="Row template" [properties]="rowTemplateApi"></doc-api-table>
+        <doc-api-table label="Viewport output" [properties]="viewportOutput"></doc-api-table>
+        <doc-api-table label="Viewport method" [properties]="viewportMethod"></doc-api-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>
