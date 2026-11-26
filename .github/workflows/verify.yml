@@ -28,5 +28,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: kinetic-ui-tarball
-          path: verified-pack/*.tgz
           if-no-files-found: error
