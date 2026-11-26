@@ -5,9 +5,10 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const prefix = await mkdtemp(join(tmpdir(), 'kinetic-ui-consumer-'));
-const [release] = JSON.parse(execFileSync('npm', [
+const data = JSON.parse(execFileSync('npm', [
   'pack', './dist/core', '--pack-destination', prefix, '--json',
 ], { encoding: 'utf8' }));
+const release = data['@kinetic-ui/core']
 
 try {
   const files = new Set(release.files.map(({ path }) => path));
