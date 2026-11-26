@@ -5,7 +5,7 @@ Compact elements that represent an input, attribute, or action. Used for tags, f
 ## Import
 
 ```typescript
-import { ChipComponent } from '@kinetic-ui/core/chip';
+import { ChipComponent } from '@thehoperitual/ui/chip';
 
 @Component({
   imports: [ChipComponent],

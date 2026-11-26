@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/schema",
-  "title": "Kinetic UI ng-add options",
+  "title": "Hope Ritual UI ng-add options",
   "type": "object",
-  "description": "Options for the Kinetic UI ng-add schematic.",
+  "description": "Options for the Hope Ritual UI ng-add schematic.",
   "properties": {
     "project": {
       "type": "string",
@@ -18,5 +18,5 @@
     }
   },
   "required": [],
-  "$id": "KineticUiNgAdd"
+  "$id": "HopeRitualUiNgAdd"
 }

@@ -8,14 +8,14 @@ import {
   KinBottomSheetHeaderComponent,
   KinBottomSheetContentComponent,
   KinBottomSheetDragHandleComponent,
-} from '@kinetic-ui/core/bottomsheet';
-import { ButtonComponent } from '@kinetic-ui/core/button';
+} from '@thehoperitual/ui/bottomsheet';
+import { ButtonComponent } from '@thehoperitual/ui/button';
 import {
   KinTabsComponent,
   KinTabListComponent,
   KinTabComponent,
   KinTabPanelComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
@@ -24,7 +24,7 @@ import {
   CssToken,
   DocCssTokenTableComponent,
 } from '../../shared/css-token-table/css-token-table.component';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'demo-bottomsheet-basic',
@@ -197,7 +197,7 @@ export class BottomSheetDocComponent {
   ];
 
   basicCode = `
-import { KinBottomSheet, KinBottomSheetRef, KIN_BOTTOMSHEET_DATA } from '@kinetic-ui/core/bottomsheet';
+import { KinBottomSheet, KinBottomSheetRef, KIN_BOTTOMSHEET_DATA } from '@thehoperitual/ui/bottomsheet';
 
 @Component({
   template: \`

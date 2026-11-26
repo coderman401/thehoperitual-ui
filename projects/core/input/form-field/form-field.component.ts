@@ -15,7 +15,7 @@ import { KinPrefix } from '../directives/prefix.directive';
 import { KinSuffix } from '../directives/suffix.directive';
 import { KinInputError } from '../directives/error.directive';
 import { KinInputHint } from '../directives/hint.directive';
-import { KIN_FORM_FIELD, FormFieldContext, KIN_FORM_FIELD_CONTROL, KinFormFieldControl } from '@kinetic-ui/core/core';
+import { KIN_FORM_FIELD, FormFieldContext, KIN_FORM_FIELD_CONTROL, KinFormFieldControl } from '@thehoperitual/ui/core';
 
 let nextId = 0;
 

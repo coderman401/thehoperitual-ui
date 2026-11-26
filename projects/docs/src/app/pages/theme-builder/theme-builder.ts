@@ -9,21 +9,21 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { KinAlert } from '@kinetic-ui/core/alert';
-import { BadgeComponent } from '@kinetic-ui/core/badge';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { CardComponent } from '@kinetic-ui/core/card';
-import { CheckboxComponent } from '@kinetic-ui/core/checkbox';
-import { ChipComponent } from '@kinetic-ui/core/chip';
-import { FormFieldComponent, InputComponent } from '@kinetic-ui/core/input';
-import { ProgressBarComponent } from '@kinetic-ui/core/progress';
-import { SwitchComponent } from '@kinetic-ui/core/switch';
+import { KinAlert } from '@thehoperitual/ui/alert';
+import { BadgeComponent } from '@thehoperitual/ui/badge';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { CardComponent } from '@thehoperitual/ui/card';
+import { CheckboxComponent } from '@thehoperitual/ui/checkbox';
+import { ChipComponent } from '@thehoperitual/ui/chip';
+import { FormFieldComponent, InputComponent } from '@thehoperitual/ui/input';
+import { ProgressBarComponent } from '@thehoperitual/ui/progress';
+import { SwitchComponent } from '@thehoperitual/ui/switch';
 import {
   KinTabComponent,
   KinTabListComponent,
   KinTabPanelComponent,
   KinTabsComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import {
   ContrastCheck,
   ThemeMode,
@@ -31,7 +31,7 @@ import {
   auditTheme,
   generateTheme,
   themeToCss,
-} from '@kinetic-ui/core/theme';
+} from '@thehoperitual/ui/theme';
 import { DocPageComponent } from '../../layout/doc-page';
 import { CUSTOM_THEME_SCOPE, THEME_PRESETS, ThemeService } from '../../layout/theme.service';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
@@ -158,7 +158,7 @@ export class ThemeBuilderComponent {
 
   protected readonly cliCommand = computed(
     () =>
-      `npx --no-install kinetic-theme --primary "${this.primary()}" --secondary "${this.secondary()}" ` +
+      `npx --no-install thehoperitual-theme --primary "${this.primary()}" --secondary "${this.secondary()}" ` +
       `--radius ${this.radius()} --depth ${this.depth()} --border ${this.borderWidth()} --out src/theme.css`,
   );
 
@@ -235,7 +235,7 @@ export class ThemeBuilderComponent {
 
   // ── Usage tab content ─────────────────────────────────────────────────────
   protected readonly angularJsonCode = `"styles": [
-  "node_modules/@kinetic-ui/core/tokens/tokens.css",
+  "node_modules/@thehoperitual/ui/tokens/tokens.css",
   "src/theme.css",
   "src/styles.scss"
 ]`;
@@ -247,7 +247,7 @@ export class ThemeBuilderComponent {
 <html data-theme="light">
 <html data-theme="dark">`;
 
-  protected readonly apiCode = `import { generateTheme, themeToCss, auditTheme } from '@kinetic-ui/core/theme';
+  protected readonly apiCode = `import { generateTheme, themeToCss, auditTheme } from '@thehoperitual/ui/theme';
 
 const theme = generateTheme({ primary: '#58cc02', secondary: '#1cb0f6' });
 

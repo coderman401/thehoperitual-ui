@@ -1,7 +1,7 @@
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
-import { AvatarComponent } from '@kinetic-ui/core/avatar';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { AvatarComponent } from '@thehoperitual/ui/avatar';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';

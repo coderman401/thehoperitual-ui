@@ -8,7 +8,7 @@ import {
   input,
 } from '@angular/core';
 import { AccordionGroup, AccordionPanel, AccordionTrigger } from '@angular/aria/accordion';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 export type AccordionVariant = 'outlined' | 'elevated';
 

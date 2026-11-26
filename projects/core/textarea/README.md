@@ -5,7 +5,7 @@ A multi-line text input component that shares the same design language as `kin-i
 ## Usage
 
 ```typescript
-import { TextareaComponent } from '@kinetic-ui/core/textarea';
+import { TextareaComponent } from '@thehoperitual/ui/textarea';
 
 @Component({
   imports: [TextareaComponent],
@@ -27,9 +27,9 @@ export class MyComponent {
 ## With Form Field
 
 ```typescript
-import { FormFieldComponent, KinPrefix } from '@kinetic-ui/core/input';
-import { IconComponent } from '@kinetic-ui/core/icon';
-import { TextareaComponent } from '@kinetic-ui/core/textarea';
+import { FormFieldComponent, KinPrefix } from '@thehoperitual/ui/input';
+import { IconComponent } from '@thehoperitual/ui/icon';
+import { TextareaComponent } from '@thehoperitual/ui/textarea';
 
 @Component({
   imports: [FormFieldComponent, TextareaComponent, KinPrefix, IconComponent],

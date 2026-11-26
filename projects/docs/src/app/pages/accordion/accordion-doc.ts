@@ -3,15 +3,15 @@ import {
   KinAccordionComponent,
   KinAccordionPanelComponent,
   KinAccordionTriggerComponent,
-} from '@kinetic-ui/core/accordion';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { IconComponent } from '@kinetic-ui/core/icon';
+} from '@thehoperitual/ui/accordion';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { IconComponent } from '@thehoperitual/ui/icon';
 import {
   KinTabComponent,
   KinTabListComponent,
   KinTabPanelComponent,
   KinTabsComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';

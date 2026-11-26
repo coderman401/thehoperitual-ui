@@ -15,7 +15,7 @@ import {
   OnInit,
   PLATFORM_ID,
 } from '@angular/core';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 /**
  * Marker directive for custom BlockUI content.

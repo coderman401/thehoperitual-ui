@@ -1,1 +1,1 @@
-export { KINETIC_UI_VERSION as KINETIC_TOKENS_VERSION } from '@kinetic-ui/core';
+export { HOPE_RITUAL_UI_VERSION as HOPE_RITUAL_TOKENS_VERSION } from '@thehoperitual/ui';

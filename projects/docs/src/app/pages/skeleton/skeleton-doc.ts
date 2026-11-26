@@ -4,7 +4,7 @@ import {
   KinTabListComponent,
   KinTabComponent,
   KinTabPanelComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
@@ -13,8 +13,8 @@ import {
   DocCssTokenTableComponent,
 } from '../../shared/css-token-table/css-token-table.component';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { SkeletonComponent } from '@kinetic-ui/core/skeleton';
-import { CardComponent } from '@kinetic-ui/core/card';
+import { SkeletonComponent } from '@thehoperitual/ui/skeleton';
+import { CardComponent } from '@thehoperitual/ui/card';
 
 @Component({
   selector: 'doc-skeleton',

@@ -1,10 +1,10 @@
 # Table
 
-Import the standalone `TableComponent` from `@kinetic-ui/core/table` and add it to your component's `imports`.
+Import the standalone `TableComponent` from `@thehoperitual/ui/table` and add it to your component's `imports`.
 
 ```ts
 import { signal } from '@angular/core';
-import { TableComponent, type TableColumn, type TableState } from '@kinetic-ui/core/table';
+import { TableComponent, type TableColumn, type TableState } from '@thehoperitual/ui/table';
 
 interface Item {
   id: number;

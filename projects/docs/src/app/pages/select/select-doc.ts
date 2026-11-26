@@ -1,17 +1,17 @@
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { DocPageComponent } from '../../layout/doc-page';
 import { JsonPipe } from '@angular/common';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
-import { KinSelectComponent, KinSelectOptionComponent, KinSelectOptionGroupComponent } from '@kinetic-ui/core/select';
-import { FormFieldComponent } from '@kinetic-ui/core/input';
+import { KinSelectComponent, KinSelectOptionComponent, KinSelectOptionGroupComponent } from '@thehoperitual/ui/select';
+import { FormFieldComponent } from '@thehoperitual/ui/input';
 import { FormsModule } from '@angular/forms';
 import { BindingCodeComponent, BindingSnippets } from '../../shared/binding-code/binding-code';
-import { KinPrefix } from '@kinetic-ui/core/input';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { KinPrefix } from '@thehoperitual/ui/input';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'doc-select',

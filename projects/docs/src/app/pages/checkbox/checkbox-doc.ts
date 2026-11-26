@@ -1,6 +1,6 @@
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { CheckboxComponent } from '@kinetic-ui/core/checkbox';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { CheckboxComponent } from '@thehoperitual/ui/checkbox';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { Component, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';

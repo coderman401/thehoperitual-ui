@@ -3,7 +3,7 @@
 ## Usage
 
 ```typescript
-import { InputComponent } from '@kinetic-ui/core/input';
+import { InputComponent } from '@thehoperitual/ui/input';
 
 @Component({
   imports: [InputComponent],

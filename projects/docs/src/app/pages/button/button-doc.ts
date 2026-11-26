@@ -1,12 +1,12 @@
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { ButtonComponent } from '@kinetic-ui/core/button';
+import { ButtonComponent } from '@thehoperitual/ui/button';
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'doc-button',

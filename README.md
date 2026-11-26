@@ -1,6 +1,6 @@
-# Kinetic UI
+# Hope Ritual UI
 
-Standalone Angular components, design tokens, and a theme builder. The Angular CLI workspace contains the npm package under `projects/core` and the documentation site under `projects/docs`.
+Standalone Angular components, design tokens, and a theme builder, published on npm as `@thehoperitual/ui`. The Angular CLI workspace contains the npm package under `projects/core` and the documentation site under `projects/docs`.
 
 For installation, theming, and the developer skill, see the [npm package README](projects/core/README.md).
 

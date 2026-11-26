@@ -1,4 +1,4 @@
-import { ButtonColor, ButtonSize, ButtonVariant } from "@kinetic-ui/core/button";
+import { ButtonColor, ButtonSize, ButtonVariant } from "@thehoperitual/ui/button";
 
 export interface ButtonConfig {
   variant?: ButtonVariant;

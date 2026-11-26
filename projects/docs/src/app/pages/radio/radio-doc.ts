@@ -1,6 +1,6 @@
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { RadioGroupComponent, RadioButtonComponent } from '@kinetic-ui/core/radio';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { RadioGroupComponent, RadioButtonComponent } from '@thehoperitual/ui/radio';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';

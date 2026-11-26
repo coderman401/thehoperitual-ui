@@ -1,4 +1,4 @@
-# Pagination (`@kinetic-ui/core/pagination`)
+# Pagination (`@thehoperitual/ui/pagination`)
 
 Provide a navigational interface for large lists of data.
 

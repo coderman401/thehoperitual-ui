@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, input, computed, model, signal, ViewEncapsulation } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { KinFormControl } from '@kinetic-ui/core/core';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { KinFormControl } from '@thehoperitual/ui/core';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 let nextUniqueId = 0;
 

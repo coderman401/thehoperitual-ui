@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { BadgeComponent } from '@kinetic-ui/core/badge';
+import { BadgeComponent } from '@thehoperitual/ui/badge';
 import { NAV_GROUPS, NavGroup } from './nav';
 import { ThemeService } from './theme.service';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'doc-sidebar',

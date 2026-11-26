@@ -1,4 +1,4 @@
-@use '@kinetic-ui/core/tokens/derived' as tokens;
+@use '@thehoperitual/ui/tokens/derived' as tokens;
 
 .preview {
   @include tokens.derived-tokens;

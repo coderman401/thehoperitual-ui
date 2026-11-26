@@ -9,7 +9,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { KinFormControl } from '@kinetic-ui/core/core';
+import { KinFormControl } from '@thehoperitual/ui/core';
 
 export type CheckboxColor = 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
 export type CheckboxSize = 'sm' | 'md' | 'lg';

@@ -15,7 +15,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 // ── Tabs Container ────────────────────────────────────────────────────────
 @Component({

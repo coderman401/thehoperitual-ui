@@ -31,7 +31,7 @@ export class ThemingDocComponent {
   presetCode = `<!-- Presets are scoped to html[data-color-theme]. Load the ones you want to switch between. -->
 <html data-color-theme="rose-violet">`;
 
-  apiCode = `import { generateTheme, themeToCss, auditTheme } from '@kinetic-ui/core/theme';
+  apiCode = `import { generateTheme, themeToCss, auditTheme } from '@thehoperitual/ui/theme';
 
 const theme = generateTheme({ primary: '#58cc02', secondary: '#1cb0f6' });
 const css = themeToCss(theme);
@@ -68,7 +68,7 @@ export class MyComponent {
 
   nestedCode = `// A themed section inside an app that uses a different theme.
 // Component tokens reference theme colours, so re-declare them in the section.
-@use '@kinetic-ui/core/tokens/derived' as tokens;
+@use '@thehoperitual/ui/tokens/derived' as tokens;
 
 .promo-section {
   @include tokens.derived-tokens;

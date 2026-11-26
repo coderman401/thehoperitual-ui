@@ -11,8 +11,8 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FocusMonitor } from '@angular/cdk/a11y';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'kin-pagination',

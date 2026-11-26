@@ -1,5 +1,5 @@
 import { Component, computed, input, ViewEncapsulation } from '@angular/core';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 export type BadgeColor = 'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'danger';
 export type BadgeSize = 'sm' | 'md' | 'lg' | 'xl';

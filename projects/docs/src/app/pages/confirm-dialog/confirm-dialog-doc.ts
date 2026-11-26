@@ -1,13 +1,13 @@
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { KinConfirmDialog } from '@kinetic-ui/core/confirm-dialog';
-import { ButtonComponent } from '@kinetic-ui/core/button';
+import { KinConfirmDialog } from '@thehoperitual/ui/confirm-dialog';
+import { ButtonComponent } from '@thehoperitual/ui/button';
 import {
   KinTabsComponent,
   KinTabListComponent,
   KinTabComponent,
   KinTabPanelComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';

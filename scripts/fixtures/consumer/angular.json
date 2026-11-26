@@ -18,7 +18,7 @@
           "configurations": {
             "production": {
               "styles": [
-                "node_modules/@kinetic-ui/core/tokens/tokens.css",
+                "node_modules/@thehoperitual/ui/tokens/tokens.css",
                 "src/styles.scss"
               ]
             }

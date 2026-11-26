@@ -1,5 +1,5 @@
 {
-  "name": "@kinetic-ui/core",
+  "name": "@thehoperitual/ui",
   "version": "1.0.0",
   "description": "Standalone, signals-first UI components and theme tools for Angular 21.2.",
   "keywords": [
@@ -21,12 +21,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/coderman401/kinetic-ui.git",
+    "url": "git+https://github.com/coderman401/thehoperitual-ui.git",
     "directory": "projects/core"
   },
-  "homepage": "https://kinetic-ui-ang.web.app",
+  "homepage": "https://thehoperitual-ui.web.app",
   "bugs": {
-    "url": "https://github.com/coderman401/kinetic-ui/issues"
+    "url": "https://github.com/coderman401/thehoperitual-ui/issues"
   },
   "schematics": "./schematics/collection.json",
   "peerDependencies": {
@@ -64,6 +64,6 @@
     }
   },
   "bin": {
-    "kinetic-theme": "./bin/kinetic-theme.mjs"
+    "thehoperitual-theme": "./bin/thehoperitual-theme.mjs"
   }
 }

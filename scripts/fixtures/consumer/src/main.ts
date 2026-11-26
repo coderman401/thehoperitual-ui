@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { CheckboxComponent } from '@kinetic-ui/core/checkbox';
-import { IconComponent } from '@kinetic-ui/core/icon';
-import { KinSelectComponent, KinSelectOptionComponent } from '@kinetic-ui/core/select';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { CheckboxComponent } from '@thehoperitual/ui/checkbox';
+import { IconComponent } from '@thehoperitual/ui/icon';
+import { KinSelectComponent, KinSelectOptionComponent } from '@thehoperitual/ui/select';
 
 @Component({
   selector: 'app-root',
@@ -15,7 +15,7 @@ import { KinSelectComponent, KinSelectOptionComponent } from '@kinetic-ui/core/s
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="preview">
-      <h1>Kinetic UI consumer</h1>
+      <h1>Hope Ritual UI consumer</h1>
       <kin-checkbox label="Disabled checkbox" [formControl]="control" />
       <kin-select aria-label="Country" [(value)]="country">
         <kin-select-option value="in" label="India">India</kin-select-option>

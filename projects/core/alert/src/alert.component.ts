@@ -12,8 +12,8 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { ButtonColor, ButtonComponent } from '@kinetic-ui/core/button';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { ButtonColor, ButtonComponent } from '@thehoperitual/ui/button';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 export type KinAlertColor =
   'primary' | 'secondary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral' | 'contrast';

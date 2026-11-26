@@ -1,17 +1,17 @@
-# Kinetic UI components and forms
+# Hope Ritual UI components and forms
 
 ## Import examples
 
 | Task | Import | Template |
 | --- | --- | --- |
-| Style a native action | `ButtonComponent` from `@kinetic-ui/core/button` | `<button kinButton type="button">Save</button>` |
-| Render a Material Symbol | `IconComponent` from `@kinetic-ui/core/icon` | `<kin-icon>done</kin-icon>` |
-| Add a labeled text field | `InputComponent`, `FormFieldComponent` from `@kinetic-ui/core/input` | `<kin-form-field label="Email"><kin-input type="email" /></kin-form-field>` |
-| Add a multiline text field | `TextareaComponent` from `@kinetic-ui/core/textarea` | `<kin-form-field label="Message"><kin-textarea /></kin-form-field>` |
-| Add a boolean control | `CheckboxComponent` from `@kinetic-ui/core/checkbox` or `SwitchComponent` from `@kinetic-ui/core/switch` | `<kin-checkbox label="Email updates" />` or `<kin-switch label="Notifications" />` |
-| Pick one or more options | `KinSelectComponent`, `KinSelectOptionComponent` from `@kinetic-ui/core/select` | See the example below |
-| Display a modal | `KinDialog` from `@kinetic-ui/core/dialog` | Inject the service, open a standalone dialog component, and observe `afterClosed()` |
-| Add contextual help | `KinTooltipDirective` from `@kinetic-ui/core/tooltip` | `<button type="button" kinTooltip="Changes apply to all members">Apply</button>` |
+| Style a native action | `ButtonComponent` from `@thehoperitual/ui/button` | `<button kinButton type="button">Save</button>` |
+| Render a Material Symbol | `IconComponent` from `@thehoperitual/ui/icon` | `<kin-icon>done</kin-icon>` |
+| Add a labeled text field | `InputComponent`, `FormFieldComponent` from `@thehoperitual/ui/input` | `<kin-form-field label="Email"><kin-input type="email" /></kin-form-field>` |
+| Add a multiline text field | `TextareaComponent` from `@thehoperitual/ui/textarea` | `<kin-form-field label="Message"><kin-textarea /></kin-form-field>` |
+| Add a boolean control | `CheckboxComponent` from `@thehoperitual/ui/checkbox` or `SwitchComponent` from `@thehoperitual/ui/switch` | `<kin-checkbox label="Email updates" />` or `<kin-switch label="Notifications" />` |
+| Pick one or more options | `KinSelectComponent`, `KinSelectOptionComponent` from `@thehoperitual/ui/select` | See the example below |
+| Display a modal | `KinDialog` from `@thehoperitual/ui/dialog` | Inject the service, open a standalone dialog component, and observe `afterClosed()` |
+| Add contextual help | `KinTooltipDirective` from `@thehoperitual/ui/tooltip` | `<button type="button" kinTooltip="Changes apply to all members">Apply</button>` |
 
 Import `FormFieldComponent` for a text field, textarea, or Select wrapped in `kin-form-field`. Import `KinSelectOptionGroupComponent` for grouped options. Use `aria-label` for a standalone Select. Supply meaningful option labels and values.
 

@@ -4,17 +4,18 @@ import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const prefix = await mkdtemp(join(tmpdir(), 'kinetic-ui-consumer-'));
+const prefix = await mkdtemp(join(tmpdir(), 'thehoperitual-ui-consumer-'));
 const data = JSON.parse(execFileSync('npm', [
   'pack', './dist/core', '--pack-destination', prefix, '--json',
 ], { encoding: 'utf8' }));
-const release = data['@kinetic-ui/core']
+// npm 11 prints an array; newer npm keys the result by package name.
+const release = Array.isArray(data) ? data[0] : data['@thehoperitual/ui'];
 
 try {
   const files = new Set(release.files.map(({ path }) => path));
   for (const file of [
     'LICENSE', 'README.md', 'schematics/ng-add/index.cjs', 'schematics/collection.json',
-    'bin/kinetic-theme.mjs', 'tokens/tokens.css', 'tokens/theme.css', 'tokens/themes/meadow.css', 'skills/kinetic-ui/SKILL.md',
+    'bin/thehoperitual-theme.mjs', 'tokens/tokens.css', 'tokens/theme.css', 'tokens/themes/meadow.css', 'skills/thehoperitual-ui/SKILL.md',
   ]) assert(files.has(file), `Missing from the tarball: ${file}`);
 
   const manifest = JSON.parse(await readFile('dist/core/package.json', 'utf8'));
@@ -30,7 +31,7 @@ try {
     '@angular/platform-browser', '@angular/cdk', '@angular/aria', 'rxjs', 'tslib'];
   const tooling = ['@angular/build', '@angular/cli', '@angular/compiler-cli', 'typescript', 'sass'];
   await writeFile(join(prefix, 'package.json'), JSON.stringify({
-    name: 'kinetic-ui-consumer-check',
+    name: 'thehoperitual-ui-consumer-check',
     private: true,
     dependencies: {
       ...Object.fromEntries(framework.map((name) => [name, versionOf(name)])),
@@ -54,8 +55,8 @@ try {
   assert.equal(await readFile(join(prefix, 'angular.json'), 'utf8'), configuration, 'ng add must be idempotent');
   const build = JSON.parse(configuration).projects.consumer.architect.build;
   const expectedStyles = [
-    'node_modules/@kinetic-ui/core/tokens/tokens.css',
-    'node_modules/@kinetic-ui/core/tokens/theme.css',
+    'node_modules/@thehoperitual/ui/tokens/tokens.css',
+    'node_modules/@thehoperitual/ui/tokens/theme.css',
     'src/styles.scss',
   ];
   assert.deepEqual(build.options.styles, expectedStyles);
@@ -74,7 +75,7 @@ try {
   assert.match(defaultCss, /--kin-color-primary:\s*#58cc02/);
   assert.match(defaultCss, /--kin-btn-/);
 
-  execFileSync('npm', ['exec', '--no', '--', 'kinetic-theme',
+  execFileSync('npm', ['exec', '--no', '--', 'thehoperitual-theme',
     '--primary', '#7c3aed', '--secondary', '#06b6d4', '--radius', '16', '--border', '3',
     '--out', 'src/theme.css'], options);
   const customTheme = await readFile(join(prefix, 'src/theme.css'), 'utf8');

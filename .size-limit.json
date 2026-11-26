@@ -1,6 +1,6 @@
 [
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core-badge.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui-badge.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",
@@ -12,7 +12,7 @@
     ]
   },
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core-button.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui-button.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",
@@ -24,7 +24,7 @@
     ]
   },
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core-card.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui-card.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",
@@ -36,7 +36,7 @@
     ]
   },
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core-checkbox.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui-checkbox.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",
@@ -48,7 +48,7 @@
     ]
   },
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core-chip.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui-chip.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",
@@ -60,7 +60,7 @@
     ]
   },
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core-core.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui-core.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",
@@ -72,7 +72,7 @@
     ]
   },
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core-radio.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui-radio.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",
@@ -84,7 +84,7 @@
     ]
   },
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core-switch.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui-switch.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",
@@ -96,7 +96,7 @@
     ]
   },
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core-tokens.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui-tokens.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",
@@ -108,7 +108,7 @@
     ]
   },
   {
-    "path": "dist/core/fesm2022/kinetic-ui-core.mjs",
+    "path": "dist/core/fesm2022/thehoperitual-ui.mjs",
     "limit": "4 kB",
     "ignore": [
       "@angular/core",

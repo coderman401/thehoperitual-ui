@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
-import { KinTabComponent, KinTabListComponent, KinTabPanelComponent, KinTabsComponent } from '@kinetic-ui/core/tabs';
+import { KinTabComponent, KinTabListComponent, KinTabPanelComponent, KinTabsComponent } from '@thehoperitual/ui/tabs';
 import { CodeBlockComponent } from '../code-block/code-block';
 
 /** The four ways a form control can be bound, one snippet each. */

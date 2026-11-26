@@ -4,14 +4,14 @@ import {
   KinTabListComponent,
   KinTabComponent,
   KinTabPanelComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { DividerComponent } from '@kinetic-ui/core/divider';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { DividerComponent } from '@thehoperitual/ui/divider';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'doc-divider',

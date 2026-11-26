@@ -10,7 +10,7 @@ import {
   ElementRef,
   ViewEncapsulation,
 } from '@angular/core';
-import { KinAlert } from '@kinetic-ui/core/alert';
+import { KinAlert } from '@thehoperitual/ui/alert';
 import { KinToastConfig, KinToastPosition } from './toast-config';
 import { KinToastRef } from './toast-ref';
 

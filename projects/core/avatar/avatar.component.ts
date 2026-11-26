@@ -7,7 +7,7 @@ import {
   signal,
   ViewEncapsulation,
 } from '@angular/core';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 type AvatarSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 export type AvatarShape = 'square' | 'circle';

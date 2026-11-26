@@ -1,3 +1,3 @@
-import { ɵKinOverlayRef } from '@kinetic-ui/core/core';
+import { ɵKinOverlayRef } from '@thehoperitual/ui/core';
 
 export class KinDialogRef<R = unknown> extends ɵKinOverlayRef<R> {}

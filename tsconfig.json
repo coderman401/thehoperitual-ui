@@ -4,10 +4,10 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
-      "@kinetic-ui/core": [
+      "@thehoperitual/ui": [
         "./projects/core/src/public-api"
       ],
-      "@kinetic-ui/core/*": [
+      "@thehoperitual/ui/*": [
         "./projects/core/*/public-api",
         "./projects/core/*"
       ]

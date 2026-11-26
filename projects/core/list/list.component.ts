@@ -9,7 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { KinFormControl } from '@kinetic-ui/core/core';
+import { KinFormControl } from '@thehoperitual/ui/core';
 import { KIN_LIST, KinListContext, ListSelectionMode } from './list.token';
 
 @Component({

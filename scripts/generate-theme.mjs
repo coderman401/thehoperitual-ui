@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Kinetic UI theme CLI — generates accessible light + dark tokens as a CSS file.
+ * Hope Ritual UI theme CLI — generates accessible light + dark tokens as a CSS file.
  *
  *   node scripts/generate-theme.mjs --primary "#58cc02" --secondary "#1cb0f6" --out theme.css
  *   node scripts/generate-theme.mjs --presets            # rebuilds projects/core/tokens/themes/*.css
@@ -51,6 +51,8 @@ if (args.includes('--presets')) {
     if (failing.length) throw new Error(`Preset "${name}" fails contrast: ${failing[0].label}`);
     writeFileSync(join(outDir, `${name}.css`), themeToCss(theme));
     console.log(`✓ ${name}.css`);
+    // The default preset also ships as tokens/theme.css, which `ng add` installs.
+    if (name === 'meadow') writeFileSync(join(outDir, '..', 'theme.css'), themeToCss(theme));
   }
 } else {
   process.exitCode = runThemeCli(args, generator);

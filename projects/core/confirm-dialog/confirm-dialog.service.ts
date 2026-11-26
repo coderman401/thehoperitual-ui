@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { KinDialog, KinDialogRef } from '@kinetic-ui/core/dialog';
+import { KinDialog, KinDialogRef } from '@thehoperitual/ui/dialog';
 import { KinConfirmDialogComponent } from './confirm-dialog.component';
 import { KinConfirmDialogData } from './confirm-dialog.interface';
 

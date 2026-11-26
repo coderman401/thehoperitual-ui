@@ -1,5 +1,5 @@
 import { ComponentRef, Directive, ElementRef, OnDestroy, TemplateRef, inject, input, output, signal } from '@angular/core';
-import { ɵKinOverlayService } from '@kinetic-ui/core/core';
+import { ɵKinOverlayService } from '@thehoperitual/ui/core';
 import { OverlayRef } from '@angular/cdk/overlay';
 import { KinDropdownPanelComponent } from './dropdown-panel.component';
 import { Subscription } from 'rxjs';
