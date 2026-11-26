@@ -30,13 +30,13 @@ export class RadioDocComponent {
   activeTab = signal('overview');
 
   cssTokens: CssToken[] = [
-    { name: '--kin-radio-border-width',            fallback: '2px',                          description: 'Border width of the radio outer ring.' },
+    { name: '--kin-radio-border-width',            fallback: 'var(--kin-border-width)',                          description: 'Border width of the radio outer ring.' },
     { name: '--kin-radio-border-color',            fallback: 'var(--kin-color-outline)',      description: 'Border color in the unchecked state.' },
-    { name: '--kin-radio-border-color-hover',      fallback: 'var(--kin-color-primary)',      description: 'Border color on hover.' },
-    { name: '--kin-radio-border-color-checked',    fallback: 'var(--kin-color-primary)',      description: 'Border color in the checked state.' },
-    { name: '--kin-radio-background',              fallback: 'transparent',                   description: 'Background of the radio outer ring.' },
+    { name: '--kin-radio-border-color-hover',      fallback: 'var(--kin-color-primary-border)',      description: 'Border color on hover.' },
+    { name: '--kin-radio-border-color-checked',    fallback: 'var(--kin-color-primary-border)',      description: 'Border color in the checked state.' },
+    { name: '--kin-radio-background',              fallback: 'var(--kin-color-surface)',                   description: 'Background of the radio outer ring.' },
     { name: '--kin-radio-dot-color',               fallback: 'var(--kin-color-primary)',      description: 'Color of the inner selection dot.' },
-    { name: '--kin-radio-focus-ring-color',        fallback: 'var(--kin-color-primary)',      description: 'Focus ring color.' },
+    { name: '--kin-radio-focus-ring-color',        fallback: 'var(--kin-color-primary-ring)',      description: 'Focus ring color.' },
     { name: '--kin-radio-label-color',             fallback: 'var(--kin-color-on-surface)',   description: 'Label text color.' },
   ];
   // Live demos

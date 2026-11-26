@@ -98,7 +98,7 @@ export class DialogDocComponent {
   cssTokens: CssToken[] = [
     {
       name: '--kin-dialog-border-radius',
-      fallback: 'var(--radius-xl)',
+      fallback: 'var(--radius-base)',
       description: 'Border radius of the dialog panel.',
     },
     {

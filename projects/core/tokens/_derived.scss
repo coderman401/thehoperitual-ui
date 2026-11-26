@@ -287,4 +287,15 @@
   --kin-tooltip-background: var(--kin-color-inverse-surface);
   --kin-tooltip-color: var(--kin-color-inverse-on-surface);
   --kin-tooltip-border-radius: var(--radius-base);
+
+  /* ── Table ────────────────────────────────────────────────── */
+  --kin-table-border-color: var(--kin-color-outline-variant);
+  --kin-table-border-radius: var(--radius-base);
+  --kin-table-header-background: var(--kin-color-surface-muted);
+  --kin-table-stripe-background: var(--kin-color-surface-muted);
+  --kin-table-row-hover-background: var(--kin-color-surface-active);
+  --kin-table-cell-padding-inline: var(--space-4);
+  --kin-table-cell-padding-block: var(--space-3);
+  --kin-table-font-size: var(--font-size-sm);
+  --kin-table-min-width: 0;
 }

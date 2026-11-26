@@ -1,6 +1,6 @@
 <doc-page
   title="Theme builder"
-  description="Pick two colours and get a light and dark palette where every label, outline and focus ring meets WCAG AA. Download it as one CSS file."
+  description="Generate light and dark colour tokens and shape overrides, check contrast, and download your theme as CSS."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -16,7 +16,7 @@
           <doc-color-field label="Primary" [(value)]="primary" />
           <doc-color-field label="Secondary" [(value)]="secondary" />
 
-          <div class="builder-presets" role="group" aria-label="Start from a preset">
+          <div class="builder-presets" role="group" aria-label="Choose preset brand colours">
             @for (preset of presets; track preset.value) {
               <kin-chip
                 size="sm"
@@ -40,7 +40,7 @@
           <h2 class="doc-section-title builder-shape-title">Shape</h2>
           <div class="builder-range">
             <label for="range-radius">Corner radius <output>{{ radius() }}px</output></label>
-            <input id="range-radius" type="range" min="0" max="24" step="2" [value]="radius()" (input)="setNumber('radius', $event)" />
+            <input id="range-radius" type="range" min="0" max="32" step="1" [value]="radius()" (input)="setNumber('radius', $event)" />
           </div>
           <div class="builder-range">
             <label for="range-depth">Button edge <output>{{ depth() }}px</output></label>
@@ -64,7 +64,7 @@
         <div class="builder-main">
           <div class="builder-status">
             @if (failing().length === 0) {
-              <kin-alert color="success" [dismissible]="false" [hasAnimation]="false" title="Passes WCAG AA">
+              <kin-alert color="success" [dismissible]="false" [hasAnimation]="false" title="Contrast checks passed">
                 All {{ checkCount() }} contrast checks pass across light and dark.
               </kin-alert>
             } @else {
@@ -218,34 +218,35 @@
 
     <kin-tab-panel value="usage">
       <section class="doc-section">
+        <h2 class="doc-section-title">What theme.css contains</h2>
+        <ul>
+          <li>Light and dark values for brand, feedback, surface, text, and outline colours, expressed as CSS custom properties such as <code>--kin-color-primary</code>.</li>
+          <li>Shared shape overrides for corner radius (<code>--radius-base</code>), pressable edge thickness (<code>--kin-edge-width</code>), and control border width (<code>--kin-border-width</code>).</li>
+          <li>A <code>[data-theme="light"]</code> block, which is also the default, and a <code>[data-theme="dark"]</code> block.</li>
+        </ul>
+        <p>
+          Keep loading the library's <code>tokens.css</code> for typography, spacing, motion,
+          and component tokens. Continue importing your Angular components separately.
+        </p>
+      </section>
+
+      <section class="doc-section">
         <h2 class="doc-section-title">Add the file to your app</h2>
         <p>
-          Download <code>theme.css</code> from the builder and save it next to your global styles. In
-          <code>angular.json</code>, replace the default theme entry with the generated file. Keep the
-          library tokens first and your app stylesheet last.
+          Download <code>theme.css</code> from the builder, or copy the CSS into a new file, and save it
+          as <code>src/theme.css</code>. In <code>angular.json</code>, list it after the library's
+          <code>tokens.css</code> and before your app stylesheet. It takes the place of a preset.
         </p>
         <doc-code-block [code]="angularJsonCode" language="json"></doc-code-block>
         <p>
-          The file defines light, dark and an automatic <code>prefers-color-scheme</code> block. Set
-          <code>data-theme</code> on <code>&lt;html&gt;</code> to override the system choice.
+          The example assumes your app's source directory is <code>src</code>. Use paths relative to
+          the workspace root.
+        </p>
+        <p>
+          Set <code>data-theme</code> on <code>&lt;html&gt;</code> to choose a mode. Without it the app
+          is light; the system setting is not followed automatically.
         </p>
         <doc-code-block [code]="modeCode" language="html"></doc-code-block>
-      </section>
-
-      <section class="doc-section">
-        <h2 class="doc-section-title">Generate it from the command line</h2>
-        <p>Run this command from your Angular app after installing Hope Ritual UI. It generates CSS with the current builder settings.</p>
-        <doc-code-block [code]="cliCommand()" language="bash"></doc-code-block>
-      </section>
-
-      <section class="doc-section">
-        <h2 class="doc-section-title">Generate it from code</h2>
-        <doc-import-block
-          importPath="@thehoperitual/ui/theme"
-          importComponent="generateTheme, themeToCss, auditTheme"
-        ></doc-import-block>
-        <doc-code-block [code]="apiCode" language="typescript"></doc-code-block>
-        <doc-api-table label="ThemeOptions" [properties]="optionProps"></doc-api-table>
       </section>
 
       <section class="doc-section">

@@ -4,7 +4,7 @@
       <h1 class="home-hero-title">Hope Ritual UI</h1>
       <p class="home-hero-subtitle">
         Standalone UI components for Angular 21.2. Build with signal-based controls, import the
-        components you use, and generate light and dark themes from two colors. Published on npm as <code>@thehoperitual/ui</code>.
+        components you use, and pick a preset theme or build your own in the Theme Builder. Published on npm as <code>@thehoperitual/ui</code>.
       </p>
       <div class="home-hero-actions">
         <a href="#install" kinButton size="lg" [fullWidth]="true">Install Hope Ritual UI</a>
@@ -39,7 +39,7 @@
     <h2 id="install" class="home-section-title">Install Hope Ritual UI</h2>
     <p>
       Hope Ritual UI supports Angular 21.2.26 and later Angular 21 patches. In an Angular CLI app, run
-      this command to install <code>@thehoperitual/ui</code> and configure the default theme.
+      this command to install <code>@thehoperitual/ui</code> and configure the base tokens.
     </p>
     <doc-code-block [code]="schematicCode" language="bash" />
     <p>
@@ -50,7 +50,8 @@
     <h3 class="doc-api-heading">Manual installation</h3>
     <doc-code-block [code]="installCode" language="bash" />
     <p>
-      See <a href="/theming#stylesheets" class="kin-link">Theming</a> to configure the build styles.
+      For either install method, choose a preset and add it to your build styles. See
+      <a href="/theming#stylesheets" class="kin-link">Theming</a> for the stylesheet order.
     </p>
   </section>
 
@@ -67,7 +68,7 @@
       </div>
       <div class="home-principle">
         <dt>Accessible by construction</dt>
-        <dd>Each colour role is generated against its background to meet 4.5:1 for text and 3:1 for outlines and focus rings.</dd>
+        <dd>Preset themes and the Theme Builder check supported text and outline pairs against their backgrounds.</dd>
       </div>
       <div class="home-principle">
         <dt>Import only what you use</dt>

@@ -26,7 +26,7 @@ const docsIndex = [
   '',
   '> Hope Ritual UI is a standalone, zoneless Angular 21.2 component library published as `@thehoperitual/ui`.',
   '',
-  'For an unpublished build, run `npm run pack:local` in the source checkout and install the tarball in your Angular app. After publication, install from npm with `npm install @thehoperitual/ui` or `ng add @thehoperitual/ui`. Import components from their secondary entry points, for example `@thehoperitual/ui/button`. Load `@thehoperitual/ui/tokens/tokens.css` and the default `@thehoperitual/ui/tokens/theme.css` or a theme preset.',
+  'Install from npm with `ng add @thehoperitual/ui` (which adds only the base tokens) or `npm install @thehoperitual/ui`. Import components from their secondary entry points, for example `@thehoperitual/ui/button`. Load `@thehoperitual/ui/tokens/tokens.css` and one theme: a preset such as `@thehoperitual/ui/tokens/themes/meadow.css`, or a `theme.css` downloaded from the Theme Builder.',
   '',
   '## Getting started',
   '',

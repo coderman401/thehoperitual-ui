@@ -26,21 +26,22 @@ import {
 } from '@thehoperitual/ui/tabs';
 import {
   ContrastCheck,
+  DEFAULT_THEME,
+  THEME_PRESETS,
   ThemeMode,
-  ThemeOptions,
   auditTheme,
   generateTheme,
   themeToCss,
-} from '@thehoperitual/ui/theme';
+} from '@theme-generator';
 import { DocPageComponent } from '../../layout/doc-page';
-import { CUSTOM_THEME_SCOPE, THEME_PRESETS, ThemeService } from '../../layout/theme.service';
+import { ThemeService } from '../../layout/theme.service';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
-import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { ColorFieldComponent } from './color-field';
 
 const PREVIEW_SCOPE = '.theme-preview';
 const PREVIEW_STYLE_ID = 'kin-theme-preview';
+const DEFAULT_OPTIONS = generateTheme(DEFAULT_THEME).options;
 
 interface Swatch {
   readonly role: string;
@@ -68,7 +69,6 @@ const SWATCH_ROLES: readonly { role: string; suffix: string; use: string }[] = [
     DocPageComponent,
     CodeBlockComponent,
     ApiTableComponent,
-    ImportBlockComponent,
     ColorFieldComponent,
     ButtonComponent,
     BadgeComponent,
@@ -96,16 +96,16 @@ export class ThemeBuilderComponent {
   protected readonly presets = THEME_PRESETS;
 
   // ── Inputs ────────────────────────────────────────────────────────────────
-  protected readonly primary = signal('#58cc02');
-  protected readonly secondary = signal('#1cb0f6');
-  protected readonly tertiary = signal('#ce82ff');
-  protected readonly success = signal('#2e9e3e');
-  protected readonly danger = signal('#ff4b4b');
-  protected readonly warning = signal('#ffc800');
-  protected readonly info = signal('#2b70c9');
-  protected readonly radius = signal(12);
-  protected readonly depth = signal(4);
-  protected readonly borderWidth = signal(2);
+  protected readonly primary = signal(DEFAULT_OPTIONS.primary);
+  protected readonly secondary = signal(DEFAULT_OPTIONS.secondary);
+  protected readonly tertiary = signal(DEFAULT_OPTIONS.tertiary);
+  protected readonly success = signal(DEFAULT_OPTIONS.success);
+  protected readonly danger = signal(DEFAULT_OPTIONS.danger);
+  protected readonly warning = signal(DEFAULT_OPTIONS.warning);
+  protected readonly info = signal(DEFAULT_OPTIONS.info);
+  protected readonly radius = signal(DEFAULT_OPTIONS.radius);
+  protected readonly depth = signal(DEFAULT_OPTIONS.depth);
+  protected readonly borderWidth = signal(DEFAULT_OPTIONS.borderWidth);
 
   protected readonly previewMode = signal<ThemeMode>('light');
   protected readonly previewAnswer = signal('Bonjour');
@@ -115,7 +115,7 @@ export class ThemeBuilderComponent {
   protected readonly docsHasCustom = this.docsTheme.hasCustom;
   protected readonly answers = ['Bonjour', 'Merci', 'Salut'];
 
-  private readonly options = computed<ThemeOptions>(() => ({
+  private readonly options = computed(() => ({
     primary: this.primary(),
     secondary: this.secondary(),
     tertiary: this.tertiary(),
@@ -131,9 +131,9 @@ export class ThemeBuilderComponent {
   // ── Derived theme ─────────────────────────────────────────────────────────
   protected readonly theme = computed(() => generateTheme(this.options()));
   protected readonly previewCss = computed(() =>
-    themeToCss(generateTheme({ ...this.options(), scope: PREVIEW_SCOPE, followSystem: false })),
+    themeToCss(generateTheme({ ...this.options(), scope: PREVIEW_SCOPE })),
   );
-  /** The file the user takes away: scoped to :root, light + dark + system preference. */
+  /** The file the user takes away: scoped to :root, light + dark. */
   protected readonly exportCss = computed(() => themeToCss(this.theme()));
 
   private readonly audit = computed(() => auditTheme(this.theme()));
@@ -156,12 +156,6 @@ export class ThemeBuilderComponent {
     }));
   });
 
-  protected readonly cliCommand = computed(
-    () =>
-      `npx --no-install thehoperitual-theme --primary "${this.primary()}" --secondary "${this.secondary()}" ` +
-      `--radius ${this.radius()} --depth ${this.depth()} --border ${this.borderWidth()} --out src/theme.css`,
-  );
-
   constructor() {
     // Mirror the generated CSS into a <style> so the preview panel (scoped to
     // `.theme-preview`) updates live without touching the rest of the docs.
@@ -176,20 +170,19 @@ export class ThemeBuilderComponent {
   }
 
   protected reset(): void {
-    this.usePreset('#58cc02', '#1cb0f6');
-    this.tertiary.set('#ce82ff');
-    this.success.set('#2e9e3e');
-    this.danger.set('#ff4b4b');
-    this.warning.set('#ffc800');
-    this.info.set('#2b70c9');
-    this.radius.set(12);
-    this.depth.set(4);
-    this.borderWidth.set(2);
+    this.usePreset(DEFAULT_OPTIONS.primary, DEFAULT_OPTIONS.secondary);
+    this.tertiary.set(DEFAULT_OPTIONS.tertiary);
+    this.success.set(DEFAULT_OPTIONS.success);
+    this.danger.set(DEFAULT_OPTIONS.danger);
+    this.warning.set(DEFAULT_OPTIONS.warning);
+    this.info.set(DEFAULT_OPTIONS.info);
+    this.radius.set(DEFAULT_OPTIONS.radius);
+    this.depth.set(DEFAULT_OPTIONS.depth);
+    this.borderWidth.set(DEFAULT_OPTIONS.borderWidth);
   }
 
   protected applyToDocs(): void {
-    const scoped = themeToCss(generateTheme({ ...this.options(), scope: CUSTOM_THEME_SCOPE }));
-    this.docsTheme.applyCustom(scoped);
+    this.docsTheme.applyCustom(this.exportCss());
   }
 
   protected resetDocs(): void {
@@ -240,32 +233,12 @@ export class ThemeBuilderComponent {
   "src/styles.scss"
 ]`;
 
-  protected readonly modeCode = `<!-- Follows the operating system by default -->
+  protected readonly modeCode = `<!-- Light is the default -->
 <html>
 
-<!-- Force a mode -->
+<!-- Choose a mode -->
 <html data-theme="light">
 <html data-theme="dark">`;
-
-  protected readonly apiCode = `import { generateTheme, themeToCss, auditTheme } from '@thehoperitual/ui/theme';
-
-const theme = generateTheme({ primary: '#58cc02', secondary: '#1cb0f6' });
-
-themeToCss(theme);            // string of CSS custom properties
-auditTheme(theme);            // every text / outline pair with its ratio
-theme.light['--kin-color-primary-text']; // read a single token`;
-
-  protected readonly optionProps: ApiProperty[] = [
-    { name: 'primary', type: 'string', description: 'Brand colour as hex. Fills raised buttons, checked controls and the active page.' },
-    { name: 'secondary', type: 'string', description: 'Companion colour for secondary actions, links and highlights.' },
-    { name: 'tertiary', type: 'string', default: '#ce82ff', description: 'Optional third accent.' },
-    { name: 'success | danger | warning | info', type: 'string', default: 'see source', description: 'Optional feedback colours. Each gets the same accessible role set as primary.' },
-    { name: 'radius', type: 'number', default: '12', description: 'The one corner radius in px (0–32). Small controls use half.' },
-    { name: 'depth', type: 'number', default: '4', description: 'Thickness in px of the solid bottom edge on raised controls (0–6). 0 makes them flat.' },
-    { name: 'borderWidth', type: 'number', default: '2', description: 'Outline thickness in px (1–4).' },
-    { name: 'scope', type: 'string', default: "':root'", description: 'Selector the light theme is attached to. Use it to ship several themes side by side.' },
-    { name: 'followSystem', type: 'boolean', default: 'true', description: 'Also emit a prefers-color-scheme: dark block.' },
-  ];
 
   protected readonly roleProps: ApiProperty[] = [
     { name: '--kin-color-<name>', type: 'colour', description: 'Brand fill. Nudged by the smallest amount needed when neither white nor ink text reaches 4.5:1 on it.' },

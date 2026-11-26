@@ -18,13 +18,13 @@ export class ButtonDocComponent {
   activeTab = signal('overview');
 
   cssTokens: CssToken[] = [
-    { name: '--kin-btn-border-radius',       fallback: 'var(--radius-xs)',            description: 'Default border radius of the button.' },
-    { name: '--kin-btn-border-radius-round', fallback: 'var(--radius-2xl)',           description: 'Border radius for the round variant.' },
-    { name: '--kin-btn-border-radius-icon',  fallback: 'var(--radius-full)',          description: 'Border radius for the icon button variant.' },
-    { name: '--kin-btn-font-weight',         fallback: 'var(--font-weight-medium)',   description: 'Font weight of the button label.' },
-    { name: '--kin-btn-letter-spacing',      fallback: '0.01em',                      description: 'Letter spacing of the button label.' },
+    { name: '--kin-btn-border-radius',       fallback: 'var(--radius-base)',            description: 'Default border radius of the button.' },
+    { name: '--kin-btn-border-radius-round', fallback: 'var(--radius-full)',           description: 'Border radius for the round variant.' },
+    { name: '--kin-btn-border-radius-icon',  fallback: 'var(--radius-base)',          description: 'Border radius for the icon button variant.' },
+    { name: '--kin-btn-font-weight',         fallback: 'var(--font-weight-bold)',   description: 'Font weight of the button label.' },
+    { name: '--kin-btn-letter-spacing',      fallback: 'var(--letter-spacing-base)',                      description: 'Letter spacing of the button label.' },
     { name: '--kin-btn-text-transform', description: 'Text transform of the button label (uppercase by default; link buttons are never transformed).' },
-    { name: '--kin-btn-border-width',        fallback: '1.5px',                       description: 'Border width for outlined/ghost variants.' },
+    { name: '--kin-btn-border-width',        fallback: 'var(--kin-border-width)',                       description: 'Border width for outlined/ghost variants.' },
   ];
   inputs: ApiProperty[] = [
     {

@@ -4,6 +4,9 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
+      "@theme-generator": [
+        "./projects/core/theme/index"
+      ],
       "@thehoperitual/ui": [
         "./projects/core/src/public-api"
       ],

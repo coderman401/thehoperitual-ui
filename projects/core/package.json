@@ -1,7 +1,7 @@
 {
   "name": "@thehoperitual/ui",
-  "version": "1.0.0",
-  "description": "Standalone, signals-first UI components and theme tools for Angular 21.2.",
+  "version": "1.0.1",
+  "description": "Standalone, signals-first UI components and theme presets & tools for Angular 21.2.",
   "keywords": [
     "angular",
     "angular-components",
@@ -51,10 +51,6 @@
       "style": "./tokens/tokens.css",
       "default": "./tokens/tokens.css"
     },
-    "./tokens/theme.css": {
-      "style": "./tokens/theme.css",
-      "default": "./tokens/theme.css"
-    },
     "./tokens/themes/*.css": {
       "style": "./tokens/themes/*.css",
       "default": "./tokens/themes/*.css"
@@ -62,8 +58,5 @@
     "./tokens/derived": {
       "sass": "./tokens/_derived.scss"
     }
-  },
-  "bin": {
-    "thehoperitual-theme": "bin/thehoperitual-theme.mjs"
   }
 }

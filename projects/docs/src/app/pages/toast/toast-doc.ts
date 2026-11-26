@@ -34,9 +34,9 @@ export class ToastDocComponent {
   activeTab = signal('overview');
 
   cssTokens: CssToken[] = [
-    { name: '--kin-toast-border-radius', fallback: 'var(--radius-xs)',    description: 'Border radius of each toast card.' },
+    { name: '--kin-toast-border-radius', fallback: 'var(--radius-base)',    description: 'Border radius of each toast card.' },
     { name: '--kin-toast-width',         fallback: '24rem',                description: 'Width of the toast container column.' },
-    { name: '--kin-toast-stack-gap',     fallback: '0.75rem',              description: 'Gap between stacked toasts.' },
+    { name: '--kin-toast-stack-gap',     fallback: 'var(--space-3)',              description: 'Gap between stacked toasts.' },
     { name: '--kin-toast-z-index',       fallback: 'var(--z-toast)',       description: 'z-index of the toast region.' },
   ];
 

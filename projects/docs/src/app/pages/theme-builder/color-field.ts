@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
-import { isHex, normalizeHex } from '@thehoperitual/ui/theme';
+import { isHex, normalizeHex } from '@theme-generator';
 import { FormFieldComponent, InputComponent, KinInputError, KinPrefix } from '@thehoperitual/ui/input';
 
 const hexValidator = (control: AbstractControl<string>): ValidationErrors | null =>

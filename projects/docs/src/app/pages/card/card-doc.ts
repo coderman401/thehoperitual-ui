@@ -18,11 +18,11 @@ export class CardDocComponent {
   activeTab = signal('overview');
 
   cssTokens: CssToken[] = [
-    { name: '--kin-card-border-radius',       fallback: 'var(--radius-md)',              description: 'Border radius of the card container.' },
+    { name: '--kin-card-border-radius',       fallback: 'var(--radius-base)',              description: 'Border radius of the card container.' },
     { name: '--kin-card-background',          fallback: 'var(--kin-color-surface)',       description: 'Background color of the card.' },
     { name: '--kin-card-color',               fallback: 'var(--kin-color-on-surface)',    description: 'Text color inside the card.' },
     { name: '--kin-card-border-color',        fallback: 'var(--kin-color-outline-variant)',description: 'Border color for the outlined variant.' },
-    { name: '--kin-card-border-width',        fallback: '1px',                            description: 'Border width for the outlined variant.' },
+    { name: '--kin-card-border-width',        fallback: 'var(--kin-hairline)',                            description: 'Border width for the outlined variant.' },
     { name: '--kin-card-background-hover',    fallback: 'var(--kin-color-surface-hover)', description: 'Background on hover for interactive cards.' },
     { name: '--kin-card-border-color-hover',  fallback: 'var(--kin-color-outline)',       description: 'Border color on hover for interactive outlined cards.' },
     { name: '--kin-card-footer-border-color', fallback: 'var(--kin-color-outline-variant)',description: 'Border color of the card footer divider.' },

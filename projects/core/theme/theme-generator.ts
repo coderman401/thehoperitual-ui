@@ -34,13 +34,8 @@ export interface ThemeOptions {
   depth?: number;
   /** Border width in px. Default 2. */
   borderWidth?: number;
-  /**
-   * CSS selector the light theme is scoped to. Default `:root`.
-   * Use e.g. `html[data-color-theme="ocean"]` to ship several themes side by side.
-   */
+  /** CSS selector the theme is scoped to. Default `:root`; the builder preview narrows it. */
   scope?: string;
-  /** Also emit a `prefers-color-scheme: dark` block. Default true. */
-  followSystem?: boolean;
 }
 
 export type TokenMap = Readonly<Record<string, string>>;
@@ -66,7 +61,6 @@ const DEFAULTS = {
   radius: 12,
   depth: 4,
   borderWidth: 2,
-  followSystem: true,
   scope: ':root',
 } as const;
 
@@ -298,7 +292,6 @@ function resolveOptions(input: ThemeOptions): GeneratedTheme['options'] {
     radius: clamp(Math.round(input.radius ?? DEFAULTS.radius), 0, 32),
     depth: clamp(Math.round(input.depth ?? DEFAULTS.depth), 0, 6),
     borderWidth: clamp(Math.round(input.borderWidth ?? DEFAULTS.borderWidth), 1, 4),
-    followSystem: input.followSystem ?? DEFAULTS.followSystem,
     scope: input.scope ?? DEFAULTS.scope,
   };
 }
@@ -327,25 +320,18 @@ const block = (selector: string, tokens: TokenMap): string =>
 
 /** Serialises a theme to a stylesheet of plain CSS custom properties. */
 export function themeToCss(theme: GeneratedTheme): string {
-  const { scope, followSystem, primary, secondary } = theme.options;
-  const isRoot = scope === ':root';
-  const lightSel = isRoot ? ":root,\n[data-theme='light']" : scope;
-  const darkSel = isRoot ? "[data-theme='dark']" : `${scope}[data-theme='dark']`;
+  const { scope, primary, secondary } = theme.options;
+  // The light block is also the default, so a page without `data-theme` still has colours.
+  const local = scope === ':root' ? '' : scope;
+  const lightSelector = `${scope},\n${local}[data-theme='light']`;
+  const darkSelector = `${local}[data-theme='dark']`;
 
   const parts = [
-    `/* Hope Ritual UI theme — primary ${primary}, secondary ${secondary}.\n   Generated; every text, border and focus pair is checked against WCAG 2.2 AA. */\n`,
-    block(lightSel, { ...theme.shape, ...theme.light }),
-    block(darkSel, theme.dark),
+    `/* Hope Ritual UI theme — primary ${primary}, secondary ${secondary}.\n   Generated light and dark colour tokens and shared shape overrides. */\n`,
+    block(lightSelector, { ...theme.shape, ...theme.light }),
+    block(darkSelector, theme.dark),
   ];
 
-  if (followSystem) {
-    const sysSel = isRoot ? ":root:not([data-theme='light']):not([data-theme='dark'])" : `${scope}:not([data-theme='light']):not([data-theme='dark'])`;
-    const inner = block(sysSel, theme.dark)
-      .split('\n')
-      .map((line) => (line ? `  ${line}` : line))
-      .join('\n');
-    parts.push(`@media (prefers-color-scheme: dark) {\n${inner}}\n`);
-  }
   return parts.join('\n');
 }
 
@@ -372,7 +358,7 @@ function grade(ratio: number, required: number): ContrastLevel {
   return 'Fail';
 }
 
-/** Verifies every foreground/background pair the components rely on. */
+/** Checks the supported foreground/background pairs in both theme modes. */
 export function auditTheme(theme: GeneratedTheme): ContrastCheck[] {
   const checks: ContrastCheck[] = [];
   const modes: [ThemeMode, TokenMap][] = [

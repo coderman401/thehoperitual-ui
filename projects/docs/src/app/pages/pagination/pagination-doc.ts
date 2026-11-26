@@ -82,17 +82,17 @@ export class PaginationDocComponent {
 }`;
 
   cssTokens: CssToken[] = [
-    { name: '--kin-pagination-gap', fallback: 'var(--space-1)', description: 'Gap between pagination items' },
-    { name: '--kin-pagination-item-size', fallback: '40px', description: 'Width and height of each pagination item' },
+    { name: '--kin-pagination-gap', fallback: 'var(--space-2)', description: 'Gap between pagination items' },
+    { name: '--kin-pagination-item-size', fallback: '2.5rem', description: 'Width and height of each pagination item' },
     { name: '--kin-pagination-item-padding', fallback: 'var(--space-1)', description: 'Horizontal padding for pagination items' },
-    { name: '--kin-pagination-item-border-radius', fallback: 'var(--radius-full)', description: 'Border radius of pagination items' },
+    { name: '--kin-pagination-item-border-radius', fallback: 'var(--radius-base)', description: 'Border radius of pagination items' },
     { name: '--kin-pagination-item-color', fallback: 'var(--kin-color-on-surface-variant)', description: 'Default text color' },
     { name: '--kin-pagination-item-color-hover', fallback: 'var(--kin-color-on-surface)', description: 'Text color on hover' },
-    { name: '--kin-pagination-item-bg-hover', fallback: 'color-mix(... 4% transparent)', description: 'Background color on hover' },
+    { name: '--kin-pagination-item-bg-hover', fallback: 'var(--kin-color-surface-hover)', description: 'Background color on hover' },
     { name: '--kin-pagination-item-color-active', fallback: 'var(--kin-color-on-primary)', description: 'Text color of the active item' },
     { name: '--kin-pagination-item-bg-active', fallback: 'var(--kin-color-primary)', description: 'Background color of the active item' },
-    { name: '--kin-pagination-focus-ring-color', fallback: 'var(--kin-color-primary)', description: 'Focus ring color' },
+    { name: '--kin-pagination-focus-ring-color', fallback: 'var(--kin-color-primary-ring)', description: 'Focus ring color' },
     { name: '--kin-pagination-font-size', fallback: 'var(--font-size-sm)', description: 'Font size of pagination text' },
-    { name: '--kin-pagination-font-weight', fallback: 'var(--font-weight-medium)', description: 'Font weight of pagination text' },
+    { name: '--kin-pagination-font-weight', fallback: 'var(--font-weight-bold)', description: 'Font weight of pagination text' },
   ];
 }

@@ -1,6 +1,6 @@
 // Hope Ritual UI tokens.
-// Colours are not authored in Sass: they come from the accessible palette generator
-// (`@thehoperitual/ui/theme`, or `npm run theme`) which emits plain CSS custom properties.
+// Colours are not authored in Sass: the build writes them to tokens/themes/*.css as
+// plain CSS custom properties.
 @forward 'variables';
 @forward 'derived';
 @forward 'shared';

@@ -74,18 +74,18 @@ describe('generateTheme', () => {
 describe('themeToCss', () => {
   const theme = generateTheme({ primary: '#58cc02', secondary: '#1cb0f6' });
 
-  it('writes light, dark and system-preference blocks at :root', () => {
+  it('writes only light and dark data-theme blocks', () => {
     const css = themeToCss(theme);
     expect(css).toContain(":root,\n[data-theme='light'] {");
-    expect(css).toContain("[data-theme='dark'] {");
-    expect(css).toContain('@media (prefers-color-scheme: dark)');
+    expect(css).toMatch(/^\[data-theme='dark'\] \{$/m);
+    expect(css).not.toContain('prefers-color-scheme');
+    expect(css).not.toContain('data-color-theme');
   });
 
-  it('supports a custom scope and can skip the system block', () => {
-    const scoped = generateTheme({ primary: '#58cc02', secondary: '#1cb0f6', scope: '.preview', followSystem: false });
+  it('supports a custom scope', () => {
+    const scoped = generateTheme({ primary: '#58cc02', secondary: '#1cb0f6', scope: '.preview' });
     const css = themeToCss(scoped);
-    expect(css).toContain('.preview {');
+    expect(css).toContain(".preview,\n.preview[data-theme='light'] {");
     expect(css).toContain(".preview[data-theme='dark'] {");
-    expect(css).not.toContain('prefers-color-scheme');
   });
 });

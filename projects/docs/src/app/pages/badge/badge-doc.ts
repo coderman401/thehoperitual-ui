@@ -30,8 +30,8 @@ export class BadgeDocComponent {
   cssTokens: CssToken[] = [
     { name: '--kin-badge-background',         fallback: 'var(--kin-color-primary)',     description: 'Background color of the badge.' },
     { name: '--kin-badge-color',              fallback: 'var(--kin-color-on-primary)',  description: 'Text/icon color inside the badge.' },
-    { name: '--kin-badge-font-weight',        fallback: 'var(--font-weight-medium)',    description: 'Font weight of the badge label.' },
-    { name: '--kin-badge-border-radius',      fallback: 'var(--radius-xxs)',            description: 'Border radius for the rectangular mode.' },
+    { name: '--kin-badge-font-weight',        fallback: 'var(--font-weight-bold)',    description: 'Font weight of the badge label.' },
+    { name: '--kin-badge-border-radius',      fallback: 'var(--radius-inner)',            description: 'Border radius for the rectangular mode.' },
     { name: '--kin-badge-border-radius-round',fallback: 'var(--radius-full)',           description: 'Border radius for the pill (rounded) mode.' },
   ];
 

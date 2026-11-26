@@ -24,15 +24,15 @@ export class AlertDocComponent {
   activeTab = signal('overview');
 
   cssTokens: CssToken[] = [
-    { name: '--kin-alert-border-radius',  fallback: 'var(--radius-xs)',                    description: 'Border radius of the alert.' },
+    { name: '--kin-alert-border-radius',  fallback: 'var(--radius-base)',                    description: 'Border radius of the alert.' },
     { name: '--kin-alert-padding',        fallback: 'var(--space-3) var(--space-4)',        description: 'Padding inside the alert.' },
     { name: '--kin-alert-font-size',      fallback: 'var(--font-size-sm)',                  description: 'Font size of the alert text.' },
-    { name: '--kin-alert-font-weight',    fallback: 'var(--font-weight-medium)',            description: 'Font weight of the alert text.' },
+    { name: '--kin-alert-font-weight',    fallback: 'var(--font-weight-regular)',            description: 'Font weight of the alert text.' },
     { name: '--kin-alert-gap',            fallback: 'var(--space-3)',                       description: 'Gap between icon and text.' },
-    { name: '--kin-alert-border-width',   fallback: '1px',                                  description: 'Border width of the alert.' },
+    { name: '--kin-alert-border-width',   fallback: 'var(--kin-hairline)',                                  description: 'Border width of the alert.' },
     { name: '--kin-alert-background',     fallback: 'var(--kin-color-surface-container)',   description: 'Background color of the alert.' },
     { name: '--kin-alert-color',          fallback: 'var(--kin-color-on-surface-container)',description: 'Text color of the alert.' },
-    { name: '--kin-alert-border-color',   fallback: 'transparent',                          description: 'Border color of the alert.' },
+    { name: '--kin-alert-border-color',   fallback: 'var(--kin-color-outline-variant)',                          description: 'Border color of the alert.' },
     { name: '--kin-alert-icon-color',     fallback: 'var(--kin-color-on-surface-container)',description: 'Icon color inside the alert.' },
   ];
 

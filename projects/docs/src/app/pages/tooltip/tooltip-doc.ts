@@ -28,10 +28,10 @@ export class TooltipDocComponent {
   activeTab = signal('overview');
 
   cssTokens: CssToken[] = [
-    { name: '--kin-tooltip-border-radius', fallback: 'var(--radius-sm)',            description: 'Border radius of the tooltip balloon.' },
-    { name: '--kin-tooltip-background',    fallback: 'var(--kin-color-on-surface)',  description: 'Background color of the tooltip.' },
-    { name: '--kin-tooltip-color',         fallback: 'var(--kin-color-surface)',     description: 'Text color of the tooltip.' },
-    { name: '--kin-tooltip-font-size',     fallback: 'var(--font-size-sm)',          description: 'Font size of the tooltip text.' },
+    { name: '--kin-tooltip-border-radius', fallback: 'var(--radius-base)',            description: 'Border radius of the tooltip balloon.' },
+    { name: '--kin-tooltip-background',    fallback: 'var(--kin-color-inverse-surface)',  description: 'Background color of the tooltip.' },
+    { name: '--kin-tooltip-color',         fallback: 'var(--kin-color-inverse-on-surface)',     description: 'Text color of the tooltip.' },
+    { name: '--kin-tooltip-font-size',     fallback: 'var(--font-size-xs)',          description: 'Font size of the tooltip text.' },
     { name: '--kin-tooltip-padding',       fallback: 'var(--space-2) var(--space-3)',description: 'Padding inside the tooltip.' },
     { name: '--kin-tooltip-max-width',     fallback: '20rem',                        description: 'Maximum width of the tooltip balloon.' },
   ];

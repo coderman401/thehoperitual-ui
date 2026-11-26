@@ -131,8 +131,70 @@ try {
   await page.keyboard.press('Escape');
   await sheet.waitFor({ state: 'detached' });
   assert.equal(await sheetTrigger.evaluate((element) => document.activeElement === element), true);
-  assert.deepEqual(errors, [], 'Docs runtime errors');
   console.log('Bottom sheet actions, focus restoration, and axe passed.');
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await open(`${origin}/theme-builder`);
+  const cssValue = (locator, name) => locator.evaluate(
+    (element, token) => getComputedStyle(element).getPropertyValue(token).trim(), name,
+  );
+  const root = page.locator('html');
+  const preview = page.locator('.theme-preview');
+  // The docs start light (index.html), even when the system prefers dark.
+  assert.equal(await root.getAttribute('data-theme'), 'light');
+  assert.equal(await cssValue(root, '--kin-color-background'), '#ffffff');
+  assert.equal(await cssValue(preview, '--kin-color-background'), '#ffffff');
+  assert.equal(await cssValue(preview, '--kin-table-header-background'), '#f7f7f7');
+
+  await page.getByRole('switch', { name: 'Preview dark mode' }).press('Space');
+  await page.locator('.theme-preview[data-theme="dark"]').waitFor();
+  assert.equal(await cssValue(preview, '--kin-table-header-background'), '#2a3b43');
+
+  await page.getByText('Feedback and accent colours', { exact: true }).click();
+  await page.getByRole('textbox', { name: 'Tertiary', exact: true }).fill('#0044cc');
+  const downloadEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download theme.css' }).click();
+  const download = await downloadEvent;
+  assert.equal(download.suggestedFilename(), 'theme.css');
+  const downloaded = await readFile(await download.path(), 'utf8');
+  assert.match(downloaded, /--kin-color-tertiary: #0044cc/);
+
+  await page.getByRole('tab', { name: 'Usage' }).click();
+  await page.getByText('"src/theme.css"').waitFor();
+  assert.equal(await page.getByText(/thehoperitual-theme|generateTheme/).count(), 0);
+
+  // Switching themes swaps the stylesheet; light and dark stay on data-theme.
+  const presetCss = await readFile('dist/core/tokens/themes/rose-violet.css', 'utf8');
+  const [roseLight, roseDark] = [...presetCss.matchAll(/--kin-color-primary: (#\w+);/g)].map(([, hex]) => hex);
+  const themeSelect = page.getByRole('combobox', { name: 'Colour theme' });
+  const meadowLight = await cssValue(root, '--kin-color-primary');
+  await themeSelect.selectOption('rose-violet');
+  assert.equal(await cssValue(root, '--kin-color-primary'), roseLight);
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  assert.equal(await cssValue(root, '--kin-color-primary'), roseDark);
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  assert.equal(await cssValue(root, '--kin-color-primary'), roseLight);
+  await themeSelect.selectOption('meadow');
+  assert.equal(await cssValue(root, '--kin-color-primary'), meadowLight);
+
+  await page.getByRole('tab', { name: 'Builder' }).click();
+  const tertiary = await cssValue(root, '--kin-color-tertiary');
+  await page.getByRole('button', { name: 'Try it on these docs' }).click();
+  assert.equal(await themeSelect.inputValue(), 'custom');
+  assert.notEqual(await cssValue(root, '--kin-color-tertiary'), tertiary);
+  await page.getByRole('button', { name: 'Restore docs theme' }).click();
+  assert.equal(await cssValue(root, '--kin-color-tertiary'), tertiary);
+  // A builder theme must also win over the default preset in dark mode.
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  const defaultDark = await cssValue(root, '--kin-color-tertiary');
+  await page.getByRole('button', { name: 'Try it on these docs' }).click();
+  assert.notEqual(await cssValue(root, '--kin-color-tertiary'), defaultDark);
+  await page.getByRole('button', { name: 'Restore docs theme' }).click();
+  assert.equal(await cssValue(root, '--kin-color-tertiary'), defaultDark);
+  assert.equal(await root.getAttribute('data-color-theme'), null);
+
+  assert.deepEqual(errors, [], 'Docs runtime errors');
+  console.log('Theme Builder downloads theme.css, and theme switching works without data-color-theme.');
 } finally {
   await browser.close();
 }

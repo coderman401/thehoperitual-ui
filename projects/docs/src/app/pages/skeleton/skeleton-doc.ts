@@ -75,17 +75,17 @@ export class SkeletonDocComponent {
   cssTokens: CssToken[] = [
     {
       name: '--kin-skeleton-base',
-      fallback: 'color-mix(in srgb, var(--kin-color-on-surface) 6%, var(--kin-color-surface))',
+      fallback: 'var(--kin-color-surface-active)',
       description: 'Base background color of the skeleton track.',
     },
     {
       name: '--kin-skeleton-radius',
-      fallback: 'var(--radius-md)',
+      fallback: 'var(--radius-base)',
       description: 'Border radius. Overridden per-instance by the borderRadius input.',
     },
     {
       name: '--kin-skeleton-duration',
-      fallback: '1.6s',
+      fallback: '1.5s',
       description: 'Duration of one shimmer pass.',
     },
   ];

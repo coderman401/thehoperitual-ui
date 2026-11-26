@@ -71,7 +71,7 @@ export class DividerDocComponent {
     },
     {
       name: '--kin-divider-thickness',
-      fallback: '1px',
+      fallback: 'var(--kin-hairline)',
       description: 'Width (horizontal) or height (vertical) of the divider line.',
     },
     {

@@ -25,7 +25,6 @@ interface Workspace {
 const WORKSPACE_PATH = 'angular.json';
 const STYLE_PATH = 'node_modules/@thehoperitual/ui/tokens/';
 const TOKENS = STYLE_PATH + 'tokens.css';
-const THEME = STYLE_PATH + 'theme.css';
 
 function resolveProject(workspace: Workspace, name?: string): WorkspaceProject {
   const applications = Object.keys(workspace.projects).filter(
@@ -37,15 +36,26 @@ function resolveProject(workspace: Workspace, name?: string): WorkspaceProject {
   throw new Error('Specify an Angular application with --project <name>.');
 }
 
-function addStyles(options: BuildOptions): boolean {
-  const styles = [...(options.styles ?? [])];
-  const paths = styles.map((style) => typeof style === 'string' ? style : style.input);
-  const tokenIndex = paths.findIndex((path) => path.endsWith('@thehoperitual/ui/tokens/tokens.css'));
-  const hasTheme = paths.some((path) => /@thehoperitual\/ui\/tokens\/(?:theme\.css|themes\/[^/]+\.css)$/.test(path));
-  if (tokenIndex >= 0 && hasTheme) return false;
+const stylePaths = (options: BuildOptions): string[] =>
+  (options.styles ?? []).map((style) => typeof style === 'string' ? style : style.input);
 
-  if (tokenIndex < 0) styles.unshift(TOKENS);
-  if (!hasTheme) styles.splice(Math.max(tokenIndex, 0) + 1, 0, THEME);
+function findTheme(tree: Tree, paths: string[]): number {
+  return paths.findIndex((path) =>
+    /@thehoperitual\/ui\/tokens\/themes\/[^/]+\.css$/.test(path)
+    || (path.endsWith('.css') && tree.exists(path)
+      && tree.readText(path).trimStart().startsWith('/* Hope Ritual UI theme — primary ')),
+  );
+}
+
+function addStyles(tree: Tree, options: BuildOptions): boolean {
+  const styles = [...(options.styles ?? [])];
+  const paths = stylePaths(options);
+  const tokenIndex = paths.findIndex((path) => path.endsWith('@thehoperitual/ui/tokens/tokens.css'));
+  const themeIndex = findTheme(tree, paths);
+  if (tokenIndex >= 0 && (themeIndex < 0 || tokenIndex < themeIndex)) return false;
+
+  const tokens = tokenIndex < 0 ? TOKENS : styles.splice(tokenIndex, 1)[0] ?? TOKENS;
+  styles.splice(Math.max(themeIndex, 0), 0, tokens);
   options.styles = styles;
   return true;
 }
@@ -58,7 +68,7 @@ function configureStyles(tree: Tree, workspace: Workspace, project: WorkspacePro
     build.options ??= {},
     ...Object.values(build.configurations ?? {}).filter((options) => options.styles !== undefined),
   ];
-  if (!styleOptions.map(addStyles).some(Boolean)) return;
+  if (!styleOptions.map((options) => addStyles(tree, options)).some(Boolean)) return;
 
   const existing = tree.readText(WORKSPACE_PATH);
   const indent = existing.match(/\r?\n([\t ]+)"/)?.[1] ?? '  ';
@@ -78,31 +88,37 @@ export type Theme = 'light' | 'dark';
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
-  private readonly preference = signal<Theme>('light');
+  private readonly mode = signal<Theme>('light');
   private browserReady = false;
-  readonly theme = this.preference.asReadonly();
+  readonly theme = this.mode.asReadonly();
 
   constructor() {
     afterNextRender(() => {
       this.browserReady = true;
+      const root = this.document.documentElement;
+      const initial = root.getAttribute('data-theme');
+      if (initial === 'light' || initial === 'dark') this.mode.set(initial);
       try {
-        this.preference.set(this.document.defaultView?.localStorage.getItem('thehoperitual-theme') === 'dark' ? 'dark' : 'light');
+        const stored = this.document.defaultView?.localStorage.getItem('thehoperitual-theme');
+        if (stored === 'light' || stored === 'dark') this.mode.set(stored);
       } catch {
         // Optional browser storage may be blocked.
       }
-      this.apply();
+
+      this.apply(this.mode());
     });
   }
 
   toggle(): void {
-    this.preference.update((theme) => theme === 'light' ? 'dark' : 'light');
-    if (this.browserReady) this.apply();
+    const next = this.mode() === 'light' ? 'dark' : 'light';
+    this.mode.set(next);
+    if (this.browserReady) this.apply(next);
   }
 
-  private apply(): void {
-    this.document.documentElement.setAttribute('data-theme', this.theme());
+  private apply(theme: Theme): void {
+    this.document.documentElement.setAttribute('data-theme', theme);
     try {
-      this.document.defaultView?.localStorage.setItem('thehoperitual-theme', this.theme());
+      this.document.defaultView?.localStorage.setItem('thehoperitual-theme', theme);
     } catch {
       // Keep the active theme when browser storage is unavailable.
     }
@@ -119,6 +135,14 @@ export function ngAdd(options: NgAddSchema): Rule {
     const workspace = JSON.parse(tree.readText(WORKSPACE_PATH)) as Workspace;
     const project = resolveProject(workspace, options.project);
     configureStyles(tree, workspace, project);
+    const build = project.architect?.build ?? project.targets?.build;
+    if (findTheme(tree, stylePaths(build?.options ?? {})) < 0) {
+      context.logger.warn(
+        `Add a theme after tokens.css in angular.json: ${STYLE_PATH}themes/meadow.css (or another preset), `
+        + 'or a theme.css downloaded from the Theme Builder. '
+        + 'Components have no colours without one.',
+      );
+    }
     if (options.addThemeToggle) scaffoldThemeToggle(tree, project, context);
     return tree;
   };

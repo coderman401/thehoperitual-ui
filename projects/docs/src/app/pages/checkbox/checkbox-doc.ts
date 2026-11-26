@@ -35,15 +35,15 @@ export class CheckboxDocComponent {
   activeTab = signal('overview');
 
   cssTokens: CssToken[] = [
-    { name: '--kin-checkbox-border-radius',         fallback: '4px',                         description: 'Border radius of the checkbox box (default size).' },
+    { name: '--kin-checkbox-border-radius',         fallback: 'var(--radius-inner)',                         description: 'Border radius of the checkbox box (default size).' },
     { name: '--kin-checkbox-border-radius-circle',  fallback: 'var(--radius-full)',           description: 'Border radius for the circular variant.' },
-    { name: '--kin-checkbox-border-width',          fallback: '2px',                         description: 'Border width of the checkbox box.' },
+    { name: '--kin-checkbox-border-width',          fallback: 'var(--kin-border-width)',                         description: 'Border width of the checkbox box.' },
     { name: '--kin-checkbox-border-color',          fallback: 'var(--kin-color-outline)',     description: 'Border color in the unchecked state.' },
-    { name: '--kin-checkbox-border-color-hover',    fallback: 'var(--kin-color-primary)',     description: 'Border color on hover.' },
-    { name: '--kin-checkbox-background',            fallback: 'transparent',                  description: 'Background in the unchecked state.' },
+    { name: '--kin-checkbox-border-color-hover',    fallback: 'var(--kin-color-primary-border)',     description: 'Border color on hover.' },
+    { name: '--kin-checkbox-background',            fallback: 'var(--kin-color-surface)',                  description: 'Background in the unchecked state.' },
     { name: '--kin-checkbox-background-checked',    fallback: 'var(--kin-color-primary)',     description: 'Background in the checked/indeterminate state.' },
     { name: '--kin-checkbox-color-checked',         fallback: 'var(--kin-color-on-primary)',  description: 'Icon color in the checked/indeterminate state.' },
-    { name: '--kin-checkbox-focus-ring-color',      fallback: 'var(--kin-color-primary)',     description: 'Focus ring color.' },
+    { name: '--kin-checkbox-focus-ring-color',      fallback: 'var(--kin-color-primary-ring)',     description: 'Focus ring color.' },
     { name: '--kin-checkbox-label-color',           fallback: 'var(--kin-color-on-surface)',  description: 'Label text color.' },
   ];
   // Live demo signals

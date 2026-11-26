@@ -18,12 +18,12 @@ export class AvatarDocComponent {
 
   cssTokens: CssToken[] = [
     { name: '--kin-avatar-border-radius',         fallback: 'var(--radius-full)',  description: 'Border radius for the circle shape.' },
-    { name: '--kin-avatar-border-radius-square',  fallback: 'var(--radius-xs)',   description: 'Border radius for the square shape.' },
-    { name: '--kin-avatar-border-radius-rounded', fallback: 'var(--radius-md)',   description: 'Border radius for the rounded shape.' },
+    { name: '--kin-avatar-border-radius-square',  fallback: 'var(--radius-inner)',   description: 'Border radius for the square shape.' },
+    { name: '--kin-avatar-border-radius-rounded', fallback: 'var(--radius-base)',   description: 'Border radius for the rounded shape.' },
     { name: '--kin-avatar-background',            fallback: 'var(--kin-color-neutral)',    description: 'Background color of the avatar.' },
     { name: '--kin-avatar-color',                 fallback: 'var(--kin-color-on-neutral)', description: 'Text/icon color inside the avatar.' },
-    { name: '--kin-avatar-border-width',          fallback: '0px',                description: 'Border width of the avatar.' },
-    { name: '--kin-avatar-border-color',          fallback: 'transparent',        description: 'Border color of the avatar.' },
+    { name: '--kin-avatar-border-width',          fallback: 'var(--kin-hairline)',                description: 'Border width of the avatar.' },
+    { name: '--kin-avatar-border-color',          fallback: 'var(--kin-color-outline-variant)',        description: 'Border color of the avatar.' },
   ];
   inputs: ApiProperty[] = [
     {

@@ -90,23 +90,23 @@ export class ProgressDocComponent {
     },
     {
       name: '--kin-progress-fill',
-      fallback: 'var(--kin-color-primary)',
+      fallback: 'var(--kin-color-primary-border)',
       description: 'Color of the progress fill.',
     },
     {
       name: '--kin-progress-radius',
-      fallback: 'var(--radius-full)',
+      fallback: 'var(--radius-base)',
       description: 'Border radius of the track and fill.',
     },
     {
       name: '--kin-progress-height',
-      fallback: 'var(--space-2)',
+      fallback: 'var(--space-3)',
       description: 'Height of the track. Overridden by size variants.',
     },
     {
       name: '--kin-progress-duration',
-      fallback: '1.6s',
-      description: 'Duration of the indeterminate slide animation.',
+      fallback: '5.6s',
+      description: 'Duration of the indeterminate slide animation. Striped bars use their own timing.',
     },
   ];
 
@@ -149,12 +149,12 @@ export class ProgressDocComponent {
   spinnerCssTokens: CssToken[] = [
     {
       name: '--kin-spinner-color',
-      fallback: 'var(--kin-color-primary)',
+      fallback: 'var(--kin-color-primary-border)',
       description: 'Stroke color of the arc.',
     },
     {
       name: '--kin-spinner-track',
-      fallback: 'var(--kin-color-surface-active)',
+      fallback: 'var(--kin-color-outline-variant)',
       description: 'Stroke color of the background ring.',
     },
     {

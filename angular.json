@@ -56,12 +56,9 @@
               }
             ],
             "styles": [
-              "projects/docs/src/styles.scss",
               "dist/core/tokens/tokens.css",
               "dist/core/tokens/themes/meadow.css",
-              "dist/core/tokens/themes/indigo-cyan.css",
-              "dist/core/tokens/themes/rose-violet.css",
-              "dist/core/tokens/themes/teal-amber.css"
+              "projects/docs/src/styles.scss"
             ]
           },
           "configurations": {

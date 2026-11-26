@@ -8,9 +8,10 @@
     "schematics/collection.json",
     "schematics/ng-add/schema.json",
     "tokens/**/*.scss",
-    "tokens/**/*.css",
+    "tokens/tokens.css",
+    "tokens/themes/*.css",
     "LICENSE",
-    "skills/thehoperitual-ui/**/*",
-    "bin/*.mjs"
+    "CHANGELOG.md",
+    "skills/thehoperitual-ui/**/*"
   ]
 }

@@ -1,12 +1,12 @@
 name: Publish Hope Ritual UI to npm
 
+# Publishes when projects/core/package.json has a version that is not on npm yet,
+# then creates the matching GitHub release from projects/core/CHANGELOG.md.
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
-    inputs:
-      version:
-        description: Exact version in projects/core/package.json (for example 1.0.0)
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -16,8 +16,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify:
+  plan:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      publish: ${{ steps.plan.outputs.publish }}
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Decide what to release
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=$(node -p "require('./projects/core/package.json').name")
+          version=$(node -p "require('./projects/core/package.json').version")
+          publish=false
+          release=false
+          if [ -z "$(npm view "$name@$version" version 2>/dev/null)" ]; then publish=true; fi
+          if ! gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then release=true; fi
+          # Fail before publishing if the release note is missing.
+          if [ "$publish" = true ] || [ "$release" = true ]; then
+            node scripts/release-notes.mjs "$version" > /dev/null
+          fi
+          {
+            echo "version=$version"
+            echo "publish=$publish"
+            echo "release=$release"
+          } >> "$GITHUB_OUTPUT"
+          echo "$name@$version: publish=$publish release=$release"
+
+  verify:
+    needs: plan
+    if: needs.plan.outputs.publish == 'true'
     runs-on: ubuntu-latest
     env:
       NG_CLI_ANALYTICS: 'false'
@@ -27,15 +62,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Check the requested version
-        env:
-          REQUESTED_VERSION: ${{ inputs.version }}
-        run: |
-          actual=$(node -p "require('./projects/core/package.json').version")
-          if [ "$REQUESTED_VERSION" != "$actual" ]; then
-            echo "::error::Requested $REQUESTED_VERSION but projects/core/package.json is $actual"
-            exit 1
-          fi
       - run: npm install --global npm@11.21.2
       - run: npm ci
       - run: npm run lint
@@ -55,7 +81,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    needs: verify
+    needs: [plan, verify]
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -72,5 +98,34 @@ jobs:
           name: thehoperitual-ui-tarball
       - name: Publish the verified package
         env:
-          REQUESTED_VERSION: ${{ inputs.version }}
-        run: npm publish "./thehoperitual-ui-${REQUESTED_VERSION}.tgz" --access public
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          # Prereleases such as 1.1.0-beta.1 must not become "latest".
+          tag=latest
+          case "$VERSION" in *-*) tag=next ;; esac
+          npm publish "./thehoperitual-ui-${VERSION}.tgz" --access public --tag "$tag"
+
+  release:
+    needs: [plan, publish]
+    # Runs after a successful publish, or alone if npm already has the version but GitHub has no release.
+    if: >-
+      !cancelled() && needs.plan.outputs.release == 'true' &&
+      (needs.publish.result == 'success' || needs.plan.outputs.publish == 'false')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          node scripts/release-notes.mjs "$VERSION" > notes.md
+          prerelease=()
+          case "$VERSION" in *-*) prerelease=(--prerelease) ;; esac
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" \
+            --notes-file notes.md "${prerelease[@]}"

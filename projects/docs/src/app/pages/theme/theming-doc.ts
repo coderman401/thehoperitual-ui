@@ -11,12 +11,9 @@ import { DocPageComponent } from '../../layout/doc-page';
 })
 export class ThemingDocComponent {
   readonly stylesCode = `"styles": [
-  "dist/core/tokens/tokens.css",
-  "dist/core/tokens/themes/meadow.css",
-  "dist/core/tokens/themes/indigo-cyan.css",
-  "dist/core/tokens/themes/rose-violet.css",
-  "dist/core/tokens/themes/teal-amber.css",
-  "projects/docs/src/styles.scss",
+  "node_modules/@thehoperitual/ui/tokens/tokens.css",
+  "node_modules/@thehoperitual/ui/tokens/themes/meadow.css",
+  "src/styles.scss"
 ]`;
 
   fontCode = `<!-- The default type is Nunito; set --font-family-primary to use your own -->
@@ -28,29 +25,34 @@ export class ThemingDocComponent {
   iconFontCode = `<link rel="stylesheet"
   href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=block">`;
 
-  presetCode = `<!-- Presets are scoped to html[data-color-theme]. Load the ones you want to switch between. -->
-<html data-color-theme="rose-violet">`;
+  presetCode = `"styles": [
+  "node_modules/@thehoperitual/ui/tokens/tokens.css",
+  "node_modules/@thehoperitual/ui/tokens/themes/rose-violet.css",
+  "src/styles.scss"
+]`;
 
-  apiCode = `import { generateTheme, themeToCss, auditTheme } from '@thehoperitual/ui/theme';
-
-const theme = generateTheme({ primary: '#58cc02', secondary: '#1cb0f6' });
-const css = themeToCss(theme);
-const failing = auditTheme(theme).filter((check) => !check.pass); // [] when AA is met`;
-
-  darkCode = `<!-- Follows the OS by default; force a mode with data-theme -->
+  darkCode = `<!-- Light is the default -->
 <html data-theme="dark">`;
 
   toggleCode = `import { DOCUMENT } from '@angular/common';
-import { inject, signal } from '@angular/core';
+import { inject } from '@angular/core';
 
 export class MyComponent {
-  private doc = inject(DOCUMENT);
-  isDark = signal(false);
+  private readonly document = inject(DOCUMENT);
 
   toggle() {
-    this.isDark.update((dark) => !dark);
-    this.doc.documentElement.setAttribute('data-theme', this.isDark() ? 'dark' : 'light');
+    const root = this.document.documentElement;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
   }
+}`;
+
+  systemCode = `constructor() {
+  const document = inject(DOCUMENT);
+  afterNextRender(() => {
+    const dark = document.defaultView?.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  });
 }`;
 
   shapeCode = `:root {
@@ -64,14 +66,6 @@ export class MyComponent {
 .toolbar {
   --kin-btn-border-radius: var(--radius-inner);
   --kin-btn-text-transform: none;
-}`;
-
-  nestedCode = `// A themed section inside an app that uses a different theme.
-// Component tokens reference theme colours, so re-declare them in the section.
-@use '@thehoperitual/ui/tokens/derived' as tokens;
-
-.promo-section {
-  @include tokens.derived-tokens;
 }`;
 
   roleCode = `/* For each of primary, secondary, tertiary, success, danger, warning, info: */

@@ -87,7 +87,7 @@ export class SelectDocComponent {
   ];
 
   cssTokens: CssToken[] = [
-    { name: '--kin-select-background', fallback: 'transparent', description: 'Background of the select trigger.' },
+    { name: '--kin-select-background', fallback: 'var(--kin-color-surface)', description: 'Background of the select trigger.' },
     { name: '--kin-select-border-color', fallback: 'var(--kin-color-outline)', description: 'Border color when used standalone.' },
     { name: '--kin-select-border-radius', description: 'Border radius of the select trigger.' },
     { name: '--kin-select-color', description: 'Text color of the select trigger and value.' },
@@ -95,7 +95,7 @@ export class SelectDocComponent {
     { name: '--kin-select-panel-background', fallback: 'var(--kin-color-surface-container)', description: 'Background of the dropdown panel.' },
     { name: '--kin-select-panel-border-radius', description: 'Border radius of the dropdown panel.' },
     { name: '--kin-select-option-hover-background', fallback: 'var(--kin-color-surface-hover)', description: 'Option hover background.' },
-    { name: '--kin-select-option-selected-background', fallback: 'var(--kin-color-surface-active)', description: 'Option selected background.' },
+    { name: '--kin-select-option-selected-background', fallback: 'var(--kin-color-primary-subtle)', description: 'Option selected background.' },
   ];
 
   bindingSnippets: BindingSnippets = {

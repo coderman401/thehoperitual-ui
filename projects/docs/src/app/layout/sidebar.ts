@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { HOPE_RITUAL_UI_VERSION } from '@thehoperitual/ui';
 import { BadgeComponent } from '@thehoperitual/ui/badge';
 import { NAV_GROUPS, NavGroup } from './nav';
 import { ThemeService } from './theme.service';
@@ -16,6 +17,7 @@ import { IconComponent } from '@thehoperitual/ui/icon';
 })
 export class SidebarComponent {
   protected readonly theme = inject(ThemeService);
+  protected readonly version = HOPE_RITUAL_UI_VERSION;
   private readonly router = inject(Router);
 
   protected readonly query = signal('');

@@ -15,12 +15,18 @@ try {
   const files = new Set(release.files.map(({ path }) => path));
   for (const file of [
     'LICENSE', 'README.md', 'schematics/ng-add/index.cjs', 'schematics/collection.json',
-    'bin/thehoperitual-theme.mjs', 'tokens/tokens.css', 'tokens/theme.css', 'tokens/themes/meadow.css', 'skills/thehoperitual-ui/SKILL.md',
+    'tokens/tokens.css', 'skills/thehoperitual-ui/SKILL.md',
+    'tokens/themes/meadow.css', 'tokens/themes/indigo-cyan.css',
+    'tokens/themes/rose-violet.css', 'tokens/themes/teal-amber.css',
   ]) assert(files.has(file), `Missing from the tarball: ${file}`);
+  assert(!files.has('tokens/theme.css'), 'Presets must ship under tokens/themes/');
 
   const manifest = JSON.parse(await readFile('dist/core/package.json', 'utf8'));
   assert.equal(release.version, manifest.version);
+  assert.equal(manifest.exports['./tokens/theme.css'], undefined);
   assert.equal(manifest.exports['./primitives'], undefined);
+  assert.equal(manifest.exports['./theme'], undefined, 'The theme generator is internal');
+  assert.equal(manifest.bin, undefined);
   const rootBundle = await readFile(join('dist/core', manifest.exports['.'].default), 'utf8');
   assert(rootBundle.includes(`'${manifest.version}'`), 'The exported version must match the npm version');
 
@@ -56,12 +62,23 @@ try {
   const build = JSON.parse(configuration).projects.consumer.architect.build;
   const expectedStyles = [
     'node_modules/@thehoperitual/ui/tokens/tokens.css',
-    'node_modules/@thehoperitual/ui/tokens/theme.css',
     'src/styles.scss',
   ];
   assert.deepEqual(build.options.styles, expectedStyles);
   assert.deepEqual(build.configurations.production.styles, expectedStyles);
   assert.match(await readFile(join(prefix, 'src/app/theme.service.ts'), 'utf8'), /afterNextRender/);
+
+  const workspace = JSON.parse(configuration);
+  const configPath = join(prefix, 'angular.json');
+
+  async function selectProductionTheme(path) {
+    build.configurations.production.styles = [expectedStyles[0], path, expectedStyles[1]];
+    workspace.projects.consumer.architect.build = build;
+    const updated = JSON.stringify(workspace, null, 2);
+    await writeFile(configPath, updated);
+    install();
+    assert.equal(await readFile(configPath, 'utf8'), updated, `ng add must preserve ${path}`);
+  }
 
   async function builtStyles() {
     const browser = join(prefix, 'dist/browser');
@@ -70,21 +87,18 @@ try {
     return readFile(join(browser, stylesFile), 'utf8');
   }
 
+  await selectProductionTheme('node_modules/@thehoperitual/ui/tokens/themes/meadow.css');
   ng('build', 'consumer', '--configuration', 'production', '--progress=false');
   const defaultCss = await builtStyles();
   assert.match(defaultCss, /--kin-color-primary:\s*#58cc02/);
   assert.match(defaultCss, /--kin-btn-/);
 
-  execFileSync('npm', ['exec', '--no', '--', 'thehoperitual-theme',
-    '--primary', '#7c3aed', '--secondary', '#06b6d4', '--radius', '16', '--border', '3',
-    '--out', 'src/theme.css'], options);
-  const customTheme = await readFile(join(prefix, 'src/theme.css'), 'utf8');
-  assert.match(customTheme, /prefers-color-scheme: dark/);
-  assert.match(customTheme, /--kin-border-width:\s*3px/);
-  build.configurations.production.styles[1] = 'src/theme.css';
-  const workspace = JSON.parse(configuration);
-  workspace.projects.consumer.architect.build = build;
-  await writeFile(join(prefix, 'angular.json'), JSON.stringify(workspace, null, 2));
+  // Stands in for a theme.css downloaded from the Theme Builder: same header, different values.
+  const preset = await readFile(join(prefix, 'node_modules/@thehoperitual/ui/tokens/themes/meadow.css'), 'utf8');
+  await writeFile(join(prefix, 'src/theme.css'), preset
+    .replaceAll('#58cc02', '#7c3aed')
+    .replace('--radius-base: 12px', '--radius-base: 16px'));
+  await selectProductionTheme('src/theme.css');
   ng('build', 'consumer', '--configuration', 'production', '--progress=false');
   const customCss = await builtStyles();
   assert.match(customCss, /--kin-color-primary:\s*#7c3aed/);

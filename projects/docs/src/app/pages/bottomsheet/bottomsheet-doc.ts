@@ -96,22 +96,22 @@ export class BottomSheetDocComponent {
   cssTokens: CssToken[] = [
     {
       name: '--kin-bottomsheet-border-radius',
-      fallback: 'var(--radius-2xl)',
+      fallback: 'var(--radius-base)',
       description: 'Top border radius of the bottom sheet panel.',
     },
     {
       name: '--kin-bottomsheet-drag-handle-color',
-      fallback: 'var(--kin-color-outline-variant)',
+      fallback: 'var(--kin-color-outline)',
       description: 'Color of the drag handle pill.',
     },
     {
       name: '--kin-bottomsheet-drag-handle-width',
-      fallback: '40px',
+      fallback: '2.5rem',
       description: 'Width of the drag handle.',
     },
     {
       name: '--kin-bottomsheet-drag-handle-height',
-      fallback: '4px',
+      fallback: '0.25rem',
       description: 'Height of the drag handle.',
     },
     {

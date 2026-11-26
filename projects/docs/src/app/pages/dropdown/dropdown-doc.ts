@@ -77,7 +77,7 @@ export class DropdownDocComponent {
 
   cssTokens: CssToken[] = [
     { name: '--kin-dropdown-background', fallback: 'var(--kin-color-surface-container)', description: 'Background color of the dropdown panel.' },
-    { name: '--kin-dropdown-border-radius', fallback: 'var(--radius-md)', description: 'Border radius of the panel.' },
+    { name: '--kin-dropdown-border-radius', fallback: 'var(--radius-base)', description: 'Border radius of the panel.' },
     { name: '--kin-dropdown-border-color', fallback: 'var(--kin-color-outline-variant)', description: 'Border color of the panel.' },
     { name: '--kin-dropdown-padding', description: 'Padding inside the panel.' },
     { name: '--kin-dropdown-min-width', fallback: '200px', description: 'Minimum width of the panel.' },

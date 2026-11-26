@@ -5,32 +5,40 @@
   <section class="doc-section">
     <h2 id="stylesheets" class="doc-section-title">Stylesheets</h2>
     <p>
-      After <a href="/#install" class="kin-link">installing Hope Ritual UI</a>, add the base tokens and
-      default theme to your app's build styles in <code>angular.json</code>, before your app
-      stylesheet. Include any additional presets you want to use.
+      <code>ng add</code> adds <code>tokens.css</code>. After
+      <a href="/#install" class="kin-link">installing Hope Ritual UI</a>, choose a preset from
+      <code>tokens/themes/</code> and add it to your app's build styles in <code>angular.json</code>,
+      after the base tokens and before your app stylesheet. This example uses Meadow.
     </p>
-    <p>This example uses the paths for the docs app in the Hope Ritual UI workspace.</p>
     <doc-code-block [code]="stylesCode" language="json" />
+    <p>
+      <code>tokens.css</code> provides typography, spacing, motion, default shape, and component token
+      definitions. The preset or custom stylesheet supplies the light and dark colours and overrides
+      the corner radius, pressable edge thickness, and control border width.
+    </p>
   </section>
 
   <section class="doc-section">
     <h2 class="doc-section-title">Presets</h2>
     <p>
-      Four presets ship with the library: <code>meadow</code> (the default, applied at <code>:root</code>),
-      <code>indigo-cyan</code>, <code>rose-violet</code> and <code>teal-amber</code>. The others apply when
-      <code>data-color-theme</code> matches. Try them with the colour theme menu in the sidebar.
+      Four presets ship in <code>tokens/themes/</code>: <code>meadow</code>, <code>indigo-cyan</code>,
+      <code>rose-violet</code> and <code>teal-amber</code>. Use one at a time; the base tokens carry no
+      colours. To change preset, replace the file in your build styles. Try them with the colour theme
+      menu in the sidebar.
     </p>
-    <doc-code-block [code]="presetCode" language="html"></doc-code-block>
+    <doc-code-block [code]="presetCode" language="json"></doc-code-block>
   </section>
 
   <section class="doc-section">
     <h2 class="doc-section-title">Light and dark</h2>
     <p>
-      Every theme includes both modes. Without a <code>data-theme</code> attribute the app follows the operating
-      system; set it to <code>light</code> or <code>dark</code> to force a mode.
+      Every theme has a <code>[data-theme="light"]</code> and a <code>[data-theme="dark"]</code> block.
+      Light is the default. Set <code>data-theme="dark"</code> on <code>&lt;html&gt;</code> for dark mode.
     </p>
     <doc-code-block [code]="darkCode" language="html"></doc-code-block>
     <doc-code-block [code]="toggleCode" language="typescript"></doc-code-block>
+    <p>Themes don't follow the operating system on their own. To do that, set the attribute yourself.</p>
+    <doc-code-block [code]="systemCode" language="typescript"></doc-code-block>
   </section>
 
   <section class="doc-section">
@@ -44,12 +52,10 @@
   <section class="doc-section">
     <h2 class="doc-section-title">Make your own colours</h2>
     <p>
-      The <a routerLink="/theme-builder" class="kin-link">theme builder</a> turns a primary and secondary colour into
-      a complete light and dark palette and lets you download it as <code>theme.css</code>. Text, outlines and focus
-      rings are generated against their backgrounds to meet WCAG AA, so you don't have to pick shades by eye.
+      In the <a routerLink="/theme-builder" class="kin-link">Theme Builder</a>, choose your colours and
+      shape, check how they look, then download <code>theme.css</code> or copy the CSS. Save it in your
+      app and list it in <code>angular.json</code> in place of a preset, after <code>tokens.css</code>.
     </p>
-    <p>For production builds that generate themes programmatically, import the generator.</p>
-    <doc-code-block [code]="apiCode" language="typescript"></doc-code-block>
   </section>
 
   <section class="doc-section">
@@ -62,16 +68,6 @@
     <doc-code-block [code]="shapeCode" language="css"></doc-code-block>
     <p>Override a component token on any element or class to restyle just that part of the page:</p>
     <doc-code-block [code]="overrideCode" language="css"></doc-code-block>
-  </section>
-
-  <section class="doc-section">
-    <h2 class="doc-section-title">Themes inside themes</h2>
-    <p>
-      Component tokens such as <code>--kin-btn-*</code> are built from theme colours. When a theme is applied to a
-      nested element instead of the page, include the <code>derived-tokens</code> mixin there so those tokens pick up
-      the nested theme.
-    </p>
-    <doc-code-block [code]="nestedCode" language="scss"></doc-code-block>
   </section>
 
   <section class="doc-section">
