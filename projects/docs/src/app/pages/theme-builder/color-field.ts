@@ -10,8 +10,8 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormControl, ReactiveFormsModule, ValidationErrors } from '@angular/forms';
-import { isHex, normalizeHex } from '@kinetic-ui/core/theme';
-import { FormFieldComponent, InputComponent, KinInputError, KinPrefix } from '@kinetic-ui/core/input';
+import { isHex, normalizeHex } from '@thehoperitual/ui/theme';
+import { FormFieldComponent, InputComponent, KinInputError, KinPrefix } from '@thehoperitual/ui/input';
 
 const hexValidator = (control: AbstractControl<string>): ValidationErrors | null =>
   isHex(control.value) ? null : { hex: true };

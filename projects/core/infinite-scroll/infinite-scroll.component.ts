@@ -14,7 +14,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { SpinnerComponent } from '@kinetic-ui/core/progress';
+import { SpinnerComponent } from '@thehoperitual/ui/progress';
 
 @Component({
   selector: 'kin-infinite-scroll',

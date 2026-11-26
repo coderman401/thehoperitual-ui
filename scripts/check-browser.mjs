@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 
 const require = createRequire(import.meta.url);
 const docs = resolve('dist/docs/browser');
-const origin = 'http://kinetic-ui.test';
+const origin = 'http://thehoperitual-ui.test';
 const mimeTypes = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml' };
 const browser = await chromium.launch({
   ...(process.env.PLAYWRIGHT_CHROMIUM_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL } : {}),
@@ -29,6 +29,9 @@ await page.route('**/*', async (route) => {
   }
 });
 
+// Pages are prerendered, so wait for the lazy chunks before interacting with them.
+const open = (url) => page.goto(url, { waitUntil: 'networkidle' });
+
 async function scan(name, target) {
   await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
   const violations = await page.evaluate(async (selector) => {
@@ -41,7 +44,7 @@ async function scan(name, target) {
 }
 
 try {
-  await page.goto(`${origin}/components/checkbox`);
+  await open(`${origin}/components/checkbox`);
   const checkbox = page.getByRole('checkbox', { name: 'Check me!' });
   assert.equal(await checkbox.isChecked(), true);
   await checkbox.press('Space');
@@ -50,7 +53,7 @@ try {
   await scan('Checkbox examples', 'main');
   console.log('Checkbox keyboard, native disabled state, and axe passed.');
 
-  await page.goto(`${origin}/components/select`);
+  await open(`${origin}/components/select`);
   const select = page.locator('kin-select').first();
   await select.focus();
   await page.keyboard.press('ArrowDown');
@@ -82,11 +85,13 @@ try {
   await scan('Searchable Select', '.cdk-overlay-pane');
   await page.keyboard.press('Escape');
   await panel.waitFor({ state: 'detached' });
-  assert.equal(await multi.getAttribute('aria-expanded'), 'false');
+  // The attribute can update just after the panel is removed, so wait for it.
+  await page.waitForFunction((element) => element.getAttribute('aria-expanded') === 'false',
+    await multi.elementHandle());
   assert.equal(await multi.evaluate((element) => document.activeElement === element), true);
   console.log('Select keyboard, search, focus restoration, and axe passed.');
 
-  await page.goto(`${origin}/components/tooltip`);
+  await open(`${origin}/components/tooltip`);
   const trigger = page.getByRole('button', { name: 'Hover me' });
   await trigger.hover();
   const tooltip = page.locator('kin-tooltip-panel');
@@ -105,7 +110,7 @@ try {
   await scan('Tooltip examples', 'main');
   console.log('Tooltip hover, focus, dismissal, and axe passed.');
 
-  await page.goto(`${origin}/components/dialog`);
+  await open(`${origin}/components/dialog`);
   const dialogTrigger = page.getByRole('button', { name: 'Open Basic Dialog' });
   await dialogTrigger.click();
   const dialog = page.getByRole('dialog', { name: 'Example dialog' });
@@ -116,7 +121,7 @@ try {
   assert.equal(await dialogTrigger.evaluate((element) => document.activeElement === element), true);
   console.log('Dialog accessible name, focus restoration, and axe passed.');
 
-  await page.goto(`${origin}/components/bottomsheet`);
+  await open(`${origin}/components/bottomsheet`);
   const sheetTrigger = page.getByRole('button', { name: 'Open Basic BottomSheet' });
   await sheetTrigger.click();
   const sheet = page.getByRole('dialog', { name: 'File actions' });

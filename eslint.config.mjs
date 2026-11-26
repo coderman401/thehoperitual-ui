@@ -16,7 +16,7 @@ export default [
           message: 'Use signal inputs and outputs or decorator host metadata.',
         },
       ],
-      'no-restricted-imports': ['error', { paths: ['@angular/animations', '@kinetic-ui/core/primitives'] }],
+      'no-restricted-imports': ['error', { paths: ['@angular/animations', '@thehoperitual/ui/primitives'] }],
     },
   },
   {
@@ -24,7 +24,7 @@ export default [
     languageOptions: { parser: tseslint.parser },
     processor: angular.processInlineTemplates,
     rules: {
-      'no-restricted-imports': ['error', { paths: ['@angular/animations', '@kinetic-ui/core/primitives'] }],
+      'no-restricted-imports': ['error', { paths: ['@angular/animations', '@thehoperitual/ui/primitives'] }],
     },
   },
   ...angular.configs.templateRecommended.map((config) => ({ ...config, files: ['projects/**/*.html'] })),

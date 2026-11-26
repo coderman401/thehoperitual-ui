@@ -1,12 +1,12 @@
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { DocPageComponent } from '../../layout/doc-page';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
-import { KinDropdownDirective } from '@kinetic-ui/core/dropdown';
-import { ButtonComponent } from '@kinetic-ui/core/button';
+import { KinDropdownDirective } from '@thehoperitual/ui/dropdown';
+import { ButtonComponent } from '@thehoperitual/ui/button';
 
 @Component({
   selector: 'doc-dropdown',

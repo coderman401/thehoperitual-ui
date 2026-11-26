@@ -5,9 +5,9 @@ import {
   ViewEncapsulation,
   signal,
 } from '@angular/core';
-import { CardComponent } from '@kinetic-ui/core/card';
-import { ChipComponent } from '@kinetic-ui/core/chip';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { CardComponent } from '@thehoperitual/ui/card';
+import { ChipComponent } from '@thehoperitual/ui/chip';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'doc-code-block',

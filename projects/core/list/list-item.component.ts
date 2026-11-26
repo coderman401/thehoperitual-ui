@@ -8,8 +8,8 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { KIN_LIST } from './list.token';
-import { CheckboxComponent } from '@kinetic-ui/core/checkbox';
-import { RadioButtonComponent } from '@kinetic-ui/core/radio';
+import { CheckboxComponent } from '@thehoperitual/ui/checkbox';
+import { RadioButtonComponent } from '@thehoperitual/ui/radio';
 
 @Component({
   selector: 'kin-list-item, a[kin-list-item], button[kin-list-item]',

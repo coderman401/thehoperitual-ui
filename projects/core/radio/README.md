@@ -5,7 +5,7 @@ An accessible, animated radio button group component that perfectly integrates w
 ## Usage
 
 ```typescript
-import { RadioGroupComponent, RadioButtonComponent } from '@kinetic-ui/core/radio';
+import { RadioGroupComponent, RadioButtonComponent } from '@thehoperitual/ui/radio';
 
 @Component({
   imports: [RadioGroupComponent, RadioButtonComponent],

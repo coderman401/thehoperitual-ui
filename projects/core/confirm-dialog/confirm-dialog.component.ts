@@ -7,12 +7,12 @@ import {
   KinDialogCloseDirective,
   KIN_DIALOG_DATA,
   KinDialogRef
-} from '@kinetic-ui/core/dialog';
+} from '@thehoperitual/ui/dialog';
 
 
-import { ButtonComponent } from '@kinetic-ui/core/button';
+import { ButtonComponent } from '@thehoperitual/ui/button';
 import { KinConfirmDialogData } from './confirm-dialog.interface';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 
 @Component({

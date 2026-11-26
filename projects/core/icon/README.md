@@ -1,6 +1,6 @@
 # Icon
 
-Import `IconComponent` from `@kinetic-ui/core/icon` and add it to your component's
+Import `IconComponent` from `@thehoperitual/ui/icon` and add it to your component's
 `imports`. Load the Material Symbols Rounded font once in your app's HTML head
 or self-host it using [Google's Material Symbols guide](https://developers.google.com/fonts/docs/material_symbols).
 

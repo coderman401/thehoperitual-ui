@@ -1,4 +1,4 @@
-# Kinetic UI - Switch
+# Hope Ritual UI - Switch
 
 An accessible, animated switch (toggle) component.
 

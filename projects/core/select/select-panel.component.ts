@@ -3,7 +3,7 @@ import {
   ChangeDetectionStrategy, Component, ElementRef, TemplateRef, ViewEncapsulation,
   afterNextRender, input, output, viewChild,
 } from '@angular/core';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'kin-select-panel',

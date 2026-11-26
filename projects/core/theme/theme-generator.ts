@@ -333,7 +333,7 @@ export function themeToCss(theme: GeneratedTheme): string {
   const darkSel = isRoot ? "[data-theme='dark']" : `${scope}[data-theme='dark']`;
 
   const parts = [
-    `/* Kinetic UI theme — primary ${primary}, secondary ${secondary}.\n   Generated; every text, border and focus pair is checked against WCAG 2.2 AA. */\n`,
+    `/* Hope Ritual UI theme — primary ${primary}, secondary ${secondary}.\n   Generated; every text, border and focus pair is checked against WCAG 2.2 AA. */\n`,
     block(lightSel, { ...theme.shape, ...theme.light }),
     block(darkSel, theme.dark),
   ];

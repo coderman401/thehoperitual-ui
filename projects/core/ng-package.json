@@ -10,7 +10,7 @@
     "tokens/**/*.scss",
     "tokens/**/*.css",
     "LICENSE",
-    "skills/kinetic-ui/**/*",
+    "skills/thehoperitual-ui/**/*",
     "bin/*.mjs"
   ]
 }

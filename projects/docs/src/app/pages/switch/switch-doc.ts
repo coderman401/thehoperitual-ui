@@ -1,6 +1,6 @@
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { SwitchComponent } from '@kinetic-ui/core/switch';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { SwitchComponent } from '@thehoperitual/ui/switch';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { form, FormField } from '@angular/forms/signals';

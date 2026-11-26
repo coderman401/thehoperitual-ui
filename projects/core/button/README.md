@@ -1,4 +1,4 @@
-# Button (`@kinetic-ui/core/button`)
+# Button (`@thehoperitual/ui/button`)
 
 A versatile, accessible button component supporting multiple variants, colors, sizes, and states.
 

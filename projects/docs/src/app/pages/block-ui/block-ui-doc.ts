@@ -4,17 +4,17 @@ import {
   KinTabListComponent,
   KinTabComponent,
   KinTabPanelComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { BlockUIComponent, KinBlockContentDirective } from '@kinetic-ui/core/block-ui';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { BadgeComponent } from '@kinetic-ui/core/badge';
-import { CardComponent } from '@kinetic-ui/core/card';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { BlockUIComponent, KinBlockContentDirective } from '@thehoperitual/ui/block-ui';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { BadgeComponent } from '@thehoperitual/ui/badge';
+import { CardComponent } from '@thehoperitual/ui/card';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'doc-block-ui',

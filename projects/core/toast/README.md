@@ -9,7 +9,7 @@ The Toast module provides `KinToastService` for dynamically generating stackable
 A singleton service (`providedIn: 'root'`) to programmatically trigger toast notifications.
 
 ```ts
-import { KinToastService } from '@kinetic-ui/core/toast';
+import { KinToastService } from '@thehoperitual/ui/toast';
 
 export class MyComponent {
   private toast = inject(KinToastService);

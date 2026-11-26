@@ -1,11 +1,11 @@
-# Checkbox (`@kinetic-ui/core/checkbox`)
+# Checkbox (`@thehoperitual/ui/checkbox`)
 
 An accessible, animated checkbox component with full `ControlValueAccessor` support, seamlessly integrating with template-driven and reactive forms.
 
 ## Import
 
 ```typescript
-import { CheckboxComponent } from '@kinetic-ui/core/checkbox';
+import { CheckboxComponent } from '@thehoperitual/ui/checkbox';
 
 @Component({
   imports: [CheckboxComponent],
@@ -101,7 +101,7 @@ Use the `circular` input to make the checkbox fully rounded.
 
 ### Colors
 
-Matches the Kinetic UI semantic color palette. The color applies to the box and checkmark when selected or indeterminate.
+Matches the Hope Ritual UI semantic color palette. The color applies to the box and checkmark when selected or indeterminate.
 
 ```html
 <kin-checkbox color="primary" label="Primary"></kin-checkbox>
@@ -148,7 +148,7 @@ You can place the label before or after the checkbox using `labelPosition`.
 
 ### Architecture
 
-This component extends `KinFormControl<boolean>` from `@kinetic-ui/core/core` to provide a consistent control interface across all form elements in the library.
+This component extends `KinFormControl<boolean>` from `@thehoperitual/ui/core` to provide a consistent control interface across all form elements in the library.
 
 
 ## Accessibility

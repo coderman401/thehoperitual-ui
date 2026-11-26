@@ -45,3 +45,5 @@ Thumbs.db
 
 
 .firebase/*
+
+projects/core/tokens/*.css

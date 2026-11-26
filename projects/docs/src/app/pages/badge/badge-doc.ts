@@ -1,13 +1,13 @@
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { BadgeComponent } from '@kinetic-ui/core/badge';
-import { BadgeDirective } from '@kinetic-ui/core/badge';
+import { BadgeComponent } from '@thehoperitual/ui/badge';
+import { BadgeDirective } from '@thehoperitual/ui/badge';
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Component({
   selector: 'doc-badge',
@@ -123,7 +123,7 @@ export class BadgeDocComponent {
 <kin-badge color="secondary" size="xl" text="99+"></kin-badge>`;
 
   directiveCode = `<!-- Import BadgeDirective in your component -->
-import { BadgeDirective } from '@kinetic-ui/core/badge';
+import { BadgeDirective } from '@thehoperitual/ui/badge';
 
 <!-- Top-right (default) -->
 <span kinBadge text="3" color="danger" size="sm">

@@ -3,9 +3,9 @@ import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
-import { KinAlert } from '@kinetic-ui/core/alert';
-import { ButtonComponent } from '@kinetic-ui/core/button';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
+import { KinAlert } from '@thehoperitual/ui/alert';
+import { ButtonComponent } from '@thehoperitual/ui/button';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({

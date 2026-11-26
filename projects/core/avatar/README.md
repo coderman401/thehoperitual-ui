@@ -1,11 +1,11 @@
-# Kinetic UI - Avatar
+# Hope Ritual UI - Avatar
 
 A versatile component used to represent a user, organization, or entity visually via an image, an icon, or initials (label).
 
 ## Import
 
 ```typescript
-import { AvatarComponent } from '@kinetic-ui/core/avatar';
+import { AvatarComponent } from '@thehoperitual/ui/avatar';
 
 @Component({
   imports: [AvatarComponent],

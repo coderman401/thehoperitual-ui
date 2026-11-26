@@ -1,5 +1,15 @@
 {
   "projects": {
-    "default": "kinetic-ui-ang"
-  }
+    "default": "thehoperitual-ui"
+  },
+  "targets": {
+    "kinetic-ui-ang": {
+      "hosting": {
+        "thehoperitual-ui": [
+          "thehoperitual-ui"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

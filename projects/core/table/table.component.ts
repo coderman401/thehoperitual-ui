@@ -12,8 +12,8 @@ import {
   model,
   output,
 } from '@angular/core';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { PaginationComponent } from '@kinetic-ui/core/pagination';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { PaginationComponent } from '@thehoperitual/ui/pagination';
 import { TableCellDirective } from './table-cell.directive';
 import { TableRowDetailsDirective } from './table-row-details.directive';
 import type { TableColumn, TableDensity, TableSort, TableState, TableVariant } from './table.types';

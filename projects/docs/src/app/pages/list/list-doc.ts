@@ -1,13 +1,13 @@
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { DocPageComponent } from '../../layout/doc-page';
 import { JsonPipe } from '@angular/common';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
-import { KinListComponent, KinListItemComponent } from '@kinetic-ui/core/list';
-import { AvatarComponent } from '@kinetic-ui/core/avatar';
+import { KinListComponent, KinListItemComponent } from '@thehoperitual/ui/list';
+import { AvatarComponent } from '@thehoperitual/ui/avatar';
 import { FormsModule } from '@angular/forms';
 
 @Component({

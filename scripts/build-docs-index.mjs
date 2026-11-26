@@ -22,15 +22,15 @@ const sitemap = [
 ].join('\n');
 
 const docsIndex = [
-  '# Kinetic UI',
+  '# Hope Ritual UI',
   '',
-  '> Kinetic UI is a standalone, zoneless Angular 21.2 component library published as `@kinetic-ui/core`.',
+  '> Hope Ritual UI is a standalone, zoneless Angular 21.2 component library published as `@thehoperitual/ui`.',
   '',
-  'For an unpublished build, run `npm run pack:local` in the source checkout and install the tarball in your Angular app. After publication, install from npm with `npm install @kinetic-ui/core` or `ng add @kinetic-ui/core`. Import components from their secondary entry points, for example `@kinetic-ui/core/button`. Load `@kinetic-ui/core/tokens/tokens.css` and the default `@kinetic-ui/core/tokens/theme.css` or a theme preset.',
+  'For an unpublished build, run `npm run pack:local` in the source checkout and install the tarball in your Angular app. After publication, install from npm with `npm install @thehoperitual/ui` or `ng add @thehoperitual/ui`. Import components from their secondary entry points, for example `@thehoperitual/ui/button`. Load `@thehoperitual/ui/tokens/tokens.css` and the default `@thehoperitual/ui/tokens/theme.css` or a theme preset.',
   '',
   '## Getting started',
   '',
-  `- [Install Kinetic UI](${canonicalUrl('#install')}): Angular CLI setup and manual npm installation.`,
+  `- [Install Hope Ritual UI](${canonicalUrl('#install')}): Angular CLI setup and manual npm installation of @thehoperitual/ui.`,
   ...included.filter(([path]) => !path.startsWith('components/')).map(toLink),
   '',
   '## Component documentation',
@@ -39,7 +39,7 @@ const docsIndex = [
   '',
   '## Agent skill',
   '',
-  '- [Kinetic UI developer skill](https://github.com/coderman401/kinetic-ui/tree/main/projects/core/skills/kinetic-ui): Installation, imports, form bindings, theming, and accessibility checks. The npm package also includes this folder.',
+  '- [Hope Ritual UI developer skill](https://github.com/coderman401/thehoperitual-ui/tree/main/projects/core/skills/thehoperitual-ui): Installation, imports, form bindings, theming, and accessibility checks. The npm package also includes this folder.',
   '',
 ].join('\n');
 

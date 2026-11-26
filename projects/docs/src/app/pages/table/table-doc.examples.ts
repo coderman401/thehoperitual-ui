@@ -1,4 +1,4 @@
-import type { TableColumn } from '@kinetic-ui/core/table';
+import type { TableColumn } from '@thehoperitual/ui/table';
 
 export interface InventoryItem {
   readonly id: number;
@@ -59,7 +59,7 @@ export const INVENTORY_COLUMNS = [
   WAREHOUSE_COLUMNS[1],
 ] satisfies readonly TableColumn<InventoryItem>[];
 
-export const BASIC_SETUP = `import { TableComponent, type TableColumn } from '@kinetic-ui/core/table';
+export const BASIC_SETUP = `import { TableComponent, type TableColumn } from '@thehoperitual/ui/table';
 
 // Add TableComponent to your standalone component's imports.
 interface Item {
@@ -110,7 +110,7 @@ export const INTERACTIVE_ROWS_HTML = `<kin-table
 </p>`;
 
 export const INTERACTIVE_ROWS_SETUP = `import { signal } from '@angular/core';
-import { TableComponent, TableRowDetailsDirective, type TableColumn } from '@kinetic-ui/core/table';
+import { TableComponent, TableRowDetailsDirective, type TableColumn } from '@thehoperitual/ui/table';
 
 // Add TableComponent and TableRowDetailsDirective to your component's imports.
 interface LookupItem {
@@ -134,8 +134,8 @@ readonly rowDetailLabel = (row: LookupItem) => row.item;
 readonly activeRow = signal<LookupItem | null>(null);`;
 
 export const INTERACTIVE_SETUP = `import { signal } from '@angular/core';
-import { BadgeComponent } from '@kinetic-ui/core/badge';
-import { TableCellDirective, TableComponent, type TableColumn, type TableState } from '@kinetic-ui/core/table';
+import { BadgeComponent } from '@thehoperitual/ui/badge';
+import { TableCellDirective, TableComponent, type TableColumn, type TableState } from '@thehoperitual/ui/table';
 
 // Add BadgeComponent, TableComponent and TableCellDirective to imports.
 interface InventoryItem {
@@ -199,7 +199,7 @@ export const SERVER_HTML = `@if (result.error()) {
 />`;
 
 export const SERVER_SETUP = `import { linkedSignal, resource, signal } from '@angular/core';
-import type { TableState } from '@kinetic-ui/core/table';
+import type { TableState } from '@thehoperitual/ui/table';
 
 // In your component, using your API's row type and column definitions
 readonly state = signal<TableState>({ page: 1, sort: null });

@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, resource, signal } from '@angular/core';
-import { BadgeComponent } from '@kinetic-ui/core/badge';
+import { BadgeComponent } from '@thehoperitual/ui/badge';
 import {
   TableCellDirective,
   TableComponent,
   TableRowDetailsDirective,
   type TableState,
-} from '@kinetic-ui/core/table';
+} from '@thehoperitual/ui/table';
 import {
   KinTabComponent,
   KinTabListComponent,
   KinTabPanelComponent,
   KinTabsComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiTableComponent } from '../../shared/api-table/api-table';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';

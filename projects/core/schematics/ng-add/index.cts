@@ -23,7 +23,7 @@ interface Workspace {
 }
 
 const WORKSPACE_PATH = 'angular.json';
-const STYLE_PATH = 'node_modules/@kinetic-ui/core/tokens/';
+const STYLE_PATH = 'node_modules/@thehoperitual/ui/tokens/';
 const TOKENS = STYLE_PATH + 'tokens.css';
 const THEME = STYLE_PATH + 'theme.css';
 
@@ -40,8 +40,8 @@ function resolveProject(workspace: Workspace, name?: string): WorkspaceProject {
 function addStyles(options: BuildOptions): boolean {
   const styles = [...(options.styles ?? [])];
   const paths = styles.map((style) => typeof style === 'string' ? style : style.input);
-  const tokenIndex = paths.findIndex((path) => path.endsWith('@kinetic-ui/core/tokens/tokens.css'));
-  const hasTheme = paths.some((path) => /@kinetic-ui\/core\/tokens\/(?:theme\.css|themes\/[^/]+\.css)$/.test(path));
+  const tokenIndex = paths.findIndex((path) => path.endsWith('@thehoperitual/ui/tokens/tokens.css'));
+  const hasTheme = paths.some((path) => /@thehoperitual\/ui\/tokens\/(?:theme\.css|themes\/[^/]+\.css)$/.test(path));
   if (tokenIndex >= 0 && hasTheme) return false;
 
   if (tokenIndex < 0) styles.unshift(TOKENS);
@@ -86,7 +86,7 @@ export class ThemeService {
     afterNextRender(() => {
       this.browserReady = true;
       try {
-        this.preference.set(this.document.defaultView?.localStorage.getItem('kinetic-theme') === 'dark' ? 'dark' : 'light');
+        this.preference.set(this.document.defaultView?.localStorage.getItem('thehoperitual-theme') === 'dark' ? 'dark' : 'light');
       } catch {
         // Optional browser storage may be blocked.
       }
@@ -102,7 +102,7 @@ export class ThemeService {
   private apply(): void {
     this.document.documentElement.setAttribute('data-theme', this.theme());
     try {
-      this.document.defaultView?.localStorage.setItem('kinetic-theme', this.theme());
+      this.document.defaultView?.localStorage.setItem('thehoperitual-theme', this.theme());
     } catch {
       // Keep the active theme when browser storage is unavailable.
     }

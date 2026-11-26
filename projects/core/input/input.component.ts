@@ -1,4 +1,4 @@
-import { KinFormControl, KIN_FORM_FIELD, KIN_FORM_FIELD_CONTROL, KinFormFieldControl } from '@kinetic-ui/core/core';
+import { KinFormControl, KIN_FORM_FIELD, KIN_FORM_FIELD_CONTROL, KinFormFieldControl } from '@thehoperitual/ui/core';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, forwardRef, inject, input, model, output, signal, viewChild, ViewEncapsulation } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 

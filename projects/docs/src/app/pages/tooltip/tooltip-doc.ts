@@ -1,8 +1,8 @@
 import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
-import { KinTooltipDirective } from '@kinetic-ui/core/tooltip';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@kinetic-ui/core/tabs';
+import { KinTooltipDirective } from '@thehoperitual/ui/tooltip';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { KinTabsComponent, KinTabListComponent, KinTabComponent, KinTabPanelComponent } from '@thehoperitual/ui/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';

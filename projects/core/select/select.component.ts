@@ -8,8 +8,8 @@ import {
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   KinFormControl, KIN_FORM_FIELD, KIN_FORM_FIELD_CONTROL, KinFormFieldControl, ɵKinOverlayService,
-} from '@kinetic-ui/core/core';
-import { IconComponent } from '@kinetic-ui/core/icon';
+} from '@thehoperitual/ui/core';
+import { IconComponent } from '@thehoperitual/ui/icon';
 import { Subscription } from 'rxjs';
 import { KinSelectOptionComponent } from './select-option.component';
 import { KinSelectPanelComponent } from './select-panel.component';

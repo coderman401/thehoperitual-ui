@@ -4,7 +4,7 @@
 
 ## Basic usage
 
-Import `InfiniteScrollComponent` from `@kinetic-ui/core/infinite-scroll` and add it to the consuming standalone component’s `imports`.
+Import `InfiniteScrollComponent` from `@thehoperitual/ui/infinite-scroll` and add it to the consuming standalone component’s `imports`.
 
 ```html
 <kin-infinite-scroll [loading]="loading()" [hasMore]="hasMore()" (loadMore)="loadNextPage()">

@@ -5,7 +5,7 @@ A flexible surface container for grouping related content, actions, and media. S
 ## Import
 
 ```typescript
-import { CardComponent } from '@kinetic-ui/core/card';
+import { CardComponent } from '@thehoperitual/ui/card';
 
 @Component({
   imports: [CardComponent],

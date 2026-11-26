@@ -10,7 +10,7 @@ This document outlines the architectural decisions and setup instructions for a 
 The project uses a standard Angular CLI workspace containing the library (`core`) and a documentation app (`docs`).
 
 ```text
-kinetic-ui-workspace/
+thehoperitual-ui-workspace/
 ├── projects/
 │   ├── docs/                          <-- Angular App for documentation & sandbox
 │   └── core/                     <-- The UI Library

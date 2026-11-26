@@ -1,9 +1,9 @@
 import { Component, ChangeDetectionStrategy, ViewEncapsulation, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { ChipComponent } from '@kinetic-ui/core/chip';
-import { ProgressBarComponent } from '@kinetic-ui/core/progress';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { ChipComponent } from '@thehoperitual/ui/chip';
+import { ProgressBarComponent } from '@thehoperitual/ui/progress';
+import { IconComponent } from '@thehoperitual/ui/icon';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 
 @Component({
@@ -22,8 +22,8 @@ import { CodeBlockComponent } from '../../shared/code-block/code-block';
   styleUrl: './home.scss',
 })
 export class HomePageComponent {
-  readonly schematicCode = 'ng add @kinetic-ui/core';
-  readonly installCode = 'npm install @kinetic-ui/core';
+  readonly schematicCode = 'ng add @thehoperitual/ui';
+  readonly installCode = 'npm install @thehoperitual/ui';
 
   readonly answers = ['Bonjour', 'Merci', 'Salut'];
   readonly picked = signal('Bonjour');

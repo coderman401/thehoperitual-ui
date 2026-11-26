@@ -1,4 +1,4 @@
-import { KinAlertColor } from '@kinetic-ui/core/alert';
+import { KinAlertColor } from '@thehoperitual/ui/alert';
 
 export type KinToastPosition =
   | 'top-left'

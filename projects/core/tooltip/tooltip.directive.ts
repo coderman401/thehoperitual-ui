@@ -4,7 +4,7 @@ import { OverlayRef } from '@angular/cdk/overlay';
 import {
   ComponentRef, Directive, ElementRef, OnDestroy, PLATFORM_ID, effect, inject, input, signal,
 } from '@angular/core';
-import { ɵKinOverlayService } from '@kinetic-ui/core/core';
+import { ɵKinOverlayService } from '@thehoperitual/ui/core';
 import { Subscription } from 'rxjs';
 import { KinTooltipPanelComponent } from './tooltip-panel.component';
 

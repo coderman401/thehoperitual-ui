@@ -1,9 +1,9 @@
-import { PaginationComponent } from '@kinetic-ui/core/pagination';
+import { PaginationComponent } from '@thehoperitual/ui/pagination';
 import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
 import { DocPageComponent } from "../../layout/doc-page";
 import { CodeBlockComponent } from "../../shared/code-block/code-block";
 import { ApiProperty, ApiTableComponent } from "../../shared/api-table/api-table";
-import { CardComponent } from '@kinetic-ui/core/card';
+import { CardComponent } from '@thehoperitual/ui/card';
 import { ImportBlockComponent } from '../../shared/import-block/import-block.component';
 import { DocCssTokenTableComponent, CssToken } from '../../shared/css-token-table/css-token-table.component';
 import {
@@ -11,7 +11,7 @@ import {
   KinTabListComponent,
   KinTabComponent,
   KinTabPanelComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 
 
 @Component({

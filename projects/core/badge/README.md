@@ -5,7 +5,7 @@ Small non-interactive labels for status, counts, and categories. Comes with a co
 ## Import
 
 ```typescript
-import { BadgeComponent, BadgeDirective } from '@kinetic-ui/core/badge';
+import { BadgeComponent, BadgeDirective } from '@thehoperitual/ui/badge';
 
 @Component({
   imports: [BadgeComponent, BadgeDirective],
@@ -70,7 +70,7 @@ export class MyComponent {}
 
 ## `BadgeDirective`
 
-Import `IconComponent` from `@kinetic-ui/core/icon` for the icon examples below.
+Import `IconComponent` from `@thehoperitual/ui/icon` for the icon examples below.
 
 Apply `kinBadge` to any element to attach a corner-positioned badge without writing any CSS. The directive sets `position: relative` on the host, dynamically creates a `BadgeComponent`, and positions it at the chosen corner using a CSS `transform`.
 

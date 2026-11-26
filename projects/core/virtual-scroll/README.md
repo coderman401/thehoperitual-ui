@@ -7,7 +7,7 @@
 Include both exports in the consuming standalone component's `imports`.
 
 ```ts
-import { VirtualScrollComponent, VirtualScrollItemDirective } from '@kinetic-ui/core/virtual-scroll';
+import { VirtualScrollComponent, VirtualScrollItemDirective } from '@thehoperitual/ui/virtual-scroll';
 
 readonly records = Array.from({ length: 10_000 }, (_, index) => ({
   id: index + 1,

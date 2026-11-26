@@ -16,14 +16,14 @@ import {
   KinDialogContentComponent,
   KinDialogActionsComponent,
   KinDialogCloseDirective,
-} from '@kinetic-ui/core/dialog';
-import { ButtonComponent } from '@kinetic-ui/core/button';
+} from '@thehoperitual/ui/dialog';
+import { ButtonComponent } from '@thehoperitual/ui/button';
 import {
   KinTabsComponent,
   KinTabListComponent,
   KinTabComponent,
   KinTabPanelComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
@@ -44,7 +44,7 @@ import {
     KinDialogCloseDirective,
   ],
   template: `
-    <kin-dialog-header [showCloseIcon]="true">Welcome to Kinetic</kin-dialog-header>
+    <kin-dialog-header [showCloseIcon]="true">Welcome to Hope Ritual</kin-dialog-header>
     <kin-dialog-content>
       <p>
         Hello <strong>{{ data.name }}</strong
@@ -232,7 +232,7 @@ export class DialogDocComponent {
   ];
 
   basicCode = `
-import { KinDialog, KinDialogRef, KIN_DIALOG_DATA, KinDialogHeaderComponent, KinDialogContentComponent, KinDialogActionsComponent, KinDialogCloseDirective } from '@kinetic-ui/core/dialog';
+import { KinDialog, KinDialogRef, KIN_DIALOG_DATA, KinDialogHeaderComponent, KinDialogContentComponent, KinDialogActionsComponent, KinDialogCloseDirective } from '@thehoperitual/ui/dialog';
 
 @Component({
   template: \`

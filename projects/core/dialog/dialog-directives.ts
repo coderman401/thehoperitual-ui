@@ -1,8 +1,8 @@
 import { Directive, Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { KinDialogRef } from './dialog-ref';
 import { CommonModule } from '@angular/common';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 @Directive({
   selector: '[kinDialogClose]',

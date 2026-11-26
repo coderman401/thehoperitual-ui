@@ -8,10 +8,10 @@ import {
   KinTabListComponent,
   KinTabComponent,
   KinTabPanelComponent,
-} from '@kinetic-ui/core/tabs';
-import { ButtonComponent } from '@kinetic-ui/core/button';
-import { KinToastService } from '@kinetic-ui/core/toast';
-import { KinAlertColor } from '@kinetic-ui/core/alert';
+} from '@thehoperitual/ui/tabs';
+import { ButtonComponent } from '@thehoperitual/ui/button';
+import { KinToastService } from '@thehoperitual/ui/toast';
+import { KinAlertColor } from '@thehoperitual/ui/alert';
 import { CssToken, DocCssTokenTableComponent } from '../../shared/css-token-table/css-token-table.component';
 
 @Component({
@@ -158,7 +158,7 @@ export class ToastDocComponent {
     },
   ];
 
-  usageCode = `import { KinToastService } from '@kinetic-ui/core/toast';
+  usageCode = `import { KinToastService } from '@thehoperitual/ui/toast';
 
 @Component({ ... })
 export class MyComponent {

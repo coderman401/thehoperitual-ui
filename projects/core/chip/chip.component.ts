@@ -1,5 +1,5 @@
 import { Component, computed, input, model, output, ViewEncapsulation } from '@angular/core';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 
 export type ChipColor = 'primary' | 'secondary' | 'neutral' | 'success' | 'warning' | 'danger';
 export type ChipSize = 'sm' | 'md';

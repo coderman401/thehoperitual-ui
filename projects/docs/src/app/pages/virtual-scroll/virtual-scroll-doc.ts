@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { ButtonComponent } from '@kinetic-ui/core/button';
+import { ButtonComponent } from '@thehoperitual/ui/button';
 import {
   KinTabComponent,
   KinTabListComponent,
   KinTabPanelComponent,
   KinTabsComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import {
   VirtualScrollComponent,
   VirtualScrollItemDirective,
-} from '@kinetic-ui/core/virtual-scroll';
+} from '@thehoperitual/ui/virtual-scroll';
 import { DocPageComponent } from '../../layout/doc-page';
 import { ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';
@@ -100,7 +100,7 @@ export class VirtualScrollDocComponent {
 import {
   VirtualScrollComponent,
   VirtualScrollItemDirective,
-} from '@kinetic-ui/core/virtual-scroll';
+} from '@thehoperitual/ui/virtual-scroll';
 
 @Component({
   selector: 'app-records',

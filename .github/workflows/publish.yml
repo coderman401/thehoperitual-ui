@@ -1,0 +1,76 @@
+name: Publish Hope Ritual UI to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version in projects/core/package.json (for example 1.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      NG_CLI_ANALYTICS: 'false'
+      NG_BUILD_MAX_WORKERS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check the requested version
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          actual=$(node -p "require('./projects/core/package.json').version")
+          if [ "$REQUESTED_VERSION" != "$actual" ]; then
+            echo "::error::Requested $REQUESTED_VERSION but projects/core/package.json is $actual"
+            exit 1
+          fi
+      - run: npm install --global npm@11.21.2
+      - run: npm ci
+      - run: npm run lint
+      - run: npm audit --omit=dev --audit-level high
+      - run: npm run build
+      - run: npm test
+      - run: npm run size
+      - run: npm run test:pack
+      - run: npm run docs:build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: mkdir -p verified-pack && npm pack ./dist/core --pack-destination verified-pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thehoperitual-ui-tarball
+          path: verified-pack/*.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC), no token secret needed
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm install --global npm@11.21.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: thehoperitual-ui-tarball
+      - name: Publish the verified package
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: npm publish "./thehoperitual-ui-${REQUESTED_VERSION}.tgz" --access public

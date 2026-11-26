@@ -7,7 +7,7 @@ import {
   KinAccordionComponent,
   KinAccordionPanelComponent,
   KinAccordionTriggerComponent,
-} from '@kinetic-ui/core/accordion';
+} from '@thehoperitual/ui/accordion';
 ```
 
 Add all three components to your standalone component's `imports`. The accordion uses the library theme and the existing Angular Aria peer dependency.

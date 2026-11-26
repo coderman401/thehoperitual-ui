@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation,
   booleanAttribute, computed, inject, input, signal,
 } from '@angular/core';
-import { IconComponent } from '@kinetic-ui/core/icon';
+import { IconComponent } from '@thehoperitual/ui/icon';
 import { KinSelectOptionGroupComponent } from './select-option-group';
 import { KIN_SELECT } from './select.token';
 

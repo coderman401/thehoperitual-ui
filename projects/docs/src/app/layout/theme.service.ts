@@ -10,7 +10,7 @@ export interface ThemePreset {
   readonly secondary: string;
 }
 
-/** Built-in presets. Their CSS ships in `@kinetic-ui/core/tokens/themes/<value>.css`. */
+/** Built-in presets. Their CSS ships in `@thehoperitual/ui/tokens/themes/<value>.css`. */
 export const THEME_PRESETS: readonly ThemePreset[] = [
   { value: 'meadow', label: 'Meadow (default)', primary: '#58cc02', secondary: '#1cb0f6' },
   { value: 'indigo-cyan', label: 'Indigo / Cyan', primary: '#6366f1', secondary: '#06b6d4' },

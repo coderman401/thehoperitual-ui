@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const usage = 'Usage: kinetic-theme --primary "#58cc02" --secondary "#1cb0f6" [--out src/theme.css] [--audit]';
+const usage = 'Usage: thehoperitual-theme --primary "#58cc02" --secondary "#1cb0f6" [--out src/theme.css] [--audit]';
 
 export function runThemeCli(args, { generateTheme, themeToCss, auditTheme }) {
   try {

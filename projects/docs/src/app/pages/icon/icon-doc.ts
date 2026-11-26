@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { IconComponent, type IconColor, type IconSize } from '@kinetic-ui/core/icon';
+import { IconComponent, type IconColor, type IconSize } from '@thehoperitual/ui/icon';
 import {
   KinTabComponent,
   KinTabListComponent,
   KinTabPanelComponent,
   KinTabsComponent,
-} from '@kinetic-ui/core/tabs';
+} from '@thehoperitual/ui/tabs';
 import { DocPageComponent } from '../../layout/doc-page';
 import { type ApiProperty, ApiTableComponent } from '../../shared/api-table/api-table';
 import { CodeBlockComponent } from '../../shared/code-block/code-block';

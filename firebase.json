@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "target": "thehoperitual-ui",
     "public": "dist/docs/browser",
     "ignore": [
       "firebase.json",
