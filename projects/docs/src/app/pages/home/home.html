@@ -3,11 +3,14 @@
     <div class="home-hero-copy">
       <h1 class="home-hero-title">Kinetic UI</h1>
       <p class="home-hero-subtitle">
-        Angular components with controls that press down like real keys. Pick two colours and the
-        theme builder writes a light and dark palette that passes WCAG AA.
+        Standalone UI components for Angular 21.2. Build with signal-based controls, import the
+        components you use, and generate light and dark themes from two colors.
       </p>
       <div class="home-hero-actions">
-        <a routerLink="/components/button" kinButton size="lg" [fullWidth]="true">Browse components</a>
+        <a href="#install" kinButton size="lg" [fullWidth]="true">Install Kinetic UI</a>
+        <a routerLink="/components/button" kinButton size="lg" variant="outlined" [fullWidth]="true">
+          Browse components
+        </a>
         <a routerLink="/theme-builder" kinButton size="lg" variant="outlined" color="secondary" [fullWidth]="true">
           Build your theme
         </a>
@@ -30,6 +33,25 @@
       </div>
       <button kinButton color="primary" size="lg" [fullWidth]="true" type="button">Check</button>
     </div>
+  </section>
+
+  <section class="doc-section" aria-labelledby="install">
+    <h2 id="install" class="home-section-title">Install Kinetic UI</h2>
+    <p>
+      Kinetic UI supports Angular 21.2.26 and later Angular 21 patches. In an Angular CLI app, run
+      this command to install the package and configure the default theme.
+    </p>
+    <doc-code-block [code]="schematicCode" language="bash" />
+    <p>
+      Use <code>--project &lt;name&gt;</code> to select an app in a multi-app workspace. Add
+      <code>--add-theme-toggle</code> to generate a theme service.
+    </p>
+
+    <h3 class="doc-api-heading">Manual installation</h3>
+    <doc-code-block [code]="installCode" language="bash" />
+    <p>
+      See <a href="/theming#stylesheets" class="kin-link">Theming</a> to configure the build styles.
+    </p>
   </section>
 
   <section class="home-principles" aria-labelledby="principles-title">

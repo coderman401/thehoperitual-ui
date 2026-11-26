@@ -3,7 +3,6 @@ import {
   Component,
   computed,
   forwardRef,
-  inject,
   input,
   model,
   signal,
@@ -57,7 +56,7 @@ export class CheckboxComponent extends KinFormControl<boolean> {
 
   /**
    * Puts the checkbox in an indeterminate (dash) state.
-   * Cleared automatically when the user clicks.
+   * Keep this input in sync with the parent selection state.
    */
   readonly indeterminate = input<boolean>(false);
 
@@ -81,7 +80,7 @@ export class CheckboxComponent extends KinFormControl<boolean> {
     if (this.circular())      classes.push('kin-checkbox--circular');
     if (this.checked())       classes.push('kin-checkbox--checked');
     if (this.indeterminate()) classes.push('kin-checkbox--indeterminate');
-    if (this.disabled())      classes.push('kin-checkbox--disabled');
+    if (this.isDisabled())    classes.push('kin-checkbox--disabled');
     return classes.join(' ');
   });
 

@@ -158,8 +158,8 @@ export class ThemeBuilderComponent {
 
   protected readonly cliCommand = computed(
     () =>
-      `npm run theme -- --primary "${this.primary()}" --secondary "${this.secondary()}" ` +
-      `--radius ${this.radius()} --depth ${this.depth()} --out src/theme.css`,
+      `npx --no-install kinetic-theme --primary "${this.primary()}" --secondary "${this.secondary()}" ` +
+      `--radius ${this.radius()} --depth ${this.depth()} --border ${this.borderWidth()} --out src/theme.css`,
   );
 
   constructor() {
@@ -234,8 +234,7 @@ export class ThemeBuilderComponent {
   }
 
   // ── Usage tab content ─────────────────────────────────────────────────────
-  protected readonly angularJsonCode = `// angular.json → projects → your-app → architect → build → options
-"styles": [
+  protected readonly angularJsonCode = `"styles": [
   "node_modules/@kinetic-ui/core/tokens/tokens.css",
   "src/theme.css",
   "src/styles.scss"

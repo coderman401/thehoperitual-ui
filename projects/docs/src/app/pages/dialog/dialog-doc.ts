@@ -112,8 +112,9 @@ export class DialogDocComponent {
   constructor(private dialog: KinDialog) {}
 
   openBasic() {
-    const ref = this.dialog.open(DemoDialogBasic, {
+    const ref = this.dialog.open<DemoDialogBasic, { name: string }, string>(DemoDialogBasic, {
       data: { name: 'User' },
+      ariaLabel: 'Example dialog',
     });
 
     ref.afterClosed().subscribe((result) => {

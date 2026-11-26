@@ -1,3 +1,4 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
   ChangeDetectionStrategy,
@@ -5,7 +6,8 @@ import {
   output,
   computed,
   effect,
-  OnInit,
+  inject,
+  PLATFORM_ID,
   OnDestroy,
   signal,
   ViewEncapsulation,
@@ -28,7 +30,7 @@ export type KinAlertColor =
   },
   imports: [IconComponent, ButtonComponent],
 })
-export class KinAlert implements OnInit, OnDestroy {
+export class KinAlert implements OnDestroy {
   title = input<string>();
   color = input<KinAlertColor>('neutral');
   icon = input<string | null>(null);
@@ -39,9 +41,10 @@ export class KinAlert implements OnInit, OnDestroy {
 
   dismissed = output<void>();
 
-  protected readonly isVisible = signal(false);
+  protected readonly isVisible = signal(true);
   protected readonly isRemoving = signal(false);
-  private timeoutId: any;
+  private timeoutId?: ReturnType<typeof setTimeout>;
+  private dismissTimer?: ReturnType<typeof setTimeout>;
 
   role = computed(() => {
     const c = this.color();
@@ -95,16 +98,7 @@ export class KinAlert implements OnInit, OnDestroy {
   );
 
   constructor() {
-    effect(() => {
-      this.startTimer();
-    });
-  }
-
-  ngOnInit() {
-    // Trigger grid-template-rows animation on next frame so it expands smoothly
-    requestAnimationFrame(() => {
-      this.isVisible.set(true);
-    });
+    if (isPlatformBrowser(inject(PLATFORM_ID))) effect(() => this.startTimer());
   }
 
   dismiss() {
@@ -112,7 +106,7 @@ export class KinAlert implements OnInit, OnDestroy {
     this.clearTimer();
     this.isRemoving.set(true);
     this.isVisible.set(false);
-    setTimeout(() => {
+    this.dismissTimer = setTimeout(() => {
       this.dismissed.emit();
     }, 300);
   }
@@ -136,5 +130,6 @@ export class KinAlert implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.clearTimer();
+    clearTimeout(this.dismissTimer);
   }
 }

@@ -15,19 +15,7 @@ import { Component, ChangeDetectionStrategy, input, ViewEncapsulation } from '@a
       <ng-content select="kin-select-option"></ng-content>
     </div>
   `,
-  styles: [`
-    .kin-select-option-group {
-      display: block;
-    }
-    .kin-select-option-group__label {
-      padding: var(--space-2) var(--space-4);
-      font-size: var(--font-size-xs);
-      font-weight: var(--font-weight-bold);
-      color: var(--kin-color-on-surface-variant);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-  `]
+  styleUrl: './select-option-group.scss',
 })
 export class KinSelectOptionGroupComponent {
   readonly label = input.required<string>();

@@ -5,6 +5,7 @@
   --kin-tooltip-max-width: 20rem;
 
   position: relative;
+  display: block;
   box-sizing: border-box;
   background-color: var(--kin-tooltip-background);
   color: var(--kin-tooltip-color);
@@ -18,22 +19,12 @@
   max-width: var(--kin-tooltip-max-width);
   z-index: var(--z-tooltip);
 
-  opacity: 0;
-  transform: scale(0.95);
-  transition-property: opacity, transform;
-  transition-duration: var(--duration-base);
-  transition-timing-function: var(--ease-out);
-  pointer-events: none;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 
-  &--top { transform: translateY(6px) scale(0.95); }
-  &--bottom { transform: translateY(-6px) scale(0.95); }
-  &--left { transform: translateX(6px) scale(0.95); }
-  &--right { transform: translateX(-6px) scale(0.95); }
-
-  &--visible {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--space-2));
   }
 
   &--sm {
@@ -76,4 +67,18 @@
     left: -4px;
     top: calc(50% - 4px);
   }
+}
+
+
+.kin-tooltip-enter {
+  animation: kin-tooltip-enter var(--duration-base) var(--ease-out) both;
+}
+
+@keyframes kin-tooltip-enter {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-tooltip-enter { animation: none; }
 }

@@ -46,7 +46,7 @@ export class BlockUIComponent implements OnInit {
    * The target container to block. If provided, the BlockUI component will dynamically
    * append itself inside the target element. Accepts an HTMLElement, ElementRef, or Component instance.
    */
-  readonly target = input<HTMLElement | ElementRef | any>(null);
+  readonly target = input<HTMLElement | ElementRef<HTMLElement> | { el: ElementRef<HTMLElement> } | null>(null);
 
   /**
    * When true, the backdrop uses `position: fixed` to cover the entire viewport.
@@ -77,20 +77,14 @@ export class BlockUIComponent implements OnInit {
 
   constructor() {
     effect(() => {
-      let targetEl = this.target();
+      const target = this.target();
       if (!this.isBrowser) return;
 
-      // Extract native element if target is an ElementRef or Component instance
-      if (targetEl && targetEl.nativeElement) {
-        targetEl = targetEl.nativeElement;
-      } else if (targetEl && targetEl.el?.nativeElement) {
-        // Fallback for some components that expose 'el'
-        targetEl = targetEl.el.nativeElement;
-      } else if (targetEl && typeof targetEl.constructor !== 'function' && !(targetEl instanceof HTMLElement)) {
-        // If they pass an arbitrary component that doesn't expose ElementRef easily, 
-        // we might not find it unless we do some hacks.
-        // As a safeguard:
-      }
+      const targetEl = target instanceof HTMLElement
+        ? target
+        : target instanceof ElementRef
+          ? target.nativeElement
+          : target?.el.nativeElement;
 
       if (targetEl) {
         // Move host into target

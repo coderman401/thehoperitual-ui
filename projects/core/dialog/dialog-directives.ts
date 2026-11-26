@@ -1,4 +1,4 @@
-import { Directive, Component, ChangeDetectionStrategy, HostListener, Input, Optional } from '@angular/core';
+import { Directive, Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { KinDialogRef } from './dialog-ref';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '@kinetic-ui/core/button';
@@ -6,16 +6,16 @@ import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Directive({
   selector: '[kinDialogClose]',
+  host: { '(click)': 'onClick()' },
 })
 export class KinDialogCloseDirective {
-  @Input('kinDialogClose') dialogResult: any;
+  readonly dialogResult = input<unknown>(undefined, { alias: 'kinDialogClose' });
 
-  constructor(@Optional() private dialogRef: KinDialogRef) { }
+  private readonly dialogRef = inject(KinDialogRef, { optional: true });
 
-  @HostListener('click')
   onClick() {
     if (this.dialogRef) {
-      this.dialogRef.close(this.dialogResult);
+      this.dialogRef.close(this.dialogResult());
     }
   }
 }
@@ -29,7 +29,7 @@ export class KinDialogCloseDirective {
   },
   template: `
     <div class="kin-dialog-header-title"><ng-content></ng-content></div>
-    @if (showCloseIcon) {
+    @if (showCloseIcon()) {
       <button class="kin-dialog-close-btn" kinButton variant="icon" color="neutral" kinDialogClose aria-label="Close dialog">
         <kin-icon>close</kin-icon>
       </button>
@@ -37,7 +37,7 @@ export class KinDialogCloseDirective {
   `
 })
 export class KinDialogHeaderComponent {
-  @Input() showCloseIcon = false;
+  readonly showCloseIcon = input(false);
 }
 
 @Component({

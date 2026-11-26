@@ -7,6 +7,10 @@
   "assets": [
     "schematics/collection.json",
     "schematics/ng-add/schema.json",
-    "tokens/**/*.scss"
+    "tokens/**/*.scss",
+    "tokens/**/*.css",
+    "LICENSE",
+    "skills/kinetic-ui/**/*",
+    "bin/*.mjs"
   ]
 }

@@ -1,153 +1,143 @@
-import { Directive, ElementRef, HostListener, OnDestroy, inject, input, signal } from '@angular/core';
-import { KinOverlayService } from '@kinetic-ui/core/primitives';
+import { AriaDescriber } from '@angular/cdk/a11y';
+import { isPlatformBrowser } from '@angular/common';
+import { OverlayRef } from '@angular/cdk/overlay';
+import {
+  ComponentRef, Directive, ElementRef, OnDestroy, PLATFORM_ID, effect, inject, input, signal,
+} from '@angular/core';
+import { ɵKinOverlayService } from '@kinetic-ui/core/core';
+import { Subscription } from 'rxjs';
 import { KinTooltipPanelComponent } from './tooltip-panel.component';
 
 @Directive({
   selector: '[kinTooltip]',
   host: {
-    '[attr.aria-describedby]': 'isOpen() ? tooltipId : null',
-    '(mouseenter)': 'onMouseEnter($event)',
-  }
+    '(pointerenter)': 'onTriggerEnter($event)',
+    '(pointerleave)': 'onTriggerLeave()',
+    '(focusin)': 'onFocus()',
+    '(focusout)': 'onBlur()',
+    '(window:keydown.escape)': 'dismiss()',
+  },
 })
 export class KinTooltipDirective implements OnDestroy {
-  kinTooltip = input.required<string>();
-  position = input<'top' | 'bottom' | 'left' | 'right'>('top');
-  size = input<'sm' | 'md' | 'lg'>('md');
-  showDelay = input<number>(0);
-  hideDelay = input<number>(0);
-  tooltipEvent = input<'hover' | 'focus' | 'both'>('both');
-  tooltipClass = input<string>('');
+  readonly kinTooltip = input.required<string>();
+  readonly position = input<'top' | 'bottom' | 'left' | 'right'>('top');
+  readonly size = input<'sm' | 'md' | 'lg'>('md');
+  readonly showDelay = input(0);
+  readonly hideDelay = input(0);
+  readonly tooltipEvent = input<'hover' | 'focus' | 'both'>('both');
+  readonly tooltipClass = input('');
+  readonly isOpen = signal(false);
 
-  private elementRef = inject(ElementRef);
-  private overlayService = inject(KinOverlayService);
+  private readonly trigger = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly overlays = inject(ɵKinOverlayService);
+  private readonly describer = inject(AriaDescriber);
+  private overlay?: OverlayRef;
+  private panel?: ComponentRef<KinTooltipPanelComponent>;
+  private overlaySubscriptions?: Subscription;
+  private showTimer?: ReturnType<typeof setTimeout>;
+  private hideTimer?: ReturnType<typeof setTimeout>;
+  private triggerHovered = false;
+  private panelHovered = false;
+  private triggerFocused = false;
 
-  private overlayRef: any = null;
-  private componentRef: any = null;
+  constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
 
-  private showTimeout: any;
-  private hideTimeout: any;
-
-  isOpen = signal(false);
-  tooltipId = `kin-tooltip-${Math.random().toString(36).substr(2, 9)}`;
-
-  onMouseEnter(event: Event) {
-    if (this.tooltipEvent() === 'hover' || this.tooltipEvent() === 'both') {
-      this.show();
-    }
+    effect((onCleanup) => {
+      const text = this.kinTooltip();
+      this.describer.describe(this.trigger, text, 'tooltip');
+      onCleanup(() => this.describer.removeDescription(this.trigger, text, 'tooltip'));
+      this.panel?.setInput('text', text);
+    });
   }
 
-  @HostListener('mouseleave')
-  onMouseLeave() {
-    if (this.tooltipEvent() === 'hover' || this.tooltipEvent() === 'both') {
-      this.hide();
-    }
+  onTriggerEnter(event: PointerEvent): void {
+    if (event.pointerType === 'touch' || this.tooltipEvent() === 'focus') return;
+    this.triggerHovered = true;
+    this.show();
   }
 
-  @HostListener('focus')
-  onFocus() {
-    if (this.tooltipEvent() === 'focus' || this.tooltipEvent() === 'both') {
-      this.show();
-    }
+  onTriggerLeave(): void {
+    this.triggerHovered = false;
+    this.closeIfInactive();
   }
 
-  @HostListener('blur')
-  onBlur() {
-    if (this.tooltipEvent() === 'focus' || this.tooltipEvent() === 'both') {
-      this.hide();
-    }
+  onFocus(): void {
+    if (this.tooltipEvent() === 'hover') return;
+    this.triggerFocused = true;
+    this.show();
   }
 
-  @HostListener('window:keydown', ['$event'])
-  onKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && this.isOpen()) {
-      this.hide(0);
-    }
+  onBlur(): void {
+    this.triggerFocused = false;
+    this.closeIfInactive();
   }
 
-  show(delay = this.showDelay()) {
-    clearTimeout(this.hideTimeout);
+  dismiss(): void {
+    this.panelHovered = false;
+    clearTimeout(this.showTimer);
+    clearTimeout(this.hideTimer);
+    this.dispose();
+  }
 
-    if (this.isOpen()) return;
+  show(delay = this.showDelay()): void {
+    clearTimeout(this.hideTimer);
+    clearTimeout(this.showTimer);
+    if (this.overlay || !this.kinTooltip().trim()) return;
 
-    this.showTimeout = setTimeout(() => {
-      this.createOverlay();
+    this.showTimer = setTimeout(() => {
+      const { overlayRef, componentRef, positionStrategy } = this.overlays.openConnected(
+        KinTooltipPanelComponent,
+        { trigger: this.trigger, position: this.position(), offset: 8 },
+      );
+      this.overlay = overlayRef;
+      this.panel = componentRef;
+      this.overlaySubscriptions = new Subscription();
+      this.overlaySubscriptions.add(positionStrategy.positionChanges.subscribe(({ connectionPair }) => {
+        const { originX, originY, overlayX, overlayY } = connectionPair;
+        const position = originY === 'top' && overlayY === 'bottom' ? 'top'
+          : originY === 'bottom' && overlayY === 'top' ? 'bottom'
+          : originX === 'start' && overlayX === 'end' ? 'left' : 'right';
+        componentRef.setInput('position', position);
+      }));
+      this.overlaySubscriptions.add(componentRef.instance.pointerEntered.subscribe(() => {
+        this.panelHovered = true;
+        clearTimeout(this.hideTimer);
+      }));
+      this.overlaySubscriptions.add(componentRef.instance.pointerLeft.subscribe(() => {
+        this.panelHovered = false;
+        this.closeIfInactive();
+      }));
+      componentRef.setInput('text', this.kinTooltip());
+      componentRef.setInput('size', this.size());
+      componentRef.setInput('position', this.position());
+      componentRef.setInput('tooltipClass', this.tooltipClass());
+      overlayRef.updatePosition();
       this.isOpen.set(true);
     }, delay);
   }
 
-  hide(delay = this.hideDelay()) {
-    clearTimeout(this.showTimeout);
-
-    if (!this.isOpen()) return;
-
-    this.hideTimeout = setTimeout(() => {
-      if (this.componentRef) {
-        this.componentRef.instance.startExitAnimation();
-      }
-
-      setTimeout(() => {
-        this.destroyOverlay();
-        this.isOpen.set(false);
-      }, 200); // Matches transition duration
-    }, delay);
+  hide(delay = this.hideDelay()): void {
+    clearTimeout(this.showTimer);
+    clearTimeout(this.hideTimer);
+    if (this.overlay) this.hideTimer = setTimeout(() => this.dispose(), delay);
   }
 
-  private positionSub: any = null;
-
-  private createOverlay() {
-    if (this.overlayRef) return;
-
-    const { overlayRef, componentRef, positionStrategy } = this.overlayService.openConnected(KinTooltipPanelComponent, {
-      trigger: this.elementRef.nativeElement,
-      position: this.position(),
-      offset: 8
-    });
-
-    this.overlayRef = overlayRef;
-    this.componentRef = componentRef;
-
-    // Listen to position changes
-    this.positionSub = positionStrategy.positionChanges.subscribe((change: any) => {
-      let currentPos = this.position();
-      const originY = change.connectionPair.originY;
-      const originX = change.connectionPair.originX;
-
-      if (originY === 'top' && change.connectionPair.overlayY === 'bottom') currentPos = 'top';
-      else if (originY === 'bottom' && change.connectionPair.overlayY === 'top') currentPos = 'bottom';
-      else if (originX === 'start' && change.connectionPair.overlayX === 'end') currentPos = 'left';
-      else if (originX === 'end' && change.connectionPair.overlayX === 'start') currentPos = 'right';
-
-      this.componentRef.setInput('position', currentPos);
-    });
-
-    // Pass inputs
-    this.componentRef.setInput('text', this.kinTooltip());
-    this.componentRef.setInput('size', this.size());
-    this.componentRef.setInput('position', this.position());
-    this.componentRef.setInput('tooltipClass', this.tooltipClass());
-
-    // Set ID for aria-describedby
-    this.overlayRef.overlayElement.id = this.tooltipId;
-
-    this.componentRef.instance.startEnterAnimation();
-  }
-
-  private destroyOverlay() {
-    if (this.positionSub) {
-      this.positionSub.unsubscribe();
-      this.positionSub = null;
-    }
-    if (this.overlayRef) {
-      this.overlayRef.detach();
-      this.overlayRef.dispose();
-      this.overlayRef = null;
-      this.componentRef = null;
+  private closeIfInactive(): void {
+    if (!this.triggerHovered && !this.panelHovered && !this.triggerFocused) {
+      this.hide(Math.max(this.hideDelay(), 100));
     }
   }
 
-  ngOnDestroy() {
-    clearTimeout(this.showTimeout);
-    clearTimeout(this.hideTimeout);
-    this.destroyOverlay();
+  private dispose(): void {
+    this.overlaySubscriptions?.unsubscribe();
+    this.overlay?.dispose();
+    this.overlay = undefined;
+    this.panel = undefined;
+    this.isOpen.set(false);
+  }
+
+  ngOnDestroy(): void {
+    this.dismiss();
   }
 }

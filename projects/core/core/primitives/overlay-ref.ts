@@ -1,6 +1,6 @@
 import { Subject, Observable } from 'rxjs';
 
-export class KinOverlayRef<R = any> {
+export class KinOverlayRef<R = unknown> {
   private readonly _afterClosed = new Subject<R | undefined>();
   private closeFn?: (result?: R) => void;
   public hasClosed = false;

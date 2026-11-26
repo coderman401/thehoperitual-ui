@@ -28,7 +28,7 @@ import { KIN_DIALOG_FULL_CONFIG } from './dialog-tokens';
   },
 })
 export class KinDialogContainerComponent extends CdkDialogContainer {
-  config = inject(KIN_DIALOG_FULL_CONFIG, { optional: true }) as any;
+  config = inject(KIN_DIALOG_FULL_CONFIG, { optional: true });
   isOpen = signal(true);
   isClosing = signal(false);
   private outletHost = viewChild<ElementRef<HTMLElement>>('outletHost');

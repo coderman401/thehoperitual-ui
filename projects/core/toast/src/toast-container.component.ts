@@ -97,7 +97,7 @@ export class KinToastContainerComponent implements OnDestroy {
 
   /** Which regions are currently hovered / focused (expanded) */
   expandedRegions = signal<Partial<Record<KinToastPosition, boolean>>>({});
-  private collapseTimeouts: Partial<Record<KinToastPosition, any>> = {};
+  private collapseTimeouts: Partial<Record<KinToastPosition, ReturnType<typeof setTimeout>>> = {};
 
   positions: KinToastPosition[] = [
     'top-left',

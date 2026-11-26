@@ -1,7 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Compile Tokens → CSS
 // ─────────────────────────────────────────────────────────────────────────────
-// Produces dist/core/tokens/tokens.css containing:
+// Generates tokens.css, which ng-packagr copies to dist/core/tokens.
+// It contains:
 //   • shape, type, spacing, motion and per-component CSS custom properties
 //   • spacing utility classes
 //   • the prefers-reduced-motion rules

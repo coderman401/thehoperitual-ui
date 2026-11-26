@@ -10,7 +10,6 @@ import {
   KinBottomSheetDragHandleComponent,
 } from '@kinetic-ui/core/bottomsheet';
 import { ButtonComponent } from '@kinetic-ui/core/button';
-import { KinRippleDirective } from '@kinetic-ui/core/primitives';
 import {
   KinTabsComponent,
   KinTabListComponent,
@@ -35,7 +34,6 @@ import { IconComponent } from '@kinetic-ui/core/icon';
     KinBottomSheetHeaderComponent,
     KinBottomSheetContentComponent,
     KinBottomSheetDragHandleComponent,
-    KinRippleDirective,
   ],
   styleUrls: ['./bottomsheet-doc.scss'],
   template: `
@@ -44,29 +42,20 @@ import { IconComponent } from '@kinetic-ui/core/icon';
       {{ data.title }}
     </kin-bottomsheet-header>
     <kin-bottomsheet-content>
-      <p style="margin-top: 0;">Select an action to perform on this file:</p>
+      <p class="demo-intro">Select an action to perform on this file:</p>
       <ul class="demo-list">
-        <li class="demo-list-item" kinRipple (click)="close('share')">
-          <kin-icon class="demo-list-icon">share</kin-icon>
-          <span>Share</span>
-        </li>
-        <li class="demo-list-item" kinRipple (click)="close('link')">
-          <kin-icon class="demo-list-icon">link</kin-icon>
-          <span>Get link</span>
-        </li>
-        <li class="demo-list-item" kinRipple (click)="close('edit')">
-          <kin-icon class="demo-list-icon">edit</kin-icon>
-          <span>Edit name</span>
-        </li>
-        <li
-          class="demo-list-item"
-          kinRipple
-          (click)="close('delete')"
-          style="color: var(--kin-color-danger)"
-        >
-          <kin-icon class="demo-list-icon" color="danger">delete</kin-icon>
-          <span>Delete collection</span>
-        </li>
+        <li><button type="button" class="demo-list-item" (click)="close('share')">
+          <kin-icon class="demo-list-icon">share</kin-icon><span>Share</span>
+        </button></li>
+        <li><button type="button" class="demo-list-item" (click)="close('link')">
+          <kin-icon class="demo-list-icon">link</kin-icon><span>Get link</span>
+        </button></li>
+        <li><button type="button" class="demo-list-item" (click)="close('edit')">
+          <kin-icon class="demo-list-icon">edit</kin-icon><span>Edit name</span>
+        </button></li>
+        <li><button type="button" class="demo-list-item" (click)="close('delete')">
+          <kin-icon class="demo-list-icon" color="danger">delete</kin-icon><span>Delete collection</span>
+        </button></li>
       </ul>
     </kin-bottomsheet-content>
   `,
@@ -240,8 +229,9 @@ open() {
   constructor(private bottomSheet: KinBottomSheet) {}
 
   openBasic() {
-    const ref = this.bottomSheet.open(DemoBottomSheetBasic, {
+    const ref = this.bottomSheet.open<DemoBottomSheetBasic, { title: string }, string>(DemoBottomSheetBasic, {
       data: { title: 'File Actions' },
+      ariaLabel: 'File actions',
     });
 
     ref.afterClosed().subscribe((result) => {

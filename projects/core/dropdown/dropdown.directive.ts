@@ -1,5 +1,6 @@
-import { Directive, ElementRef, HostListener, OnDestroy, TemplateRef, inject, input, output, signal } from '@angular/core';
-import { KinOverlayService } from '@kinetic-ui/core/primitives';
+import { ComponentRef, Directive, ElementRef, OnDestroy, TemplateRef, inject, input, output, signal } from '@angular/core';
+import { ɵKinOverlayService } from '@kinetic-ui/core/core';
+import { OverlayRef } from '@angular/cdk/overlay';
 import { KinDropdownPanelComponent } from './dropdown-panel.component';
 import { Subscription } from 'rxjs';
 
@@ -8,6 +9,10 @@ import { Subscription } from 'rxjs';
   host: {
     '[attr.aria-expanded]': 'isOpen()',
     '[attr.aria-haspopup]': '"menu"',
+    '(click)': 'onClick($event)',
+    '(mouseenter)': 'onMouseEnter()',
+    '(mouseleave)': 'onMouseLeave()',
+    '(window:keydown.escape)': 'onEscape()',
   }
 })
 export class KinDropdownDirective implements OnDestroy {
@@ -21,19 +26,18 @@ export class KinDropdownDirective implements OnDestroy {
   opened = output<void>();
   closed = output<void>();
 
-  private elementRef = inject(ElementRef);
-  private overlayService = inject(KinOverlayService);
+  private elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private overlayService = inject(ɵKinOverlayService);
 
-  private overlayRef: any = null;
-  private componentRef: any = null;
+  private overlayRef: OverlayRef | null = null;
+  private componentRef: ComponentRef<KinDropdownPanelComponent> | null = null;
   private backdropClickSub?: Subscription;
 
-  private showTimeout: any;
-  private hideTimeout: any;
+  private showTimeout: ReturnType<typeof setTimeout> | undefined;
+  private hideTimeout: ReturnType<typeof setTimeout> | undefined;
 
   isOpen = signal(false);
 
-  @HostListener('click', ['$event'])
   onClick(event: Event) {
     if (this.disabled()) return;
     if (this.trigger() === 'click') {
@@ -43,7 +47,6 @@ export class KinDropdownDirective implements OnDestroy {
     }
   }
 
-  @HostListener('mouseenter')
   onMouseEnter() {
     if (this.disabled()) return;
     if (this.trigger() === 'hover') {
@@ -51,16 +54,14 @@ export class KinDropdownDirective implements OnDestroy {
     }
   }
 
-  @HostListener('mouseleave')
   onMouseLeave() {
     if (this.trigger() === 'hover') {
       this.hide();
     }
   }
 
-  @HostListener('window:keydown', ['$event'])
-  onKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && this.isOpen()) {
+  onEscape() {
+    if (this.isOpen()) {
       this.hide(0);
       this.elementRef.nativeElement.focus();
     }
@@ -98,7 +99,7 @@ export class KinDropdownDirective implements OnDestroy {
     }, delay);
   }
 
-  private positionSub: any = null;
+  private positionSub?: Subscription;
 
   private createOverlay() {
     if (this.overlayRef) return;
@@ -123,7 +124,7 @@ export class KinDropdownDirective implements OnDestroy {
       });
     }
 
-    this.positionSub = positionStrategy.positionChanges.subscribe((change: any) => {
+    this.positionSub = positionStrategy.positionChanges.subscribe((change) => {
       let currentPos = this.position();
       const originY = change.connectionPair.originY;
       const originX = change.connectionPair.originX;
@@ -133,7 +134,7 @@ export class KinDropdownDirective implements OnDestroy {
       else if (originX === 'start' && change.connectionPair.overlayX === 'end') currentPos = 'left';
       else if (originX === 'end' && change.connectionPair.overlayX === 'start') currentPos = 'right';
 
-      this.componentRef.setInput('position', currentPos);
+      componentRef.setInput('position', currentPos);
     });
 
     this.componentRef.setInput('templateRef', this.kinDropdown());
@@ -148,7 +149,7 @@ export class KinDropdownDirective implements OnDestroy {
     }
     if (this.positionSub) {
       this.positionSub.unsubscribe();
-      this.positionSub = null;
+      this.positionSub = undefined;
     }
     if (this.overlayRef) {
       this.overlayRef.detach();

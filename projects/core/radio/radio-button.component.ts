@@ -16,7 +16,7 @@ let nextUniqueId = 0;
 export class RadioButtonComponent {
   readonly group = inject(RadioGroupComponent, { optional: true });
 
-  readonly value = input.required<any>();
+  readonly value = input.required<unknown>();
   readonly label = input<string>('');
   readonly disabled = input<boolean>(false);
   readonly inputId = input<string>(`kin-radio-${nextUniqueId++}`);
@@ -29,7 +29,7 @@ export class RadioButtonComponent {
   readonly computedSize = computed(() => this.size() ?? this.group?.size() ?? 'md');
   readonly computedLabelPosition = computed(() => this.labelPosition() ?? this.group?.labelPosition() ?? 'after');
 
-  readonly isDisabled = computed(() => this.disabled() || (this.group?.disabled() ?? false));
+  readonly isDisabled = computed(() => this.disabled() || (this.group?.isDisabled() ?? false));
   readonly isChecked = computed(() => this.group ? this.group.value() === this.value() : this.checked());
 
   readonly hostClasses = computed(() => [

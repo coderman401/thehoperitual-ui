@@ -1,32 +1,35 @@
 {
   "name": "kinetic-ui-workspace",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "npm run build:schematics && ng build core",
-    "postbuild": "npm run build:tokens-css",
-    "build:tokens-css": "sass projects/core/tokens/_compile-tokens.scss dist/core/tokens/tokens.css --style=compressed --no-source-map && npm run build:themes",
-    "build:themes": "node scripts/generate-theme.mjs --presets && mkdir -p dist/core/tokens/themes && cp projects/core/tokens/themes/*.css dist/core/tokens/themes/ && cp projects/core/tokens/themes/meadow.css dist/core/tokens/theme.css",
+    "build": "ng build core",
+    "postbuild": "npm run build:schematics",
+    "build:tokens-css": "sass projects/core/tokens/_compile-tokens.scss projects/core/tokens/tokens.css --style=compressed --no-source-map",
+    "build:themes": "node scripts/generate-theme.mjs --presets",
     "theme": "node scripts/generate-theme.mjs",
     "build:schematics": "tsc -p projects/core/schematics/tsconfig.schematics.json",
     "watch": "ng build --watch --configuration development",
-    "test": "vitest",
+    "test": "ng test core --watch=false && ng test docs --watch=false",
     "lint": "eslint .",
     "size": "size-limit",
-    "docs": "ng serve docs"
+    "docs": "ng serve docs",
+    "test:pack": "node scripts/check-package.mjs",
+    "test:browser": "node scripts/check-browser.mjs",
+    "docs:build": "ng build docs && node scripts/build-docs-index.mjs",
+    "prebuild": "npm run build:tokens-css && npm run build:themes"
   },
-  "private": true,
-  "packageManager": "npm@10.9.0",
+  "packageManager": "npm@11.21.2",
   "dependencies": {
     "@angular/aria": "~21.2.0",
     "@angular/cdk": "~21.2.0",
-    "@angular/common": "^21.2.0",
-    "@angular/compiler": "^21.2.0",
-    "@angular/core": "^21.2.0",
-    "@angular/forms": "^21.2.0",
-    "@angular/platform-browser": "^21.2.0",
-    "@angular/router": "^21.2.0",
+    "@angular/common": "~21.2.26",
+    "@angular/compiler": "~21.2.26",
+    "@angular/core": "~21.2.26",
+    "@angular/forms": "~21.2.26",
+    "@angular/platform-browser": "~21.2.26",
+    "@angular/router": "~21.2.26",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -36,8 +39,8 @@
     "@angular-devkit/schematics": "^21.2.22",
     "@angular/build": "^21.2.22",
     "@angular/cli": "^21.2.9",
-    "@angular/compiler-cli": "^21.2.0",
-    "@angular/platform-browser-dynamic": "^21.2.22",
+    "@angular/compiler-cli": "~21.2.26",
+    "@angular/platform-browser-dynamic": "~21.2.26",
     "@size-limit/preset-small-lib": "^13.0.3",
     "@types/jsdom": "^30.0.0",
     "angular-eslint": "^22.2.0",
@@ -55,6 +58,12 @@
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.11",
     "vitest-axe": "^0.1.0",
-    "vitest-dom": "^0.1.1"
+    "vitest-dom": "^0.1.1",
+    "@angular/platform-server": "~21.2.26",
+    "@angular/ssr": "~21.2.26",
+    "playwright": "^1.61.0"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   }
 }

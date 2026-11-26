@@ -11,12 +11,16 @@
   letter-spacing: var(--letter-spacing-base);
   @include m.transition(background-color);
 
+  &[hidden] { display: none; }
+
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  &--active {
     background: var(--kin-select-option-hover-background);
   }
 
-  &:focus-visible {
+  &:focus-visible,
+  &--active {
     outline: 3px solid var(--kin-color-primary-ring);
     outline-offset: -3px;
   }
@@ -48,6 +52,7 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
+    inline-size: var(--space-5);
     pointer-events: none; // Let option handle clicks
   }
 

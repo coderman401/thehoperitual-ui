@@ -31,7 +31,7 @@ import { RadioButtonComponent } from '@kinetic-ui/core/radio';
 export class KinListItemComponent {
   private readonly list = inject(KIN_LIST, { optional: true });
 
-  readonly value = input<any>();
+  readonly value = input<unknown>();
   readonly disabled = input<boolean>(false);
   readonly selected = input<boolean>(false);
   readonly clickable = input<boolean>(false);
@@ -49,7 +49,7 @@ export class KinListItemComponent {
   });
 
   readonly isDisabled = computed(() => {
-    return this.disabled() || (this.list?.disabled() ?? false);
+    return this.disabled() || (this.list?.isDisabled() ?? false);
   });
 
   readonly isInteractive = computed(() => {

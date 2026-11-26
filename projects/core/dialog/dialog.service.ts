@@ -13,7 +13,7 @@ export class KinDialog {
   private injector = inject(Injector);
   private overlay = inject(Overlay);
 
-  open<T, D = any, R = any>(component: Type<T>, config?: KinDialogConfig<D>): KinDialogRef<R> {
+  open<T, D = unknown, R = unknown>(component: Type<T>, config?: KinDialogConfig<D>): KinDialogRef<R> {
     const kinRef = new KinDialogRef<R>();
 
     const disableClose = config?.disableClose ?? false;
@@ -53,6 +53,8 @@ export class KinDialog {
 
     const dialogConfig: DialogConfig<D, DialogRef<R, T>> = {
       data: config?.data,
+      ariaLabel: config?.ariaLabel,
+      ariaLabelledBy: config?.ariaLabelledBy,
       width: config?.customWidth,
       height: config?.customHeight,
       maxWidth: config?.customWidth ? '100vw' : undefined,
@@ -121,7 +123,7 @@ export class KinDialog {
     }
 
     // When KinDialogRef.close() is called, close the CDK dialog with animation
-    (kinRef as any)._setCloseFn((result?: R) => {
+    kinRef._setCloseFn((result?: R) => {
       if (cdkRef.overlayRef && cdkRef.overlayRef.overlayElement) {
         // Notify the container to start closing animation
         const container = cdkRef.containerInstance as KinDialogContainerComponent;

@@ -1,6 +1,6 @@
 import { Subject } from 'rxjs';
 
-export class KinToastRef<T = any> {
+export class KinToastRef {
   private _afterDismissed = new Subject<void>();
   afterDismissed$ = this._afterDismissed.asObservable();
   

@@ -49,7 +49,7 @@ export class SelectDocComponent {
       name: 'searchable',
       type: 'boolean',
       default: 'false',
-      description: 'Shows a search input inside the dropdown panel.',
+      description: 'Shows a search input that filters options by label.',
     },
     {
       name: 'panelFullWidth',
@@ -68,7 +68,7 @@ export class SelectDocComponent {
   optionInputs: ApiProperty[] = [
     {
       name: 'value',
-      type: 'any',
+      type: 'unknown',
       default: 'undefined',
       description: 'The value associated with the option.',
     },
@@ -124,9 +124,9 @@ readonly orderForm = form(this.orderModel);
   <kin-select-option value="taco" label="Taco">Taco</kin-select-option>
 </kin-select>`,
     signalModel: `// imports: [KinSelectComponent, KinSelectOptionComponent]
-food = signal('pizza');
+food = signal<string | undefined>('pizza');
 
-<kin-select [(value)]="food">
+<kin-select aria-label="Favorite food" [(value)]="food">
   <kin-select-option value="pizza" label="Pizza">Pizza</kin-select-option>
   <kin-select-option value="taco" label="Taco">Taco</kin-select-option>
 </kin-select>`,

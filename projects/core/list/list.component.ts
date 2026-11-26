@@ -6,13 +6,11 @@ import {
   input,
   model,
   ViewEncapsulation,
-  contentChildren,
-  AfterContentInit,
+  signal,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { KinFormControl } from '@kinetic-ui/core/core';
 import { KIN_LIST, KinListContext, ListSelectionMode } from './list.token';
-import { KinListItemComponent } from './list-item.component';
 
 @Component({
   selector: 'kin-list',
@@ -36,14 +34,16 @@ import { KinListItemComponent } from './list-item.component';
     },
   ],
 })
-export class KinListComponent extends KinFormControl<any | any[]> implements KinListContext {
+export class KinListComponent<T = unknown> extends KinFormControl<T | undefined> implements KinListContext {
   readonly selectionMode = input<ListSelectionMode>('none');
   readonly dense = input<boolean>(false);
   readonly bordered = input<boolean>(false);
   readonly dividers = input<boolean>(false);
-  readonly disabled = input<boolean>(false);
+  readonly disabled = input(false);
+  private readonly formDisabled = signal(false);
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
   
-  readonly value = model<any | any[]>();
+  readonly value = model<T>();
 
   readonly hostClasses = computed(() => {
     return [
@@ -51,7 +51,7 @@ export class KinListComponent extends KinFormControl<any | any[]> implements Kin
       this.dense() ? 'kin-list--dense' : '',
       this.bordered() ? 'kin-list--bordered' : '',
       this.dividers() ? 'kin-list--dividers' : '',
-      this.disabled() ? 'kin-list--disabled' : '',
+      this.isDisabled() ? 'kin-list--disabled' : '',
     ].filter(Boolean).join(' ');
   });
 
@@ -60,14 +60,14 @@ export class KinListComponent extends KinFormControl<any | any[]> implements Kin
   });
 
   // ── KinFormControl ──────────────────────────────────────────────────────────
-  protected _onChange: (value: any) => void = () => {};
+  protected _onChange: (value: T | undefined) => void = () => {};
   protected _onTouched: () => void = () => {};
 
-  override writeValue(value: any): void {
+  override writeValue(value: T | undefined): void {
     this.value.set(value);
   }
 
-  override registerOnChange(fn: (value: any) => void): void {
+  override registerOnChange(fn: (value: T | undefined) => void): void {
     this._onChange = fn;
   }
 
@@ -76,7 +76,11 @@ export class KinListComponent extends KinFormControl<any | any[]> implements Kin
   }
 
   // ── KinListContext ──────────────────────────────────────────────────────────
-  isSelected(val: any): boolean {
+  override setDisabledState(disabled: boolean): void {
+    this.formDisabled.set(disabled);
+  }
+
+  isSelected(val: unknown): boolean {
     if (this.selectionMode() === 'none') return false;
     const current = this.value();
     if (this.selectionMode() === 'multi') {
@@ -85,26 +89,23 @@ export class KinListComponent extends KinFormControl<any | any[]> implements Kin
     return current === val;
   }
 
-  selectItem(val: any, selected: boolean): void {
-    if (this.disabled()) return;
+  selectItem(val: unknown, selected: boolean): void {
+    if (this.isDisabled()) return;
 
     if (this.selectionMode() === 'single') {
       if (selected) {
-        this.value.set(val);
-      } else if (this.value() === val) {
-        // Unselecting the current item (optional, depends on radio behavior. 
-        // Standard radio buttons don't unselect on click, but let's leave it possible)
-        // For a listbox, you can unselect if desired, but we'll stick to native radio behavior.
+        this.value.set(val as T);
       }
     } else if (this.selectionMode() === 'multi') {
-      const current = Array.isArray(this.value()) ? [...this.value()] : [];
+      const value = this.value();
+      const current: unknown[] = Array.isArray(value) ? [...value] : [];
       if (selected && !current.includes(val)) {
         current.push(val);
       } else if (!selected && current.includes(val)) {
         const idx = current.indexOf(val);
         current.splice(idx, 1);
       }
-      this.value.set(current);
+      this.value.set(current as T);
     }
 
     this._onChange(this.value());

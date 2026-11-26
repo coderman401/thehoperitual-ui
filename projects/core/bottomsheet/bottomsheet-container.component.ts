@@ -28,7 +28,7 @@ import { KIN_BOTTOMSHEET_FULL_CONFIG } from './bottomsheet.service';
   },
 })
 export class KinBottomSheetContainerComponent extends CdkDialogContainer {
-  config = inject(KIN_BOTTOMSHEET_FULL_CONFIG, { optional: true }) as any;
+  config = inject(KIN_BOTTOMSHEET_FULL_CONFIG, { optional: true });
   isOpen = signal(true);
   isClosing = signal(false);
   private outletHost = viewChild<ElementRef<HTMLElement>>('outletHost');

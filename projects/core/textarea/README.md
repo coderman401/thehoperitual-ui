@@ -24,19 +24,20 @@ export class MyComponent {
 }
 ```
 
-## With Input Group
+## With Form Field
 
 ```typescript
-import { InputGroupComponent, KinPrefix } from '@kinetic-ui/core/input';
+import { FormFieldComponent, KinPrefix } from '@kinetic-ui/core/input';
+import { IconComponent } from '@kinetic-ui/core/icon';
 import { TextareaComponent } from '@kinetic-ui/core/textarea';
 
 @Component({
-  imports: [InputGroupComponent, TextareaComponent, KinPrefix],
+  imports: [FormFieldComponent, TextareaComponent, KinPrefix, IconComponent],
   template: `
-    <kin-input-group label="Message">
+    <kin-form-field label="Message">
       <kin-icon kinPrefix>edit_note</kin-icon>
       <kin-textarea placeholder="Type your message..." [(value)]="message" />
-    </kin-input-group>
+    </kin-form-field>
   `
 })
 export class MyComponent {

@@ -1,10 +1,10 @@
 import { Component, ChangeDetectionStrategy, input, signal, ViewEncapsulation, TemplateRef } from '@angular/core';
-import { NgTemplateOutlet, NgClass } from '@angular/common';
-import { KinFocusTrapDirective } from '@kinetic-ui/core/primitives';
+import { NgTemplateOutlet } from '@angular/common';
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 
 @Component({
   selector: 'kin-dropdown-panel',
-  imports: [NgTemplateOutlet, NgClass, KinFocusTrapDirective],
+  imports: [NgTemplateOutlet, CdkTrapFocus],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['./dropdown-panel.component.scss'],

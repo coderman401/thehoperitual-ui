@@ -1,66 +1,64 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  ViewEncapsulation,
+  ChangeDetectionStrategy, Component, ElementRef, ViewEncapsulation,
+  booleanAttribute, computed, inject, input, signal,
 } from '@angular/core';
+import { IconComponent } from '@kinetic-ui/core/icon';
+import { KinSelectOptionGroupComponent } from './select-option-group';
 import { KIN_SELECT } from './select.token';
-import { CheckboxComponent } from '@kinetic-ui/core/checkbox';
+
+let nextOptionId = 0;
 
 @Component({
   selector: 'kin-select-option',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  imports: [CheckboxComponent],
-  host: { 
-    '[class]': 'hostClasses()',
-    '[attr.role]': '"option"',
+  imports: [IconComponent],
+  host: {
+    class: 'kin-select-option',
+    role: 'option',
+    '[id]': 'id',
+    '[hidden]': '!isVisible()',
+    '[class.kin-select-option--active]': 'active()',
+    '[class.kin-select-option--selected]': 'isSelected()',
+    '[class.kin-select-option--disabled]': 'isDisabled()',
     '[attr.aria-selected]': 'isSelected()',
-    '[attr.aria-disabled]': 'disabled()',
-    '(click)': 'onClick($event)'
+    '[attr.aria-disabled]': 'isDisabled() || null',
+    '(click)': 'select()',
   },
   templateUrl: './select-option.component.html',
-  styleUrls: ['./select-option.component.scss'],
+  styleUrl: './select-option.component.scss',
 })
 export class KinSelectOptionComponent {
-  private readonly select = inject(KIN_SELECT, { optional: true });
+  private readonly selectContext = inject(KIN_SELECT, { optional: true });
+  private readonly group = inject(KinSelectOptionGroupComponent, { optional: true });
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
-  readonly value = input.required<any>();
-  readonly label = input<string>(''); // Used for displaying the value in the trigger when selected
-  readonly disabled = input<boolean>(false);
+  readonly id = `kin-select-option-${++nextOptionId}`;
+  readonly value = input.required<unknown>();
+  readonly label = input('');
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly isDisabled = computed(() => this.disabled() || this.group?.disabled() === true);
+  readonly isSelected = computed(() => this.selectContext?.isSelected(this.value()) ?? false);
+  protected readonly isMulti = computed(() => this.selectContext?.mode() === 'multi');
+  protected readonly isVisible = computed(() => this.selectContext?.isOptionVisible(this.getLabel()) ?? true);
+  protected readonly active = signal(false);
 
-  readonly isSelected = computed(() => {
-    if (this.select) {
-      return this.select.isSelected(this.value());
-    }
-    return false;
-  });
+  getLabel(): string {
+    return this.label()
+      || this.element.querySelector('.kin-select-option__content')?.textContent?.trim()
+      || String(this.value());
+  }
 
-  readonly isMulti = computed(() => {
-    return this.select?.mode() === 'multi';
-  });
+  setActive(active: boolean): void {
+    this.active.set(active);
+  }
 
-  readonly hostClasses = computed(() => {
-    return [
-      'kin-select-option',
-      this.isSelected() ? 'kin-select-option--selected' : '',
-      this.disabled() ? 'kin-select-option--disabled' : '',
-    ].filter(Boolean).join(' ');
-  });
+  scrollIntoView(): void {
+    this.element.scrollIntoView?.({ block: 'nearest' });
+  }
 
-  onClick(event: Event) {
-    if (this.disabled()) {
-      event.preventDefault();
-      event.stopPropagation();
-      return;
-    }
-
-    if (this.select) {
-      // For multi-select, toggle. For single, just select (it closes panel which is handled by parent)
-      const nextSelected = this.isMulti() ? !this.isSelected() : true;
-      this.select.selectOption(this.value(), nextSelected);
-    }
+  select(): void {
+    if (this.isDisabled()) return;
+    this.selectContext?.selectOption(this.value(), !this.isMulti() || !this.isSelected());
   }
 }

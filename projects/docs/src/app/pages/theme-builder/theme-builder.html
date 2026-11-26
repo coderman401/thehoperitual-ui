@@ -220,8 +220,9 @@
       <section class="doc-section">
         <h2 class="doc-section-title">Add the file to your app</h2>
         <p>
-          Download <code>theme.css</code> from the builder, save it next to your global styles and list it after the
-          library tokens.
+          Download <code>theme.css</code> from the builder and save it next to your global styles. In
+          <code>angular.json</code>, replace the default theme entry with the generated file. Keep the
+          library tokens first and your app stylesheet last.
         </p>
         <doc-code-block [code]="angularJsonCode" language="json"></doc-code-block>
         <p>
@@ -233,7 +234,7 @@
 
       <section class="doc-section">
         <h2 class="doc-section-title">Generate it from the command line</h2>
-        <p>Use the same generator in a build step. This command matches the settings in the builder.</p>
+        <p>Run this command from your Angular app after installing Kinetic UI. It generates CSS with the current builder settings.</p>
         <doc-code-block [code]="cliCommand()" language="bash"></doc-code-block>
       </section>
 

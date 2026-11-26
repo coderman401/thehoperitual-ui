@@ -1,4 +1,4 @@
-import { Directive, Component, ChangeDetectionStrategy, HostListener, Input, Optional } from '@angular/core';
+import { Directive, Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { KinBottomSheetRef } from './bottomsheet-ref';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from '@kinetic-ui/core/button';
@@ -6,16 +6,16 @@ import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Directive({
   selector: '[kinBottomSheetClose]',
+  host: { '(click)': 'onClick()' },
 })
 export class KinBottomSheetCloseDirective {
-  @Input('kinBottomSheetClose') bottomSheetResult: any;
+  readonly bottomSheetResult = input<unknown>(undefined, { alias: 'kinBottomSheetClose' });
 
-  constructor(@Optional() private bottomSheetRef: KinBottomSheetRef) { }
+  private readonly bottomSheetRef = inject(KinBottomSheetRef, { optional: true });
 
-  @HostListener('click')
   onClick() {
     if (this.bottomSheetRef) {
-      this.bottomSheetRef.close(this.bottomSheetResult);
+      this.bottomSheetRef.close(this.bottomSheetResult());
     }
   }
 }
@@ -29,7 +29,7 @@ export class KinBottomSheetCloseDirective {
   },
   template: `
     <div class="kin-bottomsheet-header-title"><ng-content></ng-content></div>
-    @if (showCloseIcon) {
+    @if (showCloseIcon()) {
       <button class="kin-bottomsheet-close-btn" kinButton variant="icon" color="neutral" kinBottomSheetClose aria-label="Close bottom sheet">
         <kin-icon>close</kin-icon>
       </button>
@@ -37,7 +37,7 @@ export class KinBottomSheetCloseDirective {
   `
 })
 export class KinBottomSheetHeaderComponent {
-  @Input() showCloseIcon = false;
+  readonly showCloseIcon = input(false);
 }
 
 @Component({

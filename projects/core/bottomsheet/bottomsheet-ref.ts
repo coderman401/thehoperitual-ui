@@ -1,3 +1,3 @@
-import { KinOverlayRef } from '@kinetic-ui/core/primitives';
+import { ɵKinOverlayRef } from '@kinetic-ui/core/core';
 
-export class KinBottomSheetRef<R = any> extends KinOverlayRef<R> {}
+export class KinBottomSheetRef<R = unknown> extends ɵKinOverlayRef<R> {}

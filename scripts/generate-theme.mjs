@@ -9,26 +9,25 @@
  *          [--radius 12] [--depth 4] [--border 2] [--scope ":root"] [--no-system] [--audit]
  */
 import { build } from 'esbuild';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { runThemeCli } from '../projects/core/bin/theme-cli.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** The generator is TypeScript with extensionless imports, so bundle it before importing. */
 async function loadGenerator() {
-  const dir = mkdtempSync(join(tmpdir(), 'kin-theme-'));
-  const outfile = join(dir, 'theme.mjs');
-  await build({
+  const result = await build({
     entryPoints: [join(root, 'projects/core/theme/public-api.ts')],
     bundle: true,
     format: 'esm',
     platform: 'node',
-    outfile,
+    write: false,
     logLevel: 'silent',
   });
-  return import(pathToFileURL(outfile).href);
+  const bundle = result.outputFiles[0].contents;
+  return import(`data:text/javascript;base64,${Buffer.from(bundle).toString('base64')}`);
 }
 
 const PRESETS = {
@@ -38,26 +37,11 @@ const PRESETS = {
   'teal-amber': { primary: '#00796b', secondary: '#ffc107' },
 };
 
-function parseArgs(argv) {
-  const args = {};
-  for (let i = 0; i < argv.length; i++) {
-    const a = argv[i];
-    if (!a.startsWith('--')) continue;
-    const key = a.slice(2);
-    const next = argv[i + 1];
-    if (next === undefined || next.startsWith('--')) args[key] = true;
-    else {
-      args[key] = next;
-      i++;
-    }
-  }
-  return args;
-}
+const args = process.argv.slice(2);
+const generator = await loadGenerator();
 
-const args = parseArgs(process.argv.slice(2));
-const { generateTheme, themeToCss, auditTheme } = await loadGenerator();
-
-if (args.presets) {
+if (args.includes('--presets')) {
+  const { generateTheme, themeToCss, auditTheme } = generator;
   const outDir = join(root, 'projects/core/tokens/themes');
   mkdirSync(outDir, { recursive: true });
   for (const [name, preset] of Object.entries(PRESETS)) {
@@ -68,41 +52,6 @@ if (args.presets) {
     writeFileSync(join(outDir, `${name}.css`), themeToCss(theme));
     console.log(`✓ ${name}.css`);
   }
-  process.exit(0);
-}
-
-if (typeof args.primary !== 'string' || typeof args.secondary !== 'string') {
-  console.error('Usage: generate-theme --primary "#58cc02" --secondary "#1cb0f6" [--out theme.css]');
-  process.exit(1);
-}
-
-const num = (v) => (typeof v === 'string' ? Number(v) : undefined);
-const theme = generateTheme({
-  primary: args.primary,
-  secondary: args.secondary,
-  tertiary: args.tertiary,
-  success: args.success,
-  danger: args.danger,
-  warning: args.warning,
-  info: args.info,
-  radius: num(args.radius),
-  depth: num(args.depth),
-  borderWidth: num(args.border),
-  scope: typeof args.scope === 'string' ? args.scope : undefined,
-  followSystem: !args['no-system'],
-});
-
-if (args.audit) {
-  const checks = auditTheme(theme);
-  for (const c of checks) {
-    console.log(`${c.pass ? 'PASS' : 'FAIL'}  ${c.mode.padEnd(5)} ${c.ratio.toFixed(2).padStart(5)}:1  ${c.label}`);
-  }
-}
-
-const css = themeToCss(theme);
-if (typeof args.out === 'string') {
-  writeFileSync(resolve(args.out), css);
-  console.log(`✓ wrote ${args.out}`);
 } else {
-  process.stdout.write(css);
+  process.exitCode = runThemeCli(args, generator);
 }

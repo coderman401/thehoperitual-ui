@@ -37,7 +37,7 @@
         <h2 class="doc-section-title">Multi-Select with Search & Groups</h2>
         <p>
           Set <code>mode="multi"</code> to allow multiple selections. You can also add a search bar
-          via <code>searchable="true"</code> and group options with
+          via <code>searchable</code> to filter options by label. Group options with
           <code>&lt;kin-select-option-group&gt;</code>.
         </p>
         <div class="doc-example">
@@ -85,6 +85,11 @@
           </div>
         </div>
         <doc-code-block [code]="fullWidthCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Keyboard navigation</h2>
+        <p>Open with Enter, Space, or an arrow key. Move through options with the arrow keys and select with Enter. Escape closes the list and restores focus. Give a standalone select an <code>aria-label</code> or wrap it in a labeled form field.</p>
       </section>
 
       <section class="doc-section">

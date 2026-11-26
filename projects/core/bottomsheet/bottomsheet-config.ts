@@ -1,4 +1,8 @@
-export interface KinBottomSheetConfig<D = any> {
+export interface KinBottomSheetConfig<D = unknown> {
+  /** Accessible name when the dialog has no referenced heading. */
+  ariaLabel?: string;
+  /** ID of the visible heading that names the dialog. */
+  ariaLabelledBy?: string;
   data?: D;
   hasBackdrop?: boolean;
   backdropClass?: string;

@@ -10,13 +10,13 @@ import { DocPageComponent } from '../../layout/doc-page';
   templateUrl: './theming-doc.html',
 })
 export class ThemingDocComponent {
-  installCode = `npm install @kinetic-ui/core`;
-
-  stylesCode = `// angular.json → styles
-"styles": [
-  "node_modules/@kinetic-ui/core/tokens/tokens.css",          // shape, type, spacing, component tokens
-  "node_modules/@kinetic-ui/core/tokens/themes/meadow.css", // colours (light + dark)
-  "src/styles.scss"
+  readonly stylesCode = `"styles": [
+  "dist/core/tokens/tokens.css",
+  "dist/core/tokens/themes/meadow.css",
+  "dist/core/tokens/themes/indigo-cyan.css",
+  "dist/core/tokens/themes/rose-violet.css",
+  "dist/core/tokens/themes/teal-amber.css",
+  "projects/docs/src/styles.scss",
 ]`;
 
   fontCode = `<!-- The default type is Nunito; set --font-family-primary to use your own -->
@@ -25,12 +25,11 @@ export class ThemingDocComponent {
   rel="stylesheet"
 />`;
 
+  iconFontCode = `<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&amp;display=block">`;
+
   presetCode = `<!-- Presets are scoped to html[data-color-theme]. Load the ones you want to switch between. -->
 <html data-color-theme="rose-violet">`;
-
-  cliCode = `npm run theme -- --primary "#58cc02" --secondary "#1cb0f6" --out src/theme.css
-
-# optional: --radius 12 --depth 4 --border 2 --audit`;
 
   apiCode = `import { generateTheme, themeToCss, auditTheme } from '@kinetic-ui/core/theme';
 

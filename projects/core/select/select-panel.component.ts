@@ -1,68 +1,38 @@
-import { 
-  Component, 
-  ChangeDetectionStrategy, 
-  input, 
-  signal, 
-  ViewEncapsulation, 
-  output,
-  ElementRef,
-  inject,
-  TemplateRef
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy, Component, ElementRef, TemplateRef, ViewEncapsulation,
+  afterNextRender, input, output, viewChild,
 } from '@angular/core';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
-import { KinFocusTrapDirective } from '@kinetic-ui/core/primitives';
 import { IconComponent } from '@kinetic-ui/core/icon';
 
 @Component({
   selector: 'kin-select-panel',
-  imports: [IconComponent, NgClass, NgTemplateOutlet, KinFocusTrapDirective],
+  imports: [IconComponent, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  styleUrls: ['./select-panel.component.scss'],
+  styleUrl: './select-panel.component.scss',
   templateUrl: './select-panel.component.html',
   host: { '[class.kin-select-panel-host--full]': 'fullWidth()' },
 })
 export class KinSelectPanelComponent {
-  private elementRef = inject(ElementRef);
+  readonly templateRef = input.required<TemplateRef<unknown>>();
+  readonly searchable = input(false);
+  readonly fullWidth = input(false);
+  readonly listboxId = input.required<string>();
+  readonly labelledBy = input<string | null>(null);
+  readonly label = input('');
+  readonly multi = input(false);
+  readonly activeId = input<string | null>(null);
 
-  templateRef = input.required<TemplateRef<unknown>>();
-  position = input<'top' | 'bottom' | 'left' | 'right'>('bottom');
-  searchable = input<boolean>(false);
-  fullWidth = input<boolean>(false);
-  
-  searchQuery = signal<string>('');
-  isVisible = signal(false);
+  readonly searchChange = output<string>();
+  readonly keyPressed = output<KeyboardEvent>();
+  private readonly search = viewChild<ElementRef<HTMLInputElement>>('search');
 
-  searchChange = output<string>();
-  close = output<void>();
-
-  startEnterAnimation() {
-    // using setTimeout to ensure CSS transitions apply after rendering
-    setTimeout(() => {
-      this.isVisible.set(true);
-      
-      // Focus search input if searchable
-      if (this.searchable()) {
-        setTimeout(() => {
-          const searchInput = this.elementRef.nativeElement.querySelector('.kin-select-panel__search-input');
-          if (searchInput) {
-            searchInput.focus();
-          }
-        }, 50);
-      } else {
-        // Otherwise focus the panel so keyboard events work
-        this.elementRef.nativeElement.querySelector('.kin-select-panel').focus();
-      }
-    }, 10);
+  constructor() {
+    afterNextRender(() => this.search()?.nativeElement.focus());
   }
 
-  startExitAnimation() {
-    this.isVisible.set(false);
-  }
-
-  onSearch(event: Event) {
-    const value = (event.target as HTMLInputElement).value;
-    this.searchQuery.set(value);
-    this.searchChange.emit(value);
+  protected onSearch(event: Event): void {
+    this.searchChange.emit((event.target as HTMLInputElement).value);
   }
 }

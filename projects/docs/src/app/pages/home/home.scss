@@ -74,6 +74,11 @@
   color: var(--kin-color-on-surface);
 }
 
+#install {
+  margin-bottom: 0;
+  scroll-margin-block-start: var(--space-11);
+}
+
 .home-principles {
   padding-bottom: var(--section-gap);
 }
@@ -159,4 +164,10 @@
   .home-hero-title {
     font-size: var(--font-size-3xl);
   }
+}
+
+code {
+  font-family: var(--font-family-mono, 'SF Mono', 'Fira Code', monospace);
+  font-size: var(--font-size-xs);
+  color: var(--kin-color-primary-text);
 }

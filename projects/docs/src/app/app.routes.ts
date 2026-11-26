@@ -76,10 +76,6 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/infinite-scroll/infinite-scroll-doc').then((m) => m.InfiniteScrollDocComponent),
   },
-  {
-    path: 'components/select',
-    loadComponent: () => import('./pages/select/select-doc').then((m) => m.SelectDocComponent),
-  },
 
   {
     path: 'components/confirm-dialog',
@@ -140,6 +136,10 @@ export const routes: Routes = [
   {
     path: 'components/icon',
     loadComponent: () => import('./pages/icon/icon-doc').then((m) => m.IconDocComponent),
+  },
+  {
+    path: '404',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundComponent),
   },
   {
     path: '**',

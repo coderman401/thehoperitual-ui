@@ -41,9 +41,17 @@
     &.kin-alert--open {
       grid-template-rows: 1fr;
       opacity: 1;
+      @starting-style {
+        grid-template-rows: 0fr;
+        opacity: 0.6;
+      }
       .kin-alert__layout {
         border-width: var(--kin-alert-border-width);
         padding: var(--space-3) var(--space-4);
+        @starting-style {
+          border-width: 0;
+          padding: 0 var(--space-4);
+        }
       }
     }
 

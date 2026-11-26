@@ -1,43 +1,24 @@
-import { Component, ChangeDetectionStrategy, input, signal, HostBinding, HostListener, ViewEncapsulation } from '@angular/core';
-import { NgClass } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input, output, ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'kin-tooltip-panel',
-  imports: [NgClass],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  styleUrls: ['./tooltip.component.scss'],
-  template: `
-    <div
-      class="kin-tooltip"
-      [ngClass]="[
-        'kin-tooltip--' + size(),
-        'kin-tooltip--' + position(),
-        tooltipClass()
-      ]"
-      [class.kin-tooltip--visible]="isVisible()"
-    >
-      {{ text() }}
-      <div class="kin-tooltip-arrow"></div>
-    </div>
-  `
+  styleUrl: './tooltip.component.scss',
+  template: '{{ text() }}<span class="kin-tooltip-arrow"></span>',
+  host: {
+    class: 'kin-tooltip kin-tooltip-enter',
+    'aria-hidden': 'true',
+    '[class]': '"kin-tooltip--" + size() + " kin-tooltip--" + position() + " " + tooltipClass()',
+    '(pointerenter)': 'pointerEntered.emit()',
+    '(pointerleave)': 'pointerLeft.emit()',
+  },
 })
 export class KinTooltipPanelComponent {
-  text = input.required<string>();
-  size = input<'sm' | 'md' | 'lg'>('md');
-  position = input<'top' | 'bottom' | 'left' | 'right'>('top');
-  tooltipClass = input<string>('');
-
-  isVisible = signal(false);
-
-  startEnterAnimation() {
-    // using setTimeout to ensure CSS transitions apply after rendering
-    setTimeout(() => {
-      this.isVisible.set(true);
-    }, 10);
-  }
-
-  startExitAnimation() {
-    // this.isVisible.set(false);
-  }
+  readonly text = input.required<string>();
+  readonly size = input<'sm' | 'md' | 'lg'>('md');
+  readonly position = input<'top' | 'bottom' | 'left' | 'right'>('top');
+  readonly tooltipClass = input('');
+  readonly pointerEntered = output<void>();
+  readonly pointerLeft = output<void>();
 }

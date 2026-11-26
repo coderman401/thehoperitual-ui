@@ -1,273 +1,276 @@
+import { ListKeyManager } from '@angular/cdk/a11y';
+import { OverlayRef } from '@angular/cdk/overlay';
 import {
-  Component,
-  ChangeDetectionStrategy,
-  computed,
-  ElementRef,
-  forwardRef,
-  inject,
-  input,
-  model,
-  signal,
-  ViewEncapsulation,
-  OnDestroy,
-  viewChild,
-  TemplateRef,
-  contentChildren,
-  AfterContentInit,
+  ChangeDetectionStrategy, Component, ComponentRef, ElementRef, Injector, OnDestroy,
+  TemplateRef, ViewEncapsulation, booleanAttribute, computed, contentChildren, effect,
+  forwardRef, inject, input, model, signal, viewChild,
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { KinFormControl, KIN_FORM_FIELD, KIN_FORM_FIELD_CONTROL, KinFormFieldControl } from '@kinetic-ui/core/core';
-import { KinOverlayService } from '@kinetic-ui/core/primitives';
-import { Subscription } from 'rxjs';
-import { KIN_SELECT, KinSelectContext, SelectMode } from './select.token';
-import { KinSelectPanelComponent } from './select-panel.component';
-import { KinSelectOptionComponent } from './select-option.component';
+import {
+  KinFormControl, KIN_FORM_FIELD, KIN_FORM_FIELD_CONTROL, KinFormFieldControl, ɵKinOverlayService,
+} from '@kinetic-ui/core/core';
 import { IconComponent } from '@kinetic-ui/core/icon';
+import { Subscription } from 'rxjs';
+import { KinSelectOptionComponent } from './select-option.component';
+import { KinSelectPanelComponent } from './select-panel.component';
+import { KIN_SELECT, KinSelectContext, SelectMode } from './select.token';
+
+let nextListboxId = 0;
 
 @Component({
-  imports: [IconComponent],
   selector: 'kin-select',
+  imports: [IconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  host: { 
+  host: {
     '[class]': 'hostClasses()',
-    '[attr.role]': '"combobox"',
+    role: 'combobox',
+    'aria-haspopup': 'listbox',
     '[attr.aria-expanded]': 'isOpen()',
-    '[attr.aria-haspopup]': '"listbox"',
+    '[attr.aria-controls]': 'isOpen() ? listboxId : null',
+    '[attr.aria-activedescendant]': 'isOpen() && !searchable() ? activeOptionId() : null',
     '[attr.aria-labelledby]': 'labelledBy()',
     '[attr.aria-label]': 'ariaLabel() || null',
-    '[attr.aria-disabled]': 'isDisabled()',
+    '[attr.aria-disabled]': 'isDisabled() || null',
     '[attr.tabindex]': 'isDisabled() ? null : 0',
-    '(click)': 'onClick($event)',
+    '(click)': 'togglePanel()',
     '(keydown)': 'onKeydown($event)',
-    '(blur)': 'onBlur()'
+    '(blur)': 'onBlur()',
   },
   templateUrl: './select.component.html',
-  styleUrls: ['./select.component.scss'],
+  styleUrl: './select.component.scss',
   providers: [
-    {
-      provide: KIN_SELECT,
-      useExisting: forwardRef(() => KinSelectComponent),
-    },
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => KinSelectComponent),
-      multi: true,
-    },
-    {
-      provide: KIN_FORM_FIELD_CONTROL,
-      useExisting: forwardRef(() => KinSelectComponent),
-    }
+    { provide: KIN_SELECT, useExisting: forwardRef(() => KinSelectComponent) },
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => KinSelectComponent), multi: true },
+    { provide: KIN_FORM_FIELD_CONTROL, useExisting: forwardRef(() => KinSelectComponent) },
   ],
 })
-export class KinSelectComponent extends KinFormControl<any | any[]> implements KinSelectContext, KinFormFieldControl, OnDestroy, AfterContentInit {
-  private elementRef = inject(ElementRef);
-  private overlayService = inject(KinOverlayService);
-  private formField = inject(KIN_FORM_FIELD, { optional: true });
+export class KinSelectComponent<T = unknown>
+  extends KinFormControl<T | undefined>
+  implements KinSelectContext, KinFormFieldControl, OnDestroy
+{
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly overlayService = inject(ɵKinOverlayService);
+  private readonly formField = inject(KIN_FORM_FIELD, { optional: true });
 
   readonly mode = input<SelectMode>('single');
-  readonly placeholder = input<string>('Select an option');
-  readonly disabled = input<boolean>(false);
-  readonly searchable = input<boolean>(false);
-  /** Stretches the options panel to the width of the select trigger. */
-  readonly panelFullWidth = input<boolean>(false);
-  /** Accessible name when the select is not inside a labelled form field. */
-  readonly ariaLabel = input<string>('', { alias: 'aria-label' });
+  readonly placeholder = input('Select an option');
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly searchable = input(false, { transform: booleanAttribute });
+  readonly panelFullWidth = input(false, { transform: booleanAttribute });
+  readonly ariaLabel = input('', { alias: 'aria-label' });
+  readonly value = model<T>();
 
-  readonly labelledBy = computed(() =>
+  protected readonly labelledBy = computed(() =>
     !this.ariaLabel() && this.formField?.hasLabel?.() ? this.formField.labelId() : null,
   );
-  
-  readonly value = model<any | any[]>();
-
-  readonly optionsTemplate = viewChild.required<TemplateRef<unknown>>('optionsTemplate');
-  readonly options = contentChildren(KinSelectOptionComponent, { descendants: true });
+  protected readonly listboxId = `kin-select-listbox-${++nextListboxId}`;
+  protected readonly activeOptionId = computed(() => this.activeOption()?.id ?? null);
+  private readonly optionsTemplate = viewChild.required<TemplateRef<unknown>>('optionsTemplate');
+  private readonly options = contentChildren(KinSelectOptionComponent, { descendants: true });
+  private readonly activeOption = signal<KinSelectOptionComponent | null>(null);
+  private readonly searchQuery = signal('');
+  private readonly formDisabled = signal(false);
+  private readonly keyboardOptions = computed(() => this.options().map((option) => ({
+    option,
+    getLabel: () => option.getLabel(),
+  })));
+  private readonly keyManager = new ListKeyManager(this.keyboardOptions, inject(Injector))
+    .withHomeAndEnd()
+    .withTypeAhead()
+    .skipPredicate(({ option }) => option.isDisabled() || !this.isOptionVisible(option.getLabel()));
 
   readonly focused = signal(false);
   readonly isOpen = signal(false);
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
 
-  private _formDisabled = signal(false);
-  readonly isDisabled = computed(() => this.disabled() || this._formDisabled());
+  protected readonly hostClasses = computed(() => [
+    'kin-select',
+    this.focused() ? 'kin-select--focused' : '',
+    this.isDisabled() ? 'kin-select--disabled' : '',
+    this.isOpen() ? 'kin-select--open' : '',
+    this.formField ? 'kin-select--in-form-field' : '',
+  ].filter(Boolean).join(' '));
 
-  readonly hostClasses = computed(() => {
-    return [
-      'kin-select',
-      this.focused() ? 'kin-select--focused' : '',
-      this.isDisabled() ? 'kin-select--disabled' : '',
-      this.isOpen() ? 'kin-select--open' : '',
-      this.formField ? 'kin-select--in-form-field' : ''
-    ].filter(Boolean).join(' ');
+  protected readonly displayValue = computed(() => {
+    const value = this.value();
+    if (value == null) return '';
+
+    const label = (item: unknown) => this.options().find((option) => option.value() === item)?.getLabel()
+      || String(item);
+    if (this.mode() === 'single') return label(value);
+
+    const values: readonly unknown[] = Array.isArray(value) ? value : [value];
+    if (values.length === 0) return '';
+    const first = label(values[0]);
+    return values.length === 1 ? first : `${first} + (${values.length - 1} others)`;
   });
 
-  readonly displayValue = computed(() => {
-    const val = this.value();
-    if (val === undefined || val === null || (Array.isArray(val) && val.length === 0)) {
-      return '';
-    }
+  private overlay?: OverlayRef;
+  private panel?: ComponentRef<KinSelectPanelComponent>;
+  private panelSubscriptions?: Subscription;
+  private onChange: (value: T | undefined) => void = () => {};
+  private onTouched: () => void = () => {};
 
-    if (this.mode() === 'single') {
-      const option = this.options().find(o => o.value() === val);
-      return option ? (option.label() || option.value()) : val;
-    } else if (this.mode() === 'multi') {
-      const arr = Array.isArray(val) ? val : [val];
-      if (arr.length === 0) return '';
-      
-      const firstOption = this.options().find(o => o.value() === arr[0]);
-      const firstLabel = firstOption ? (firstOption.label() || firstOption.value()) : arr[0];
-      
-      if (arr.length === 1) {
-        return firstLabel;
-      }
-      return `${firstLabel} + (${arr.length - 1} others)`;
-    }
-    return '';
-  });
+  constructor() {
+    super();
+    this.keyManager.change.subscribe(() => {
+      const option = this.keyManager.activeItem?.option ?? null;
+      this.activeOption()?.setActive(false);
+      option?.setActive(true);
+      this.activeOption.set(option);
+      option?.scrollIntoView();
+    });
+    effect(() => {
+      const panel = this.panel;
+      const activeId = this.activeOptionId();
+      if (panel) panel.setInput('activeId', activeId);
+    });
+    effect(() => {
+      if (this.isDisabled() && this.isOpen()) this.closePanel(false);
+    });
+  }
 
-  private overlayRef: any = null;
-  private componentRef: any = null;
-  private backdropClickSub?: Subscription;
-
-  // ── KinFormControl ──────────────────────────────────────────────────────────
-  protected _onChange: (value: any) => void = () => {};
-  protected _onTouched: () => void = () => {};
-
-  override writeValue(value: any): void {
+  override writeValue(value: T | undefined): void {
     this.value.set(value);
   }
 
-  override registerOnChange(fn: (value: any) => void): void {
-    this._onChange = fn;
+  override registerOnChange(fn: (value: T | undefined) => void): void {
+    this.onChange = fn;
   }
 
   override registerOnTouched(fn: () => void): void {
-    this._onTouched = fn;
+    this.onTouched = fn;
   }
 
-  override setDisabledState(isDisabled: boolean): void {
-    this._formDisabled.set(isDisabled);
+  override setDisabledState(disabled: boolean): void {
+    this.formDisabled.set(disabled);
   }
 
-  // ── KinSelectContext ────────────────────────────────────────────────────────
-  isSelected(val: any): boolean {
+  isOptionVisible(label: string): boolean {
+    return label.toLocaleLowerCase().includes(this.searchQuery());
+  }
+
+  isSelected(value: unknown): boolean {
     const current = this.value();
-    if (this.mode() === 'multi') {
-      return Array.isArray(current) && current.includes(val);
-    }
-    return current === val;
+    return this.mode() === 'multi' ? Array.isArray(current) && current.includes(value) : current === value;
   }
 
-  selectOption(val: any, selected: boolean): void {
+  selectOption(value: unknown, selected: boolean): void {
+    if (this.isDisabled()) return;
     if (this.mode() === 'single') {
-      this.value.set(val);
-      this.closePanel();
+      // Projected options provide the values associated with the consumer's model type.
+      this.value.set(value as T);
+      this.closePanel(true);
     } else {
-      const current = Array.isArray(this.value()) ? [...this.value()] : [];
-      if (selected && !current.includes(val)) {
-        current.push(val);
-      } else if (!selected && current.includes(val)) {
-        const idx = current.indexOf(val);
-        current.splice(idx, 1);
-      }
-      this.value.set(current);
+      const current = this.value();
+      const values: readonly unknown[] = Array.isArray(current) ? current : [];
+      this.value.set((selected ? [...values, value] : values.filter((item) => item !== value)) as T);
     }
-    
-    this._onChange(this.value());
-    this._onTouched();
+
+    this.onChange(this.value());
+    this.onTouched();
   }
 
-  ngAfterContentInit() {
-    // When options change, if we have a display value, it will recompute
-  }
+  protected onKeydown(event: KeyboardEvent, fromSearch = false): void {
+    if (this.isDisabled() || event.isComposing) return;
 
-  // ── Interactions ──────────────────────────────────────────────────────────
-  onClick(event: Event) {
-    if (this.isDisabled()) return;
-    this.togglePanel();
-  }
-
-  onKeydown(event: KeyboardEvent) {
-    if (this.isDisabled()) return;
-
-    if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
-      if (!this.isOpen()) {
+    if (!this.isOpen()) {
+      if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)) {
         event.preventDefault();
-        this.openPanel();
+        this.openPanel(event.key === 'ArrowUp');
       }
-    } else if (event.key === 'Escape' && this.isOpen()) {
-      this.closePanel();
-      this.elementRef.nativeElement.focus();
+      return;
+    }
+
+    switch (event.key) {
+      case 'Escape':
+        event.preventDefault();
+        event.stopPropagation();
+        this.closePanel(true);
+        return;
+      case 'Tab':
+        this.closePanel(fromSearch);
+        return;
+      case ' ':
+      case 'Enter':
+        if (event.key === ' ' && fromSearch) return;
+        event.preventDefault();
+        this.activeOption()?.select();
+        return;
+    }
+
+    if (!fromSearch || event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      this.keyManager.onKeydown(event);
     }
   }
 
-  onBlur() {
+  protected onBlur(): void {
     this.focused.set(false);
-    this._onTouched();
+    this.onTouched();
   }
 
-  private togglePanel() {
-    this.isOpen() ? this.closePanel() : this.openPanel();
+  protected togglePanel(): void {
+    if (this.isOpen()) this.closePanel(true);
+    else this.openPanel(false);
   }
 
-  private openPanel() {
-    if (this.isOpen() || this.isDisabled() || this.overlayRef) return;
+  private openPanel(preferLast: boolean): void {
+    if (this.isDisabled() || this.overlay) return;
 
     const { overlayRef, componentRef } = this.overlayService.openConnected(KinSelectPanelComponent, {
-      trigger: this.elementRef.nativeElement,
+      trigger: this.element,
       position: 'bottom',
       hasBackdrop: true,
       backdropClass: 'cdk-overlay-transparent-backdrop',
       offset: 4,
-      width: this.elementRef.nativeElement.getBoundingClientRect().width
+      minWidth: this.element.getBoundingClientRect().width,
+      width: this.panelFullWidth() ? this.element.getBoundingClientRect().width : undefined,
     });
 
-    this.overlayRef = overlayRef;
-    this.componentRef = componentRef;
+    this.overlay = overlayRef;
+    this.panel = componentRef;
+    componentRef.setInput('templateRef', this.optionsTemplate());
+    componentRef.setInput('searchable', this.searchable());
+    componentRef.setInput('fullWidth', this.panelFullWidth());
+    componentRef.setInput('listboxId', this.listboxId);
+    componentRef.setInput('labelledBy', this.labelledBy());
+    componentRef.setInput('label', this.ariaLabel() || this.placeholder());
+    componentRef.setInput('multi', this.mode() === 'multi');
+
+    this.panelSubscriptions = new Subscription();
+    this.panelSubscriptions.add(overlayRef.backdropClick().subscribe(() => this.closePanel(true)));
+    this.panelSubscriptions.add(componentRef.instance.keyPressed.subscribe((event) => this.onKeydown(event, true)));
+    this.panelSubscriptions.add(componentRef.instance.searchChange.subscribe((query) => {
+      this.searchQuery.set(query.trim().toLocaleLowerCase());
+      this.keyManager.setActiveItem(-1);
+      this.keyManager.setFirstItemActive();
+    }));
+
     this.isOpen.set(true);
     this.focused.set(true);
-
-    if (this.overlayRef.hasAttached()) {
-      this.backdropClickSub = this.overlayRef.backdropClick().subscribe(() => {
-        this.closePanel();
-      });
-    }
-
-    this.componentRef.setInput('templateRef', this.optionsTemplate());
-    this.componentRef.setInput('searchable', this.searchable());
-    this.componentRef.setInput('fullWidth', this.panelFullWidth());
-    this.componentRef.instance.startEnterAnimation();
-
-    // Listen to search changes if needed (to filter options)
-    // Actually, filtering could be done by projecting items, but we need a way to tell the parent.
-    // We could expose a search event.
+    const selected = this.keyboardOptions().find(({ option }) => option.isSelected() && !option.isDisabled());
+    if (selected) this.keyManager.setActiveItem(selected);
+    else if (preferLast) this.keyManager.setLastItemActive();
+    else this.keyManager.setFirstItemActive();
+    componentRef.setInput('activeId', this.activeOptionId());
   }
 
-  private closePanel() {
-    if (!this.isOpen()) return;
-
-    if (this.componentRef) {
-      this.componentRef.instance.startExitAnimation();
-    }
-
-    setTimeout(() => {
-      this.destroyOverlay();
-      this.isOpen.set(false);
-    }, 200);
+  private closePanel(restoreFocus: boolean): void {
+    this.panelSubscriptions?.unsubscribe();
+    this.overlay?.dispose();
+    this.overlay = undefined;
+    this.panel = undefined;
+    this.searchQuery.set('');
+    this.keyManager.cancelTypeahead().setActiveItem(-1);
+    this.activeOption.set(null);
+    this.isOpen.set(false);
+    this.focused.set(false);
+    if (restoreFocus) this.element.focus();
   }
 
-  private destroyOverlay() {
-    if (this.backdropClickSub) {
-      this.backdropClickSub.unsubscribe();
-      this.backdropClickSub = undefined;
-    }
-    if (this.overlayRef) {
-      this.overlayRef.detach();
-      this.overlayRef.dispose();
-      this.overlayRef = null;
-      this.componentRef = null;
-    }
-  }
-
-  ngOnDestroy() {
-    this.destroyOverlay();
+  ngOnDestroy(): void {
+    this.closePanel(false);
+    this.keyManager.destroy();
   }
 }

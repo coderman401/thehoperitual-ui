@@ -3,27 +3,14 @@
   description="One radius, solid edges instead of shadows, and colour roles that are checked for contrast. Choose a preset, build your own, or override a single token."
 >
   <section class="doc-section">
-    <h2 class="doc-section-title">Install the tokens and a theme</h2>
-    <doc-code-block [code]="installCode" language="bash"></doc-code-block>
+    <h2 id="stylesheets" class="doc-section-title">Stylesheets</h2>
     <p>
-      Add the token stylesheet and one colour theme. Colours are plain CSS custom properties, so there is no
-      Sass to compile.
+      After <a href="/#install" class="kin-link">installing Kinetic UI</a>, add the base tokens and
+      default theme to your app's build styles in <code>angular.json</code>, before your app
+      stylesheet. Include any additional presets you want to use.
     </p>
-    <doc-code-block [code]="stylesCode" language="json"></doc-code-block>
-    <doc-code-block [code]="fontCode" language="html"></doc-code-block>
-  </section>
-
-  <section class="doc-section">
-    <h2 class="doc-section-title">Make your own colours</h2>
-    <p>
-      The <a routerLink="/theme-builder" class="kin-link">theme builder</a> turns a primary and secondary colour into
-      a complete light and dark palette and lets you download it as <code>theme.css</code>. Text, outlines and focus
-      rings are generated against their backgrounds to meet WCAG AA, so you don't have to pick shades by eye.
-    </p>
-    <p>The same generator runs from the command line:</p>
-    <doc-code-block [code]="cliCode" language="bash"></doc-code-block>
-    <p>Or from code:</p>
-    <doc-code-block [code]="apiCode" language="typescript"></doc-code-block>
+    <p>This example uses the paths for the docs app in the Kinetic UI workspace.</p>
+    <doc-code-block [code]="stylesCode" language="json" />
   </section>
 
   <section class="doc-section">
@@ -44,6 +31,25 @@
     </p>
     <doc-code-block [code]="darkCode" language="html"></doc-code-block>
     <doc-code-block [code]="toggleCode" language="typescript"></doc-code-block>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Typography and icons</h2>
+    <p>Load Nunito for the default typography, or set <code>--font-family-primary</code> to your own font.</p>
+    <doc-code-block [code]="fontCode" language="html"></doc-code-block>
+    <p>Load Material Symbols Rounded if you use <code>kin-icon</code> or a component that renders it.</p>
+    <doc-code-block [code]="iconFontCode" language="html"></doc-code-block>
+  </section>
+
+  <section class="doc-section">
+    <h2 class="doc-section-title">Make your own colours</h2>
+    <p>
+      The <a routerLink="/theme-builder" class="kin-link">theme builder</a> turns a primary and secondary colour into
+      a complete light and dark palette and lets you download it as <code>theme.css</code>. Text, outlines and focus
+      rings are generated against their backgrounds to meet WCAG AA, so you don't have to pick shades by eye.
+    </p>
+    <p>For production builds that generate themes programmatically, import the generator.</p>
+    <doc-code-block [code]="apiCode" language="typescript"></doc-code-block>
   </section>
 
   <section class="doc-section">

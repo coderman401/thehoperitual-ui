@@ -1,15 +1,10 @@
 <div class="kin-select-option__container">
   @if (isMulti()) {
-    <div class="kin-select-option__control">
-      <kin-checkbox 
-        [checked]="isSelected()" 
-        [disabled]="disabled()"
-        tabindex="-1">
-      </kin-checkbox>
-    </div>
+    <span class="kin-select-option__control" aria-hidden="true">
+      @if (isSelected()) {
+        <kin-icon size="sm">check</kin-icon>
+      }
+    </span>
   }
-
-  <div class="kin-select-option__content">
-    <ng-content></ng-content>
-  </div>
+  <div class="kin-select-option__content"><ng-content /></div>
 </div>

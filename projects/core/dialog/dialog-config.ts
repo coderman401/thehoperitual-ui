@@ -1,4 +1,8 @@
-export interface KinDialogConfig<D = any> {
+export interface KinDialogConfig<D = unknown> {
+  /** Accessible name when the dialog has no referenced heading. */
+  ariaLabel?: string;
+  /** ID of the visible heading that names the dialog. */
+  ariaLabelledBy?: string;
   /** Data to inject into the modal component */
   data?: D | null;
   /** Size variant */
