@@ -26,5 +26,32 @@ and use its ligature name as the content of `kin-icon`.
 | `color` | `inherit`, `primary`, `secondary`, `neutral`, `success`, `warning`, `danger`, `info` | `inherit` |
 | `label` | Accessible name for a standalone icon                                                | Empty     |
 
+| `svgIcon` | Name of an icon added to `KinIconRegistry`, as `name` or `namespace:name`            | Empty     |
+
+## Custom SVG icons
+
+Register your own SVG icons once, then draw them with `svgIcon`. They follow `size` and `color`
+when the SVG does not set its own `fill`.
+
+```ts
+import { KinIconRegistry } from '@thehoperitual/ui/icon';
+
+inject(KinIconRegistry)
+  .addSvgIcon('heart', '/icons/heart.svg') // fetched the first time it is drawn
+  .addSvgIconLiteral('rocket', '<svg viewBox="0 0 24 24">…</svg>')
+  .addSvgIconInNamespace('brand', 'leaf', '/icons/leaf.svg')
+  .addSvgIconSet('/icons/shapes.svg'); // one file, many icons, each with an id
+```
+
+```html
+<kin-icon svgIcon="heart" color="danger" />
+<kin-icon svgIcon="brand:leaf" size="lg" />
+```
+
+- Use absolute paths or URLs. Files are fetched in the browser, so cross-origin files need CORS.
+- Scripts, event handlers and `javascript:` links are removed, but the SVG is drawn inline. Register only icons you trust.
+- A missing name is reported through Angular's `ErrorHandler`, and the icon stays empty.
+- Server rendering leaves SVG icons empty; they draw in the browser.
+
 Icons are decorative by default. Use `label` when the icon conveys meaning on
 its own. Give icon-only buttons and links their own accessible name.

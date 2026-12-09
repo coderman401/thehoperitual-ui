@@ -1,4 +1,4 @@
-# Hope Ritual UI
+# The Hope Ritual UI
 
 Standalone Angular components, design tokens, preset themes, and a theme builder, published on npm as `@thehoperitual/ui`. The Angular CLI workspace contains the npm package under `projects/core` and the documentation site under `projects/docs`.
 

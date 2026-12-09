@@ -13,7 +13,7 @@ import { IconComponent } from '@thehoperitual/ui/icon';
 import { Subscription } from 'rxjs';
 import { KinSelectOptionComponent } from './select-option.component';
 import { KinSelectPanelComponent } from './select-panel.component';
-import { KIN_SELECT, KinSelectContext, SelectMode } from './select.token';
+import { KIN_SELECT, KinSelectContext, SelectMode, SelectSize } from './select.token';
 
 let nextListboxId = 0;
 
@@ -54,6 +54,7 @@ export class KinSelectComponent<T = unknown>
   private readonly formField = inject(KIN_FORM_FIELD, { optional: true });
 
   readonly mode = input<SelectMode>('single');
+  readonly size = input<SelectSize>('md');
   readonly placeholder = input('Select an option');
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly searchable = input(false, { transform: booleanAttribute });
@@ -70,6 +71,8 @@ export class KinSelectComponent<T = unknown>
   private readonly options = contentChildren(KinSelectOptionComponent, { descendants: true });
   private readonly activeOption = signal<KinSelectOptionComponent | null>(null);
   private readonly searchQuery = signal('');
+  /** True while the person navigates with the keyboard, so the active option shows a focus ring. */
+  private readonly keyboardNav = signal(false);
   private readonly formDisabled = signal(false);
   private readonly keyboardOptions = computed(() => this.options().map((option) => ({
     option,
@@ -89,6 +92,7 @@ export class KinSelectComponent<T = unknown>
     this.focused() ? 'kin-select--focused' : '',
     this.isDisabled() ? 'kin-select--disabled' : '',
     this.isOpen() ? 'kin-select--open' : '',
+    `kin-select--${this.size()}`,
     this.formField ? 'kin-select--in-form-field' : '',
   ].filter(Boolean).join(' '));
 
@@ -102,8 +106,13 @@ export class KinSelectComponent<T = unknown>
 
     const values: readonly unknown[] = Array.isArray(value) ? value : [value];
     if (values.length === 0) return '';
-    const first = label(values[0]);
-    return values.length === 1 ? first : `${first} + (${values.length - 1} others)`;
+    return label(values[0]);
+  });
+
+  /** In multi mode, how many selected values the trigger summarises as "+N". */
+  protected readonly extraCount = computed(() => {
+    const value = this.value();
+    return this.mode() === 'multi' && Array.isArray(value) ? Math.max(value.length - 1, 0) : 0;
   });
 
   private overlay?: OverlayRef;
@@ -124,7 +133,11 @@ export class KinSelectComponent<T = unknown>
     effect(() => {
       const panel = this.panel;
       const activeId = this.activeOptionId();
-      if (panel) panel.setInput('activeId', activeId);
+      const keyboard = this.keyboardNav();
+      if (panel) {
+        panel.setInput('activeId', activeId);
+        panel.setInput('keyboard', keyboard);
+      }
     });
     effect(() => {
       if (this.isDisabled() && this.isOpen()) this.closePanel(false);
@@ -178,10 +191,12 @@ export class KinSelectComponent<T = unknown>
     if (!this.isOpen()) {
       if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)) {
         event.preventDefault();
-        this.openPanel(event.key === 'ArrowUp');
+        this.openPanel(event.key === 'ArrowUp', true);
       }
       return;
     }
+
+    this.keyboardNav.set(true);
 
     switch (event.key) {
       case 'Escape':
@@ -212,10 +227,10 @@ export class KinSelectComponent<T = unknown>
 
   protected togglePanel(): void {
     if (this.isOpen()) this.closePanel(true);
-    else this.openPanel(false);
+    else this.openPanel(false, false);
   }
 
-  private openPanel(preferLast: boolean): void {
+  private openPanel(preferLast: boolean, viaKeyboard: boolean): void {
     if (this.isDisabled() || this.overlay) return;
 
     const { overlayRef, componentRef } = this.overlayService.openConnected(KinSelectPanelComponent, {
@@ -240,6 +255,7 @@ export class KinSelectComponent<T = unknown>
 
     this.panelSubscriptions = new Subscription();
     this.panelSubscriptions.add(overlayRef.backdropClick().subscribe(() => this.closePanel(true)));
+    this.panelSubscriptions.add(componentRef.instance.pointerMoved.subscribe(() => this.keyboardNav.set(false)));
     this.panelSubscriptions.add(componentRef.instance.keyPressed.subscribe((event) => this.onKeydown(event, true)));
     this.panelSubscriptions.add(componentRef.instance.searchChange.subscribe((query) => {
       this.searchQuery.set(query.trim().toLocaleLowerCase());
@@ -247,6 +263,8 @@ export class KinSelectComponent<T = unknown>
       this.keyManager.setFirstItemActive();
     }));
 
+    this.keyboardNav.set(viaKeyboard);
+    componentRef.setInput('keyboard', viaKeyboard);
     this.isOpen.set(true);
     this.focused.set(true);
     const selected = this.keyboardOptions().find(({ option }) => option.isSelected() && !option.isDisabled());

@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/schema",
-  "title": "Hope Ritual UI ng-add options",
+  "title": "The Hope Ritual UI ng-add options",
   "type": "object",
-  "description": "Options for the Hope Ritual UI ng-add schematic.",
+  "description": "Options for the The Hope Ritual UI ng-add schematic.",
   "properties": {
     "project": {
       "type": "string",

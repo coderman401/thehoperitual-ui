@@ -12,7 +12,7 @@
     [attr.cx]="svgSize() / 2"
     [attr.cy]="svgSize() / 2"
     [attr.r]="radius()"
-    [attr.stroke-width]="strokeWidth()"
+    [attr.stroke-width]="ringWidth()"
   />
   <!-- Fill ring -->
   <circle
@@ -20,7 +20,7 @@
     [attr.cx]="svgSize() / 2"
     [attr.cy]="svgSize() / 2"
     [attr.r]="radius()"
-    [attr.stroke-width]="strokeWidth()"
+    [attr.stroke-width]="ringWidth()"
     [attr.stroke-dasharray]="circumference()"
     [attr.stroke-dashoffset]="indeterminate() ? circumference() * 0.75 : dashOffset()"
   />

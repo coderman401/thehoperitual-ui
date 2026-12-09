@@ -1,4 +1,4 @@
-# Hope Ritual UI - Switch
+# The Hope Ritual UI - Switch
 
 An accessible, animated switch (toggle) component.
 

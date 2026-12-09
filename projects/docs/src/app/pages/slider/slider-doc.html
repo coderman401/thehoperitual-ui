@@ -1,0 +1,222 @@
+<doc-page
+  title="Slider"
+  description="Pick a number, or a low and high number, by dragging a thumb or pressing arrow keys."
+  usage="Use a slider for a value on a scale where the exact number matters less than the position, such as volume or price range. For a precise number, use Input."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          A slider runs from <code>min</code> to <code>max</code> and always needs an accessible name.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400">
+            <kin-slider aria-label="Volume" [(value)]="volume" />
+          </div>
+          <p class="doc-value-muted doc-mt-4">
+            Value: <strong>{{ volume() }}</strong>
+          </p>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Value Label</h2>
+        <p>
+          Set <code>discrete</code> to show the value above the thumb only while it is hovered,
+          focused or dragged. <code>displayWith</code> formats the text, and screen readers read the same text.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400 doc-pt-8">
+            <kin-slider aria-label="Volume" [discrete]="true" [displayWith]="percent" [(value)]="volume" />
+          </div>
+        </div>
+        <doc-code-block [code]="discreteCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Always-Visible Label</h2>
+        <p>
+          Set <code>showLabel</code> to keep the value above each thumb all the time. The slider
+          leaves room for it, so nothing above it is covered.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400">
+            <kin-slider aria-label="Volume" [showLabel]="true" [displayWith]="percent" [(value)]="volume" />
+            <kin-slider
+              aria-label="Budget"
+              [range]="true"
+              [step]="5"
+              [showLabel]="true"
+              [displayWith]="dollars"
+              [(value)]="price"
+            />
+          </div>
+        </div>
+        <doc-code-block [code]="showLabelCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Steps and Tick Marks</h2>
+        <p>
+          The value snaps to <code>step</code>. Set <code>showTicks</code> to mark every step. Ticks
+          are left out when there are more than 50 steps.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400 doc-pt-8">
+            <kin-slider
+              aria-label="Rating"
+              [min]="1"
+              [max]="5"
+              [step]="1"
+              [showTicks]="true"
+              [discrete]="true"
+              [(value)]="rating"
+            />
+          </div>
+          <p class="doc-value-muted doc-mt-4">
+            Value: <strong>{{ rating() }}</strong>
+          </p>
+        </div>
+        <doc-code-block [code]="stepsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Range</h2>
+        <p>
+          Set <code>range</code> for two thumbs. The value is a <code>[low, high]</code> pair, and the
+          thumbs cannot cross.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400 doc-pt-8">
+            <kin-slider
+              aria-label="Price"
+              [range]="true"
+              [step]="5"
+              [discrete]="true"
+              [displayWith]="dollars"
+              [(value)]="price"
+            />
+          </div>
+          <p class="doc-value-muted doc-mt-4">
+            Value: <strong>{{ price() | json }}</strong>
+          </p>
+        </div>
+        <doc-code-block [code]="rangeCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors</h2>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400">
+            <kin-slider color="primary" aria-label="Primary" [(value)]="volume" />
+            <kin-slider color="secondary" aria-label="Secondary" [(value)]="volume" />
+            <kin-slider color="success" aria-label="Success" [(value)]="volume" />
+            <kin-slider color="warning" aria-label="Warning" [(value)]="volume" />
+            <kin-slider color="danger" aria-label="Danger" [(value)]="volume" />
+          </div>
+        </div>
+        <doc-code-block [code]="colorsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400">
+            <kin-slider size="sm" aria-label="Small" [(value)]="volume" />
+            <kin-slider size="md" aria-label="Medium" [(value)]="volume" />
+            <kin-slider size="lg" aria-label="Large" [(value)]="volume" />
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Disabled</h2>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400">
+            <kin-slider aria-label="Locked" [disabled]="true" [(value)]="volume" />
+          </div>
+        </div>
+        <doc-code-block [code]="disabledCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Saving the Value</h2>
+        <p>
+          <code>valueChange</code> fires many times during a drag. Use <code>valueCommitted</code> to
+          save once, when the drag ends or a key press settles.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400 doc-pt-8">
+            <kin-slider
+              aria-label="Temperature"
+              [min]="16"
+              [max]="28"
+              [discrete]="true"
+              [displayWith]="degrees"
+              [(value)]="temperature"
+              (valueCommitted)="committed.set($event)"
+            />
+          </div>
+          <p class="doc-value-muted doc-mt-4">
+            Saved: <strong>{{ committed() ?? 'nothing yet' }}</strong>
+          </p>
+        </div>
+        <doc-code-block [code]="commitCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Binding the Value</h2>
+        <p>
+          Slider works with template-driven forms, reactive forms, signal forms and plain signal
+          binding. Pick the one your form already uses.
+        </p>
+        <doc-binding-code [snippets]="bindingSnippets"></doc-binding-code>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <p>
+          Each thumb is a native <code>input type="range"</code>, so screen readers announce it as a
+          slider with its value and the browser handles the keys. A range slider names its thumbs
+          "Minimum" and "Maximum" after your label.
+        </p>
+        <ul>
+          <li><kbd>Arrow keys</kbd> move by one step.</li>
+          <li><kbd>Page Up</kbd> and <kbd>Page Down</kbd> move by a larger amount.</li>
+          <li><kbd>Home</kbd> and <kbd>End</kbd> jump to the lowest and highest value.</li>
+        </ul>
+        <p>
+          Give every slider an <code>aria-label</code> or <code>aria-labelledby</code>. Use
+          <code>displayWith</code> when the number alone is unclear, such as "$20" or "21°C".
+        </p>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@thehoperitual/ui/slider"
+        importComponent="KinSliderComponent"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table label="Inputs" [properties]="inputs"></doc-api-table>
+        <doc-api-table label="Outputs" [properties]="outputs"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <doc-code-block [code]="stylingCode" language="css"></doc-code-block>
+        <doc-css-token-table label="Slider CSS tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

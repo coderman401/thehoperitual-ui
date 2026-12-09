@@ -1,14 +1,18 @@
 .kin-select-option-group {
   display: block;
-}
-.kin-select-option-group__label {
-  padding: var(--space-2) var(--space-4);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  color: var(--kin-color-on-surface-variant);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+
+  &:not(:first-child) {
+    margin-block-start: var(--space-1);
+  }
 }
 
+.kin-select-option-group__label {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-normal);
+  color: var(--kin-color-on-surface-variant);
+  letter-spacing: var(--letter-spacing-base);
+}
 
 .kin-select-option-group:not(:has(kin-select-option:not([hidden]))) { display: none; }

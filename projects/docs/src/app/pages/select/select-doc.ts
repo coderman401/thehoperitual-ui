@@ -29,8 +29,9 @@ export class SelectDocComponent {
   activeTab = signal('overview');
 
   singleValue = signal<string>('pizza');
-  multiValue = signal<string[]>(['pizza', 'burger']);
+  multiValue = signal<string[]>([]);
   fullWidthValue = signal<string>('pizza');
+  sizeValue = signal<string>('pizza');
 
   selectInputs: ApiProperty[] = [
     {
@@ -38,6 +39,12 @@ export class SelectDocComponent {
       type: "'single' | 'multi'",
       default: "'single'",
       description: 'Whether the user can select one or multiple options.',
+    },
+    {
+      name: 'size',
+      type: "'sm' | 'md' | 'lg'",
+      default: "'md'",
+      description: 'Controls the trigger height and text size. Matches the same size on Input.',
     },
     {
       name: 'placeholder',
@@ -96,6 +103,10 @@ export class SelectDocComponent {
     { name: '--kin-select-panel-border-radius', description: 'Border radius of the dropdown panel.' },
     { name: '--kin-select-option-hover-background', fallback: 'var(--kin-color-surface-hover)', description: 'Option hover background.' },
     { name: '--kin-select-option-selected-background', fallback: 'var(--kin-color-primary-subtle)', description: 'Option selected background.' },
+    { name: '--kin-select-option-check-color', fallback: 'var(--kin-color-primary-text)', description: 'Color of the check mark on the selected option.' },
+    { name: '--kin-select-count-background', fallback: 'var(--kin-color-primary-container)', description: 'Background of the "+N" count when several options are selected.' },
+    { name: '--kin-select-count-color', fallback: 'var(--kin-color-primary-contrast)', description: 'Text color of the "+N" count.' },
+    { name: '--kin-select-placeholder-color', fallback: 'var(--kin-input-color-placeholder)', description: 'Placeholder text color.' },
   ];
 
   bindingSnippets: BindingSnippets = {
@@ -131,6 +142,18 @@ food = signal<string | undefined>('pizza');
   <kin-select-option value="taco" label="Taco">Taco</kin-select-option>
 </kin-select>`,
   };
+
+  sizesCode = `<kin-form-field label="Small">
+  <kin-select size="sm" [(ngModel)]="food">…</kin-select>
+</kin-form-field>
+
+<kin-form-field label="Medium">
+  <kin-select size="md" [(ngModel)]="food">…</kin-select>
+</kin-form-field>
+
+<kin-form-field label="Large" size="lg">
+  <kin-select size="lg" [(ngModel)]="food">…</kin-select>
+</kin-form-field>`;
 
   fullWidthCode = `<kin-form-field label="Favorite Food">
   <kin-select [(ngModel)]="food" [panelFullWidth]="true">

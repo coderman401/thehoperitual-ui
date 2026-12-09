@@ -1,0 +1,247 @@
+<doc-page
+  title="Button Toggle"
+  description="A joined row of options where one or several can be on."
+  usage="Use Button Toggle for a choice that changes what you see straight away, such as a loan term or a view mode. For a list of options inside a form, use Radio or Checkbox."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>One toggle is on at a time. The value is the <code>value</code> of the toggle you pick.</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-button-toggle-group aria-label="Loan term" [(value)]="term">
+              <kin-button-toggle value="10">10 yrs</kin-button-toggle>
+              <kin-button-toggle value="15">15 yrs</kin-button-toggle>
+              <kin-button-toggle value="20">20 yrs</kin-button-toggle>
+              <kin-button-toggle value="30">30 yrs</kin-button-toggle>
+            </kin-button-toggle-group>
+          </div>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Multiple Selection</h2>
+        <p>
+          Add <code>multiple</code> to let any number of toggles be on. The value becomes an array,
+          and turning a selected toggle off removes it.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4">
+            <kin-button-toggle-group multiple aria-label="Notify me by" [(value)]="channels">
+              <kin-button-toggle value="email">Email</kin-button-toggle>
+              <kin-button-toggle value="sms">Text message</kin-button-toggle>
+              <kin-button-toggle value="push">App alert</kin-button-toggle>
+            </kin-button-toggle-group>
+            <p class="doc-m-0 doc-mono">{{ channels() | json }}</p>
+          </div>
+        </div>
+        <doc-code-block [code]="multipleCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Variants</h2>
+        <p>
+          <code>outlined</code> is flat. <code>elevated</code> adds a solid bottom edge, the same
+          treatment as an elevated Card.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4">
+            <kin-button-toggle-group variant="outlined" aria-label="Loan term, outlined" [(value)]="term">
+              <kin-button-toggle value="10">10 yrs</kin-button-toggle>
+              <kin-button-toggle value="15">15 yrs</kin-button-toggle>
+              <kin-button-toggle value="20">20 yrs</kin-button-toggle>
+              <kin-button-toggle value="30">30 yrs</kin-button-toggle>
+            </kin-button-toggle-group>
+            <kin-button-toggle-group variant="elevated" aria-label="Loan term, elevated" [(value)]="term">
+              <kin-button-toggle value="10">10 yrs</kin-button-toggle>
+              <kin-button-toggle value="15">15 yrs</kin-button-toggle>
+              <kin-button-toggle value="20">20 yrs</kin-button-toggle>
+              <kin-button-toggle value="30">30 yrs</kin-button-toggle>
+            </kin-button-toggle-group>
+          </div>
+        </div>
+        <doc-code-block [code]="variantsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Colors</h2>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4">
+            <kin-button-toggle-group color="primary" value="a" aria-label="Primary">
+              <kin-button-toggle value="a">Primary</kin-button-toggle>
+              <kin-button-toggle value="b">Other</kin-button-toggle>
+            </kin-button-toggle-group>
+            <kin-button-toggle-group color="secondary" value="a" aria-label="Secondary">
+              <kin-button-toggle value="a">Secondary</kin-button-toggle>
+              <kin-button-toggle value="b">Other</kin-button-toggle>
+            </kin-button-toggle-group>
+            <kin-button-toggle-group color="success" value="a" aria-label="Success">
+              <kin-button-toggle value="a">Success</kin-button-toggle>
+              <kin-button-toggle value="b">Other</kin-button-toggle>
+            </kin-button-toggle-group>
+            <kin-button-toggle-group color="warning" value="a" aria-label="Warning">
+              <kin-button-toggle value="a">Warning</kin-button-toggle>
+              <kin-button-toggle value="b">Other</kin-button-toggle>
+            </kin-button-toggle-group>
+            <kin-button-toggle-group color="danger" value="a" aria-label="Danger">
+              <kin-button-toggle value="a">Danger</kin-button-toggle>
+              <kin-button-toggle value="b">Other</kin-button-toggle>
+            </kin-button-toggle-group>
+          </div>
+        </div>
+        <doc-code-block [code]="colorsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4">
+            <kin-button-toggle-group size="sm" aria-label="Loan term, small" [(value)]="term">
+              <kin-button-toggle value="10">10 yrs</kin-button-toggle>
+              <kin-button-toggle value="15">15 yrs</kin-button-toggle>
+              <kin-button-toggle value="20">20 yrs</kin-button-toggle>
+            </kin-button-toggle-group>
+            <kin-button-toggle-group size="md" aria-label="Loan term, medium" [(value)]="term">
+              <kin-button-toggle value="10">10 yrs</kin-button-toggle>
+              <kin-button-toggle value="15">15 yrs</kin-button-toggle>
+              <kin-button-toggle value="20">20 yrs</kin-button-toggle>
+            </kin-button-toggle-group>
+            <kin-button-toggle-group size="lg" aria-label="Loan term, large" [(value)]="term">
+              <kin-button-toggle value="10">10 yrs</kin-button-toggle>
+              <kin-button-toggle value="15">15 yrs</kin-button-toggle>
+              <kin-button-toggle value="20">20 yrs</kin-button-toggle>
+            </kin-button-toggle-group>
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Icons</h2>
+        <p>
+          Put a <code>kin-icon</code> before the label, or use an icon alone. An icon-only toggle
+          needs <code>ariaLabel</code> so a screen reader can name it.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-wrap doc-gap-7">
+            <kin-button-toggle-group aria-label="Show lessons as" [(value)]="view">
+              <kin-button-toggle value="list"><kin-icon>view_list</kin-icon> List</kin-button-toggle>
+              <kin-button-toggle value="grid"><kin-icon>grid_view</kin-icon> Grid</kin-button-toggle>
+            </kin-button-toggle-group>
+            <kin-button-toggle-group multiple variant="elevated" aria-label="Text style" [(value)]="formats">
+              <kin-button-toggle value="bold" ariaLabel="Bold"><kin-icon>format_bold</kin-icon></kin-button-toggle>
+              <kin-button-toggle value="italic" ariaLabel="Italic"><kin-icon>format_italic</kin-icon></kin-button-toggle>
+              <kin-button-toggle value="underline" ariaLabel="Underline"><kin-icon>format_underlined</kin-icon></kin-button-toggle>
+            </kin-button-toggle-group>
+          </div>
+        </div>
+        <doc-code-block [code]="iconsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Full Width</h2>
+        <p>The group fills its container and every toggle gets the same width.</p>
+        <div class="doc-example">
+          <kin-button-toggle-group fullWidth aria-label="Loan term, full width" [(value)]="term">
+            <kin-button-toggle value="10">10 yrs</kin-button-toggle>
+            <kin-button-toggle value="15">15 yrs</kin-button-toggle>
+            <kin-button-toggle value="20">20 yrs</kin-button-toggle>
+            <kin-button-toggle value="30">30 yrs</kin-button-toggle>
+          </kin-button-toggle-group>
+        </div>
+        <doc-code-block [code]="fullWidthCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Disabled</h2>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4">
+            <kin-button-toggle-group disabled value="10" aria-label="Loan term, disabled">
+              <kin-button-toggle value="10">10 yrs</kin-button-toggle>
+              <kin-button-toggle value="15">15 yrs</kin-button-toggle>
+            </kin-button-toggle-group>
+            <kin-button-toggle-group value="10" aria-label="Loan term, one disabled">
+              <kin-button-toggle value="10">10 yrs</kin-button-toggle>
+              <kin-button-toggle value="15">15 yrs</kin-button-toggle>
+              <kin-button-toggle value="30" disabled>30 yrs</kin-button-toggle>
+            </kin-button-toggle-group>
+          </div>
+        </div>
+        <doc-code-block [code]="disabledCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Form Bindings</h2>
+        <p>
+          Button Toggle works with template-driven forms, reactive forms, signal forms and plain
+          signal binding. Pick the one your form already uses.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4">
+            <kin-button-toggle-group aria-label="Billing" [formField]="settingsForm.plan">
+              <kin-button-toggle value="weekly">Weekly</kin-button-toggle>
+              <kin-button-toggle value="monthly">Monthly</kin-button-toggle>
+            </kin-button-toggle-group>
+            <p class="doc-m-0 doc-mono">{{ settingsForm().value() | json }}</p>
+          </div>
+        </div>
+        <doc-binding-code [snippets]="bindingSnippets"></doc-binding-code>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Each toggle is a visually hidden native <code>&lt;input&gt;</code>: a radio in single
+            mode, a checkbox in multiple mode. The browser provides the keys. In single mode,
+            Tab moves into the group and the arrow keys change the selection. In multiple mode,
+            Tab moves between toggles and Space turns one on or off.
+          </li>
+          <li>
+            The group is a <code>radiogroup</code> (single) or <code>group</code> (multiple). Give it
+            <code>aria-label</code> or <code>aria-labelledby</code>, such as "Loan term". A screen
+            reader announces each toggle's label and whether it is selected.
+          </li>
+          <li>
+            A selected toggle has a tinted fill and a bar along its bottom, so colour is not the
+            only cue.
+          </li>
+          <li>
+            Focus is a 3px solid ring inside the toggle, in the colour's ring token.
+          </li>
+          <li>An icon-only toggle must set <code>ariaLabel</code>.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@thehoperitual/ui/button-toggle"
+        [importComponent]="['ButtonToggleGroupComponent', 'ButtonToggleComponent']"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table label="kin-button-toggle-group inputs" [properties]="inputs"></doc-api-table>
+        <doc-api-table label="kin-button-toggle inputs" [properties]="toggleInputs"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Override these custom properties on the group or a wrapper class. Each one falls back to a
+          global design token.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Button Toggle CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

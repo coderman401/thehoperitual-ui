@@ -7,7 +7,7 @@
   --kin-progress-fill: var(--kin-color-primary-border);
   --kin-progress-radius: var(--radius-base);
   --kin-progress-height: var(--space-3);
-  --kin-progress-duration: 5.6s;
+  --kin-progress-duration: 2s;
 }
 
 // ── Sizes ──────────────────────────────────────────────────────────────────
@@ -101,7 +101,7 @@
 
   &--striped.kin-progress-bar--indeterminate .progress-bar__fill--slide {
     animation:
-      kin-progress-slide 1.6s var(--ease-in-out) infinite,
+      kin-progress-slide var(--kin-progress-duration) var(--ease-in-out) infinite,
       kin-progress-stripes 0.8s linear infinite;
   }
 

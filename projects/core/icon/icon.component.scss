@@ -12,6 +12,12 @@
   direction: ltr;
 }
 
+:where(kin-icon[data-svg]) > svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
 :where(kin-icon[data-size='sm']) {
   font-size: var(--space-5, 1.25rem);
 }
@@ -26,6 +32,6 @@
 
 @each $color in primary, secondary, neutral, success, warning, danger, info {
   :where(kin-icon[data-color='#{$color}']) {
-    color: var(--kin-color-#{$color}-text, currentColor);
+    color: var(--kin-color-#{$color}-text, currentColor) !important;
   }
 }

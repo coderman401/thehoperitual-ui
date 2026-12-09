@@ -1,0 +1,194 @@
+@use 'sass:map';
+@use '../tokens/mixins' as m;
+@use '../tokens/shared' as s;
+
+$sizes: (
+  'sm': (thumb: 1.25rem, track: 0.375rem),
+  'md': (thumb: 1.625rem, track: 0.5rem),
+  'lg': (thumb: 2rem, track: 0.75rem),
+);
+
+// Positions run along the travel of the thumb centre, which is the control width minus one thumb.
+$travel: calc(100% - var(--kin-slider-thumb-size));
+$half-thumb: calc(var(--kin-slider-thumb-size) / 2);
+
+.kin-slider {
+  display: block;
+  width: 100%;
+  min-width: 8rem;
+  box-sizing: border-box;
+  letter-spacing: var(--letter-spacing-base);
+  // One value ends at the thumb centre; a single slider starts at the track end instead.
+  --kin-slider-fill-start: 0px;
+  --kin-slider-fill-end: calc((1 - var(--kin-slider-end)) * #{$travel} + #{$half-thumb});
+
+  &--range {
+    --kin-slider-fill-start: calc(var(--kin-slider-start) * #{$travel} + #{$half-thumb});
+  }
+
+  &__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    // Never shorter than a comfortable touch target, even with a small thumb.
+    block-size: max(var(--kin-slider-thumb-size), 2rem);
+    cursor: pointer;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  &__rail {
+    position: absolute;
+    inset-inline: 0;
+    inset-block: 0;
+    height: var(--kin-slider-track-height);
+    margin-block: auto;
+  }
+
+  &__track {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-full);
+    background: var(--kin-slider-track-background);
+  }
+
+  &__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--kin-slider-fill-start);
+    inset-inline-end: var(--kin-slider-fill-end);
+    background: var(--kin-slider-fill-background);
+    border-radius: var(--radius-full);
+  }
+
+  &__tick {
+    position: absolute;
+    inset-block: 0;
+    margin-block: auto;
+    inline-size: var(--space-1);
+    block-size: var(--space-1);
+    inset-inline-start: calc(var(--kin-slider-tick) * #{$travel} + #{$half-thumb} - var(--space-1) / 2);
+    border-radius: var(--radius-full);
+    background: var(--kin-slider-tick-color);
+
+    &--active {
+      background: var(--kin-slider-tick-color-active);
+    }
+  }
+
+  // A flat disc in the slider color, set off from the track by a thin surface-colored rim. The rim
+  // keeps it readable over the fill of the same color, and there is no shadow to raise it.
+  &__thumb {
+    position: absolute;
+    inset-block: 0;
+    margin-block: auto;
+    inset-inline-start: calc(var(--kin-slider-pos) * #{$travel});
+    box-sizing: border-box;
+    inline-size: var(--kin-slider-thumb-size);
+    block-size: var(--kin-slider-thumb-size);
+    border: var(--kin-slider-thumb-border-width) solid var(--kin-slider-thumb-border-color);
+    border-radius: var(--radius-full);
+    background: var(--kin-slider-thumb-background);
+    transition: transform var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      transform: scale(1.08);
+    }
+
+    &--active {
+      z-index: 1;
+    }
+
+    &:has(.kin-slider__native:focus-visible) {
+      @include m.control-focus-ring(var(--kin-slider-focus-ring-color));
+      z-index: 1;
+    }
+  }
+
+  &--dragging &__thumb--active {
+    transform: scale(1.12);
+  }
+
+  &__native {
+    @include m.sr-only;
+  }
+
+  // The value label is a small pill with a pointer. It floats above the thumb, so a slider that
+  // always shows it reserves the room.
+  &__label {
+    position: absolute;
+    inset-block-end: calc(100% + var(--space-2));
+    inset-inline-start: 50%;
+    translate: -50% var(--space-1);
+    min-inline-size: var(--space-6);
+    box-sizing: border-box;
+    padding: var(--space-0) var(--space-2);
+    border-radius: var(--radius-inner);
+    background: var(--kin-slider-label-background);
+    color: var(--kin-slider-label-color);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-normal);
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      translate var(--duration-fast) var(--ease-out);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      border-inline: var(--space-1) solid transparent;
+      border-block-start: var(--space-1) solid var(--kin-slider-label-background);
+    }
+  }
+
+  &__thumb:hover &__label,
+  &__thumb--active &__label,
+  &__thumb:has(.kin-slider__native:focus-visible) &__label,
+  &--labeled &__label {
+    opacity: 1;
+    translate: -50% 0;
+  }
+
+  &--labeled &__control {
+    margin-block-start: var(--space-7);
+  }
+
+  &--disabled {
+    @include m.disabled;
+  }
+
+  @each $size, $values in $sizes {
+    &--#{$size} {
+      --kin-slider-thumb-size: #{map.get($values, thumb)};
+      --kin-slider-track-height: #{map.get($values, track)};
+    }
+  }
+
+  @each $color in s.$semantic-colors {
+    &--#{$color} {
+      --kin-slider-fill-background: var(--kin-color-#{$color});
+      --kin-slider-thumb-background: var(--kin-color-#{$color});
+      --kin-slider-tick-color-active: var(--kin-color-on-#{$color});
+      --kin-slider-focus-ring-color: var(--kin-color-#{$color}-ring);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-slider__thumb,
+  .kin-slider__label {
+    transition: none;
+  }
+
+  .kin-slider__thumb:hover,
+  .kin-slider--dragging .kin-slider__thumb--active {
+    transform: none;
+  }
+}

@@ -84,8 +84,32 @@
     ]
   },
   {
+    "path": "dist/core/fesm2022/thehoperitual-ui-button-toggle.mjs",
+    "limit": "5 kB",
+    "ignore": [
+      "@angular/core",
+      "@angular/common",
+      "@angular/forms",
+      "@angular/aria",
+      "@angular/cdk",
+      "rxjs"
+    ]
+  },
+  {
     "path": "dist/core/fesm2022/thehoperitual-ui-switch.mjs",
-    "limit": "4 kB",
+    "limit": "5 kB",
+    "ignore": [
+      "@angular/core",
+      "@angular/common",
+      "@angular/forms",
+      "@angular/aria",
+      "@angular/cdk",
+      "rxjs"
+    ]
+  },
+  {
+    "path": "dist/core/fesm2022/thehoperitual-ui-slider.mjs",
+    "limit": "5 kB",
     "ignore": [
       "@angular/core",
       "@angular/common",

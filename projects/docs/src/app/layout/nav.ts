@@ -56,6 +56,8 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { label: 'Checkbox', route: '/components/checkbox', icon: 'check_box' },
       { label: 'Switch', route: '/components/switch', icon: 'toggle_on' },
       { label: 'Radio', route: '/components/radio', icon: 'radio_button_checked' },
+      { label: 'Button Toggle', route: '/components/button-toggle', icon: 'view_column', isNew: true },
+      { label: 'Slider', route: '/components/slider', icon: 'tune', isNew: true },
     ],
   },
   {

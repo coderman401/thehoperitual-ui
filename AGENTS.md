@@ -75,8 +75,16 @@ You are an expert in TypeScript, Angular, and scalable web application developme
   menu, tabs, combobox, accordion patterns) instead of hand-rolling
   keyboard handling or focus management.
 - **Styling.**. Strictly avoid inline styles for libs and docs both. 
-  Check for `variable.scss` and `_theme.scss` for the css tokens variable before create or using it. 
-  If required create under variable.scss file only.
+  Check `projects/core/tokens/_variables.scss` and `_derived.scss` for an existing CSS token before creating or using one. 
+  Component tokens (`--kin-<name>-*`) go in the `derived-tokens` mixin in `_derived.scss`; theme-independent global tokens go in `_variables.scss`. Declare tokens nowhere else.
+
+## Design guide — required for every component
+
+`DESIGN.md` at the repository root is the design guideline for this library.
+
+- **Before** creating a new component, or changing how an existing one looks or behaves, read `DESIGN.md` in full and follow it.
+- A request for a new component always includes its doc page, even when the request does not mention one. Build both, register them (DESIGN.md section 11) and run the checks (section 12).
+- If a request conflicts with `DESIGN.md`, say so and ask before building. Do not add an exception on your own.
 
 ## Stack
 

@@ -122,9 +122,15 @@ export class ProgressDocComponent {
     },
     {
       name: 'size',
-      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | number",
       default: "'md'",
-      description: 'Diameter of the spinner.',
+      description: 'A preset, or a diameter in px for any other size (8 or more).',
+    },
+    {
+      name: 'strokeWidth',
+      type: 'number | undefined',
+      default: 'undefined',
+      description: 'Ring width in px. Empty uses the width for the size (2 px at xs up to 4 px at xl). Capped at a quarter of the diameter.',
     },
     {
       name: 'indeterminate',
@@ -207,6 +213,16 @@ export class ProgressDocComponent {
 <kin-spinner size="md"></kin-spinner>
 <kin-spinner size="lg"></kin-spinner>
 <kin-spinner size="xl"></kin-spinner>`;
+
+  spinnerCustomSizeCode = `<kin-spinner [size]="20"></kin-spinner>
+<kin-spinner [size]="40"></kin-spinner>
+<kin-spinner [size]="80" color="success"></kin-spinner>
+<kin-spinner [size]="120" color="secondary" [strokeWidth]="10"></kin-spinner>`;
+
+  spinnerStrokeCode = `<kin-spinner size="lg" [strokeWidth]="1.5"></kin-spinner>
+<kin-spinner size="lg"></kin-spinner>
+<kin-spinner size="lg" [strokeWidth]="7"></kin-spinner>
+<kin-spinner size="lg" color="success" [indeterminate]="false" [value]="70" [strokeWidth]="10"></kin-spinner>`;
 
   spinnerDeterminateCode = `<kin-spinner [indeterminate]="false" [value]="75" label="75%" [showLabel]="true"></kin-spinner>`;
 

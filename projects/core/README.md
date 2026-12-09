@@ -1,14 +1,14 @@
-# Hope Ritual UI for Angular
+# The Hope Ritual UI for Angular
 
 [![npm](https://img.shields.io/npm/v/@thehoperitual/ui)](https://www.npmjs.com/package/@thehoperitual/ui)
 
-Hope Ritual UI (`@thehoperitual/ui`) is a library of standalone UI components for Angular 21.2. Build with signal-based controls, import only the components you use, and pick a preset theme or build your own in the Theme Builder.
+The Hope Ritual UI (`@thehoperitual/ui`) is a library of standalone UI components for Angular 21.2. Build with signal-based controls, import only the components you use, and pick a preset theme or build your own in the Theme Builder.
 
 [Documentation](https://thehoperitual-ui.web.app) · [Theming](https://thehoperitual-ui.web.app/theming) · [Theme builder](https://thehoperitual-ui.web.app/theme-builder)
 
 ## Install
 
-Hope Ritual UI supports Angular 21.2.26 and later Angular 21 patches. In an Angular CLI app, run this command to install the package and configure the base tokens.
+The Hope Ritual UI supports Angular 21.2.26 and later Angular 21 patches. In an Angular CLI app, run this command to install the package and configure the base tokens.
 
 ```sh
 ng add @thehoperitual/ui
@@ -50,7 +50,7 @@ export class SaveButton {}
 
 ## Components
 
-Accordion, Alert, Avatar, Badge, Block UI, Bottom Sheet, Button, Card, Checkbox, Chip, Confirm Dialog, Dialog, Divider, Dropdown, Icon, Infinite Scroll, Input, List, Pagination, Progress, Radio, Select, Skeleton, Switch, Table, Tabs, Textarea, Toast, Tooltip and Virtual Scroll. See the [documentation](https://thehoperitual-ui.web.app) for examples and APIs.
+Accordion, Alert, Avatar, Badge, Block UI, Bottom Sheet, Button, Button Toggle, Card, Checkbox, Chip, Confirm Dialog, Dialog, Divider, Dropdown, Icon, Infinite Scroll, Input, List, Pagination, Progress, Radio, Select, Skeleton, Slider, Switch, Table, Tabs, Textarea, Toast, Tooltip and Virtual Scroll. See the [documentation](https://thehoperitual-ui.web.app) for examples and APIs.
 
 ## Theming
 

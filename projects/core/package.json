@@ -1,6 +1,6 @@
 {
   "name": "@thehoperitual/ui",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Standalone, signals-first UI components and theme presets & tools for Angular 21.2.",
   "keywords": [
     "angular",

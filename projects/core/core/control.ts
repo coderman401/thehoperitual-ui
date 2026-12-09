@@ -1,7 +1,7 @@
 import { ControlValueAccessor } from '@angular/forms';
 
 /**
- * Abstract base class for all Hope Ritual UI form-value components.
+ * Abstract base class for all The Hope Ritual UI form-value components.
  *
  * Every component that participates in Angular forms (Checkbox, Radio,
  * Switch, Input, Select, etc.) MUST:

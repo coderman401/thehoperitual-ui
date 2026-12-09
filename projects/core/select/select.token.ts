@@ -1,6 +1,7 @@
 import { InjectionToken, Signal } from '@angular/core';
 
 export type SelectMode = 'single' | 'multi';
+export type SelectSize = 'sm' | 'md' | 'lg';
 
 /** @internal */
 export interface KinSelectContext {

@@ -158,8 +158,8 @@
       <section class="doc-section">
         <h2 class="doc-section-title">Sizes</h2>
         <p>
-          Five sizes: <code>xs</code> (16 px), <code>sm</code> (24 px), <code>md</code> (36 px),
-          <code>lg</code> (48 px), <code>xl</code> (64 px).
+          Five presets: <code>xs</code> (16 px), <code>sm</code> (24 px), <code>md</code> (36 px),
+          <code>lg</code> (48 px), <code>xl</code> (64 px). For any other size, pass a number.
         </p>
         <div class="doc-example">
           <div class="doc-example-row">
@@ -171,6 +171,43 @@
           </div>
         </div>
         <doc-code-block [code]="spinnerSizesCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- Spinner Custom Size -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom Size</h2>
+        <p>
+          Pass a number to <code>size</code> for a diameter in pixels. The ring width follows the
+          size unless you set <code>strokeWidth</code>. The smallest size is 8 px.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-spinner [size]="20"></kin-spinner>
+            <kin-spinner [size]="40"></kin-spinner>
+            <kin-spinner [size]="80" color="success"></kin-spinner>
+            <kin-spinner [size]="120" color="secondary" [strokeWidth]="10"></kin-spinner>
+          </div>
+        </div>
+        <doc-code-block [code]="spinnerCustomSizeCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- Spinner Ring Width -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Ring Width</h2>
+        <p>
+          Set <code>strokeWidth</code> in pixels for a thinner or heavier ring. Leave it out for the
+          width that suits the size. The width is capped at a quarter of the spinner's diameter, so
+          the ring always has room to turn.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-spinner size="lg" [strokeWidth]="1.5"></kin-spinner>
+            <kin-spinner size="lg"></kin-spinner>
+            <kin-spinner size="lg" [strokeWidth]="7"></kin-spinner>
+            <kin-spinner size="lg" color="success" [indeterminate]="false" [value]="70" [strokeWidth]="10"></kin-spinner>
+          </div>
+        </div>
+        <doc-code-block [code]="spinnerStrokeCode" language="html"></doc-code-block>
       </section>
 
       <!-- Spinner Determinate -->

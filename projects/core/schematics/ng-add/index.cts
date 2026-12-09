@@ -43,7 +43,7 @@ function findTheme(tree: Tree, paths: string[]): number {
   return paths.findIndex((path) =>
     /@thehoperitual\/ui\/tokens\/themes\/[^/]+\.css$/.test(path)
     || (path.endsWith('.css') && tree.exists(path)
-      && tree.readText(path).trimStart().startsWith('/* Hope Ritual UI theme — primary ')),
+      && tree.readText(path).trimStart().startsWith('/* The Hope Ritual UI theme — primary ')),
   );
 }
 

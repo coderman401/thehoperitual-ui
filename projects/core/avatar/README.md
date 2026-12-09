@@ -1,4 +1,4 @@
-# Hope Ritual UI - Avatar
+# The Hope Ritual UI - Avatar
 
 A versatile component used to represent a user, organization, or entity visually via an image, an icon, or initials (label).
 

@@ -1,0 +1,166 @@
+@use '../tokens/mixins' as m;
+@use '../tokens/shared' as s;
+
+// A joined row of toggles. Choice control: flat by default, hidden native input per segment.
+// `elevated` adds the system's solid bottom edge (the same treatment as Card `elevated`).
+.kin-button-toggle-group {
+  display: inline-flex;
+  // Hug the toggles even inside a stretching flex or grid parent.
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  // Clips each segment's fill to the group's rounded corners.
+  overflow: hidden;
+  background: var(--kin-button-toggle-background);
+  border: var(--kin-button-toggle-border-width) solid var(--kin-button-toggle-border-color);
+  border-radius: var(--kin-button-toggle-border-radius);
+  font-family: inherit;
+  letter-spacing: var(--letter-spacing-base);
+
+  &--elevated {
+    border-bottom-width: var(--kin-button-toggle-edge-width);
+  }
+
+  &--full-width {
+    display: flex;
+    width: 100%;
+
+    .kin-button-toggle {
+      flex: 1 1 0;
+    }
+  }
+
+  &--sm {
+    --kin-button-toggle-border-radius: var(--kin-button-toggle-border-radius-sm);
+    font-size: var(--font-size-xs);
+
+    .kin-button-toggle__label {
+      padding: var(--kin-button-toggle-padding-sm);
+    }
+  }
+
+  &--md {
+    font-size: var(--font-size-sm);
+
+    .kin-button-toggle__label {
+      padding: var(--kin-button-toggle-padding-md);
+    }
+  }
+
+  &--lg {
+    font-size: var(--font-size-md);
+
+    .kin-button-toggle__label {
+      padding: var(--kin-button-toggle-padding-lg);
+    }
+  }
+
+  &--disabled {
+    @include m.disabled;
+  }
+
+  // Colour variants reassign tokens; the rules that paint are written once below.
+  @each $color in s.$semantic-colors {
+    &--#{$color} {
+      --kin-button-toggle-background-selected: var(--kin-color-#{$color}-container);
+      --kin-button-toggle-color-selected: var(--kin-color-#{$color}-contrast);
+      --kin-button-toggle-indicator-color: var(--kin-color-#{$color}-border);
+      --kin-button-toggle-focus-ring-color: var(--kin-color-#{$color}-ring);
+    }
+  }
+}
+
+.kin-button-toggle {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  background: var(--kin-button-toggle-background);
+  color: var(--kin-button-toggle-color);
+  font-weight: var(--kin-button-toggle-font-weight);
+  line-height: var(--line-height-normal);
+  @include m.transition(background-color, color);
+
+  // Hairline between neighbours (decorative, so the lighter outline).
+  & + & {
+    border-inline-start: var(--kin-button-toggle-border-width) solid var(--kin-button-toggle-divider-color);
+  }
+
+  &:hover:not(&--selected):not(&--disabled) {
+    background: var(--kin-button-toggle-background-hover);
+  }
+
+  // Selected: tinted fill, plus a bar along the bottom so colour is not the only cue.
+  &--selected {
+    background: var(--kin-button-toggle-background-selected);
+    color: var(--kin-button-toggle-color-selected);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: var(--kin-button-toggle-indicator-height);
+    background: var(--kin-button-toggle-indicator-color);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    pointer-events: none;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  &--selected::after {
+    // transform: scaleY(1);
+  }
+
+  // The ring sits inside the segment so the group's clipped edge never hides it.
+  &:has(.kin-button-toggle__native:focus-visible) {
+    outline: 3px solid var(--kin-button-toggle-focus-ring-color);
+    outline-offset: -3px;
+  }
+
+  &--disabled {
+    @include m.disabled;
+  }
+
+  &__label {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    box-sizing: border-box;
+    cursor: pointer;
+    user-select: none;
+    text-align: center;
+  }
+
+  &__native {
+    @include m.sr-only;
+  }
+
+  &__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kin-button-toggle-gap);
+    min-width: 0;
+    // Wraps at spaces first and only splits a word that cannot fit on its own.
+    overflow-wrap: break-word;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &::after {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &::after {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

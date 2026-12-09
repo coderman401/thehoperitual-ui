@@ -1,4 +1,4 @@
-# Hope Ritual UI components and forms
+# The Hope Ritual UI components and forms
 
 ## Import examples
 
@@ -8,7 +8,9 @@
 | Render a Material Symbol | `IconComponent` from `@thehoperitual/ui/icon` | `<kin-icon>done</kin-icon>` |
 | Add a labeled text field | `InputComponent`, `FormFieldComponent` from `@thehoperitual/ui/input` | `<kin-form-field label="Email"><kin-input type="email" /></kin-form-field>` |
 | Add a multiline text field | `TextareaComponent` from `@thehoperitual/ui/textarea` | `<kin-form-field label="Message"><kin-textarea /></kin-form-field>` |
+| Pick a number or a low and high range | `KinSliderComponent` from `@thehoperitual/ui/slider` | `<kin-slider aria-label="Volume" [(value)]="volume" />` |
 | Add a boolean control | `CheckboxComponent` from `@thehoperitual/ui/checkbox` or `SwitchComponent` from `@thehoperitual/ui/switch` | `<kin-checkbox label="Email updates" />` or `<kin-switch label="Notifications" />` |
+| Pick one or several from a short row | `ButtonToggleGroupComponent`, `ButtonToggleComponent` from `@thehoperitual/ui/button-toggle` | `<kin-button-toggle-group aria-label="Loan term" [(value)]="term"><kin-button-toggle value="10">10 yrs</kin-button-toggle></kin-button-toggle-group>`; add `multiple` for an array value |
 | Pick one or more options | `KinSelectComponent`, `KinSelectOptionComponent` from `@thehoperitual/ui/select` | See the example below |
 | Display a modal | `KinDialog` from `@thehoperitual/ui/dialog` | Inject the service, open a standalone dialog component, and observe `afterClosed()` |
 | Add contextual help | `KinTooltipDirective` from `@thehoperitual/ui/tooltip` | `<button type="button" kinTooltip="Changes apply to all members">Apply</button>` |
@@ -35,6 +37,6 @@ Import `ReactiveFormsModule` and declare `readonly country = new FormControl("in
 | Angular Signal Forms | `FormField` and `form` from `@angular/forms/signals` | With `profileForm = form(signal({ email: '' }))`, use `<kin-input label="Email" [formField]="profileForm.email" />` |
 | Plain signal | `signal` from `@angular/core` | With `email = signal('')`, use `<kin-input label="Email" [(value)]="email" />` |
 
-Checkbox and Switch expose `[(checked)]`. For Select with a plain signal, use a signal whose type includes `undefined` for the unset value, such as `signal<string | undefined>('in')`. For multiple selections, use `mode="multi"` and an array value. Use `formControlName` inside a reactive form group where appropriate.
+Checkbox and Switch expose `[(checked)]`. Slider takes a number, or a `[low, high]` pair with `range`. For Select with a plain signal, use a signal whose type includes `undefined` for the unset value, such as `signal<string | undefined>('in')`. For multiple selections, use `mode="multi"` and an array value. Use `formControlName` inside a reactive form group where appropriate.
 
 For a dialog, initialize a class field with `private readonly dialog = inject(KinDialog)`. In the click handler, call `this.dialog.open(MyDialog, { ariaLabel: "Edit profile" })` or set `ariaLabelledBy` to the ID of a visible heading. If a tooltip explains an icon-only action, give the button its own `aria-label`. The icon and tooltip can then provide supporting context without serving as the button's primary name.

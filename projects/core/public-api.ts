@@ -1,5 +1,5 @@
 /**
- * Hope Ritual UI — Root entry point.
+ * The Hope Ritual UI — Root entry point.
  *
  * ⚠️  Do NOT add component exports here.
  * Each component is its own secondary entry point for perfect tree-shaking:

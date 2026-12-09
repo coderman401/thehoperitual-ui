@@ -34,6 +34,28 @@
       </section>
 
       <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <p class="doc-section-description">
+          Set <code>size</code> to <code>sm</code>, <code>md</code> (default) or <code>lg</code>.
+          Medium is a roomy 54px tall with 17px text, so it is easy to hit and easy to read.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400">
+            <kin-form-field label="Small">
+              <kin-input size="sm" placeholder="Your nickname" />
+            </kin-form-field>
+            <kin-form-field label="Medium">
+              <kin-input size="md" placeholder="Your nickname" />
+            </kin-form-field>
+            <kin-form-field label="Large" size="lg">
+              <kin-input size="lg" placeholder="Your nickname" />
+            </kin-form-field>
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html" />
+      </section>
+
+      <section class="doc-section">
         <h2 class="doc-section-title">Forms Integration</h2>
         <p>
           The <code>kin-input</code> component implements <code>ControlValueAccessor</code> so it
