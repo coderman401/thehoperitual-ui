@@ -2,6 +2,9 @@
 <div class="kin-select__trigger">
   @if (displayValue()) {
     <span class="kin-select__value">{{ displayValue() }}</span>
+    @if (extraCount() > 0) {
+      <span class="kin-select__count">+{{ extraCount() }}</span>
+    }
   } @else {
     <span class="kin-select__placeholder">{{ placeholder() }}</span>
   }

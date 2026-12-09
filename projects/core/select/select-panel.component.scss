@@ -1,6 +1,14 @@
 @use '../tokens/mixins' as m;
 
-// The host is an inline custom element; opt in to filling the overlay pane (the trigger width).
+// The overlay pane is a flex row, so the host would shrink to its content and leave the panel
+// narrower than the trigger. Growing it makes the pane's min-width (the trigger width) the floor.
+kin-select-panel {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+// Opt in to filling the overlay pane exactly (the trigger width).
 .kin-select-panel-host--full {
   display: block;
   width: 100%;
@@ -22,7 +30,7 @@
   &__search {
     display: flex;
     align-items: center;
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-3);
     border-bottom: var(--kin-border-width) solid var(--kin-color-outline-variant);
     flex-shrink: 0;
   }
@@ -30,7 +38,7 @@
   &__search-icon {
     font-size: var(--font-size-lg);
     color: var(--kin-color-on-surface-variant);
-    margin-right: var(--space-2);
+    margin-inline-end: var(--space-2);
   }
 
   &__search-input {
@@ -39,7 +47,9 @@
     border: none;
     background: transparent;
     color: var(--kin-color-on-surface);
-    font-size: var(--font-size-sm);
+    font-family: inherit;
+    font-size: var(--font-size-md);
+    letter-spacing: var(--letter-spacing-base);
     &:focus-visible {
       outline: var(--kin-input-focus-ring-width) solid var(--kin-select-focus-ring-color);
       outline-offset: 2px;

@@ -327,7 +327,7 @@ export function themeToCss(theme: GeneratedTheme): string {
   const darkSelector = `${local}[data-theme='dark']`;
 
   const parts = [
-    `/* Hope Ritual UI theme — primary ${primary}, secondary ${secondary}.\n   Generated light and dark colour tokens and shared shape overrides. */\n`,
+    `/* The Hope Ritual UI theme — primary ${primary}, secondary ${secondary}.\n   Generated light and dark colour tokens and shared shape overrides. */\n`,
     block(lightSelector, { ...theme.shape, ...theme.light }),
     block(darkSelector, theme.dark),
   ];

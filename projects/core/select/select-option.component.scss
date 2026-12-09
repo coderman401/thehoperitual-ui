@@ -13,24 +13,15 @@
 
   &[hidden] { display: none; }
 
-  &:hover,
-  &:focus-visible,
-  &--active {
+  &:hover {
     background: var(--kin-select-option-hover-background);
-  }
-
-  &:focus-visible,
-  &--active {
-    outline: 3px solid var(--kin-color-primary-ring);
-    outline-offset: -3px;
   }
 
   &--selected {
     background: var(--kin-select-option-selected-background);
     font-weight: var(--font-weight-bold);
-    
-    &:hover,
-    &:focus-visible {
+
+    &:hover {
       background: var(--kin-select-option-selected-background);
     }
   }
@@ -44,22 +35,42 @@
     display: flex;
     align-items: center;
     padding: var(--space-2) var(--space-3);
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     gap: var(--space-3);
   }
 
-  &__control {
+  &__control,
+  &__check {
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    inline-size: var(--space-5);
     pointer-events: none; // Let option handle clicks
+  }
+
+  &__control {
+    inline-size: var(--space-5);
+  }
+
+  &__check {
+    color: var(--kin-select-option-check-color);
   }
 
   &__content {
     flex: 1;
     min-width: 0;
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
     @include m.truncate;
+  }
+}
+
+// The active option only needs a ring while the keyboard drives the list; with the pointer,
+// hover is the single highlight.
+.kin-select-panel--keyboard .kin-select-option--active {
+  background: var(--kin-select-option-hover-background);
+  outline: 3px solid var(--kin-color-primary-ring);
+  outline-offset: -3px;
+
+  &.kin-select-option--selected {
+    background: var(--kin-select-option-selected-background);
   }
 }

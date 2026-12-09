@@ -38,7 +38,8 @@
         <p>
           Set <code>mode="multi"</code> to allow multiple selections. You can also add a search bar
           via <code>searchable</code> to filter options by label. Group options with
-          <code>&lt;kin-select-option-group&gt;</code>.
+          <code>&lt;kin-select-option-group&gt;</code>. When more than one option is
+          selected, the trigger shows the first label and a <code>+N</code> count.
         </p>
         <div class="doc-example">
           <div class="doc-example-row doc-example-align-start doc-w-full">
@@ -65,6 +66,38 @@
           </p>
         </div>
         <doc-code-block [code]="multiCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <p>
+          Set <code>size</code> to <code>sm</code>, <code>md</code> (default) or <code>lg</code>. It
+          lines up with the same size on <code>kin-input</code>, so a select and an input sit
+          level in one row. The selected option shows a check mark.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4 doc-w-full doc-maxw-400">
+            <kin-form-field label="Small">
+              <kin-select size="sm" [(ngModel)]="sizeValue">
+                <kin-select-option value="pizza" label="Pizza">🍕 Pizza</kin-select-option>
+                <kin-select-option value="burger" label="Burger">🍔 Burger</kin-select-option>
+              </kin-select>
+            </kin-form-field>
+            <kin-form-field label="Medium">
+              <kin-select size="md" [(ngModel)]="sizeValue">
+                <kin-select-option value="pizza" label="Pizza">🍕 Pizza</kin-select-option>
+                <kin-select-option value="burger" label="Burger">🍔 Burger</kin-select-option>
+              </kin-select>
+            </kin-form-field>
+            <kin-form-field label="Large" size="lg">
+              <kin-select size="lg" [(ngModel)]="sizeValue">
+                <kin-select-option value="pizza" label="Pizza">🍕 Pizza</kin-select-option>
+                <kin-select-option value="burger" label="Burger">🍔 Burger</kin-select-option>
+              </kin-select>
+            </kin-form-field>
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
       </section>
 
       <section class="doc-section">

@@ -1,6 +1,6 @@
 <doc-page
   title="Icon"
-  description="Display a Material Symbols Rounded glyph with a size and theme color."
+  description="Display a Material Symbols Rounded glyph or your own SVG icon with a size and theme color."
 >
   <kin-tabs>
     <kin-tab-list size="lg" [(selectedTab)]="activeTab">
@@ -56,6 +56,38 @@
       </section>
 
       <section class="doc-section">
+        <h2 class="doc-section-title">Custom SVG Icons</h2>
+        <p>
+          Register your own SVG icons with <code>KinIconRegistry</code>, then draw them with
+          <code>svgIcon</code>. They follow <code>size</code> and <code>color</code> like a font icon,
+          as long as the SVG does not set its own fill. Register only icons you trust: scripts and
+          event handlers are removed, but the SVG is drawn inline.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-icon svgIcon="rocket" size="lg" color="primary" />
+            <kin-icon svgIcon="heart" size="lg" color="danger" />
+            <kin-icon svgIcon="brand:leaf" size="lg" color="success" />
+            <kin-icon svgIcon="shapes:square" size="lg" color="warning" />
+            <kin-icon svgIcon="shapes:circle" size="lg" color="secondary" />
+          </div>
+        </div>
+        <doc-code-block [code]="svgUsageCode" language="html"></doc-code-block>
+        <doc-code-block [code]="svgRegisterCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Namespaces and Icon Sets</h2>
+        <p>
+          Group icons in a namespace and write them as <code>namespace:name</code>. An icon set is
+          one file or string holding many icons, each a <code>&lt;symbol&gt;</code>,
+          <code>&lt;g&gt;</code> or <code>&lt;svg&gt;</code> with an <code>id</code>. The
+          <code>shapes</code> icons above come from a set.
+        </p>
+        <doc-code-block [code]="svgSetCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
         <h2 class="doc-section-title">Accessible names</h2>
         <p>
           Icons are decorative by default. Use <code>label</code> for a standalone icon that conveys
@@ -73,10 +105,11 @@
     <kin-tab-panel value="api">
       <doc-import-block
         importPath="@thehoperitual/ui/icon"
-        importComponent="IconComponent"
+        importComponent="IconComponent, KinIconRegistry"
       ></doc-import-block>
       <section class="doc-section">
         <doc-api-table label="IconComponent inputs" [properties]="inputs"></doc-api-table>
+        <doc-api-table label="KinIconRegistry methods" [properties]="registryMethods"></doc-api-table>
       </section>
     </kin-tab-panel>
   </kin-tabs>

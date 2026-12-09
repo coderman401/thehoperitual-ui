@@ -2,6 +2,23 @@
 
 Add a section headed `## <version>` for every release. It becomes the GitHub release note.
 
+## 1.1.0
+
+Two new components, SVG icons, and a few improvements to Spinner and Select.
+
+### New
+
+- **Button Toggle**: a joined row of options with single or multiple selection, in `outlined` and `elevated` variants. Import `ButtonToggleGroupComponent` and `ButtonToggleComponent` from `@thehoperitual/ui/button-toggle`.
+- **Slider**: pick a number, or a low and high range, by dragging or with the keyboard. Import `KinSliderComponent` from `@thehoperitual/ui/slider`.
+- **Custom SVG icons**: register icons with `KinIconRegistry` and draw them with `<kin-icon svgIcon="name" />`.
+
+Button Toggle and Slider work with `[(ngModel)]`, `[formControl]`, `[formField]` and `[(value)]`.
+
+### Improved
+
+- Spinner `size` accepts a diameter in px as well as the presets, and a new `strokeWidth` input sets the ring width.
+- Select has a `size` input (`sm`, `md`, `lg`), and a multiple selection shows the first value and a count of the rest. The active option shows a focus ring only while you use the keyboard.
+
 ## 1.0.1
 
 First official release of `@thehoperitual/ui`, a standalone component library for Angular 21.2.

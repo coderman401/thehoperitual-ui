@@ -1,0 +1,14 @@
+<label class="kin-button-toggle__label">
+  <!-- Native input: radio for one choice, checkbox for several. The browser handles the keys. -->
+  <input
+    class="kin-button-toggle__native"
+    [attr.type]="group.multiple() ? 'checkbox' : 'radio'"
+    [name]="group.name()"
+    [checked]="selected()"
+    [disabled]="isDisabled()"
+    [attr.aria-label]="ariaLabel() ?? null"
+    (change)="onChange($event)"
+    (blur)="group.markTouched()"
+  />
+  <span class="kin-button-toggle__content"><ng-content /></span>
+</label>

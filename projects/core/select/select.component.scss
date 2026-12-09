@@ -8,9 +8,7 @@
   background: var(--kin-select-background);
   color: var(--kin-select-color);
 
-  // Apply standard padding and height everywhere
-  padding: var(--space-2) var(--space-4);
-  min-height: 2.5625rem;
+  // Padding and font size come from the size modifiers below, shared with Input.
   box-sizing: border-box;
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-base);
@@ -32,6 +30,10 @@
     @include m.input-form-field-strip;
   }
 
+  &--sm { @include m.input-size('sm'); }
+  &--md { @include m.input-size('md'); }
+  &--lg { @include m.input-size('lg'); }
+
   &--disabled {
     pointer-events: none;
     opacity: 0.5;
@@ -45,23 +47,36 @@
   }
 
   &__value {
-    flex: 1;
+    flex: 0 1 auto;
     min-width: 0;
-    font-size: var(--font-size-md);
     @include m.truncate;
+  }
+
+  // Keeps "+N" visible when the first label is long enough to truncate.
+  &__count {
+    flex-shrink: 0;
+    margin-inline-start: var(--space-2);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-inner);
+    background: var(--kin-select-count-background);
+    color: var(--kin-select-count-color);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-normal);
   }
 
   &__placeholder {
     flex: 1;
     min-width: 0;
-    font-size: var(--font-size-md);
-    color: var(--kin-color-outline);
+    color: var(--kin-select-placeholder-color);
     @include m.truncate;
   }
 
   &__arrow {
     flex-shrink: 0;
-    margin-left: var(--space-2);
+    margin-inline-start: auto;
+    padding-inline-start: var(--space-2);
+    box-sizing: content-box;
     font-size: var(--font-size-xl);
     color: var(--kin-color-on-surface-variant);
     transition: transform var(--duration-fast) var(--ease-out);
@@ -70,4 +85,8 @@
   &--open .kin-select__arrow {
     transform: rotate(180deg);
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-select__arrow { transition: none; }
 }

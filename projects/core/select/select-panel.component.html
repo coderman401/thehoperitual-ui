@@ -1,4 +1,9 @@
-<div class="kin-select-panel" animate.enter="kin-select-panel-enter">
+<div
+  class="kin-select-panel"
+  animate.enter="kin-select-panel-enter"
+  [class.kin-select-panel--keyboard]="keyboard()"
+  (pointermove)="onPointerMove($event)"
+>
   @if (searchable()) {
     <div class="kin-select-panel__search">
       <kin-icon class="kin-select-panel__search-icon">search</kin-icon>

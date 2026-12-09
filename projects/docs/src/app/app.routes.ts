@@ -39,6 +39,15 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/switch/switch-doc').then((m) => m.SwitchDocComponent),
   },
   {
+    path: 'components/button-toggle',
+    loadComponent: () =>
+      import('./pages/button-toggle/button-toggle-doc').then((m) => m.ButtonToggleDocComponent),
+  },
+  {
+    path: 'components/slider',
+    loadComponent: () => import('./pages/slider/slider-doc').then((m) => m.SliderDocComponent),
+  },
+  {
     path: 'components/avatar',
     loadComponent: () => import('./pages/avatar/avatar-doc').then((m) => m.AvatarDocComponent),
   },

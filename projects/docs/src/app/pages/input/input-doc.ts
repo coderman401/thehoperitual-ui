@@ -89,7 +89,7 @@ export class InputDocComponent {
     { name: 'label', type: 'string', default: "''", description: 'Accessible label text used for ARIA and placeholders if no placeholder is provided.' },
     { name: 'placeholder', type: 'string', default: "''", description: 'Placeholder text shown when empty.' },
     { name: 'type', type: 'InputType', default: "'text'", description: 'HTML input type (text, email, password, etc.).' },
-    { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Controls the font size and padding.' },
+    { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Controls the font size and padding. Medium is 54px tall with 17px text.' },
     { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the input.' },
     { name: 'readonly', type: 'boolean', default: 'false', description: 'Makes the input read-only.' },
     { name: 'value', type: 'ModelSignal<string>', default: "''", description: 'Two-way bindable value.' },
@@ -108,6 +108,18 @@ export class InputDocComponent {
   ];
 
   // --- Code Snippets ---
+  sizesCode = `<kin-form-field label="Small">
+  <kin-input size="sm" placeholder="Your nickname" />
+</kin-form-field>
+
+<kin-form-field label="Medium">
+  <kin-input size="md" placeholder="Your nickname" />
+</kin-form-field>
+
+<kin-form-field label="Large" size="lg">
+  <kin-input size="lg" placeholder="Your nickname" />
+</kin-form-field>`;
+
   formFieldCode = `<kin-form-field label="Search">
   <kin-icon kinPrefix>search</kin-icon>
   <kin-input placeholder="Search..." [(value)]="searchValue" />

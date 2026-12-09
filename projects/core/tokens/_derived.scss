@@ -98,6 +98,27 @@
   --kin-chip-padding-md: var(--space-2) var(--space-4);
   --kin-chip-focus-ring-color: var(--kin-color-primary-ring);
 
+  /* ── Button toggle ────────────────────────────────────────── */
+  --kin-button-toggle-border-radius: var(--radius-base);
+  --kin-button-toggle-border-radius-sm: var(--radius-inner);
+  --kin-button-toggle-border-width: var(--kin-border-width);
+  --kin-button-toggle-border-color: var(--kin-color-outline-variant);
+  --kin-button-toggle-edge-width: var(--kin-edge);
+  --kin-button-toggle-divider-color: var(--kin-color-outline-variant);
+  --kin-button-toggle-background: var(--kin-color-surface);
+  --kin-button-toggle-background-hover: var(--kin-color-surface-hover);
+  --kin-button-toggle-background-selected: var(--kin-color-primary-container);
+  --kin-button-toggle-color: var(--kin-color-on-surface);
+  --kin-button-toggle-color-selected: var(--kin-color-primary-contrast);
+  --kin-button-toggle-indicator-color: var(--kin-color-primary-border);
+  --kin-button-toggle-indicator-height: var(--kin-edge);
+  --kin-button-toggle-font-weight: var(--font-weight-bold);
+  --kin-button-toggle-padding-sm: var(--space-1) var(--space-3);
+  --kin-button-toggle-padding-md: var(--space-2) var(--space-4);
+  --kin-button-toggle-padding-lg: var(--space-3) var(--space-5);
+  --kin-button-toggle-gap: var(--space-2);
+  --kin-button-toggle-focus-ring-color: var(--kin-color-primary-ring);
+
   /* ── Alert ────────────────────────────────────────────────── */
   --kin-alert-border-radius: var(--radius-base);
   --kin-alert-padding: var(--space-3) var(--space-4);
@@ -159,6 +180,18 @@
   --kin-switch-focus-ring-color: var(--kin-color-primary-ring);
   --kin-switch-label-color: var(--kin-color-on-surface);
 
+  /* ── Slider ───────────────────────────────────────────────── */
+  --kin-slider-track-background: var(--kin-color-neutral);
+  --kin-slider-fill-background: var(--kin-color-primary);
+  --kin-slider-thumb-background: var(--kin-color-primary);
+  --kin-slider-thumb-border-color: var(--kin-color-surface);
+  --kin-slider-thumb-border-width: calc(var(--kin-border-width) * 1.5);
+  --kin-slider-tick-color: var(--kin-color-on-surface-variant);
+  --kin-slider-tick-color-active: var(--kin-color-on-primary);
+  --kin-slider-label-background: var(--kin-color-on-surface);
+  --kin-slider-label-color: var(--kin-color-surface);
+  --kin-slider-focus-ring-color: var(--kin-color-primary-ring);
+
   /* ── Input / Form Field ───────────────────────────────────── */
   --kin-input-border-radius: var(--radius-base);
   --kin-input-border-width: var(--kin-border-width);
@@ -206,6 +239,10 @@
   --kin-select-focus-ring-color: var(--kin-color-primary-ring);
   --kin-select-option-hover-background: var(--kin-color-surface-hover);
   --kin-select-option-selected-background: var(--kin-color-primary-subtle);
+  --kin-select-option-check-color: var(--kin-color-primary-text);
+  --kin-select-count-background: var(--kin-color-primary-container);
+  --kin-select-count-color: var(--kin-color-primary-contrast);
+  --kin-select-placeholder-color: var(--kin-input-color-placeholder);
 
   /* ── Textarea (extends input tokens) ─────────────────────── */
   --kin-textarea-min-height: 5rem;

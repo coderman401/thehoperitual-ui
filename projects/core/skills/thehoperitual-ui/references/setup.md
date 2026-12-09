@@ -1,6 +1,6 @@
-# Install and theme Hope Ritual UI
+# Install and theme The Hope Ritual UI
 
-Use `ng add @thehoperitual/ui` in a supported Angular CLI workspace. For an unpublished build, run `npm run pack:local` in the Hope Ritual UI checkout, install the resulting tarball in the Angular app, and run `npx ng add @thehoperitual/ui`. Use `--project <name>` when the application must be selected explicitly. For manual installation, use `npm install @thehoperitual/ui`.
+Use `ng add @thehoperitual/ui` in a supported Angular CLI workspace. For an unpublished build, run `npm run pack:local` in the The Hope Ritual UI checkout, install the resulting tarball in the Angular app, and run `npx ng add @thehoperitual/ui`. Use `--project <name>` when the application must be selected explicitly. For manual installation, use `npm install @thehoperitual/ui`.
 
 The package declares Angular, Angular CDK, Angular Aria, Angular Forms, and RxJS peers. Follow the installed package manifest for exact ranges and keep Angular framework packages aligned. See the [installation guide](https://thehoperitual-ui.web.app/#install) and [theming reference](https://thehoperitual-ui.web.app/theming).
 

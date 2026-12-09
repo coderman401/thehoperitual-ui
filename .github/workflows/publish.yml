@@ -1,4 +1,4 @@
-name: Publish Hope Ritual UI to npm
+name: Publish The Hope Ritual UI to npm
 
 # Publishes when projects/core/package.json has a version that is not on npm yet,
 # then creates the matching GitHub release from projects/core/CHANGELOG.md.

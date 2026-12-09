@@ -53,6 +53,21 @@ try {
   await scan('Checkbox examples', 'main');
   console.log('Checkbox keyboard, native disabled state, and axe passed.');
 
+  await open(`${origin}/components/button-toggle`);
+  const term = page.getByRole('radiogroup', { name: 'Loan term', exact: true });
+  await term.getByRole('radio', { name: '30 yrs' }).waitFor();
+  assert.equal(await term.getByRole('radio', { name: '30 yrs' }).isChecked(), true);
+  await term.getByRole('radio', { name: '30 yrs' }).focus();
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await term.getByRole('radio', { name: '20 yrs' }).isChecked(), true);
+  const channels = page.getByRole('group', { name: 'Notify me by', exact: true });
+  await channels.getByRole('checkbox', { name: 'Text message' }).press('Space');
+  assert.equal(await channels.getByRole('checkbox', { name: 'Text message' }).isChecked(), true);
+  assert.equal(await channels.getByRole('checkbox', { name: 'Email', exact: true }).isChecked(), true);
+  assert.equal(await page.getByRole('radiogroup', { name: 'Loan term, disabled', exact: true }).getByRole('radio').first().isDisabled(), true);
+  await scan('Button Toggle examples', 'main');
+  console.log('Button Toggle keyboard, selection, disabled state, and axe passed.');
+
   await open(`${origin}/components/select`);
   const select = page.locator('kin-select').first();
   await select.focus();
@@ -90,6 +105,33 @@ try {
     await multi.elementHandle());
   assert.equal(await multi.evaluate((element) => document.activeElement === element), true);
   console.log('Select keyboard, search, focus restoration, and axe passed.');
+
+  await open(`${origin}/components/slider`);
+  const volume = page.getByRole('slider', { name: 'Volume', exact: true }).first();
+  await volume.focus();
+  assert.equal(await volume.inputValue(), '40');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await volume.inputValue(), '41');
+  await page.keyboard.press('End');
+  assert.equal(await volume.inputValue(), '100');
+  await page.keyboard.press('Home');
+  assert.equal(await volume.inputValue(), '0');
+
+  // Pressing the middle of the track moves the thumb there and focuses it.
+  const track = page.locator('kin-slider').first().locator('.kin-slider__control');
+  await track.click();
+  await page.waitForFunction((element) => Number(element.value) > 0, await volume.elementHandle());
+  const middle = Number(await volume.inputValue());
+  assert.ok(middle >= 45 && middle <= 55, `pressing the middle gave ${middle}`);
+  assert.equal(await volume.evaluate((element) => document.activeElement === element), true);
+
+  const minimum = page.getByRole('slider', { name: 'Price Minimum' });
+  const maximum = page.getByRole('slider', { name: 'Price Maximum' });
+  await minimum.focus();
+  await page.keyboard.press('End');
+  assert.equal(await minimum.inputValue(), await maximum.inputValue(), 'the low thumb stops at the high thumb');
+  await scan('Slider examples', 'main');
+  console.log('Slider keyboard, pointer, range order, and axe passed.');
 
   await open(`${origin}/components/tooltip`);
   const trigger = page.getByRole('button', { name: 'Hover me' });

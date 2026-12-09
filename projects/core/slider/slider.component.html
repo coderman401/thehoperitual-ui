@@ -1,0 +1,50 @@
+<div
+  #control
+  class="kin-slider__control"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerEnd($event)"
+  (pointercancel)="onPointerEnd($event)"
+>
+  <div class="kin-slider__rail" aria-hidden="true">
+    <div class="kin-slider__track"></div>
+    <div class="kin-slider__fill"></div>
+    @for (tick of ticks(); track tick.fraction) {
+      <span
+        class="kin-slider__tick"
+        [class.kin-slider__tick--active]="tick.active"
+        [style.--kin-slider-tick]="tick.fraction"
+      ></span>
+    }
+  </div>
+
+  @for (thumb of thumbs(); track thumb.index) {
+    <div
+      class="kin-slider__thumb"
+      [class.kin-slider__thumb--active]="activeThumb() === thumb.index"
+      [style.--kin-slider-pos]="thumb.fraction"
+    >
+      @if (discrete() || showLabel()) {
+        <span class="kin-slider__label" aria-hidden="true">{{ thumb.text }}</span>
+      }
+      <input
+        #native
+        class="kin-slider__native"
+        type="range"
+        [id]="thumb.id"
+        [name]="name() || null"
+        [min]="thumb.min"
+        [max]="thumb.max"
+        [step]="step()"
+        [value]="thumb.value"
+        [disabled]="isDisabled()"
+        [attr.aria-label]="thumb.label"
+        [attr.aria-labelledby]="thumb.labelledBy"
+        [attr.aria-valuetext]="thumb.text"
+        (input)="onNativeInput($index, $event)"
+        (change)="onNativeChange()"
+        (blur)="markTouched()"
+      />
+    </div>
+  }
+</div>

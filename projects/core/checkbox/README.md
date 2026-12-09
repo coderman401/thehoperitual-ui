@@ -101,7 +101,7 @@ Use the `circular` input to make the checkbox fully rounded.
 
 ### Colors
 
-Matches the Hope Ritual UI semantic color palette. The color applies to the box and checkmark when selected or indeterminate.
+Matches the The Hope Ritual UI semantic color palette. The color applies to the box and checkmark when selected or indeterminate.
 
 ```html
 <kin-checkbox color="primary" label="Primary"></kin-checkbox>

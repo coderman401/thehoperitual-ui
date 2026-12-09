@@ -15,7 +15,7 @@ import { KinSelectComponent, KinSelectOptionComponent } from '@thehoperitual/ui/
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="preview">
-      <h1>Hope Ritual UI consumer</h1>
+      <h1>The Hope Ritual UI consumer</h1>
       <kin-checkbox label="Disabled checkbox" [formControl]="control" />
       <kin-select aria-label="Country" [(value)]="country">
         <kin-select-option value="in" label="India">India</kin-select-option>
