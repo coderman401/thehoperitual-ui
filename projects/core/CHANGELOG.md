@@ -21,6 +21,7 @@ Four new components for menus and app navigation, and fixes to Badge and Tabs.
 
 - **Badge**: a `neutral` badge now takes the tag style when `tag` is set.
 - **Tabs**: content with `position: fixed` inside a tab panel is placed against the screen again, not against the panel.
+- **Tabs**: the scroll arrows no longer overflow a narrow screen while the icon font is loading or unavailable.
 
 ## 1.1.0
 

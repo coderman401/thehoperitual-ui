@@ -41,6 +41,12 @@
     &:disabled {
       @include m.disabled();
     }
+
+    // Until the icon font loads, an icon is its ligature name, far wider than the glyph.
+    kin-icon {
+      width: 1em;
+      overflow: hidden;
+    }
   }
 
   &__scroll-container {
