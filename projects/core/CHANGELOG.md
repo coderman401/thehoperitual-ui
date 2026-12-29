@@ -2,6 +2,26 @@
 
 Add a section headed `## <version>` for every release. It becomes the GitHub release note.
 
+## 1.2.0
+
+Four new components for menus and app navigation, and fixes to Badge and Tabs.
+
+### New
+
+- **Breadcrumb**: the path to the current page, with a custom separator and an item template for router links or your own markup. Import `BreadcrumbComponent`, `BreadcrumbItemDirective`, `BreadcrumbSeparatorDirective` and `BreadcrumbLinkDirective` from `@thehoperitual/ui/breadcrumb`.
+- **Menu**: a list of actions that opens from a button, with nested menus, icons, shortcuts, groups and full keyboard support. Import `MenuComponent`, `MenuItemComponent`, `MenuGroupComponent` and `MenuTriggerDirective` from `@thehoperitual/ui/menu`.
+- **Drawer**: a temporary panel that slides in from either side, with a title row, scrolling content and fixed actions. Open it with the `KinDrawer` service from `@thehoperitual/ui/drawer`.
+- **Sidenav**: an app sidebar with groups and badges, which slides over the page on small screens. It comes in `sidebar`, `floating` and `inset` variants, collapses to icons or off canvas, and can open on hover. Import `SidenavLayoutComponent`, `SidenavComponent`, `SidenavGroupComponent` and `SidenavItemComponent` from `@thehoperitual/ui/sidenav`.
+
+### Improved
+
+- **Badge**: `icon` now works on its own. A badge with an icon uses the tag colors, so `tag` is no longer needed with it.
+
+### Fixed
+
+- **Badge**: a `neutral` badge now takes the tag style when `tag` is set.
+- **Tabs**: content with `position: fixed` inside a tab panel is placed against the screen again, not against the panel.
+
 ## 1.1.0
 
 Two new components, SVG icons, and a few improvements to Spinner and Select.

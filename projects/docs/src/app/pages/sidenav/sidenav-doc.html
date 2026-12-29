@@ -1,0 +1,329 @@
+<doc-page
+  title="Sidenav"
+  description="The main navigation of an app. It sits beside the page and slides over it on small screens."
+  usage="Use Sidenav for moving between the pages of an app. Many people call it a sidebar. For filters or details that come and go, use Drawer."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          Put <code>kin-sidenav</code> and your page inside <code>kin-sidenav-layout</code>. One button that
+          calls <code>toggle()</code> is enough: it collapses the sidenav on wide screens and opens it over
+          the page below 56rem. The item with <code>aria-current="page"</code> is shown as the current page.
+        </p>
+        <div class="doc-example sidenav-demo">
+          <kin-sidenav-layout>
+            <kin-sidenav #nav label="Main" [(opened)]="basicOpen" [(collapsed)]="basicCollapsed">
+              <div kinSidenavHeader>
+                <kin-avatar label="H" size="sm" shape="square" color="primary" />
+                <strong>Hope School</strong>
+              </div>
+              <kin-sidenav-group label="Learn">
+                <button
+                  kinSidenavItem
+                  icon="menu_book"
+                  [attr.aria-current]="page() === 'Lessons' ? 'page' : null"
+                  (click)="page.set('Lessons')"
+                >Lessons</button>
+                <button
+                  kinSidenavItem
+                  icon="edit"
+                  [attr.aria-current]="page() === 'Practice' ? 'page' : null"
+                  (click)="page.set('Practice')"
+                >Practice <kin-badge text="3" size="sm" /></button>
+              </kin-sidenav-group>
+              <kin-sidenav-group label="Class">
+                <button
+                  kinSidenavItem
+                  icon="calendar_month"
+                  [attr.aria-current]="page() === 'Timetable' ? 'page' : null"
+                  (click)="page.set('Timetable')"
+                >Timetable</button>
+                <button kinSidenavItem icon="lock" disabled>Reports</button>
+              </kin-sidenav-group>
+              <div kinSidenavFooter>
+                <button kinSidenavItem icon="account_circle" [kinMenuTriggerFor]="account">Asha Rao</button>
+              </div>
+            </kin-sidenav>
+
+            <div class="sidenav-demo-page">
+              <div class="sidenav-demo-bar">
+                <button
+                  kinButton
+                  variant="icon"
+                  color="neutral"
+                  aria-label="Main navigation"
+                  [attr.aria-expanded]="nav.isExpanded()"
+                  (click)="nav.toggle()"
+                >
+                  <kin-icon>side_navigation</kin-icon>
+                </button>
+                <h3 class="doc-example-heading">{{ page() }}</h3>
+              </div>
+              <demo-lessons />
+            </div>
+          </kin-sidenav-layout>
+
+          <kin-menu #account="ngMenu" position="top-start" aria-label="Asha Rao">
+            <button kinMenuItem value="profile" icon="person">Profile</button>
+            <button kinMenuItem value="sign-out" icon="logout">Sign out</button>
+          </kin-menu>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Variants</h2>
+        <p>
+          <code>sidebar</code> is flush with the page, with a line between them. <code>floating</code> is a
+          panel of its own, away from the screen edge. <code>inset</code> puts the navigation on the
+          ground and frames the page instead.
+        </p>
+        <div class="doc-flex">
+          <kin-button-toggle-group size="sm" aria-label="Variant" [(value)]="variant">
+            <kin-button-toggle value="sidebar">Sidebar</kin-button-toggle>
+            <kin-button-toggle value="floating">Floating</kin-button-toggle>
+            <kin-button-toggle value="inset">Inset</kin-button-toggle>
+          </kin-button-toggle-group>
+        </div>
+        <div class="doc-example sidenav-demo sidenav-demo-short">
+          <kin-sidenav-layout>
+            <kin-sidenav #variantNav label="Variant example" [variant]="variant()">
+              <div kinSidenavHeader>
+                <kin-avatar label="H" size="sm" shape="square" color="primary" />
+                <strong>Hope School</strong>
+              </div>
+              <button kinSidenavItem icon="home" aria-current="page">Home</button>
+              <button kinSidenavItem icon="menu_book">Lessons</button>
+              <button kinSidenavItem icon="group">Classmates</button>
+            </kin-sidenav>
+
+            <div class="sidenav-demo-page">
+              <div class="sidenav-demo-bar">
+                <button
+                  kinButton
+                  variant="icon"
+                  color="neutral"
+                  aria-label="Variant example navigation"
+                  [attr.aria-expanded]="variantNav.isExpanded()"
+                  (click)="variantNav.toggle()"
+                >
+                  <kin-icon>side_navigation</kin-icon>
+                </button>
+                <h3 class="doc-example-heading">Home</h3>
+              </div>
+              <demo-lessons />
+            </div>
+          </kin-sidenav-layout>
+        </div>
+        <doc-code-block [code]="variantCode()" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Collapsible</h2>
+        <p>
+          <code>collapsible</code> decides what is left when <code>collapsed</code> is on.
+          <code>icons</code> keeps a rail of icons, with each label in a tooltip and a dot for a badge.
+          <code>offcanvas</code> slides the whole panel away. <code>none</code> keeps it open.
+        </p>
+        <div class="doc-flex">
+          <kin-button-toggle-group size="sm" aria-label="Collapsible" [(value)]="collapsible">
+            <kin-button-toggle value="icons">Icons only</kin-button-toggle>
+            <kin-button-toggle value="offcanvas">Off canvas</kin-button-toggle>
+            <kin-button-toggle value="none">None</kin-button-toggle>
+          </kin-button-toggle-group>
+        </div>
+        <div class="doc-example sidenav-demo sidenav-demo-short">
+          <kin-sidenav-layout>
+            <kin-sidenav #foldNav label="Collapsible example" [collapsible]="collapsible()" [(collapsed)]="folded">
+              <button kinSidenavItem icon="home" aria-current="page">Home</button>
+              <button kinSidenavItem icon="edit">Practice <kin-badge text="3" size="sm" /></button>
+              <button kinSidenavItem icon="group">Classmates</button>
+            </kin-sidenav>
+
+            <div class="sidenav-demo-page">
+              <div class="sidenav-demo-bar">
+                @if (collapsible() !== 'none' || foldNav.isOver()) {
+                  <button
+                    kinButton
+                    variant="icon"
+                    color="neutral"
+                    aria-label="Collapsible example navigation"
+                    [attr.aria-expanded]="foldNav.isExpanded()"
+                    (click)="foldNav.toggle()"
+                  >
+                    <kin-icon>side_navigation</kin-icon>
+                  </button>
+                }
+                <h3 class="doc-example-heading">Home</h3>
+              </div>
+              <demo-lessons />
+            </div>
+          </kin-sidenav-layout>
+        </div>
+        <doc-code-block [code]="collapsibleCode()" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Open on Hover</h2>
+        <p>
+          Add <code>openOnHover</code> to expand the sidenav when the pointer enters and collapse it when the
+          pointer leaves. It does the same as the toggle button, so <code>collapsed</code> changes too. Off
+          canvas, a handle on the edge shows where to point. Touch and keyboards have no hover, so keep the
+          toggle button.
+        </p>
+        <div class="doc-flex">
+          <kin-button-toggle-group size="sm" aria-label="Collapsed to" [(value)]="hoverFrom">
+            <kin-button-toggle value="icons">Icons only</kin-button-toggle>
+            <kin-button-toggle value="offcanvas">Off canvas</kin-button-toggle>
+          </kin-button-toggle-group>
+        </div>
+        <div class="doc-example sidenav-demo sidenav-demo-short">
+          <kin-sidenav-layout>
+            <kin-sidenav #hoverNav label="Hover example" openOnHover [collapsible]="hoverFrom()" [(collapsed)]="hoverCollapsed">
+              <button kinSidenavItem icon="home" aria-current="page">Home</button>
+              <button kinSidenavItem icon="menu_book">Lessons</button>
+              <button kinSidenavItem icon="group">Classmates</button>
+            </kin-sidenav>
+
+            <div class="sidenav-demo-page">
+              <div class="sidenav-demo-bar">
+                <button
+                  kinButton
+                  variant="icon"
+                  color="neutral"
+                  aria-label="Hover example navigation"
+                  [attr.aria-expanded]="hoverNav.isExpanded()"
+                  (click)="hoverNav.toggle()"
+                >
+                  <kin-icon>side_navigation</kin-icon>
+                </button>
+                <h3 class="doc-example-heading">Home</h3>
+              </div>
+              <demo-lessons />
+            </div>
+          </kin-sidenav-layout>
+        </div>
+        <doc-code-block [code]="hoverCode()" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Modes and Positions</h2>
+        <p>
+          <code>mode="over"</code> slides over the page at every width, and <code>mode="side"</code> always
+          stays beside it. <code>position="end"</code> moves it to the other side.
+        </p>
+        <div class="doc-example">
+          <kin-sidenav label="Over the page" mode="over" [(opened)]="overOpen">
+            <strong kinSidenavHeader>Hope School</strong>
+            <button kinSidenavItem icon="home" aria-current="page">Home</button>
+            <button kinSidenavItem icon="calendar_month">Timetable</button>
+          </kin-sidenav>
+          <kin-sidenav label="Over the page, end" mode="over" position="end" variant="floating" [(opened)]="endOpen">
+            <strong kinSidenavHeader>Asha Rao</strong>
+            <button kinSidenavItem icon="person" aria-current="page">Profile</button>
+            <button kinSidenavItem icon="logout">Sign out</button>
+          </kin-sidenav>
+
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" [attr.aria-expanded]="overOpen()" (click)="overOpen.set(true)">Open from start</button>
+            <button kinButton variant="outlined" [attr.aria-expanded]="endOpen()" (click)="endOpen.set(true)">Open from end, floating</button>
+          </div>
+        </div>
+        <doc-code-block [code]="modeCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">With the Router</h2>
+        <p>
+          Use links, and let the Angular router mark the current one. Add <code>routerLinkActive</code> and
+          <code>ariaCurrentWhenActive="page"</code> to each item. These links open other pages of these docs.
+        </p>
+        <div class="doc-example sidenav-demo sidenav-demo-short">
+          <kin-sidenav-layout>
+            <kin-sidenav label="Router example" mode="side" collapsible="none">
+              <a
+                kinSidenavItem
+                icon="side_navigation"
+                routerLink="/components/sidenav"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+              >Sidenav</a>
+              <a
+                kinSidenavItem
+                icon="right_panel_open"
+                routerLink="/components/drawer"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+              >Drawer</a>
+              <a
+                kinSidenavItem
+                icon="menu_open"
+                routerLink="/components/menu"
+                routerLinkActive
+                ariaCurrentWhenActive="page"
+              >Menu</a>
+            </kin-sidenav>
+          </kin-sidenav-layout>
+        </div>
+        <doc-code-block [code]="routerCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Give it a <code>label</code>. Screen readers list it with the other navigation areas of the page.
+          </li>
+          <li>
+            Your toggle button needs a name and <code>aria-expanded</code>, bound to
+            <code>isExpanded()</code>.
+          </li>
+          <li>
+            Over the page, focus moves to the current item and Tab stays in the panel. Escape, the Close
+            button, the backdrop or picking an item closes it, and focus returns to the toggle button.
+          </li>
+          <li>
+            Collapsed to icons, every item keeps its label as its name. Off canvas, the items leave the tab
+            order.
+          </li>
+          <li>
+            With <code>openOnHover</code>, it does not collapse while keyboard focus or an open menu is in it.
+          </li>
+          <li>The current item has an outline and bold text, so colour is not the only cue.</li>
+          <li>With reduced motion on, it opens and collapses at once.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@thehoperitual/ui/sidenav"
+        [importComponent]="['SidenavLayoutComponent', 'SidenavComponent', 'SidenavGroupComponent', 'SidenavItemComponent']"
+      ></doc-import-block>
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table label="kin-sidenav inputs" [properties]="sidenavInputs"></doc-api-table>
+        <doc-api-table label="kin-sidenav members" [properties]="sidenavMembers"></doc-api-table>
+        <doc-api-table label="kin-sidenav slots" [properties]="slots"></doc-api-table>
+        <doc-api-table label="kin-sidenav-group inputs" [properties]="groupInputs"></doc-api-table>
+        <doc-api-table label="kinSidenavItem inputs" [properties]="itemInputs"></doc-api-table>
+      </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Override these custom properties on <code>:root</code>, or on a class around
+          <code>kin-sidenav-layout</code>.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Sidenav CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

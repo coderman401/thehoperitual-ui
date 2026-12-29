@@ -1,0 +1,32 @@
+<!-- Mouse and touch only. Keyboard and screen reader users have Escape and the Close button. -->
+<div class="kin-sidenav__backdrop" aria-hidden="true" (click)="close()"></div>
+
+<!-- What the pointer finds when the panel is off canvas and opens on hover. -->
+<div class="kin-sidenav__edge" aria-hidden="true"></div>
+
+<div
+  #panel
+  class="kin-sidenav__panel"
+  [attr.role]="isModal() ? 'dialog' : null"
+  [attr.aria-modal]="isModal() ? 'true' : null"
+  [attr.aria-label]="isModal() ? label() : null"
+  [attr.tabindex]="isModal() ? -1 : null"
+  (keydown.escape)="onEscape($event)"
+>
+  <div class="kin-sidenav__top">
+    <ng-content select="[kinSidenavHeader]" />
+    <button
+      type="button"
+      kinButton
+      variant="icon"
+      color="neutral"
+      class="kin-sidenav__close"
+      aria-label="Close navigation"
+      (click)="close()"
+    >
+      <kin-icon>close</kin-icon>
+    </button>
+  </div>
+  <nav class="kin-sidenav__nav" [attr.aria-label]="label()"><ng-content /></nav>
+  <ng-content select="[kinSidenavFooter]" />
+</div>

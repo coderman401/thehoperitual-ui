@@ -213,7 +213,7 @@
 
   &--visible {
     display: block;
-    animation: kin-tab-enter var(--duration-base) var(--ease-out) forwards;
+    animation: kin-tab-enter var(--duration-base) var(--ease-out);
   }
 }
 
@@ -221,11 +221,6 @@
   from {
     opacity: 0;
     transform: translateY(4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 

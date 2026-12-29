@@ -1,0 +1,281 @@
+<doc-page
+  title="Menu"
+  description="A list of actions that opens from a button."
+  usage="Use Menu for actions, such as Rename or Delete. For free-form content in a popover, use Dropdown. To pick a value in a form, use Select."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          Name the menu with <code>#lesson="ngMenu"</code> and pass that name to
+          <code>kinMenuTriggerFor</code> on a button. When someone picks an item, the menu closes and
+          <code>itemSelected</code> reports the item's <code>value</code>. <code>ngMenu</code> is the name
+          Angular Aria gives the menu.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton [kinMenuTriggerFor]="lesson">Lesson options</button>
+            <kin-menu #lesson="ngMenu" aria-label="Lesson options" (itemSelected)="basicChoice.set($event)">
+              <button kinMenuItem value="rename">Rename</button>
+              <button kinMenuItem value="duplicate">Duplicate</button>
+              <button kinMenuItem value="archive">Archive</button>
+            </kin-menu>
+          </div>
+          <p class="doc-value-muted">{{ basicChoice() ? 'You picked "' + basicChoice() + '".' : 'Pick an item to see its value here.' }}</p>
+        </div>
+        <doc-code-block [code]="basicCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Nested Menus</h2>
+        <p>
+          Pass another menu to an item's <code>submenu</code>. Nested menus can hold their own nested
+          menus. Listen to <code>itemSelected</code> on the first menu only: it reports choices from every
+          level, so keep each <code>value</code> unique.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton [kinMenuTriggerFor]="course">Course options</button>
+            <kin-menu #course="ngMenu" aria-label="Course options" (itemSelected)="nestedChoice.set($event)">
+              <button kinMenuItem value="edit" icon="edit">Edit course</button>
+              <button kinMenuItem value="share" icon="share" [submenu]="share">Share</button>
+              <button kinMenuItem value="move" icon="folder" [submenu]="move">Move to</button>
+            </kin-menu>
+
+            <kin-menu #share="ngMenu" aria-label="Share">
+              <button kinMenuItem value="copy-link">Copy link</button>
+              <button kinMenuItem value="email">Send by email</button>
+              <button kinMenuItem value="export" [submenu]="exportAs">Export</button>
+            </kin-menu>
+
+            <kin-menu #exportAs="ngMenu" aria-label="Export">
+              <button kinMenuItem value="pdf">PDF</button>
+              <button kinMenuItem value="csv">CSV</button>
+            </kin-menu>
+
+            <kin-menu #move="ngMenu" aria-label="Move to">
+              <button kinMenuItem value="drafts">Drafts</button>
+              <button kinMenuItem value="published">Published</button>
+            </kin-menu>
+          </div>
+          <p class="doc-value-muted">{{ nestedChoice() ? 'You picked "' + nestedChoice() + '".' : 'Pick an item at any level to see its value here.' }}</p>
+        </div>
+        <doc-code-block [code]="nestedCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Icons and Shortcuts</h2>
+        <p>
+          <code>icon</code> takes a Material Symbols name. <code>shortcut</code> only shows the keys: your
+          app listens for them.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" [kinMenuTriggerFor]="edit">Edit</button>
+            <kin-menu #edit="ngMenu" aria-label="Edit">
+              <button kinMenuItem value="undo" icon="undo" shortcut="⌘Z">Undo</button>
+              <button kinMenuItem value="copy" icon="content_copy" shortcut="⌘C">Copy</button>
+              <button kinMenuItem value="paste" icon="content_paste" shortcut="⌘V">Paste</button>
+            </kin-menu>
+          </div>
+        </div>
+        <doc-code-block [code]="iconsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Groups</h2>
+        <p>
+          Wrap related items in <code>kin-menu-group</code> to give them a label. To part a few items
+          without naming them, put a <code>kin-divider</code> between them instead.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" [kinMenuTriggerFor]="account">Account</button>
+            <kin-menu #account="ngMenu" aria-label="Account">
+              <kin-menu-group label="Your account">
+                <button kinMenuItem value="profile" icon="person">Profile</button>
+                <button kinMenuItem value="settings" icon="settings">Settings</button>
+              </kin-menu-group>
+              <kin-menu-group label="Help">
+                <button kinMenuItem value="guides" icon="menu_book">Guides</button>
+                <button kinMenuItem value="contact" icon="mail">Contact us</button>
+              </kin-menu-group>
+            </kin-menu>
+          </div>
+        </div>
+        <doc-code-block [code]="groupsCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Color</h2>
+        <p>
+          Use <code>color="danger"</code> for an action that deletes or cannot be undone. Say what it does
+          in the label too, so the colour is not the only sign.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" [kinMenuTriggerFor]="file">File options</button>
+            <kin-menu #file="ngMenu" aria-label="File options">
+              <button kinMenuItem value="download" icon="download">Download</button>
+              <kin-divider />
+              <button kinMenuItem value="delete" icon="delete" color="danger">Delete file</button>
+            </kin-menu>
+          </div>
+        </div>
+        <doc-code-block [code]="colorCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Links</h2>
+        <p>
+          Use <code>&lt;a kinMenuItem&gt;</code> for an item that goes to another page. It works with
+          <code>href</code> and <code>routerLink</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" [kinMenuTriggerFor]="overlays">Other overlays</button>
+            <kin-menu #overlays="ngMenu" aria-label="Other overlays">
+              <a kinMenuItem value="dropdown" routerLink="/components/dropdown">Dropdown</a>
+              <a kinMenuItem value="select" routerLink="/components/select">Select</a>
+            </kin-menu>
+          </div>
+        </div>
+        <doc-code-block [code]="linksCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Icon Trigger</h2>
+        <p>Any button can open a menu. A button with only an icon needs an <code>aria-label</code>.</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="icon" color="neutral" aria-label="More options" [kinMenuTriggerFor]="more">
+              <kin-icon>more_vert</kin-icon>
+            </button>
+            <kin-menu #more="ngMenu" position="bottom-end" aria-label="More options">
+              <button kinMenuItem value="pin" icon="keep">Pin to top</button>
+              <button kinMenuItem value="mute" icon="notifications_off">Mute</button>
+            </kin-menu>
+          </div>
+        </div>
+        <doc-code-block [code]="iconTriggerCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <p>
+          <code>md</code> is the default. A nested menu follows its parent unless it sets <code>sm</code>
+          or <code>lg</code> itself.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-button-toggle-group size="sm" aria-label="Menu size" [(value)]="size">
+              <kin-button-toggle value="sm">Small</kin-button-toggle>
+              <kin-button-toggle value="md">Medium</kin-button-toggle>
+              <kin-button-toggle value="lg">Large</kin-button-toggle>
+            </kin-button-toggle-group>
+            <button kinButton variant="outlined" [size]="size()" [kinMenuTriggerFor]="quiz">Quiz options</button>
+            <kin-menu #quiz="ngMenu" [size]="size()" aria-label="Quiz options">
+              <button kinMenuItem value="preview" icon="visibility">Preview</button>
+              <button kinMenuItem value="duplicate" icon="content_copy">Duplicate</button>
+              <button kinMenuItem value="archive" icon="archive">Archive</button>
+            </kin-menu>
+          </div>
+        </div>
+        <doc-code-block [code]="sizeCode()" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Positions</h2>
+        <p>
+          <code>position</code> picks the corner of the button the menu opens from. The menu flips when
+          there is no room on that side.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <kin-button-toggle-group size="sm" aria-label="Menu position" [(value)]="position">
+              <kin-button-toggle value="bottom-start">Bottom start</kin-button-toggle>
+              <kin-button-toggle value="bottom-end">Bottom end</kin-button-toggle>
+              <kin-button-toggle value="top-start">Top start</kin-button-toggle>
+              <kin-button-toggle value="top-end">Top end</kin-button-toggle>
+            </kin-button-toggle-group>
+            <button kinButton variant="outlined" [kinMenuTriggerFor]="sort">Sort by</button>
+            <kin-menu #sort="ngMenu" [position]="position()" aria-label="Sort by">
+              <button kinMenuItem value="newest">Newest first</button>
+              <button kinMenuItem value="oldest">Oldest first</button>
+              <button kinMenuItem value="name">Name</button>
+            </kin-menu>
+          </div>
+        </div>
+        <doc-code-block [code]="positionCode()" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Disabled</h2>
+        <p>
+          A disabled item stays in the arrow-key order, so people can still find it, but it cannot be
+          chosen. A disabled trigger does not open the menu. Both buttons here open the same menu.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" [kinMenuTriggerFor]="publish">Publish options</button>
+            <button kinButton variant="outlined" [kinMenuTriggerFor]="publish" [disabled]="true">Disabled trigger</button>
+            <kin-menu #publish="ngMenu" aria-label="Publish options">
+              <button kinMenuItem value="preview">Preview</button>
+              <button kinMenuItem value="schedule" [disabled]="true">Schedule</button>
+              <button kinMenuItem value="publish">Publish now</button>
+            </kin-menu>
+          </div>
+        </div>
+        <doc-code-block [code]="disabledCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Give every <code>kin-menu</code> an <code>aria-label</code>. Screen readers announce it when the
+            menu opens.
+          </li>
+          <li>Enter, Space or Down opens the menu on the first item. Up opens it on the last.</li>
+          <li>
+            Up, Down, Home and End move between items. Typing letters jumps to the item that starts with
+            them.
+          </li>
+          <li>Right opens a nested menu and Left closes it. They swap in right-to-left layouts.</li>
+          <li>Escape closes every level and returns focus to the button. Tab closes the menu.</li>
+          <li>With reduced motion on, the menu opens at once.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@thehoperitual/ui/menu"
+        [importComponent]="['MenuComponent', 'MenuItemComponent', 'MenuGroupComponent', 'MenuTriggerDirective']"
+      ></doc-import-block>
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table label="button[kinMenuTriggerFor] inputs" [properties]="triggerInputs"></doc-api-table>
+        <doc-api-table label="kin-menu inputs" [properties]="menuInputs"></doc-api-table>
+        <doc-api-table label="kin-menu outputs" [properties]="menuOutputs"></doc-api-table>
+        <doc-api-table label="kinMenuItem inputs" [properties]="itemInputs"></doc-api-table>
+        <doc-api-table label="kin-menu-group inputs" [properties]="groupInputs"></doc-api-table>
+      </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Override these custom properties on <code>:root</code>, or on a class you add to
+          <code>kin-menu</code>.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Menu CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

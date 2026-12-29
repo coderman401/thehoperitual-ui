@@ -1,0 +1,113 @@
+@use '../tokens/mixins' as m;
+
+.kin-breadcrumb {
+  display: block;
+  color: var(--kin-breadcrumb-color);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-base);
+
+  &--sm {
+    font-size: var(--font-size-xs);
+  }
+
+  &--lg {
+    font-size: var(--font-size-md);
+  }
+
+  // Icons follow the text size, in custom templates too.
+  kin-icon {
+    flex-shrink: 0;
+    font-size: 1.25em;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--kin-breadcrumb-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // The separator stays with the crumb before it, so a wrapped line never starts with one.
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kin-breadcrumb-gap);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    box-sizing: border-box;
+    min-width: var(--space-6);
+    min-height: var(--space-6);
+    padding: var(--kin-breadcrumb-link-padding);
+    border: 0;
+    border-radius: var(--kin-breadcrumb-link-border-radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  a.kin-breadcrumb__link,
+  button.kin-breadcrumb__link {
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+    // No offset: the ring has to fit in the gap beside a separator.
+    @include m.focus-ring(
+      var(--kin-breadcrumb-focus-ring-color),
+      var(--kin-breadcrumb-link-border-radius),
+      0px
+    );
+
+    &:hover {
+      background: var(--kin-breadcrumb-link-background-hover);
+      color: var(--kin-breadcrumb-link-color-hover);
+    }
+
+    &:active {
+      background: var(--kin-breadcrumb-link-background-active);
+    }
+
+    &:disabled {
+      @include m.disabled;
+    }
+  }
+
+  // Weight as well as colour, so the current page does not rely on colour alone.
+  [aria-current='page'] {
+    color: var(--kin-breadcrumb-color-current);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &__separator {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: var(--kin-breadcrumb-separator-color);
+    user-select: none;
+  }
+
+  &__chevron:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-breadcrumb a.kin-breadcrumb__link,
+  .kin-breadcrumb button.kin-breadcrumb__link {
+    transition: none;
+  }
+}

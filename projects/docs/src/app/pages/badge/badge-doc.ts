@@ -66,6 +66,18 @@ export class BadgeDocComponent {
       default: 'false',
       description: 'When true, gives the badge fixed width and height for notification dots.',
     },
+    {
+      name: 'tag',
+      type: 'boolean',
+      default: 'false',
+      description: 'When true, uses a light tint of the color with darker text instead of the solid fill.',
+    },
+    {
+      name: 'icon',
+      type: 'string | null',
+      default: 'null',
+      description: 'Material Symbols name shown before the text. A badge with an icon always uses the tag colors.',
+    },
   ];
 
   directiveInputs: ApiProperty[] = [
@@ -121,6 +133,27 @@ export class BadgeDocComponent {
 <kin-badge color="primary"   size="md" text="4"></kin-badge>
 <kin-badge color="success"   size="lg" text="10"></kin-badge>
 <kin-badge color="secondary" size="xl" text="99+"></kin-badge>`;
+
+  tagCode = `<kin-badge [tag]="true" [rounded]="false" color="neutral" text="Draft"></kin-badge>
+<kin-badge [tag]="true" [rounded]="false" color="primary" text="Reading"></kin-badge>
+<kin-badge [tag]="true" [rounded]="false" color="secondary" text="Science"></kin-badge>
+<kin-badge [tag]="true" [rounded]="false" color="success" text="Completed"></kin-badge>
+<kin-badge [tag]="true" [rounded]="false" color="warning" text="Due soon"></kin-badge>
+<kin-badge [tag]="true" [rounded]="false" color="danger" text="Overdue"></kin-badge>`;
+
+  iconCode = `<!-- Colors -->
+<kin-badge icon="edit_note" color="neutral" text="Draft"></kin-badge>
+<kin-badge icon="menu_book" color="primary" text="Reading"></kin-badge>
+<kin-badge icon="science" color="secondary" text="Science"></kin-badge>
+<kin-badge icon="check_circle" color="success" text="Completed"></kin-badge>
+<kin-badge icon="schedule" color="warning" text="Due soon"></kin-badge>
+<kin-badge icon="error" color="danger" text="Overdue"></kin-badge>
+
+<!-- Sizes -->
+<kin-badge icon="check_circle" [rounded]="false" color="success" size="sm" text="Small"></kin-badge>
+<kin-badge icon="check_circle" [rounded]="false" color="success" size="md" text="Medium"></kin-badge>
+<kin-badge icon="check_circle" [rounded]="false" color="success" size="lg" text="Large"></kin-badge>
+<kin-badge icon="check_circle" [rounded]="false" color="success" size="xl" text="Extra large"></kin-badge>`;
 
   directiveCode = `<!-- Import BadgeDirective in your component -->
 import { BadgeDirective } from '@thehoperitual/ui/badge';

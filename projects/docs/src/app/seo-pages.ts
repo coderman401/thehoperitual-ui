@@ -34,6 +34,9 @@ export const SEO_PAGES: Readonly<Record<string, PageMetadata>> = {
   'components/confirm-dialog': { title: 'Angular Confirm Dialog', description: 'Ask users to confirm an action with The Hope Ritual UI Confirm Dialog. See service usage, appearance options, and confirmation results.' },
   'components/dialog': { title: 'Angular Dialog', description: 'Open modal dialogs with the The Hope Ritual UI Angular service. See headers, actions, data injection, sizing, and close results.' },
   'components/divider': { title: 'Angular Divider', description: 'Separate sections with horizontal or vertical The Hope Ritual UI dividers. See labels, spacing, and Angular usage examples.' },
+  'components/drawer': { title: 'Angular Drawer', description: 'Slide a temporary panel in from the side of an Angular app with The Hope Ritual UI Drawer. See sides, sizes, scrolling content, results, and focus handling.' },
+  'components/sidenav': { title: 'Angular Sidenav', description: 'Build an Angular app sidebar with The Hope Ritual UI Sidenav. See sidebar, floating and inset variants, an icon rail, off canvas, open on hover, and small screens.' },
+  'components/menu': { title: 'Angular Menu', description: 'Open a list of actions from a button with The Hope Ritual UI Menu. See nested menus, icons, shortcuts, groups, positions, and keyboard support.' },
   'components/dropdown': { title: 'Angular Dropdown', description: 'Attach a connected popup to an Angular trigger with The Hope Ritual UI Dropdown. See positioning, triggers, and dismissal options.' },
   'components/icon': { title: 'Angular Icon', description: 'Render Material Symbols Rounded with kin-icon. See Angular imports, font setup, semantic colors, sizes, and accessible names.' },
   'components/infinite-scroll': { title: 'Angular Infinite Scroll', description: 'Load more content as users reach the end of an Angular list. See The Hope Ritual UI events, thresholds, and loading states.' },
@@ -52,7 +55,7 @@ export const SEO_PAGES: Readonly<Record<string, PageMetadata>> = {
   'components/toast': { title: 'Angular Toast', description: 'Show transient notifications with the The Hope Ritual UI Toast service. See semantic types, durations, and dismissal behavior.' },
   'components/tooltip': { title: 'Angular Tooltip', description: 'Add supporting text to focusable controls with The Hope Ritual UI Tooltip. See trigger modes, placement, delay, and keyboard dismissal.' },
   'components/virtual-scroll': { title: 'Angular Virtual Scroll', description: 'Render large collections using The Hope Ritual UI Virtual Scroll and Angular CDK. See viewport sizing and item template examples.' },
-  'components/breadcrumb': { title: 'Breadcrumb preview', description: 'Breadcrumb documentation is planned.', indexable: false },
+  'components/breadcrumb': { title: 'Angular Breadcrumb', description: 'Show the path to the current page with The Hope Ritual UI Breadcrumb. See custom separators, item templates, Angular router links and collapsed levels.' },
   'components/carousel': { title: 'Carousel preview', description: 'Carousel documentation is planned.', indexable: false },
   '404': { title: 'Page not found', description: 'The requested The Hope Ritual UI documentation page could not be found.', indexable: false },
 };

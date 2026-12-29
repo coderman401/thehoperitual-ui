@@ -202,6 +202,12 @@
   color: var(--kin-color-on-surface);
 }
 
+// The line under the tabs already starts the first section.
+.doc-section:first-child > .doc-section-title {
+  padding-top: var(--space-4);
+  border-top: 0;
+}
+
 .doc-example {
   padding: var(--space-6);
   border-radius: var(--radius-base);

@@ -1,0 +1,48 @@
+@if (items().length) {
+  <nav [attr.aria-label]="ariaLabel()">
+    <ol class="kin-breadcrumb__list">
+      @for (item of items(); track $index; let index = $index, first = $first, last = $last) {
+        <li class="kin-breadcrumb__item">
+          @if (itemTemplate(); as custom) {
+            <ng-container
+              [ngTemplateOutlet]="custom.template"
+              [ngTemplateOutletContext]="{ $implicit: item, index, first, last }"
+            />
+          } @else if (item.href && !last) {
+            <a kinBreadcrumbLink [href]="item.href">
+              <ng-container
+                [ngTemplateOutlet]="content"
+                [ngTemplateOutletContext]="{ $implicit: item }"
+              />
+            </a>
+          } @else {
+            <span kinBreadcrumbLink [current]="last">
+              <ng-container
+                [ngTemplateOutlet]="content"
+                [ngTemplateOutletContext]="{ $implicit: item }"
+              />
+            </span>
+          }
+          @if (!last) {
+            <span class="kin-breadcrumb__separator" aria-hidden="true">
+              @if (separatorTemplate(); as custom) {
+                <ng-container [ngTemplateOutlet]="custom.template" />
+              } @else if (separator()) {
+                {{ separator() }}
+              } @else {
+                <kin-icon class="kin-breadcrumb__chevron">chevron_right</kin-icon>
+              }
+            </span>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+}
+
+<ng-template #content let-item>
+  @if (item.icon) {
+    <kin-icon>{{ item.icon }}</kin-icon>
+  }
+  {{ item.label }}
+</ng-template>

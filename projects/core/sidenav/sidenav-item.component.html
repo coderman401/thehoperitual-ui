@@ -1,0 +1,14 @@
+@if (icon()) {
+  <kin-icon class="kin-sidenav-item__icon">{{ icon() }}</kin-icon>
+}
+<span #label class="kin-sidenav-item__label"><ng-content /></span>
+<span class="kin-sidenav-item__badge"><ng-content select="kin-badge" /></span>
+@if (hasTooltip()) {
+  <!-- Covers the item. The label is still its name, so the tooltip is only for people who see it. -->
+  <span
+    class="kin-sidenav-item__tooltip"
+    aria-hidden="true"
+    [kinTooltip]="labelText()"
+    [position]="sidenav?.position() === 'end' ? 'left' : 'right'"
+  ></span>
+}

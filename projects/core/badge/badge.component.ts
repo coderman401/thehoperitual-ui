@@ -32,6 +32,7 @@ export class BadgeComponent {
       this.rounded() ? 'kin-badge--rounded' : '',
       this.notification() ? 'kin-badge--notification' : '',
       this.tag() ? 'kin-badge--tag' : '',
+      this.icon() ? 'kin-badge--hasIcon' : '',
     ]
       .filter(Boolean)
       .join(' '),

@@ -68,6 +68,146 @@ try {
   await scan('Button Toggle examples', 'main');
   console.log('Button Toggle keyboard, selection, disabled state, and axe passed.');
 
+  await open(`${origin}/components/menu`);
+  const menuTrigger = page.getByRole('button', { name: 'Course options', exact: true });
+  const menuItem = (name) => page.getByRole('menuitem', { name, exact: true });
+  const focused = async (locator) => locator.evaluate((element) => element === document.activeElement);
+  await menuTrigger.focus();
+  await page.keyboard.press('Enter');
+  await menuItem('Edit course').waitFor();
+  assert.equal(await focused(menuItem('Edit course')), true);
+  await page.keyboard.press('s');
+  await page.keyboard.press('ArrowRight');
+  await menuItem('Copy link').waitFor();
+  assert.equal(await focused(menuItem('Copy link')), true);
+  await scan('Open nested menu', 'body');
+  await page.keyboard.press('ArrowLeft');
+  await menuItem('Copy link').waitFor({ state: 'hidden' });
+  assert.equal(await focused(menuItem('Share')), true);
+  await page.keyboard.press('Escape');
+  await menuItem('Share').waitFor({ state: 'hidden' });
+  assert.equal(await focused(menuTrigger), true);
+  await menuTrigger.click();
+  await menuItem('Share').click();
+  await menuItem('Send by email').click();
+  await page.getByText('You picked "email".').waitFor();
+  assert.equal(await focused(menuTrigger), true);
+  await scan('Menu examples', 'main');
+  console.log('Menu keyboard, nested menus, pointer selection, focus return, and axe passed.');
+
+  await open(`${origin}/components/drawer`);
+  const drawerTrigger = page.getByRole('button', { name: 'Filter lessons', exact: true });
+  await drawerTrigger.focus();
+  await page.keyboard.press('Enter');
+  const drawer = page.getByRole('dialog', { name: 'Filter lessons' });
+  await drawer.waitFor();
+  assert.equal(await focused(drawer.getByRole('button', { name: 'Close' })), true);
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await focused(drawer.getByRole('button', { name: 'Show lessons' })), true);
+  await scan('Open drawer', 'body');
+  await drawer.getByRole('checkbox', { name: 'Maths' }).press('Space');
+  await drawer.locator('.kin-checkbox--checked').waitFor();
+  await drawer.getByRole('button', { name: 'Show lessons' }).press('Enter');
+  await drawer.waitFor({ state: 'detached' });
+  await page.getByText('Showing lessons in Maths.').waitFor();
+  assert.equal(await focused(drawerTrigger), true);
+  await scan('Drawer examples', 'main');
+  console.log('Drawer focus trap, result, focus return, and axe passed.');
+
+  await open(`${origin}/components/sidenav`);
+  const mainNav = page.getByRole('navigation', { name: 'Main', exact: true });
+  await mainNav.getByRole('button', { name: /^Practice/ }).press('Enter');
+  await mainNav.locator('[aria-current="page"]', { hasText: 'Practice' }).waitFor();
+  await scan('Sidenav beside the page', 'main');
+
+  const variants = page.getByRole('radiogroup', { name: 'Variant', exact: true });
+  for (const variant of ['Sidebar', 'Floating', 'Inset']) {
+    await variants.getByRole('radio', { name: variant }).check({ force: true });
+    await page.locator(`kin-sidenav.kin-sidenav--${variant.toLowerCase()}`).nth(variant === 'Sidebar' ? 1 : 0).waitFor();
+    await scan(`Sidenav ${variant}`, 'main');
+  }
+
+  const foldNav = page.getByRole('navigation', { name: 'Collapsible example', exact: true });
+  const foldModes = page.getByRole('radiogroup', { name: 'Collapsible', exact: true });
+  assert.equal(await foldNav.getByRole('button', { name: /^Practice/ }).count(), 1);
+  await foldModes.getByRole('radio', { name: 'Off canvas' }).check({ force: true });
+  await foldNav.waitFor({ state: 'hidden' });
+  await page.getByRole('button', { name: 'Collapsible example navigation' }).press('Enter');
+  await foldNav.waitFor();
+
+  const hoverNav = page.getByRole('navigation', { name: 'Hover example', exact: true });
+  const hoverToggle = page.getByRole('button', { name: 'Hover example navigation' });
+  const hoverPage = page.locator('.kin-sidenav-layout:has(nav[aria-label="Hover example"])').locator('.kin-sidenav-layout__page');
+  const pageLeft = async () => (await hoverPage.boundingBox()).x;
+  const expanded = (value) => page.locator(`[aria-label="Hover example navigation"][aria-expanded="${value}"]`).waitFor();
+  await hoverNav.scrollIntoViewIfNeeded();
+  for (const from of ['Icons only', 'Off canvas']) {
+    await page.getByRole('radiogroup', { name: 'Collapsed to' }).getByRole('radio', { name: from }).check({ force: true });
+    await page.mouse.move(0, 0);
+    await expanded(false);
+    await page.waitForTimeout(400);
+    const closedLeft = await pageLeft();
+    // Clicking and hovering must end in the same layout.
+    await hoverToggle.press('Enter');
+    await page.waitForTimeout(400);
+    const openLeft = await pageLeft();
+    assert.ok(openLeft > closedLeft);
+    await hoverToggle.press('Enter');
+    await page.waitForTimeout(400);
+    const box = await hoverPage.locator('..').boundingBox();
+    await page.mouse.move(box.x + 6, box.y + box.height / 2);
+    await expanded(true);
+    await page.waitForTimeout(600);
+    await expanded(true);
+    assert.equal(await pageLeft(), openLeft);
+    await scan(`Sidenav open on hover from ${from}`, 'main');
+    await page.mouse.move(box.x + box.width - 20, box.y + box.height / 2);
+    await expanded(false);
+    await page.waitForTimeout(400);
+    assert.equal(await pageLeft(), closedLeft);
+  }
+  await page.setViewportSize({ width: 600, height: 800 });
+  const navTrigger = page.getByRole('button', { name: 'Main navigation', exact: true });
+  await navTrigger.waitFor();
+  assert.equal(await mainNav.count(), 0);
+  await navTrigger.focus();
+  await page.keyboard.press('Enter');
+  await mainNav.waitFor();
+  assert.equal(await focused(mainNav.getByRole('button', { name: /^Practice/ })), true);
+  await scan('Sidenav over the page', 'body');
+  await page.keyboard.press('Escape');
+  await mainNav.waitFor({ state: 'hidden' });
+  assert.equal(await focused(navTrigger), true);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  console.log('Sidenav current page, variants, collapsing, open on hover, small screen panel, focus return, and axe passed.');
+
+  await open(`${origin}/components/breadcrumb`);
+  const trail = (name) => page.getByRole('navigation', { name, exact: true });
+  assert.deepEqual(await trail('Breadcrumb').getByRole('link').allInnerTexts(), ['Home', 'Theming']);
+  assert.equal(await trail('Breadcrumb').locator('[aria-current="page"]').innerText(), 'Theme Builder');
+  assert.equal(await trail('Breadcrumb').locator('.kin-breadcrumb__separator[aria-hidden="true"]').count(), 2);
+  await scan('Breadcrumb examples', 'main');
+  const hiddenLevels = trail('Collapsed levels').getByRole('button', { name: 'Show hidden levels' });
+  await trail('Collapsed levels').getByRole('link', { name: 'Home' }).focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await focused(hiddenLevels), true);
+  await page.keyboard.press('Enter');
+  await menuItem('Theming').waitFor();
+  await scan('Breadcrumb hidden levels', 'body');
+  await page.keyboard.press('Escape');
+  await menuItem('Theming').waitFor({ state: 'hidden' });
+  assert.equal(await focused(hiddenLevels), true);
+  await page.setViewportSize({ width: 320, height: 800 });
+  // The page's tab list measures itself again after a resize, so wait for the settled layout.
+  await page.waitForFunction(() => document.documentElement.scrollWidth <= window.innerWidth);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  // A template link goes through the router, so the page is not loaded again.
+  await page.evaluate(() => { window.sameDocument = true; });
+  await trail('Router links').getByRole('link', { name: 'Theming' }).press('Enter');
+  await page.waitForURL(`${origin}/theming`);
+  assert.equal(await page.evaluate(() => window.sameDocument), true);
+  console.log('Breadcrumb landmark, current page, hidden levels, narrow screen, router links, and axe passed.');
+
   await open(`${origin}/components/select`);
   const select = page.locator('kin-select').first();
   await select.focus();
@@ -222,7 +362,7 @@ try {
   await page.getByRole('tab', { name: 'Builder' }).click();
   const tertiary = await cssValue(root, '--kin-color-tertiary');
   await page.getByRole('button', { name: 'Try it on these docs' }).click();
-  assert.equal(await themeSelect.inputValue(), 'custom');
+  await themeSelect.locator('option[value="custom"]:checked').waitFor({ state: 'attached' });
   assert.notEqual(await cssValue(root, '--kin-color-tertiary'), tertiary);
   await page.getByRole('button', { name: 'Restore docs theme' }).click();
   assert.equal(await cssValue(root, '--kin-color-tertiary'), tertiary);

@@ -1,0 +1,220 @@
+<doc-page
+  title="Breadcrumb"
+  description="The path from the top of a site to the page you are on."
+  usage="Use Breadcrumb on pages three or more levels deep, so people can see where they are and go back up. To switch between views on the same level, use Tabs."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          Pass the trail as <code>items</code>, from the top level down. The last item is the current
+          page, so it is shown as text.
+        </p>
+        <div class="doc-example">
+          <kin-breadcrumb [items]="trail" />
+        </div>
+        <doc-code-block [code]="basicCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Icons</h2>
+        <p>Give an item an <code>icon</code>, a Material Symbols name, to show it before the label.</p>
+        <div class="doc-example">
+          <kin-breadcrumb ariaLabel="With icons" [items]="iconTrail" />
+        </div>
+        <doc-code-block [code]="iconsCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom Separator</h2>
+        <p>
+          Set <code>separator</code> to use text. For an icon or any other markup, add an
+          <code>ng-template</code> with <code>kinBreadcrumbSeparator</code>.
+        </p>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4">
+            <kin-breadcrumb ariaLabel="Slash separator" separator="/" [items]="trail" />
+            <kin-breadcrumb ariaLabel="Arrow separator" [items]="trail">
+              <ng-template kinBreadcrumbSeparator><kin-icon>arrow_forward</kin-icon></ng-template>
+            </kin-breadcrumb>
+          </div>
+        </div>
+        <doc-code-block [code]="separatorCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Custom Item Template</h2>
+        <p>
+          Add an <code>ng-template</code> with <code>kinBreadcrumbItem</code> to draw each crumb
+          yourself. Put <code>kinBreadcrumbLink</code> on your link to keep the built-in look. This is
+          also how you use the Angular router: a built-in crumb is a plain <code>href</code>, which
+          loads the page again.
+        </p>
+        <div class="doc-example">
+          <kin-breadcrumb ariaLabel="Router links" [items]="trail">
+            <ng-template kinBreadcrumbItem let-item let-first="first" let-last="last">
+              @if (last) {
+                <span kinBreadcrumbLink current>{{ item.label }}</span>
+              } @else {
+                <a kinBreadcrumbLink [routerLink]="item.href">
+                  @if (first) {
+                    <kin-icon [label]="item.label">home</kin-icon>
+                  } @else {
+                    {{ item.label }}
+                  }
+                </a>
+              }
+            </ng-template>
+          </kin-breadcrumb>
+        </div>
+        <doc-code-block [code]="itemCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Your Own Fields</h2>
+        <p>
+          Extend <code>BreadcrumbItem</code> to carry more data. Bind the items to
+          <code>kinBreadcrumbItem</code> so the template knows their type. You can use both templates
+          together.
+        </p>
+        <div class="doc-example">
+          <kin-breadcrumb ariaLabel="With a badge" [items]="pageTrail">
+            <ng-template [kinBreadcrumbItem]="pageTrail" let-item let-last="last">
+              <a kinBreadcrumbLink [routerLink]="item.href" [current]="last">
+                {{ item.label }}
+                @if (item.isNew) {
+                  <kin-badge color="primary" size="sm" text="New" />
+                }
+              </a>
+            </ng-template>
+            <ng-template kinBreadcrumbSeparator>/</ng-template>
+          </kin-breadcrumb>
+        </div>
+        <doc-code-block [code]="fieldsCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Collapsed Levels</h2>
+        <p>
+          For a very deep page, keep the first and last levels and put the rest in a
+          <a class="kin-link" routerLink="/components/menu">Menu</a>.
+          <code>kinBreadcrumbLink</code> works on a button too.
+        </p>
+        <div class="doc-example">
+          <kin-breadcrumb ariaLabel="Collapsed levels" [items]="collapsedTrail">
+            <ng-template [kinBreadcrumbItem]="collapsedTrail" let-item let-last="last">
+              @if (item.levels) {
+                <button kinBreadcrumbLink [kinMenuTriggerFor]="levels">
+                  <kin-icon [label]="item.label">more_horiz</kin-icon>
+                </button>
+                <kin-menu #levels="ngMenu" [attr.aria-label]="item.label">
+                  @for (level of item.levels; track level.href) {
+                    <a kinMenuItem [value]="level.href" [routerLink]="level.href">{{ level.label }}</a>
+                  }
+                </kin-menu>
+              } @else if (last) {
+                <span kinBreadcrumbLink current>{{ item.label }}</span>
+              } @else {
+                <a kinBreadcrumbLink [routerLink]="item.href">{{ item.label }}</a>
+              }
+            </ng-template>
+          </kin-breadcrumb>
+        </div>
+        <doc-code-block [code]="collapsedCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <div class="doc-example">
+          <div class="doc-flex doc-dir-col doc-gap-4">
+            <kin-breadcrumb ariaLabel="Small" size="sm" [items]="iconTrail" />
+            <kin-breadcrumb ariaLabel="Medium" size="md" [items]="iconTrail" />
+            <kin-breadcrumb ariaLabel="Large" size="lg" [items]="iconTrail" />
+          </div>
+        </div>
+        <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Long Trails</h2>
+        <p>
+          A trail wraps when it runs out of room, and long labels wrap too. A separator stays with the
+          crumb before it, so a line never starts with one.
+        </p>
+        <div class="doc-example">
+          <div class="doc-w-250">
+            <kin-breadcrumb ariaLabel="Long trail" [items]="longTrail" />
+          </div>
+        </div>
+        <doc-code-block [code]="longCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Tab moves between the links and Enter follows one. Focus is a 3px solid ring. The current
+            page is text, so Tab skips it.
+          </li>
+          <li>
+            The trail is a <code>nav</code> landmark with an ordered list. A screen reader announces
+            its name, how many levels there are, and which one is the current page.
+          </li>
+          <li>
+            Separators are hidden from screen readers, including your own template. Keep links and
+            buttons out of it.
+          </li>
+          <li>
+            The current page is bold as well as a stronger colour, so colour is not the only cue.
+          </li>
+          <li>
+            In an item template, set <code>current</code> on the last crumb. It adds
+            <code>aria-current="page"</code>.
+          </li>
+          <li>
+            A crumb that shows only an icon needs a name, such as
+            <code>&lt;kin-icon label="Home"&gt;</code>.
+          </li>
+          <li>
+            If a page has more than one breadcrumb, give each its own <code>ariaLabel</code>.
+          </li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@thehoperitual/ui/breadcrumb"
+        [importComponent]="[
+          'BreadcrumbComponent',
+          'BreadcrumbItem',
+          'BreadcrumbItemDirective',
+          'BreadcrumbLinkDirective',
+          'BreadcrumbSeparatorDirective',
+        ]"
+      ></doc-import-block>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table label="kin-breadcrumb inputs" [properties]="inputs"></doc-api-table>
+        <doc-api-table label="BreadcrumbItem fields" [properties]="itemFields"></doc-api-table>
+        <doc-api-table label="Templates" [properties]="templates"></doc-api-table>
+        <doc-api-table label="kinBreadcrumbItem template variables" [properties]="itemContext"></doc-api-table>
+        <doc-api-table label="kinBreadcrumbLink inputs" [properties]="linkInputs"></doc-api-table>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>Override these custom properties on the breadcrumb or a wrapper class.</p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Breadcrumb CSS tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>

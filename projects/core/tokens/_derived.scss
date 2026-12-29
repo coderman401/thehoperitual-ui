@@ -217,6 +217,24 @@
   --kin-dropdown-padding: var(--space-2);
   --kin-dropdown-min-width: 200px;
 
+  /* ── Menu ─────────────────────────────────────────────────── */
+  --kin-menu-background: var(--kin-color-surface-container);
+  --kin-menu-border-radius: var(--radius-base);
+  --kin-menu-padding: var(--space-2);
+  --kin-menu-min-width: calc(var(--space-9) * 4);
+  --kin-menu-max-width: calc(var(--space-9) * 7);
+  --kin-menu-group-label-color: var(--kin-color-on-surface-variant);
+  --kin-menu-item-padding: var(--space-2) var(--space-3);
+  --kin-menu-item-gap: var(--space-3);
+  --kin-menu-item-border-radius: var(--radius-inner);
+  --kin-menu-item-font-size: var(--font-size-sm);
+  --kin-menu-item-icon-size: var(--space-5);
+  --kin-menu-item-color: var(--kin-color-on-surface);
+  --kin-menu-item-icon-color: var(--kin-color-on-surface-variant);
+  --kin-menu-item-shortcut-color: var(--kin-color-on-surface-variant);
+  --kin-menu-item-background-active: var(--kin-color-surface-hover);
+  --kin-menu-item-focus-ring-color: var(--kin-color-primary-ring);
+
   /* ── List ─────────────────────────────────────────────────── */
   --kin-list-background: transparent;
   --kin-list-border-color: var(--kin-color-outline-variant);
@@ -284,6 +302,41 @@
   --kin-bottomsheet-enter-duration: var(--duration-base);
   --kin-bottomsheet-exit-duration: var(--duration-base);
 
+  /* ── Drawer ───────────────────────────────────────────────── */
+  --kin-drawer-background: var(--kin-color-surface);
+  --kin-drawer-color: var(--kin-color-on-surface);
+  --kin-drawer-border-radius: var(--radius-base);
+  --kin-drawer-padding: var(--space-6);
+  --kin-drawer-width-sm: 20rem;
+  --kin-drawer-width-md: 28rem;
+  --kin-drawer-width-lg: 40rem;
+  --kin-drawer-enter-duration: var(--duration-slow);
+  --kin-drawer-exit-duration: var(--duration-base);
+
+  /* ── Sidenav ──────────────────────────────────────────────── */
+  --kin-sidenav-background: var(--kin-color-surface);
+  --kin-sidenav-color: var(--kin-color-on-surface);
+  --kin-sidenav-border-color: var(--kin-color-outline-variant);
+  --kin-sidenav-width: var(--sidebar-width);
+  --kin-sidenav-width-collapsed: calc(var(--space-6) * 3 + var(--kin-hairline));
+  --kin-sidenav-height: 100dvh;
+  --kin-sidenav-padding: var(--space-3);
+  --kin-sidenav-gap: var(--space-3);
+  --kin-sidenav-border-radius: var(--radius-base);
+  --kin-sidenav-inset-background: var(--kin-color-surface-muted);
+  --kin-sidenav-page-background: var(--kin-color-surface);
+  --kin-sidenav-group-label-color: var(--kin-color-on-surface-variant);
+  --kin-sidenav-item-padding: var(--space-2) calc(var(--space-3) - var(--kin-border-width));
+  --kin-sidenav-item-gap: var(--space-3);
+  --kin-sidenav-item-border-radius: var(--radius-base);
+  --kin-sidenav-item-color: var(--kin-color-on-surface-variant);
+  --kin-sidenav-item-color-hover: var(--kin-color-on-surface);
+  --kin-sidenav-item-color-active: var(--kin-color-primary-contrast);
+  --kin-sidenav-item-background-hover: var(--kin-color-surface-hover);
+  --kin-sidenav-item-background-active: var(--kin-color-primary-subtle);
+  --kin-sidenav-item-border-color-active: var(--kin-color-primary-border);
+  --kin-sidenav-item-focus-ring-color: var(--kin-color-primary-ring);
+
   /* ── Toast ────────────────────────────────────────────────── */
   --kin-toast-border-radius: var(--radius-base);
   --kin-toast-width: 24rem;
@@ -305,6 +358,18 @@
   --kin-divider-label-color: var(--kin-color-on-surface-variant);
   --kin-divider-label-gap: var(--space-3);
   --kin-divider-label-font-size: var(--font-size-sm);
+
+  /* ── Breadcrumb ───────────────────────────────────────────── */
+  --kin-breadcrumb-gap: var(--space-1);
+  --kin-breadcrumb-color: var(--kin-color-on-surface-variant);
+  --kin-breadcrumb-color-current: var(--kin-color-on-surface);
+  --kin-breadcrumb-separator-color: var(--kin-color-on-surface-variant);
+  --kin-breadcrumb-link-padding: var(--space-0) var(--space-1);
+  --kin-breadcrumb-link-border-radius: var(--radius-inner);
+  --kin-breadcrumb-link-color-hover: var(--kin-color-on-surface);
+  --kin-breadcrumb-link-background-hover: var(--kin-color-surface-hover);
+  --kin-breadcrumb-link-background-active: var(--kin-color-surface-active);
+  --kin-breadcrumb-focus-ring-color: var(--kin-color-primary-ring);
 
   /* ── Pagination ───────────────────────────────────────────── */
   --kin-pagination-gap: var(--space-2);

@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use 'sass:map';
 @use '../tokens/shared' as s;
 
@@ -76,6 +77,16 @@ $sizes: (
     }
   }
 
+  // Tag / icon layout, shared by every color
+  &--tag,
+  &--hasIcon {
+    .badge-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+  }
+
   // Default / Neutral — overrides the component token
   &.kin-badge--neutral {
     --kin-badge-background: var(--kin-color-neutral);
@@ -87,17 +98,15 @@ $sizes: (
     &.kin-badge--#{$color} {
       --kin-badge-background: var(--kin-color-#{$color});
       --kin-badge-color: var(--kin-color-on-#{$color});
+    }
+  }
 
-      &.kin-badge--tag {
-        .badge-label {
-          display: inline-flex;
-          align-items: center;
-          gap: var(--space-2);
-          font-weight: var(--font-weight-bold);
-          background: var(--kin-color-#{$color}-container);
-          color: var(--kin-color-#{$color}-contrast);
-        }
-      }
+  // Tag / icon colors — a light tint of the same color
+  @each $color in list.append(s.$semantic-colors, 'neutral') {
+    &.kin-badge--#{$color}.kin-badge--tag,
+    &.kin-badge--#{$color}.kin-badge--hasIcon {
+      --kin-badge-background: var(--kin-color-#{$color}-container);
+      --kin-badge-color: var(--kin-color-#{$color}-contrast);
     }
   }
 }

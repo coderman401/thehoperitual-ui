@@ -1,0 +1,10 @@
+@if (icon()) {
+  <kin-icon class="kin-menu-item__icon">{{ icon() }}</kin-icon>
+}
+<span #label class="kin-menu-item__label"><ng-content /></span>
+@if (shortcut()) {
+  <kbd class="kin-menu-item__shortcut">{{ shortcut() }}</kbd>
+}
+@if (item.hasPopup()) {
+  <kin-icon class="kin-menu-item__arrow">chevron_right</kin-icon>
+}
