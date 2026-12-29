@@ -64,6 +64,18 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/dialog/dialog-doc').then((m) => m.DialogDocComponent),
   },
   {
+    path: 'components/drawer',
+    loadComponent: () => import('./pages/drawer/drawer-doc').then((m) => m.DrawerDocComponent),
+  },
+  {
+    path: 'components/sidenav',
+    loadComponent: () => import('./pages/sidenav/sidenav-doc').then((m) => m.SidenavDocComponent),
+  },
+  {
+    path: 'components/menu',
+    loadComponent: () => import('./pages/menu/menu-doc').then((m) => m.MenuDocComponent),
+  },
+  {
     path: 'components/dropdown',
     loadComponent: () => import('./pages/dropdown/dropdown-doc').then((m) => m.DropdownDocComponent),
   },

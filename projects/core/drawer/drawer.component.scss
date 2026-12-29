@@ -1,0 +1,160 @@
+@use '../tokens/mixins' as m;
+
+@include m.overlay-backdrop('drawer');
+
+// Where the drawer waits off screen, before it slides in and after it slides out.
+@mixin off-screen($offset) {
+  &.kin-drawer--entering,
+  &.kin-drawer--closing {
+    transform: translateX($offset);
+  }
+}
+
+// The overlay pane. Flush with the screen edge, so only the inner side has a border and corners.
+.kin-drawer {
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--kin-drawer-background);
+  color: var(--kin-drawer-color);
+  letter-spacing: var(--letter-spacing-base);
+  transition: transform var(--kin-drawer-enter-duration) var(--ease-out);
+
+  &--sm { width: var(--kin-drawer-width-sm); }
+  &--md { width: var(--kin-drawer-width-md); }
+  &--lg { width: var(--kin-drawer-width-lg); }
+  &--fullscreen { width: 100%; }
+
+  &--start {
+    border-inline-end: var(--kin-floating-border);
+    border-start-end-radius: var(--kin-drawer-border-radius);
+    border-end-end-radius: var(--kin-drawer-border-radius);
+    @include off-screen(-100%);
+
+    &:dir(rtl) {
+      @include off-screen(100%);
+    }
+  }
+
+  &--end {
+    border-inline-start: var(--kin-floating-border);
+    border-start-start-radius: var(--kin-drawer-border-radius);
+    border-end-start-radius: var(--kin-drawer-border-radius);
+    @include off-screen(100%);
+
+    &:dir(rtl) {
+      @include off-screen(-100%);
+    }
+  }
+
+  // Placed without moving there. The service removes this class to start the slide.
+  &--entering {
+    transition: none;
+  }
+
+  &--closing {
+    pointer-events: none;
+    transition-duration: var(--kin-drawer-exit-duration);
+  }
+
+  &--fullscreen {
+    border: 0;
+    border-radius: 0;
+  }
+
+  &__container {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    outline: none;
+
+    // The component passed to `open()`.
+    > * {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+  }
+
+  &__header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--space-10);
+    box-sizing: border-box;
+    padding: var(--space-2) var(--kin-drawer-padding);
+    border-bottom: var(--kin-hairline) solid var(--kin-color-outline-variant);
+
+    // An icon button is wider than its icon. Pull it out so the icon ends on the content's edge.
+    > .kin-btn--icon {
+      margin-inline-end: calc(var(--space-3) * -1);
+    }
+  }
+
+  &__title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    overflow-wrap: anywhere;
+
+    > :is(h1, h2, h3) {
+      margin: 0;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+  }
+
+  &__content {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-5) var(--kin-drawer-padding);
+
+    // The padding is the space above and below, so headings and paragraphs do not add their own.
+    > :first-child {
+      margin-block-start: 0;
+    }
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+
+    // Text-only content can be given `tabindex="0"` so the keyboard can scroll it.
+    @include m.focus-ring(var(--kin-color-primary-ring), 0, -3px);
+  }
+
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--kin-drawer-padding);
+    border-top: var(--kin-hairline) solid var(--kin-color-outline-variant);
+  }
+}
+
+@media (max-width: 30rem) {
+  .kin-drawer {
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+
+    // Within reach of either thumb.
+    &__actions > .kin-btn {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-drawer {
+    transition: none;
+  }
+}

@@ -57,6 +57,24 @@ export class MyComponent {}
 <kin-badge color="secondary" size="xl" text="99+"></kin-badge> <!-- 40px -->
 ```
 
+### Tag
+
+A light tint of the color with darker text, for categories and labels that repeat across a page.
+
+```html
+<kin-badge [tag]="true" color="primary" text="Reading"></kin-badge>
+<kin-badge [tag]="true" color="warning" [rounded]="false" text="Due soon"></kin-badge>
+```
+
+### Icon
+
+Pass a Material Symbols name to show it before the text. A badge with an icon always uses the tag colors, so `tag` is not needed as well.
+
+```html
+<kin-badge icon="check_circle" color="success" text="Completed"></kin-badge>
+<kin-badge icon="error" color="danger" size="lg" text="Overdue"></kin-badge>
+```
+
 ### API — Inputs
 
 | Name | Type | Default | Description |
@@ -65,6 +83,9 @@ export class MyComponent {}
 | `color` | `'neutral' \| 'primary' \| 'secondary' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Semantic color. |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Controls height, min-width, and font-size. |
 | `rounded` | `boolean` | `true` | Pill shape when true; rectangular when false. |
+| `notification` | `boolean` | `false` | Fixed height and min-width, for notification counts. |
+| `tag` | `boolean` | `false` | Light tint of the color with darker text instead of the solid fill. |
+| `icon` | `string \| null` | `null` | Material Symbols name shown before the text. Always uses the tag colors. |
 
 ---
 
@@ -115,3 +136,4 @@ Apply `kinBadge` to any element to attach a corner-positioned badge without writ
 ## Accessibility
 - Applies `role="status"` to the badge host.
 - Acts as an `aria-live="polite"` region, ensuring that screen readers gently announce changes in badge text.
+- The icon is hidden from screen readers. Always set `text` with it, because a badge with only an icon has nothing to announce.

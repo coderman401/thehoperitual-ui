@@ -1,0 +1,173 @@
+@use '../tokens/mixins' as m;
+
+// Floating surface. The element waits, hidden, where it was written, and moves into an overlay
+// while it is open.
+.kin-menu {
+  display: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: var(--kin-menu-min-width);
+  max-width: min(var(--kin-menu-max-width), calc(100vw - 2 * var(--space-2)));
+  max-height: calc(100dvh - 2 * var(--space-2));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--kin-menu-padding);
+  background: var(--kin-menu-background);
+  border: var(--kin-floating-border);
+  border-bottom: var(--kin-floating-edge);
+  border-radius: var(--kin-menu-border-radius);
+  outline: none;
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-base);
+
+  &--open {
+    display: flex;
+    animation: kin-menu-in var(--duration-base) var(--ease-out);
+  }
+
+  // Moving between nested menus is instant, so a menu never lags behind the pointer.
+  &--nested {
+    animation: none;
+  }
+
+  // A nested menu sits inside its parent and inherits these, so `md` has nothing to set.
+  &--sm {
+    --kin-menu-item-padding: var(--space-1) var(--space-2);
+    --kin-menu-item-font-size: var(--font-size-xs);
+    --kin-menu-item-icon-size: var(--font-size-lg);
+  }
+
+  &--lg {
+    --kin-menu-item-padding: var(--space-3) var(--space-4);
+    --kin-menu-item-font-size: var(--font-size-md);
+    --kin-menu-item-icon-size: var(--font-size-xl);
+  }
+
+  > .kin-divider {
+    flex-shrink: 0;
+    width: auto;
+    margin-block: var(--space-2);
+  }
+}
+
+.kin-menu-group {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  // The label already says that a new set starts, so space is enough to part them.
+  & + & {
+    margin-top: var(--space-2);
+  }
+
+  &__label {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    color: var(--kin-menu-group-label-color);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-normal);
+  }
+}
+
+.kin-menu-item {
+  @include m.focus-ring(var(--kin-menu-item-focus-ring-color), var(--kin-menu-item-border-radius), -3px);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--kin-menu-item-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--space-6);
+  margin: 0;
+  padding: var(--kin-menu-item-padding);
+  background: transparent;
+  border: 0;
+  border-radius: var(--kin-menu-item-border-radius);
+  color: var(--kin-menu-item-color);
+  font: inherit;
+  font-size: var(--kin-menu-item-font-size);
+  letter-spacing: inherit;
+  line-height: var(--line-height-normal);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+
+  &--danger {
+    --kin-menu-item-color: var(--kin-color-danger-text);
+    --kin-menu-item-icon-color: var(--kin-color-danger-text);
+    --kin-menu-item-background-active: var(--kin-color-danger-subtle);
+    --kin-menu-item-focus-ring-color: var(--kin-color-danger-ring);
+  }
+
+  // Focus follows the pointer, so hover and keyboard share one highlight.
+  &:hover,
+  &:focus,
+  &[aria-expanded='true'] {
+    --kin-menu-item-icon-color: var(--kin-menu-item-color);
+    background: var(--kin-menu-item-background-active);
+  }
+
+  // Disabled items can take focus so they can still be found. Fade the content, not the ring.
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+    pointer-events: none;
+
+    > * {
+      opacity: 0.5;
+    }
+  }
+
+  &__icon,
+  &__arrow {
+    flex-shrink: 0;
+    color: var(--kin-menu-item-icon-color);
+    font-size: var(--kin-menu-item-icon-size);
+  }
+
+  &__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__shortcut {
+    flex-shrink: 0;
+    color: var(--kin-menu-item-shortcut-color);
+    font: inherit;
+    font-size: var(--font-size-xs);
+  }
+
+  &:dir(rtl) &__arrow {
+    transform: scaleX(-1);
+  }
+}
+
+// One item with an icon indents the rest, so every label in the list starts on the same line.
+:is(.kin-menu, .kin-menu-group):has(> .kin-menu-item > .kin-menu-item__icon)
+  > .kin-menu-item:not(:has(> .kin-menu-item__icon))::before {
+  content: '';
+  flex-shrink: 0;
+  width: var(--kin-menu-item-icon-size);
+}
+
+// Fingers need more room than a pointer.
+@media (pointer: coarse) {
+  .kin-menu-item {
+    min-height: calc(var(--space-9) - var(--space-1));
+  }
+}
+
+@keyframes kin-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-menu--open {
+    animation: none;
+  }
+}

@@ -50,7 +50,7 @@ export class SaveButton {}
 
 ## Components
 
-Accordion, Alert, Avatar, Badge, Block UI, Bottom Sheet, Button, Button Toggle, Card, Checkbox, Chip, Confirm Dialog, Dialog, Divider, Dropdown, Icon, Infinite Scroll, Input, List, Pagination, Progress, Radio, Select, Skeleton, Slider, Switch, Table, Tabs, Textarea, Toast, Tooltip and Virtual Scroll. See the [documentation](https://thehoperitual-ui.web.app) for examples and APIs.
+Accordion, Alert, Avatar, Badge, Block UI, Bottom Sheet, Breadcrumb, Button, Button Toggle, Card, Checkbox, Chip, Confirm Dialog, Dialog, Divider, Drawer, Dropdown, Icon, Infinite Scroll, Input, List, Menu, Pagination, Progress, Radio, Select, Sidenav, Skeleton, Slider, Switch, Table, Tabs, Textarea, Toast, Tooltip and Virtual Scroll. See the [documentation](https://thehoperitual-ui.web.app) for examples and APIs.
 
 ## Theming
 

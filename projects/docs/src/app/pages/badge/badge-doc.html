@@ -28,10 +28,7 @@
             <kin-badge [rounded]="false" color="warning" text="Warning"></kin-badge>
             <kin-badge [rounded]="false" color="danger" text="Danger"></kin-badge>
           </div>
-          <div
-            class="doc-example-row doc-wrap doc-items-center doc-mt-3"
-           
-          >
+          <div class="doc-example-row doc-wrap doc-items-center doc-mt-3">
             <span class="doc-example-label">Pill</span>
             <kin-badge color="neutral" text="Neutral"></kin-badge>
             <kin-badge color="primary" text="Primary"></kin-badge>
@@ -72,6 +69,56 @@
           </div>
         </div>
         <doc-code-block [code]="sizesCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Tag ───────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Tag</h2>
+        <p>
+          Set <code>[tag]="true"</code> for a softer look: a light tint of the color with darker
+          text. Use it for categories and labels that repeat across a page, and keep the solid badge
+          for the status that should stand out.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row doc-wrap doc-items-center">
+            <kin-badge [tag]="true" [rounded]="false" color="neutral" text="Draft"></kin-badge>
+            <kin-badge [tag]="true" [rounded]="false" color="primary" text="Reading"></kin-badge>
+            <kin-badge [tag]="true" [rounded]="false" color="secondary" text="Science"></kin-badge>
+            <kin-badge [tag]="true" [rounded]="false" color="success" text="Completed"></kin-badge>
+            <kin-badge [tag]="true" [rounded]="false" color="warning" text="Due soon"></kin-badge>
+            <kin-badge [tag]="true" [rounded]="false" color="danger" text="Overdue"></kin-badge>
+          </div>
+        </div>
+        <doc-code-block [code]="tagCode" language="html"></doc-code-block>
+      </section>
+
+      <!-- ── Icon ──────────────────────────────────────────────────────── -->
+      <section class="doc-section">
+        <h2 class="doc-section-title">Icon</h2>
+        <p>
+          Pass a Material Symbols name to <code>icon</code> to show it before the text. The icon
+          scales with <code>size</code>. A badge with an icon always uses the tag colors, so you do
+          not need to set <code>tag</code> as well.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row doc-wrap doc-items-center">
+            <span class="doc-example-label">Colors</span>
+            <kin-badge icon="edit_note" color="neutral" text="Draft"></kin-badge>
+            <kin-badge icon="menu_book" color="primary" text="Reading"></kin-badge>
+            <kin-badge icon="science" color="secondary" text="Science"></kin-badge>
+            <kin-badge icon="check_circle" color="success" text="Completed"></kin-badge>
+            <kin-badge icon="schedule" color="warning" text="Due soon"></kin-badge>
+            <kin-badge icon="error" color="danger" text="Overdue"></kin-badge>
+          </div>
+          <div class="doc-example-row doc-wrap doc-items-center doc-mt-3">
+            <span class="doc-example-label">Sizes</span>
+            <kin-badge icon="check_circle" [rounded]="false" color="success" size="sm" text="Small"></kin-badge>
+            <kin-badge icon="check_circle" [rounded]="false" color="success" size="md" text="Medium"></kin-badge>
+            <kin-badge icon="check_circle" [rounded]="false" color="success" size="lg" text="Large"></kin-badge>
+            <kin-badge icon="check_circle" [rounded]="false" color="success" size="xl" text="Extra large"></kin-badge>
+          </div>
+        </div>
+        <doc-code-block [code]="iconCode" language="html"></doc-code-block>
       </section>
 
       <!-- ── Directive ─────────────────────────────────────────────────── -->
@@ -148,6 +195,10 @@
           <li>
             Acts as an <code>aria-live="polite"</code> region, ensuring that screen readers gently
             announce changes in badge text.
+          </li>
+          <li>
+            The icon is hidden from screen readers. Always set <code>text</code> with it, because a
+            badge with only an icon has nothing to announce.
           </li>
         </ul>
       </section>

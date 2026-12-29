@@ -1,0 +1,29 @@
+// Frames a sidenav inside the page. A real app leaves the height at the full screen.
+.sidenav-demo {
+  --kin-sidenav-height: 28rem;
+  --kin-sidenav-width: 15rem;
+  overflow: hidden;
+  padding: 0;
+}
+
+// Examples with only a few items.
+.sidenav-demo-short {
+  --kin-sidenav-height: 19rem;
+}
+
+.sidenav-demo-page {
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+// Level with the header of the sidenav.
+.sidenav-demo-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-10);
+
+  // The icon, not the edge of its button, lines up with the page.
+  > button {
+    margin-inline-start: calc(var(--space-3) * -1);
+  }
+}

@@ -1,0 +1,511 @@
+@use '../tokens/mixins' as m;
+
+// Keep in step with `SMALL_SCREEN` in sidenav.component.ts.
+$small-screen: 56rem;
+
+.kin-sidenav-layout {
+  display: flex;
+  min-height: var(--kin-sidenav-height);
+  // A panel off canvas at the end side must not add a sideways scroll. `clip`, unlike `hidden`, keeps
+  // `position: sticky` working.
+  overflow-x: clip;
+
+  &__page {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+}
+
+// The host reserves room beside the page and the panel fills it. They are apart so that the panel can
+// slide off canvas while the room closes behind it.
+.kin-sidenav {
+  position: sticky;
+  top: 0;
+  display: block;
+  flex-shrink: 0;
+  align-self: flex-start;
+  width: var(--kin-sidenav-width);
+  height: var(--kin-sidenav-height);
+  color: var(--kin-sidenav-color);
+  letter-spacing: var(--letter-spacing-base);
+  @include m.transition(width);
+
+  &--end {
+    order: 1;
+  }
+
+  &__panel {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--kin-sidenav-width);
+    overflow: hidden;
+    background: var(--kin-sidenav-background);
+    border: 0 solid var(--kin-sidenav-border-color);
+    outline: none;
+    @include m.transition(width, transform);
+  }
+
+  &--end .kin-sidenav__panel {
+    inset-inline: auto 0;
+  }
+
+  &--start .kin-sidenav__panel {
+    border-inline-end-width: var(--kin-hairline);
+  }
+
+  &--end .kin-sidenav__panel {
+    border-inline-start-width: var(--kin-hairline);
+  }
+
+  &__top {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+
+    // On the same line as the icons and group labels. The first element stays in the icon rail, so a mark as
+    // wide as an icon sits right above them.
+    > [kinSidenavHeader] {
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      gap: var(--space-3);
+      box-sizing: border-box;
+      min-width: 0;
+      min-height: var(--space-10);
+      padding: var(--space-2) var(--space-6);
+
+      > :first-child {
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  // Two classes, to win over the button's own margin.
+  &__top > &__close {
+    margin-block: var(--space-2);
+    margin-inline: auto var(--space-3);
+  }
+
+  &__nav {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: var(--kin-sidenav-padding);
+
+    > .kin-divider {
+      flex-shrink: 0;
+      width: auto;
+      margin-block: var(--space-2);
+    }
+  }
+
+  &__panel > [kinSidenavFooter] {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    padding: var(--kin-sidenav-padding);
+    border-top: var(--kin-hairline) solid var(--kin-sidenav-border-color);
+  }
+
+  &__backdrop,
+  &__edge,
+  &__close.kin-btn {
+    display: none;
+  }
+
+  // ── Variants ──────────────────────────────────────────────────────────────
+  // Detached from the screen edge, so it gets the outline and solid edge of a floating surface.
+  &--floating {
+    width: calc(var(--kin-sidenav-width) + var(--kin-sidenav-gap));
+
+    .kin-sidenav__panel {
+      inset-block: var(--kin-sidenav-gap);
+      border: var(--kin-floating-border);
+      border-bottom: var(--kin-floating-edge);
+      border-color: var(--kin-sidenav-border-color);
+      border-radius: var(--kin-sidenav-border-radius);
+    }
+
+    &.kin-sidenav--start .kin-sidenav__panel {
+      inset-inline-start: var(--kin-sidenav-gap);
+    }
+
+    &.kin-sidenav--end .kin-sidenav__panel {
+      inset-inline-end: var(--kin-sidenav-gap);
+    }
+  }
+
+  // Part of the ground, with the page framed on top of it. The ground is as dark as a normal hover.
+  &--inset {
+    --kin-sidenav-background: var(--kin-sidenav-inset-background);
+    --kin-sidenav-item-background-hover: var(--kin-color-surface-active);
+
+    // Header level with the top of the framed page, footer with its bottom.
+    .kin-sidenav__panel {
+      padding-block: var(--kin-sidenav-gap);
+    }
+  }
+}
+
+.kin-sidenav-group {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--space-1);
+
+  & + &,
+  .kin-sidenav-item + & {
+    margin-top: var(--space-4);
+  }
+
+  &__label {
+    position: relative;
+    padding: var(--space-1) var(--space-3);
+    color: var(--kin-sidenav-group-label-color);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-normal);
+  }
+}
+
+.kin-sidenav-item {
+  @include m.focus-ring(var(--kin-sidenav-item-focus-ring-color), var(--kin-sidenav-item-border-radius), -3px);
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--kin-sidenav-item-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--space-8);
+  margin: 0;
+  padding: var(--kin-sidenav-item-padding);
+  background: transparent;
+  // Always there, so the outline of the current page never moves the label.
+  border: var(--kin-border-width) solid transparent;
+  border-radius: var(--kin-sidenav-item-border-radius);
+  color: var(--kin-sidenav-item-color);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: inherit;
+  line-height: var(--line-height-normal);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--kin-sidenav-item-background-hover);
+    color: var(--kin-sidenav-item-color-hover);
+  }
+
+  // An outline and bold text, so colour is not the only cue.
+  &[aria-current='page'] {
+    background: var(--kin-sidenav-item-background-active);
+    border-color: var(--kin-sidenav-item-border-color-active);
+    color: var(--kin-sidenav-item-color-active);
+    font-weight: var(--font-weight-bold);
+  }
+
+  &[disabled],
+  &[aria-disabled='true'] {
+    @include m.disabled;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    font-size: var(--space-6);
+  }
+
+  &__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__badge {
+    display: flex;
+    flex-shrink: 0;
+
+    &:not(:has(*)) {
+      display: none;
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    inset: 0;
+
+    // The pointer opens the sidenav instead. Keyboard focus still shows the tooltip.
+    .kin-sidenav--hoverable & {
+      pointer-events: none;
+    }
+  }
+}
+
+// Text fades instead of leaving, so no icon moves when the rail opens under the pointer. While the panel
+// widens, labels stay on one line: `white-space` waits until there is room to wrap.
+.kin-sidenav-item__label,
+.kin-sidenav-item__badge,
+.kin-sidenav-group__label > *,
+[kinSidenavHeader] > * {
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    white-space 0s linear var(--duration-base) allow-discrete;
+}
+
+// ── Collapsed to icons ──────────────────────────────────────────────────────
+@mixin icon-rail {
+  .kin-sidenav__panel {
+    width: var(--kin-sidenav-width-collapsed);
+  }
+
+  &.kin-sidenav--floating .kin-sidenav__panel {
+    width: calc(var(--kin-sidenav-width-collapsed) + var(--kin-hairline));
+  }
+
+  .kin-sidenav__nav {
+    scrollbar-width: none;
+  }
+
+  // Unseen, but still the names of the items and groups.
+  .kin-sidenav-item__label,
+  .kin-sidenav-item__badge,
+  .kin-sidenav-group__label > *,
+  [kinSidenavHeader] > :not(:first-child) {
+    opacity: 0;
+    white-space: nowrap;
+    transition-delay: 0s;
+  }
+
+  .kin-sidenav-item__label {
+    overflow: hidden;
+  }
+
+  // A line where the label was keeps the groups apart. The first group has nothing above it.
+  .kin-sidenav-group:not(:first-child) > .kin-sidenav-group__label::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--space-3);
+    top: 50%;
+    border-top: var(--kin-hairline) solid var(--kin-sidenav-border-color);
+  }
+
+  // A dot on the icon says that a badge is waiting.
+  .kin-sidenav-item:has(.kin-sidenav-item__badge > *)::after {
+    content: '';
+    position: absolute;
+    top: var(--space-1);
+    inset-inline-end: var(--space-1);
+    width: var(--space-2);
+    height: var(--space-2);
+    background: var(--kin-sidenav-item-border-color-active);
+    border-radius: var(--radius-full);
+  }
+}
+
+@mixin closed-at($offset) {
+  &:not(.kin-sidenav--opened) .kin-sidenav__panel {
+    transform: translateX($offset);
+  }
+}
+
+// Which way a closed panel waits off screen, past its gap.
+@mixin closed-off-screen {
+  &.kin-sidenav--start,
+  &.kin-sidenav--end:dir(rtl) {
+    @include closed-at(calc(-100% - var(--kin-sidenav-gap)));
+  }
+
+  &.kin-sidenav--end,
+  &.kin-sidenav--start:dir(rtl) {
+    @include closed-at(calc(100% + var(--kin-sidenav-gap)));
+  }
+}
+
+// ── Beside the page ─────────────────────────────────────────────────────────
+@mixin beside($mode) {
+  .kin-sidenav--#{$mode} {
+    &.kin-sidenav--collapsed-icons {
+      width: var(--kin-sidenav-width-collapsed);
+
+      &.kin-sidenav--floating {
+        width: calc(var(--kin-sidenav-width-collapsed) + var(--kin-hairline) + var(--kin-sidenav-gap));
+      }
+
+      @include icon-rail;
+    }
+
+    // `visibility` keeps the panel out of the tab order and away from screen readers.
+    &.kin-sidenav--collapsed-offcanvas {
+      width: 0;
+      @include closed-off-screen;
+
+      .kin-sidenav__panel {
+        visibility: hidden;
+        transition:
+          transform var(--duration-base) var(--ease-out),
+          visibility 0s linear var(--duration-base);
+      }
+
+      &.kin-sidenav--hoverable .kin-sidenav__edge {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        display: flex;
+        align-items: center;
+        width: var(--space-3);
+
+        // A handle to aim for.
+        &::before {
+          content: '';
+          width: var(--space-1);
+          height: var(--space-9);
+          margin-inline-start: var(--space-1);
+          background: var(--kin-color-outline);
+          border-radius: var(--radius-full);
+        }
+      }
+
+      &.kin-sidenav--hoverable.kin-sidenav--end .kin-sidenav__edge {
+        inset-inline: auto 0;
+        justify-content: flex-end;
+
+        &::before {
+          margin-inline: 0 var(--space-1);
+        }
+      }
+    }
+  }
+
+  .kin-sidenav-layout:has(> .kin-sidenav--inset.kin-sidenav--#{$mode}) {
+    background: var(--kin-sidenav-inset-background);
+
+    > .kin-sidenav-layout__page {
+      margin: var(--kin-sidenav-gap);
+      overflow: clip;
+      background: var(--kin-sidenav-page-background);
+      border: var(--kin-hairline) solid var(--kin-sidenav-border-color);
+      border-radius: var(--kin-sidenav-border-radius);
+      @include m.transition(margin);
+    }
+  }
+
+  // The panel's own padding is the gap on its side.
+  .kin-sidenav-layout:has(> .kin-sidenav--inset.kin-sidenav--#{$mode}.kin-sidenav--start:not(.kin-sidenav--collapsed-offcanvas))
+    > .kin-sidenav-layout__page {
+    margin-inline-start: 0;
+  }
+
+  .kin-sidenav-layout:has(> .kin-sidenav--inset.kin-sidenav--#{$mode}.kin-sidenav--end:not(.kin-sidenav--collapsed-offcanvas))
+    > .kin-sidenav-layout__page {
+    margin-inline-end: 0;
+  }
+
+  // The frame around the page is the only line this variant needs.
+  .kin-sidenav--inset.kin-sidenav--#{$mode} .kin-sidenav__panel {
+    border-color: transparent;
+  }
+}
+
+// ── Over the page ───────────────────────────────────────────────────────────
+@mixin over($mode) {
+  .kin-sidenav--#{$mode} {
+    position: static;
+    width: 0;
+    height: 0;
+    @include closed-off-screen;
+
+    .kin-sidenav__panel {
+      position: fixed;
+      z-index: var(--z-overlay);
+      width: min(var(--kin-sidenav-width), 85vw);
+      visibility: hidden;
+      transition:
+        transform var(--duration-slow) var(--ease-out),
+        visibility 0s linear var(--duration-slow);
+    }
+
+    &.kin-sidenav--opened .kin-sidenav__panel {
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    // Flush with the screen edge, so only the inner corners are round.
+    &.kin-sidenav--start:not(.kin-sidenav--floating) .kin-sidenav__panel {
+      border-start-end-radius: var(--kin-sidenav-border-radius);
+      border-end-end-radius: var(--kin-sidenav-border-radius);
+    }
+
+    &.kin-sidenav--end:not(.kin-sidenav--floating) .kin-sidenav__panel {
+      border-start-start-radius: var(--kin-sidenav-border-radius);
+      border-end-start-radius: var(--kin-sidenav-border-radius);
+    }
+
+    .kin-sidenav__close.kin-btn {
+      display: inline-flex;
+    }
+
+    .kin-sidenav__backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-overlay);
+      display: block;
+      background: color-mix(in srgb, var(--kin-color-scrim) 55%, transparent);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity var(--duration-base) var(--ease-out),
+        visibility 0s linear var(--duration-base);
+    }
+
+    &.kin-sidenav--opened .kin-sidenav__backdrop {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+  }
+}
+
+@include beside('side');
+@include over('over');
+
+@media (max-width: $small-screen) {
+  @include over('auto');
+}
+
+@media not all and (max-width: $small-screen) {
+  @include beside('auto');
+}
+
+// Fingers need more room than a pointer.
+@media (pointer: coarse) {
+  .kin-sidenav-item {
+    min-height: calc(var(--space-9) - var(--space-1));
+  }
+}
+
+// Covers everything in the panel: the library's global rule gives each element a very short transition, which
+// would delay `visibility` on the way down to the items, and a hidden item cannot take focus.
+@media (prefers-reduced-motion: reduce) {
+  .kin-sidenav,
+  .kin-sidenav__panel,
+  .kin-sidenav__panel *,
+  .kin-sidenav__backdrop,
+  .kin-sidenav-layout__page {
+    transition: none !important;
+  }
+}

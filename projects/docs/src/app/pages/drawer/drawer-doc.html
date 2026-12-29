@@ -1,0 +1,129 @@
+<doc-page
+  title="Drawer"
+  description="A temporary panel that slides in from the side of the screen."
+  usage="Use Drawer for filters, details or a short form beside the page. For the app's own navigation, use Sidenav. For a decision that needs an answer, use Dialog."
+>
+  <kin-tabs>
+    <kin-tab-list size="lg" [(selectedTab)]="activeTab">
+      <button kin-tab value="overview">Overview</button>
+      <button kin-tab value="api">API</button>
+    </kin-tab-list>
+
+    <kin-tab-panel value="overview">
+      <section class="doc-section">
+        <h2 class="doc-section-title">Basic Usage</h2>
+        <p>
+          Inject <code>KinDrawer</code> and call <code>open()</code> with the component to show. Inside
+          it, <code>kinDrawerClose</code> closes the drawer and passes its value to
+          <code>afterClosed()</code>. Closing it any other way passes <code>undefined</code>, so the page
+          can leave things as they were.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton (click)="openFilters()">Filter lessons</button>
+          </div>
+          <p class="doc-value-muted">{{ summary() }}</p>
+        </div>
+        <doc-code-block [code]="basicCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sides</h2>
+        <p>
+          <code>end</code> is the default. The names follow the reading direction, so
+          <code>start</code> is the left edge in English and the right edge in Arabic.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" (click)="openFilters({ side: 'start' })">Open from start</button>
+            <button kinButton variant="outlined" (click)="openFilters({ side: 'end' })">Open from end</button>
+          </div>
+        </div>
+        <doc-code-block [code]="sideCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Sizes</h2>
+        <p>On screens narrower than 30rem, every size fills the width.</p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            @for (size of sizes; track size) {
+              <button kinButton variant="outlined" (click)="openFilters({ size })">Open {{ size }}</button>
+            }
+          </div>
+        </div>
+        <doc-code-block [code]="sizeCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Long Content</h2>
+        <p>
+          Only <code>kin-drawer-content</code> scrolls. The header and actions stay in view. If the
+          content holds only text, add <code>tabindex="0"</code> so it can be scrolled with the keyboard
+          in every browser.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" (click)="openLesson()">Read the lesson</button>
+          </div>
+        </div>
+        <doc-code-block [code]="longCode" language="html"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Closing and Backdrop</h2>
+        <p>
+          Escape and a click on the backdrop close the drawer. Use <code>disableClose</code> to turn
+          both off, or <code>closeOnEsc</code> to turn off Escape only, and always leave people a
+          button. With <code>hasBackdrop: false</code> the page stays clickable, but keyboard and
+          screen reader users still stay in the drawer until it closes.
+        </p>
+        <div class="doc-example">
+          <div class="doc-example-row">
+            <button kinButton variant="outlined" (click)="openFilters({ disableClose: true })">Close with buttons only</button>
+            <button kinButton variant="outlined" (click)="openFilters({ closeOnEsc: false })">Ignore Escape</button>
+            <button kinButton variant="outlined" (click)="openFilters({ hasBackdrop: false })">Keep the page clickable</button>
+          </div>
+        </div>
+        <doc-code-block [code]="closingCode" language="typescript"></doc-code-block>
+      </section>
+
+      <section class="doc-section">
+        <h2 class="doc-section-title">Accessibility</h2>
+        <ul>
+          <li>
+            Name the drawer with <code>ariaLabelledBy</code> and the ID of its heading, or with
+            <code>ariaLabel</code>. Screen readers announce that name when it opens.
+          </li>
+          <li>Focus starts on the first control, and Tab stays inside the drawer.</li>
+          <li>Escape closes it, and focus returns to the button that opened it.</li>
+          <li>While it is open, screen readers skip the page behind it.</li>
+          <li>With reduced motion on, it opens and closes at once.</li>
+        </ul>
+      </section>
+    </kin-tab-panel>
+
+    <kin-tab-panel value="api">
+      <doc-import-block
+        importPath="@thehoperitual/ui/drawer"
+        [importComponent]="['KinDrawer', 'KinDrawerRef', 'KIN_DRAWER_DATA', 'KinDrawerHeaderComponent', 'KinDrawerContentComponent', 'KinDrawerActionsComponent', 'KinDrawerCloseDirective']"
+      ></doc-import-block>
+      <section class="doc-section">
+        <h2 class="doc-section-title">API Reference</h2>
+        <doc-api-table label="KinDrawer methods" [properties]="serviceMethods"></doc-api-table>
+        <doc-api-table label="KinDrawerConfig options" [properties]="configOptions"></doc-api-table>
+        <doc-api-table label="KinDrawerRef methods" [properties]="refMethods"></doc-api-table>
+        <doc-api-table label="Parts used inside the drawer" [properties]="parts"></doc-api-table>
+      </section>
+      <section class="doc-section">
+        <h2 class="doc-section-title">Styling</h2>
+        <p>
+          Override these custom properties on <code>:root</code>, or on the class you pass as
+          <code>panelClass</code>.
+        </p>
+        <doc-code-block language="css" [code]="stylingCode"></doc-code-block>
+        <doc-css-token-table label="Drawer CSS Tokens" [tokens]="cssTokens"></doc-css-token-table>
+      </section>
+    </kin-tab-panel>
+  </kin-tabs>
+</doc-page>
